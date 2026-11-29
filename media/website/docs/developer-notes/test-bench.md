@@ -2,7 +2,7 @@
 
 ## Prototype 2
 
-The second prototype separates the removable MDF course from the electronics. The deeper box leaves more space for wiring beneath the insert. The insert drops inside a continuous **10 mm locating rim**, with the inward-facing LED strip fixed to the box just above it.
+The second prototype separates the removable MDF course from the electronics. The deeper box leaves more space for wiring beneath the insert. The render shows the original concept with a **10 mm locating rim** beneath the inward-facing LED strip.
 
 ![Prototype 2 render showing the open wooden box, electronics, LED strip and locating rim beside the lifted-out MDF course.](./media/test-bench-prototype-2.png)
 
@@ -23,7 +23,11 @@ The second prototype separates the removable MDF course from the electronics. Th
 
 The right-hand solenoid launches the ball up the straight lane. From the top turn, the course is designed to carry the ball downhill through either the main route or the servo-selected trap lane. The trap has an electromagnet mounted beneath the insert with its face flush with the MDF. Both routes feed the lower return trough, which drops the ball back into the launch lane above the coil.
 
-The render shows the intended layout. The physical build will verify the slope, the return into the launch lane and the trap's ability to catch and release the ball reliably.
+### Box and course dry fit
+
+On 29 November 2026, the removable insert was fitted into the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** protects the LED strip mounted along the inside of the box. A 12 mm wall was considered, but the 6 mm wall already provided enough clearance for the strip.
+
+The ball guide is marked out in pencil on the insert with **10 mm walls** and **30 mm clear width** between them. A 27 mm ball leaves 3 mm of total clearance in a straight lane at that width. The guide layout is provisional. A roll test will check the bends and the return into the launch lane. The trap still needs a catch-and-release test.
 
 ## Prototype 1
 
