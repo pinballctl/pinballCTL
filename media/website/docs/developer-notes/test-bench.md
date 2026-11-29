@@ -25,7 +25,7 @@ The right-hand solenoid launches the ball up the straight lane. From the top tur
 
 ### Box and course dry fit
 
-On 29 November 2026, the removable insert was fitted into the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** protects the LED strip mounted along the inside of the box. A 12 mm wall was considered, but the 6 mm wall already provided enough clearance for the strip.
+The removable insert sits in the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** protects the LED strip mounted along the inside of the box. The 6 mm wall provides enough clearance for the strip, so the proposed 12 mm wall was unnecessary.
 
 The ball guide is marked out in pencil on the insert with **10 mm walls** and **30 mm clear width** between them. A 27 mm ball leaves 3 mm of total clearance in a straight lane at that width. The guide layout is provisional. A roll test will check the bends and the return into the launch lane. The trap still needs a catch-and-release test.
 
