@@ -19,6 +19,10 @@ The second prototype separates the removable MDF course from the electronics. Th
     <img src="./media/test-bench-course-branded.webp" alt="The fitted course with mint-green rails and a black enclosure bearing the Pinball CTL logo." loading="lazy">
     <figcaption>Black enclosure and mint-green rails</figcaption>
   </figure>
+  <figure>
+    <img src="./media/test-bench-course-insert.webp" alt="Removable MDF course with a steel ball in the right-hand lane, ten blue buttons, a row of status lights and two yellow output lamps." loading="lazy">
+    <figcaption>Removable MDF insert and controls</figcaption>
+  </figure>
 </div>
 
 The right-hand solenoid launches the ball up the straight lane. From the top turn, the course is designed to carry the ball downhill through either the main route or the servo-selected trap lane. The trap has an electromagnet mounted beneath the insert with its face flush with the MDF. Both routes feed the lower return trough, which drops the ball back into the launch lane above the coil.
