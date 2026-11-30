@@ -89,6 +89,8 @@ Manage frame tags in the tag dialog. Each tag must be unique within its scene an
 
 ### Pattern Reference
 
+Choose a built-in pattern in **Scene Settings** and select the fixtures it should affect in **Cast**. The controls under **Pattern params** change with the selected pattern. With **Sparkle**, for example, set the colour and brightness, use **Density** to control how often pixels light up, and set the range for how long each stays lit. Keep the same **Seed** to repeat the sequence with the same settings and cast. Use **Play** to preview the calculated frames on the stage.
+
 <table>
   <thead>
     <tr>

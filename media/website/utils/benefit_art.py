@@ -84,7 +84,7 @@ def drawings():
         (box(35,27,194,112)+chip(53,46,'ESP')+line('M132 80h23')+coil(157,60)+text(251,67,'PI',17)+line('M231 83h70','#4e8b91',2,True),'FAST OUTPUTS STAY ON THE ESP')],
       'lighting': [
         (playfield(127,12)+line('M45 43h90m86 64h74','#4e8b91',2,True)+box(25,29,26,26)+dot(38,42,6,MINT)+box(289,94,26,26)+dot(302,107,6,PEACH),'LIGHTS IN PLAYFIELD CONTEXT'),
-        (dot(54,78,21,PEACH)+line('M54 38v-10m-32 50H12m42 40v10')+arrow(88,78,42)+box(151,34,171,101)+''.join(dot(174+i*37,62+j*43,9,MINT if (i+j)%2 else PEACH) for i in range(4) for j in range(2)),'ONE FLASH OR A WHOLE SCENE'),
+        (dot(54,78,21,PEACH)+line('M54 38v-10m-32 50H12m42 40v10')+arrow(88,78,42)+box(151,34,171,101)+''.join(dot(174+i*37,62+j*43,9,MINT if (i+j)%2 else PEACH) for i in range(4) for j in range(2)),'BUILT-IN LIGHTING PATTERNS'),
         (screen(26,37,132,90)+dot(59,66,9,MINT)+dot(109,96,9)+arrow(168,80,42)+chip(231,49,'ESP')+text(50,146,'PREVIEW',10),'PREVIEW BEFORE DEPLOYMENT')],
       'audio-media': [
         (dot(42,80,15)+arrow(63,80,35)+box(113,38,98,85)+line('M128 83v-12m15 29V55m15 48V62m15 29V70m15 18v-9',MINT,5)+arrow(222,80,24)+speaker(260,50),'EVENT-DRIVEN AUDIO'),

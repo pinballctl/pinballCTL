@@ -309,6 +309,12 @@ h1{font-size:3rem}
 
 .tour-section.text-only,.tour-section.text-only.reverse{grid-template-columns:1fr}
 .tour-section.text-only .tour-copy{order:0;max-width:900px}
+.tour-section:has(.tour-disclosure){align-items:start}
+.tour-disclosure{margin:16px 0;color:#c6d9df}
+.tour-disclosure summary{width:fit-content;padding:8px 0;color:var(--green);cursor:pointer;font-weight:600}
+.tour-disclosure ul{columns:2;column-width:130px;margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.tour-disclosure li{break-inside:avoid;margin-bottom:6px}
+.tour-figure video{display:block;width:100%;height:auto;border:1px solid #345261;border-radius:12px;background:#0a131e}
 
 /* Workflow milestones: the connecting track follows reading order at every size. */
 .tour-journey {

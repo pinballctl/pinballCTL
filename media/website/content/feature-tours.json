@@ -460,6 +460,42 @@
     "body": "Arrange lights on your playfield, create scenes and patterns, and preview effects as you build. Configure fixtures, timing and layered lighting so your game can respond to events with the effects you choose.",
     "sections": [
       {
+        "id": "built-in-patterns",
+        "title": "Build scenes with built-in patterns",
+        "text": "Choose a pattern and the lights it should animate. Depending on the effect, you can adjust colour, brightness, speed, direction or timing. Pinball CTL calculates the frames from your settings so you can preview the effect on your playfield as you tune it.",
+        "items": [
+          "Sparkle — control how often lights twinkle and how long each one stays lit.",
+          "Chase — send a band of colour along a strip and set its speed and width.",
+          "Rainbow — change the speed and saturation of a moving colour cycle.",
+          "Ripple — send rings of light across the playfield and adjust their thickness.",
+          "Breath — set how slowly the lights fade up and down."
+        ],
+        "disclosure": {
+          "summary": "All 40 built-in patterns",
+          "items": [
+            "Alternating", "Arc Fan", "Breath", "Chase", "Chevron", "Color Wipe",
+            "Comet Burst", "Cross Sweep", "Drift Palette", "Dual Scanner", "Equalizer",
+            "Fade In Out", "Fade Stagger", "Fire", "Heartbeat Double", "Impact Burst",
+            "Lightning", "Meteor Rain", "Morse Beacon", "Noise Wash", "Orbit", "Ping",
+            "Pulse", "Radar", "Rainbow", "Rainbow Gradient", "Random Strobe Groups",
+            "Ripple", "Scanner", "Solid", "Spark Gap", "Sparkle", "Spiral",
+            "Step Sequence", "Strobe", "Theatre Chase", "Ticker", "Twinkle Fade",
+            "Wave", "Zone Pulse"
+          ]
+        },
+        "guide": {
+          "href": "/docs/user-guide/lighting/#pattern-reference",
+          "text": "See each pattern’s settings"
+        },
+        "video": {
+          "source": "/assets/img/tour-lighting-sparkle.mp4",
+          "poster": "/assets/img/tour-lighting-sparkle.webp",
+          "caption": "Sparkle playing across the rails, bumper rings and inserts in the Lighting editor",
+          "width": 1508,
+          "height": 726
+        }
+      },
+      {
         "image": "lighting-fixtures",
         "title": "Arrange your fixtures",
         "text": "Set up lighting fixtures, position them on the stage and organise how they appear on your playfield.",

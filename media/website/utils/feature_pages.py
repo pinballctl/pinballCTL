@@ -131,12 +131,22 @@ def render_feature(feature, tour, catalog):
         text_only = section.get('text_only', False)
         bullets = ''.join(f'<li>{e(item)}</li>' for item in section['items'])
         after = f'<p>{e(section["after_text"])}</p>' if section.get('after_text') else ''
+        if disclosure := section.get('disclosure'):
+            names = ''.join(f'<li>{e(item)}</li>' for item in disclosure['items'])
+            after += (f'<details class="tour-disclosure"><summary>{e(disclosure["summary"])}</summary>'
+                      f'<ul>{names}</ul></details>')
         if section.get('guide'):
             guide = section['guide']
             after += f'<a class="tour-guide-link" href="{e(guide["href"], quote=True)}">{e(guide["text"])} →</a>'
         copy = f'<div class="tour-copy"><h2>{e(section["title"])}</h2><p>{e(section["text"])}</p><ul class="tour-checks">{bullets}</ul>{after}</div>'
         if text_only:
             visual = ''
+        elif video := section.get('video'):
+            visual = (f'<figure class="tour-figure"><video controls muted playsinline preload="metadata" '
+                      f'width="{video["width"]}" height="{video["height"]}" '
+                      f'poster="{e(video["poster"], quote=True)}" aria-label="{e(video["caption"], quote=True)}">'
+                      f'<source src="{e(video["source"], quote=True)}" type="video/mp4"></video>'
+                      f'<figcaption>{e(video["caption"])}</figcaption></figure>')
         elif section['image']:
             visual = picture(section['image'], CAPTIONS[section['image']])
         else:
@@ -144,7 +154,8 @@ def render_feature(feature, tour, catalog):
         if feature['slug'] == 'accelerometer':
             sections.append(f'<section class="accel-card accel-card-{i}">{accelerometer_illustration(i)}{copy}</section>')
         else:
-            sections.append(f'<section class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}</section>')
+            anchor = f' id="{e(section["id"], quote=True)}"' if section.get('id') else ''
+            sections.append(f'<section{anchor} class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}</section>')
     section_content = ''.join(sections)
     if feature['slug'] == 'accelerometer':
         section_content = f'<div class="accelerometer-details">{section_content}</div>'
