@@ -32,7 +32,8 @@ belong in the sections below the introduction. Side-by-side heroes and panels
 align at the top and stack with the text first at mobile widths.
 
 The screenshot viewer follows the page order of zoomable images. Use the
-previous and next controls to browse. In Fit view, the left and right arrow keys
+previous and next controls to browse. On mobile, they sit below the image and
+caption. In Fit view, the left and right arrow keys
 and horizontal touch swipes also change screenshots. The caption below the image
 uses the figure caption, image title or alt text. Each image opens at Fit.
 Pinch to zoom and drag to pan a zoomed image.
