@@ -802,19 +802,17 @@
     "sections": [
       {
         "title": "See event rates",
-        "text": "Compare incoming events, host processing and ESP confirmations over time.",
+        "text": "The Throughput chart tracks events the Bridge receives, work the host completes and deliveries the ESP confirms. Compare the three lines over the same period to see how each stage responds during a burst of activity.",
         "image": "performance",
-        "items": []
+        "items": [],
+        "after_text": "The Bridge samples once a second. Use the one-minute window to inspect a short burst or switch to five minutes to spot a longer pattern. Pause the Live view to hold the chart steady while gameplay and sampling continue."
       },
       {
         "title": "Find slowdowns",
-        "text": "Inspect queue depth, the oldest waiting event and delivery latency.",
+        "text": "Use Backlog to see how much work is queued. The counters show how long the oldest event has been waiting. In Latency, compare delivery p95, which includes queue wait, with round-trip p95, which measures from the moment the event is sent. If delivery p95 rises while round-trip p95 stays steady, check the send queue.",
         "image": null,
-        "items": [
-          "One- and five-minute chart windows",
-          "Bridge samples collected each second",
-          "Recent-confirmation p95 latency"
-        ],
+        "items": [],
+        "after_text": "A delivery p95 of 20 ms means roughly 95% of recently confirmed deliveries took 20 ms or less.",
         "text_only": true
       },
       {
