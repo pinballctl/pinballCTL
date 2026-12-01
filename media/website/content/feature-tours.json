@@ -1347,13 +1347,10 @@
     "body": "PinballCTL records a score for each player when a game finishes. Qualifying players can enter their initials on a compatible Godot backglass.",
     "sections": [
       {
-        "image": null,
+        "text_only": true,
         "title": "Four views of the same results",
-        "text": "Use the ranked boards for competition, or open Latest to see what just happened.",
-        "items": [
-          "All time, this year and this month",
-          "Latest games in finish order"
-        ]
+        "text": "All time ranks every score still on the leaderboard. This year and This month show the highest scores for the current calendar year and month. Latest lists finished games newest first, regardless of score.",
+        "items": []
       },
       {
         "image": "high-scores-edit",
