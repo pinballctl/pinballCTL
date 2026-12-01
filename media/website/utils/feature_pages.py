@@ -134,8 +134,9 @@ def render_feature(feature, tour, catalog):
     benefits = ''.join(f'<article>{illustration(*art[i])}<div class="benefit-copy"><h3>{e(title)}</h3><p>{e(text)}</p></div></article>' for i,(title,text) in enumerate(feature['points']))
     sections = []
     for i, section in enumerate(tour['sections']):
-        text_only = section.get('text_only', False)
-        bullets = ''.join(f'<li>{e(item)}</li>' for item in section['items'])
+        text_only = section.get('text_only', False) or not any(
+            section.get(key) for key in ('image', 'images', 'videos')
+        )
         after = f'<p>{e(section["after_text"])}</p>' if section.get('after_text') else ''
         if disclosure := section.get('disclosure'):
             names = ''.join(f'<li>{e(item)}</li>' for item in disclosure['items'])
@@ -144,7 +145,7 @@ def render_feature(feature, tour, catalog):
         if section.get('guide'):
             guide = section['guide']
             after += f'<a class="tour-guide-link" href="{e(guide["href"], quote=True)}">{e(guide["text"])} →</a>'
-        copy = f'<div class="tour-copy"><h2>{e(section["title"])}</h2><p>{e(section["text"])}</p><ul class="tour-checks">{bullets}</ul>{after}</div>'
+        copy = f'<div class="tour-copy"><h2>{e(section["title"])}</h2><p>{e(section["text"])}</p>{after}</div>'
         if text_only:
             visual = ''
         elif videos := section.get('videos'):
@@ -161,10 +162,8 @@ def render_feature(feature, tour, catalog):
         elif images := section.get('images'):
             figures = (picture(key, CAPTIONS[key]) for key in images)
             visual = '<div class="tour-media-stack">' + ''.join(figures) + '</div>'
-        elif section['image']:
-            visual = picture(section['image'], CAPTIONS[section['image']])
         else:
-            visual = '<div class="tour-notes"><span class="eyebrow">Keep in view</span>'+''.join(f'<div><span>0{j+1}</span><strong>{e(item)}</strong></div>' for j,item in enumerate(section['items']))+'</div>'
+            visual = picture(section['image'], CAPTIONS[section['image']])
         if feature['slug'] == 'accelerometer':
             sections.append(f'<section class="accel-card accel-card-{i}">{accelerometer_illustration(i)}{copy}</section>')
         else:

@@ -3,7 +3,7 @@
     "slug": "dashboard",
     "title": "Dashboard",
     "heading": "See your machine's status at a glance.",
-    "intro": "Check Raspberry Pi and controller status, bridge performance, recent gameplay, and recorded maintenance.",
+    "intro": "Check Raspberry Pi services, the controller connection and configuration sync from one screen. Review recent gameplay and maintenance alongside machine status, then open a dedicated tool when something needs a closer look.",
     "image": "/assets/img/dashboard.webp",
     "doc": "/docs/user-guide/dashboard/",
     "points": [
@@ -23,7 +23,7 @@
     "slug": "accelerometer",
     "title": "Accelerometer",
     "heading": "Monitor table movement.",
-    "intro": "Calibrate the level of a supported motion sensor and watch pitch, roll, nudge and lift readings.",
+    "intro": "Calibrate a supported motion sensor for its mounting position and see how the table pitches, rolls or moves during play. Tune nudge and lift detection, then use those events in Rules to build warnings or tilt behaviour that suits your game.",
     "image": "/docs/media/screenshot-feature-accelerometer.webp",
     "doc": "/docs/user-guide/accelerometer/",
     "points": [
@@ -41,7 +41,7 @@
     "slug": "wifi",
     "title": "Wi-Fi",
     "heading": "Manage your machine from your network.",
-    "intro": "Check the Pi’s network name, address and connection. Change the wireless network on a supported Linux installation.",
+    "intro": "See which wireless network your Raspberry Pi has joined and find the address you can use to reach Pinball CTL from another device. On a supported Linux installation, you can also save and switch to a different network.",
     "image": "/docs/media/screenshot-feature-wifi.webp",
     "doc": "/docs/user-guide/wifi/",
     "points": [
@@ -77,7 +77,7 @@
     "slug": "settings",
     "title": "Settings",
     "heading": "Manage your project settings.",
-    "intro": "Set project details, sign-in credentials, firmware sources, reporting currency and log preferences.",
+    "intro": "Set your project name and manage sign-in details from one place. Choose a firmware catalogue and set reporting preferences such as currency and log level to suit the way you run and maintain your machine.",
     "image": "/docs/media/screenshot-feature-settings.webp",
     "doc": "/docs/user-guide/settings/",
     "points": [
@@ -95,7 +95,7 @@
     "slug": "scoring",
     "title": "Scoring",
     "heading": "Make your shots count.",
-    "intro": "Award fixed points, reward repeated hits and build combos. Track each player’s score, multipliers and high scores.",
+    "intro": "Give everyday shots a fixed value, reward repeated hits and build combos that encourage players to link shots together. Pinball CTL tracks scores, combo progress and multipliers for each player, so everyone keeps their own progress.",
     "image": "/docs/media/screenshot-feature-scoring-scoring-rules.webp",
     "doc": "/docs/user-guide/scoring/",
     "points": [
@@ -131,7 +131,7 @@
     "slug": "audio",
     "title": "Audio",
     "heading": "Set up the sounds for your game.",
-    "intro": "Upload sound files, set up reusable cues, choose playback devices and trace which rules use each cue.",
+    "intro": "Upload sounds and turn them into reusable cues for switch hits, mode changes and other game events. Choose where each cue plays and how it repeats, then see which rules call it and which sound file it plays.",
     "image": "/docs/media/screenshot-feature-audio-library.webp",
     "doc": "/docs/user-guide/audio/",
     "points": [
@@ -149,7 +149,7 @@
     "slug": "integrity-check",
     "title": "Integrity Check",
     "heading": "Find broken or unused references.",
-    "intro": "Find missing assets and broken references after renaming, deleting or restoring configuration.",
+    "intro": "See what depends on a saved rule, fixture or asset before you remove it. After a rename, deletion or restore, the report points you to missing items and broken references so you can repair the affected configuration.",
     "image": "/docs/media/screenshot-feature-integrity-check.webp",
     "doc": "/docs/user-guide/integraty-check/",
     "points": [
@@ -167,7 +167,7 @@
     "slug": "esp-connection",
     "title": "ESPLink",
     "heading": "See your controller connection.",
-    "intro": "Check the live ESP32 connection, manage the bridge and flash a selected firmware build onto the controller.",
+    "intro": "Check which ESP32-S3 is connected, what firmware it reports and whether the bridge can talk to it. ESPLink also lets you manage the bridge and apply a compatible firmware image when the controller is ready for an update.",
     "image": "/docs/media/screenshot-feature-esplink.webp",
     "doc": "/docs/user-guide/esplink/",
     "points": [
@@ -187,7 +187,7 @@
     "slug": "firmware",
     "title": "Firmware",
     "heading": "Manage ESP firmware versions.",
-    "intro": "Browse, download and manage ESP32-S3 firmware images from the local catalogue or a configured remote source.",
+    "intro": "Compare ESP32-S3 releases and read their notes before choosing a firmware image. Use the configured catalogue or a trusted custom source, then download the version you want to the Pi so it is ready to apply in ESPLink.",
     "image": "/docs/media/screenshot-feature-firmware.webp",
     "doc": "/docs/user-guide/firmware/",
     "points": [
@@ -205,7 +205,7 @@
     "slug": "service-log",
     "title": "Service Log",
     "heading": "Keep track of work on your machine.",
-    "intro": "Record maintenance, faults, repairs and parts replaced. Attach supporting files and filter past entries.",
+    "intro": "Keep a history of maintenance, faults and repairs for your machine. Record what changed, which parts you replaced and what you found in testing, then attach a photo or document and find the entry when you next need it.",
     "image": "/docs/media/screenshot-feature-servicelog.webp",
     "doc": "/docs/user-guide/service-log/",
     "points": [
@@ -223,7 +223,7 @@
     "slug": "event-logs",
     "title": "Logs",
     "heading": "Find out what happened.",
-    "intro": "Inspect and filter events and runtime logs, including Game and Ball Management, to trace what happened during a test.",
+    "intro": "Follow a switch hit, a rule or a runtime problem through the logs from your browser. Choose the source you need, filter the output and inspect structured events from Game Management, Ball Management and other parts of the system.",
     "image": "/docs/media/screenshot-feature-logs.webp",
     "doc": "/docs/user-guide/logs/",
     "points": [
@@ -241,7 +241,7 @@
     "slug": "game-management",
     "title": "Game Management",
     "heading": "Run the game from the first credit to the final ball.",
-    "intro": "Configure free play or coin credits, control the player lineup, and track turns, ball numbers and per-player extra balls.",
+    "intro": "Set up free play or coin credits, decide when players can join and follow whose turn it is as the game runs. Pinball CTL tracks ball numbers and extra balls for each player so the game can advance through the lineup.",
     "image": "/docs/media/screenshot-feature-game.webp",
     "doc": "/docs/user-guide/game-management/",
     "points": [
@@ -269,7 +269,7 @@
     "slug": "ball-management",
     "title": "Ball Management",
     "heading": "See what your switches know about each ball.",
-    "intro": "Track launches, drains and ball locations. Infer an unsensed trough count, reset locations manually or simulate configured sensors.",
+    "intro": "Follow launches and drains and see where the machine thinks each ball is. Configure the switches that report occupied positions, estimate a count for an unsensed trough, or compare the dashboard with a manual count while testing.",
     "image": "/docs/media/screenshot-feature-ball.webp",
     "doc": "/docs/user-guide/ball-management/",
     "points": [
@@ -297,7 +297,7 @@
     "slug": "high-scores",
     "title": "High Scores",
     "heading": "Keep a leaderboard for your cabinet.",
-    "intro": "Save completed scores by player, collect initials on the backglass, and show all-time, yearly, monthly, recent or competition results.",
+    "intro": "Save a result for each player when the game finishes, with initials entry on a compatible Godot backglass. Display the strongest scores over different time periods, see the most recent games or keep a separate leaderboard for an event.",
     "image": "/docs/media/screenshot-feature-high-scores.webp",
     "doc": "/docs/user-guide/high-scores/",
     "points": [

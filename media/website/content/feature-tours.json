@@ -8,55 +8,37 @@
       {
         "image": "hardware",
         "title": "Switches and buttons",
-        "text": "Configure playfield switches, cabinet buttons and other digital inputs. The ESP handles input debouncing.",
-        "items": []
+        "text": "Configure playfield switches, cabinet buttons and other digital inputs. The ESP debounces these signals so a single press can be recognised as one event even when the contacts bounce."
       },
       {
         "image": "lighting-fixtures",
         "title": "LEDs and RGB strips",
-        "text": "Control individual LEDs and addressable RGB strips. Use them with the lighting tools to create effects and scenes.",
-        "items": []
+        "text": "Control individual LEDs and addressable RGB strips. Use them with the lighting tools to create effects and scenes."
       },
       {
         "image": "coil-options",
         "title": "Coils and solenoids",
-        "text": "Configure flippers, bumpers and other coil-driven mechanisms with supported pulse and hold modes and built-in safety limits.",
-        "items": [
-          "Per-output driver configuration",
-          "Pulse and supported hold arrangements",
-          "Firmware-enforced operating limits"
-        ]
+        "text": "Configure individual outputs for flippers, bumpers and other coil-driven mechanisms. Choose a driver and a pulse or supported hold mode to suit each mechanism. The ESP32-S3 enforces the configured operating limits."
       },
       {
         "image": "accelerometer",
         "title": "Sensors and displays",
-        "text": "Connect supported accelerometers for movement and tilt detection, and supported I\u00b2C character displays.",
-        "items": []
+        "text": "Connect supported accelerometers for movement and tilt detection, and supported I\u00b2C character displays."
       },
       {
         "image": "hardware",
         "title": "Find and organise your connections",
-        "text": "Use Reload Pins to refresh the available hardware pins from your connected ESP32-S3, including supported expansion hardware where discovery is available. Assign friendly names and functions so you can refer to your components throughout Pinball CTL without having to remember pin numbers.",
-        "items": [
-          "Name and assign functions to discovered pins",
-          "Safe pin defaults",
-          "A shared hardware vocabulary"
-        ]
+        "text": "Use Reload Pins to refresh the available pins from your connected ESP32-S3, including supported expansion hardware where discovery is available. Pins have safe defaults. Assign a function and a name, such as Left Flipper Button, so you can recognise the same input in Hardware, Playfield and Rules."
       },
       {
         "image": "hardware",
         "title": "Configure once, use across your game",
-        "text": "Your hardware mapping is used by the rule editor, lighting tools and other parts of Pinball CTL. Save your configuration and sync it to the ESP32-S3. Use Hardware Test to watch switch hits and check mapped lamps, strips and other devices without writing rules.",
-        "items": []
+        "text": "Your hardware mapping is used by the rule editor, lighting tools and other parts of Pinball CTL. Save your configuration and sync it to the ESP32-S3. Use Hardware Test to watch switch hits and check mapped lamps, strips and other devices without writing rules."
       },
       {
         "image": "coil-options",
         "title": "Hardware safety",
-        "text": "Configure safe pin states and appropriate output limits for your hardware. Coil control includes configurable pulse, hold and cooldown settings, with safety limits enforced by the ESP32-S3.",
-        "items": [
-          "The ESP enforces configured coil pulse and hold limits, cooldowns, arming requirements and watchdogs. Configure limits for your actual coils and drivers.",
-          "Use pulse outputs, PWM hold or paired windings where supported. New coil configurations begin disabled with conservative defaults."
-        ]
+        "text": "The ESP32-S3 enforces coil pulse and hold limits, cooldowns, arming requirements and watchdogs. Configure safe states and operating limits to suit the actual coil and driver. New coil configurations start disabled. Supported options include pulse outputs, PWM hold and paired windings."
       }
     ],
     "steps": [
@@ -86,27 +68,24 @@
     "layout": "split",
     "hero": "esplink",
     "headline": "Know which controller you are talking to.",
-    "body": "Check the ESP32-S3 connection, controller identity, bridge status and installed firmware before syncing hardware settings or testing your machine.",
+    "body": "The bridge manages communication between the Raspberry Pi and the ESP. ESPLink shows you whether the bridge is running and whether the selected controller is replying, so you can check both sides before sending configuration.",
     "sections": [
       {
         "image": "esplink",
         "title": "Check the controller",
         "text": "The Device card shows the chip model, revision and controller identity. Select the ESP you want to work on and check its connection indicator and reported firmware version before sending settings.",
-        "items": [],
         "after_text": "After reconnecting a cable, use Refresh to find the device again. When the controller stops responding, ESPLink labels previously reported firmware as last known."
       },
       {
         "image": "esplink",
         "title": "Manage the bridge",
         "text": "The Bridge card shows the process state and the serial port it uses. Use Echo Test to check that the selected controller replies. In manual mode, the card also gives you controls to start, stop or restart the bridge.",
-        "items": [],
         "after_text": "The connection tools also let you check whether the ESP filesystem is mounted, see how much room is available and list the files stored on the controller."
       },
       {
         "image": "firmware",
         "title": "Prepare for updates",
         "text": "ESPLink lists the firmware images saved on the Pi. Current marks the version reported by the selected controller, while Latest marks the newest version in the local list. Check that the image is compatible with your board and app before applying it.",
-        "items": [],
         "after_text": "Follow the flash in the Upload Console. Once the controller reconnects, check that ESPLink reports the expected firmware version before syncing configuration."
       }
     ],
@@ -144,21 +123,18 @@
         "image": "firmware",
         "title": "Review available versions",
         "text": "The versions table lists release dates, notes and file sizes. Use the notes to see what changed and choose an image that matches your controller and Pinball CTL app version.",
-        "items": [],
         "after_text": "The Latest badge identifies the newest entry in the catalogue for the selected source. Check the release details when choosing a version for a particular installation."
       },
       {
         "image": "firmware",
         "title": "Manage release sources",
         "text": "Default opens the configured firmware catalogue. Use Custom URL to load another trusted version manifest when you want to work with a different release source or a build you maintain.",
-        "items": [],
         "after_text": "For private builds, host the images with their versions.json manifest. You can set that manifest as your regular source in the Firmware section of Settings."
       },
       {
         "image": "esplink",
         "title": "Prepare an update",
         "text": "Select Download on a Remote version to store the image in the local library on the Pi. The Downloaded status tells you the file is ready to select in ESPLink.",
-        "items": [],
         "after_text": "In ESPLink, confirm which controller you’re working with before applying the saved image. Check the firmware readout after the device reconnects to verify the version it is running."
       }
     ],
@@ -195,60 +171,43 @@
       {
         "image": null,
         "title": "Set a level baseline",
-        "text": "Calibrate a supported motion sensor to match its position in your cabinet.",
-        "items": [
-          "Pitch and roll relative to a baseline",
-          "Nudge and lift activity",
-          "Raw readings for investigation"
-        ],
+        "text": "Calibrate the sensor in its installed position so Pinball CTL has a reference for pitch and roll. Open the live readings to see nudge and lift activity or inspect raw measurements when you are investigating movement.",
         "text_only": true
       },
       {
         "image": null,
         "title": "Check table orientation",
-        "text": "View pitch and roll to help level the machine.",
-        "items": [],
+        "text": "Compare pitch and roll with the saved baseline as you adjust the table. The two readings let you see changes in front-to-back slope and side-to-side level separately.",
         "text_only": true
       },
       {
         "image": null,
         "title": "Watch motion activity",
-        "text": "Inspect live sensor readings and nudge or lift activity from the browser.",
-        "items": [],
+        "text": "Inspect live sensor readings in the browser while gently moving the cabinet. Watch when nudge or lift activity is reported to see whether the configured detection responds as intended.",
         "text_only": true
       },
       {
         "image": null,
         "title": "Use movement to control your game",
         "text": "The accelerometer does more than monitor your machine's movement. It can detect nudges and when the table is lifted, generating events that you can use in your game rules. This means you can decide how your machine responds when a player moves or tilts the table.",
-        "items": [],
         "text_only": true
       },
       {
         "image": null,
         "title": "Create your own tilt rules",
-        "text": "Use the Rules editor to respond to accelerometer events. For example, you could:",
-        "items": [
-          "Play a warning sound when a player nudges the machine.",
-          "Show a warning or animation on the backglass.",
-          "Apply a score penalty or track repeated nudges.",
-          "Trigger custom lighting effects or game events."
-        ],
-        "after_text": "These are examples of rules you can create, rather than fixed responses built into the accelerometer.",
+        "text": "Use the Rules editor to decide what a nudge does in your game. A first nudge could play a warning sound and show an animation on the backglass. Repeated nudges could trigger a score penalty, a lighting effect or a custom game event.",
         "text_only": true
       },
       {
         "image": null,
         "title": "Configure how movement is detected",
         "text": "Adjust the sensitivity of nudge detection, set the angle used to detect a lifted table and configure the cooldown between events. You can also calibrate the sensor to match its mounting position and use the live readings to check how your machine responds.",
-        "items": [],
         "text_only": true
       },
       {
         "image": null,
         "title": "Build the behaviour you want",
         "text": "Whether you want traditional pinball tilt behaviour or something specific to your own game, Pinball CTL gives you the movement events to build on. You decide what happens next.",
-        "items": [],
         "text_only": true
       }
     ],
@@ -284,41 +243,28 @@
       {
         "image": "rules",
         "title": "Choose a trigger",
-        "text": "Start rules from supported hardware, system or custom events, or when a named timer expires.",
-        "items": []
+        "text": "Start a rule with a hardware input, a system or custom event, or the expiry of a named timer. Group triggers to accept any one of several hits or to require all of them within a timing window."
       },
       {
         "image": "rule-conditions",
         "title": "Set up conditions",
-        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. The Raspberry Pi evaluates these checks before dispatching its actions.",
-        "items": [
-          "Structured rule editing",
-          "Grouped trigger matching",
-          "Timing windows where supported"
-        ]
+        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. For example, a flag can make a lane award available only during a bonus mode. The Raspberry Pi evaluates these checks before dispatching the actions."
       },
       {
         "image": "rules-state-timers",
         "title": "Share objectives or track each player",
-        "text": "Set counters, flags and timers to Global, Per game or Per player. Build a shared jackpot or let each player resume their own countdown on their next ball.",
-        "items": []
+        "text": "Set counters, flags and timers to Global, Per game or Per player. Build a shared jackpot or let each player resume their own countdown on their next ball."
       },
       {
         "image": "rule-actions",
         "title": "Choose actions",
-        "text": "Configure actions for hardware outputs, sound, lighting, media, events and counters.",
-        "items": [
-          "Separate action editing",
-          "Tags and keyword filtering",
-          "Saved configuration and ESP sync status"
-        ]
+        "text": "Edit the actions separately from the trigger, whether they drive an output, play a sound or update a counter. Use tags and keyword search to find related rules, then check save and sync status to see what is ready on the Pi and what is deployed to the ESP."
       },
       {
         "title": "Turn a hit into a reason to play again.",
         "text": "Rules decide what happens; scoring gives that moment value. Combine them to build a game that reacts clearly, rewards the right shots and grows beyond isolated switches.",
         "image": null,
         "text_only": true,
-        "items": [],
         "guide": {
           "href": "/features/events-system/",
           "text": "How events work"
@@ -392,38 +338,22 @@
       {
         "image": "scoring",
         "title": "Set base points",
-        "text": "Assign points to the events and shots in your game.",
-        "items": []
+        "text": "Award a fixed value each time a mapped input or named event matches. Give ordinary shots, such as a bumper hit or a rollover, a consistent value before adding more involved awards."
       },
       {
         "image": "scoring-rules",
         "title": "Create scoring rules",
-        "text": "Build more advanced awards, including progressive hit values where supported.",
-        "items": [
-          "Hardware or event sources",
-          "Base points and hit scaling",
-          "Optional emitted events"
-        ]
+        "text": "Use a mapped input or named event to reward repeated hits. Set a base award and add points as the hit count builds. You can also emit an event when the award matches so Rules can play a sound or start a lighting scene."
       },
       {
         "image": "combos",
         "title": "Add combos",
-        "text": "Reward sequences of shots with combinations and multipliers.",
-        "items": [
-          "Ordered or any-order matching",
-          "Step windows",
-          "Optional temporary multipliers"
-        ]
+        "text": "Choose whether shots must arrive in sequence or can count in any order. Set a time window for the steps and award points or a temporary multiplier when the combo is completed."
       },
       {
         "image": null,
         "title": "Connect rules to scoring",
-        "text": "Trigger points, lighting and other supported responses from the same rule workflow.",
-        "items": [
-          "Base points for everyday hits",
-          "Progressive scoring rules",
-          "Time-bounded combinations"
-        ],
+        "text": "An awarded combo can emit a named event that Rules can use to play a sound, change the lights or start a backglass scene. Use the same event to make the reward visible and audible to the player.",
         "text_only": true
       }
     ],
@@ -455,19 +385,13 @@
     "layout": "split",
     "hero": "lighting",
     "headline": "Give game events a lighting cue.",
-    "body": "Use Rules to trigger a scene when a bumper fires, a player earns a bonus or a new game mode starts.",
+    "body": "Use Rules to tie the lights to what is happening in the game. A bonus award can trigger a brief effect on the inserts while a longer scene keeps running on the rails.",
     "sections": [
       {
         "id": "built-in-patterns",
         "title": "Tune a built-in pattern",
         "text": "Adjust the settings each effect offers, such as colour, brightness, speed or direction. Pinball CTL calculates the lighting frames from those settings.",
-        "items": [
-          "Sparkle — control how often lights twinkle and how long each one stays lit.",
-          "Chase — send a band of colour along a strip and set its speed and width.",
-          "Rainbow — change the speed and saturation of a moving colour cycle.",
-          "Ripple — send rings of light across the playfield and adjust their thickness.",
-          "Breath — set how slowly the lights fade up and down."
-        ],
+        "after_text": "Sparkle lets you set how often lights twinkle and how long each one stays on. With Chase you can change the width and speed of a band of colour. Adjust the colour cycle in Rainbow, the ring thickness in Ripple or the fade speed in Breath.",
         "disclosure": {
           "summary": "All 40 built-in patterns",
           "items": [
@@ -507,14 +431,12 @@
       {
         "image": "lighting-fixtures",
         "title": "Configure LEDs and strips",
-        "text": "Set a default colour for individual LEDs. For RGB strips, enter the pixel count and space the pixels along a line or position each one manually.",
-        "items": []
+        "text": "Set a default colour for individual LEDs. For RGB strips, enter the pixel count and space the pixels along a line or position each one manually."
       },
       {
         "id": "custom-timeline",
         "title": "Create a custom timeline",
         "text": "Set keyframes for individual LEDs to change their colour, brightness or on/off state over time. Tag a moment in the timeline so a rule can start the scene from that point.",
-        "items": [],
         "image": "lighting-timeline-keyframes",
         "guide": {
           "href": "/docs/user-guide/lighting/#custom-timeline",
@@ -524,8 +446,7 @@
       {
         "image": "lighting-runtime",
         "title": "Check playback in the Runtime tab",
-        "text": "The Runtime tab shows which scenes are running or paused, their priority and blend mode, and any pixel overrides holding individual lights.",
-        "items": []
+        "text": "The Runtime tab shows which scenes are running or paused, their priority and blend mode, and any pixel overrides holding individual lights."
       }
     ],
     "steps": [
@@ -561,26 +482,22 @@
       {
         "title": "Sound library",
         "text": "Upload, name and preview audio files in one place. Each asset’s usage count shows which cues use it and lets you open those cues from the Library.",
-        "image": "audio-library",
-        "items": []
+        "image": "audio-library"
       },
       {
         "title": "Audio cues",
         "text": "Name a cue once and reuse it across rules. Choose a bus and an output, then set looping, repeat count and cooldown to control how the cue plays.",
-        "image": "audio-cues",
-        "items": []
+        "image": "audio-cues"
       },
       {
         "title": "Outputs and routing",
         "text": "See which playback devices the host detects. Choose the output for each cue so it plays through the intended device.",
-        "image": "audio-outputs",
-        "items": []
+        "image": "audio-outputs"
       },
       {
         "title": "Audio usage",
         "text": "Use the Audio Usage Map to trace a rule’s event to the cue and sound file it uses. Open the Runtime tab to see or stop active playback.",
-        "image": "audio-usage",
-        "items": []
+        "image": "audio-usage"
       }
     ],
     "steps": [
@@ -611,12 +528,11 @@
     "layout": "split",
     "hero": "media",
     "headline": "Tie your displays to game events.",
-    "body": "Use a rule to play a scene when a player earns a bonus or a new mode begins.",
+    "body": "Use Rules to change what is on screen during play. A bonus can trigger a short animation on the backglass, while the score stays visible on a dedicated display.",
     "sections": [
       {
         "title": "Media library and fonts",
         "text": "Upload images, video clips and Godot scene packs to the Library. Each file shows its format, processing status and whether a scene uses it. Check that a video is ready before adding it, or see whether a file is still in use before removing it.",
-        "items": [],
         "after_text": "In Fonts, upload a TrueType font or a ZIP containing several fonts. Any text layer can use an uploaded font, so you can carry the same typeface from attract screens to score and mode displays.",
         "images": [
           "media-library",
@@ -626,20 +542,17 @@
       {
         "title": "Displays and startup content",
         "text": "Refresh display detection to see each screen’s resolution and mapping, then enable the screens you want to target. Set a default scene per display. For example, the backglass can play an attract loop at startup while an auxiliary screen waits for a scene.",
-        "image": "media-displays",
-        "items": []
+        "image": "media-displays"
       },
       {
         "title": "Show live scores and game information",
         "text": "Bind a text layer to a live value, such as the current player’s score, so it updates as you play. Combine it with fixed labels and artwork to show the score in a layout that suits your cabinet.",
-        "image": "media-live-score",
-        "items": []
+        "image": "media-live-score"
       },
       {
         "title": "Godot integration",
         "text": "Import a Godot scene pack for an animated backglass or an interactive menu players can browse with the flipper buttons. Add it as one layer in an existing composition or let it take over the runtime window. Godot scenes can send custom events back to Rules.",
         "image": "godot",
-        "items": [],
         "after_text": "Test custom packs in the Godot runtime to check input mappings and event handling.",
         "guide": {
           "href": "/docs/user-guide/godot/",
@@ -649,8 +562,7 @@
       {
         "title": "See what’s playing",
         "text": "The Runtime tab shows the engine status and a list of active launches, with the scene and target display for each one. If a scene is missing from a screen, check whether it launched and where it is playing. Stop an individual launch or use Stop All to clear playback.",
-        "image": "media-runtime",
-        "items": []
+        "image": "media-runtime"
       }
     ],
     "steps": [
@@ -680,35 +592,27 @@
     "layout": "split",
     "hero": "playfield",
     "headline": "Make the machine recognisable on screen.",
-    "body": "Arrange mapped components and save their keyboard bindings, then use Live View and Rules State in the same Playfield workspace.",
+    "body": "Use the same playfield layout for design and testing. For example, trigger a rollover from the keyboard, check that its light changes in Live View and watch the corresponding objective counter advance in Rules State.",
     "sections": [
       {
         "image": "playfield",
         "title": "Arrange the playfield",
-        "text": "Place and customise components on the visual stage.",
-        "items": [
-          "Component position and appearance",
-          "Hardware-linked visual elements",
-          "Keyboard bindings for development"
-        ]
+        "text": "Place bumpers, lanes and other components on the visual Stage, then adjust their position and appearance to match your machine. Link them to mapped hardware inputs and give the inputs keyboard bindings for testing in Live View."
       },
       {
         "image": "playfield",
         "title": "Set up input controls",
-        "text": "Assign keyboard keys to playfield inputs so you can test your game in Live View without physical cabinet buttons. For example, map the left and right arrow keys to the flipper buttons.",
-        "items": []
+        "text": "Assign keyboard keys to playfield inputs so you can test your game in Live View without physical cabinet buttons. For example, map the left and right arrow keys to the flipper buttons."
       },
       {
         "image": "liveview",
         "title": "Test responses",
-        "text": "Open the Live View tab after saving. Exercise configured inputs, preview lighting and launch a display scene from the same stage.",
-        "items": []
+        "text": "Open the Live View tab after saving. Exercise configured inputs, preview lighting and launch a display scene from the same stage."
       },
       {
         "image": "liveview-rules-state",
         "title": "Watch progress and countdowns",
-        "text": "Use the Rules State tab to inspect shared and per-player counters, flags and timers as the game runs.",
-        "items": []
+        "text": "Use the Rules State tab to inspect shared and per-player counters, flags and timers as the game runs."
       }
     ],
     "steps": [
@@ -744,28 +648,17 @@
       {
         "image": "performance",
         "title": "Check the essentials",
-        "text": "See whether your controller and key services are ready before you start configuring or testing the machine.",
-        "items": [
-          "Connection and service status",
-          "Configuration sync context",
-          "A route into detailed diagnostics"
-        ]
+        "text": "See whether the ESP is connected, the bridge is running and your hardware, rules and lighting configurations are in sync. Use these status checks to decide whether you are ready to test or need to open a diagnostic tool first."
       },
       {
         "image": "dashboard",
         "title": "Spot what needs attention",
-        "text": "Use the overview to identify a connection or service that needs checking.",
-        "items": []
+        "text": "An out-of-sync reading can point you to a saved change that has yet to reach the controller. If the bridge is stopped or the ESP is disconnected, the dashboard gives you a starting point for investigating the connection."
       },
       {
         "image": "control-centre",
         "title": "Open the right tool",
-        "text": "Move from the dashboard to the relevant configuration or diagnostic module.",
-        "items": [
-          "Categorised module navigation",
-          "A consistent application shell",
-          "Authoring and operations together"
-        ]
+        "text": "Open a module from the dashboard when you need more detail. ESPLink shows the connected controller and bridge, while Performance gives you the charts and session totals behind the bridge metrics."
       }
     ],
     "steps": [
@@ -802,7 +695,6 @@
         "title": "See event rates",
         "text": "The Throughput chart tracks events the Bridge receives, work the host completes and deliveries the ESP confirms. Compare the three lines over the same period to see how each stage responds during a burst of activity.",
         "image": "performance",
-        "items": [],
         "after_text": "The Bridge samples once a second. Use the one-minute window to inspect a short burst or switch to five minutes to spot a longer pattern. Pause the Live view to hold the chart steady while gameplay and sampling continue."
       },
       {
@@ -812,7 +704,6 @@
           "performance-backlog",
           "performance-latency"
         ],
-        "items": [],
         "after_text": "A delivery p95 of 20 ms means roughly 95% of recently confirmed deliveries took 20 ms or less."
       }
     ],
@@ -849,24 +740,17 @@
       {
         "image": "logs",
         "title": "Choose a log source",
-        "text": "Switch between web, bridge, ESP and event logs.",
-        "items": []
+        "text": "Open the Web, Bridge, ESP or Events view depending on which part of the machine you are investigating. Events follows gameplay and system activity, while Bridge helps you inspect communication between the Pi and controller."
       },
       {
         "image": null,
         "title": "Filter the output",
-        "text": "Narrow the visible messages to the activity you need to investigate.",
-        "items": [
-          "Source and archive selection",
-          "Keyword filtering",
-          "JSON inspection for structured entries"
-        ]
+        "text": "Choose a log source or archive and enter a keyword such as an event name or device ID to narrow the results. Structured entries can be opened as JSON so you can inspect the fields behind the summary."
       },
       {
         "image": "logs",
         "title": "Trace a problem",
-        "text": "Follow the messages around a switch hit or unexpected response to help work out what happened.",
-        "items": []
+        "text": "Follow the messages around a switch hit or unexpected response to help work out what happened."
       }
     ],
     "steps": [
@@ -902,28 +786,19 @@
       {
         "image": "service",
         "title": "Record the work",
-        "text": "Create a service entry with the type of work, date, person responsible and what was done.",
-        "items": [
-          "Repairs, cleaning and adjustments",
-          "Service, recall and warranty categories"
-        ]
+        "text": "Record who did the work, when it happened and what they changed. Use categories such as Service, Repair, Recall and Warranty to make similar jobs easier to find later. Record routine cleaning and adjustments alongside bigger repairs."
       },
       {
         "image": null,
         "text_only": true,
         "title": "Keep the details that matter",
-        "text": "Note replacement parts, test results and any follow-up work. Attach photos or documents when they help explain the job.",
-        "items": [
-          "Parts and outcomes",
-          "Notes and attachments"
-        ]
+        "text": "Note replacement parts, test results and any follow-up work in the same entry. Attach a photo of a worn part or a document that explains what was done."
       },
       {
         "image": null,
         "text_only": true,
         "title": "Build a useful service history",
-        "text": "Review earlier work when troubleshooting a recurring problem or planning the next maintenance job.",
-        "items": []
+        "text": "Look back at earlier work when a problem returns or a service is due. The history gives you a record of what was adjusted or replaced and how the machine behaved afterwards."
       }
     ],
     "steps": [
@@ -960,21 +835,18 @@
         "image": "hardware",
         "title": "Check dependencies",
         "text": "Scan saved references across Hardware, Rules, Playfield, Lighting, Audio and Scoring. Use the Kind and Keyword filters to narrow the report to a particular type, name or identifier.",
-        "items": [],
         "after_text": "The Details / Used By column names the module and saved setting that reference an item. You can see where a switch is used in a rule trigger or where a fixture appears in a lighting scene."
       },
       {
         "image": "integrity",
         "title": "Find unused or broken items",
         "text": "Open Errors to find references that point to missing items. A rule might still call a deleted audio cue, or a lighting scene might refer to a fixture you removed from the hardware mapping. The report shows where the missing item is still referenced.",
-        "items": [],
         "after_text": "Use Unused to look for items with no saved references, such as an uploaded sound that no cue uses yet. Review those results with your plans for the game in mind, especially when you’re preparing assets for a future mode."
       },
       {
         "image": "integrity",
         "title": "Resolve carefully",
         "text": "If a missing item still belongs in your game, restore it or update the reference in its source module. For an issue with a supported cleanup, use Resolve on its row and review the confirmation. The report refreshes after the cleanup.",
-        "items": [],
         "after_text": "Changes to Rules or Lighting can rebuild files on the Pi. Check the updated report and the affected settings, then sync from the relevant module when you’re ready to deploy."
       }
     ],
@@ -1011,23 +883,13 @@
       {
         "image": "settings",
         "title": "Configure your installation",
-        "text": "Use Project for your project name, Access for sign-in credentials, Firmware for the remote manifest source and Reporting for log level and currency.",
-        "items": [
-          "Four focused tabs: Project, Access, Firmware and Reporting",
-          "Save Changes applies your edits",
-          "Leave the password blank to keep your existing password"
-        ]
+        "text": "Manage the project name in Project and sign-in credentials in Access. Firmware lets you set a remote manifest source, while Reporting controls log level and currency. Save Changes applies the edits. Leave the password field blank to keep the current password."
       },
       {
         "text_only": true,
         "image": null,
         "title": "Open Backup / Restore for project archives",
-        "text": "Export, import and restore controls have moved out of Settings. Open Overview and System \u2192 Backup / Restore to create and download snapshots, upload compatible archives and preview replacements.",
-        "items": [
-          "Create full or selective project snapshots",
-          "Uploading an archive does not restore it",
-          "Read the Backup / Restore guide before replacing project content"
-        ]
+        "text": "Use Backup / Restore under Overview and System to create a full project snapshot or save selected components. Uploading an archive adds it to the library for inspection. Restore is a separate action that lets you preview what will be replaced."
       }
     ],
     "steps": [
@@ -1064,31 +926,19 @@
       {
         "image": "wifi",
         "title": "Access Pinball CTL from another device",
-        "text": "Use a browser on a device connected to the same network to access your machine's controls and configuration.",
-        "items": [
-          "Use a phone, tablet or computer",
-          "Work on your game while you're at the machine"
-        ]
+        "text": "Open Pinball CTL in a browser on a phone, tablet or computer connected to the same network. Work at the cabinet while you check a switch reading, change a setting or see what your game is doing."
       },
       {
         "image": null,
         "text_only": true,
         "title": "Check your connection",
-        "text": "See the connected network, IP address and connection state so you know how to reach your machine.",
-        "items": [
-          "Network name and address",
-          "Connection status"
-        ]
+        "text": "See the current network name, IP address and connection state in the Wi-Fi view. If you cannot reach Pinball CTL after changing networks, check which address the Pi has been assigned."
       },
       {
         "image": null,
         "text_only": true,
         "title": "Move to another network",
-        "text": "On a supported Linux installation, use the Wi-Fi form to save and activate a personal-network connection through NetworkManager. Keep console or Ethernet access available: the Pi address may change. For unsupported networks or platforms, use operating-system tools.",
-        "items": [
-          "Requires Linux, NetworkManager and service-account permissions",
-          "Reconnect at the current address after changing networks"
-        ]
+        "text": "On a supported Linux installation, the Wi-Fi form uses NetworkManager to save and activate a personal-network connection. This requires service-account permissions. The Pi may receive a different IP address, so keep console or Ethernet access available and reconnect at the current address. Use operating-system tools for other networks or platforms."
       }
     ],
     "steps": [
@@ -1124,32 +974,17 @@
       {
         "image": "backups-create",
         "title": "Save a full baseline or a small update",
-        "text": "Choose Everything or specific components and add a comment. Rules/Lighting snapshots leave large Media and Audio assets out.",
-        "items": [
-          "Versioned ZIP manifest and SHA-256 inventory",
-          "Upload without automatic restore",
-          "Protected credentials and host settings stay local"
-        ]
+        "text": "Choose Everything for a baseline, or select just the components you want to share or keep. For example, a Rules and Lighting snapshot can leave out large Media and Audio assets. Add a comment to identify the snapshot later. The ZIP has a versioned manifest and SHA-256 file inventory, and protected credentials and host settings stay local."
       },
       {
         "image": "backups",
         "title": "Download, upload and inspect before restoring",
-        "text": "Download a ZIP from the library to keep an off-machine copy. Upload validates a compatible archive and adds it to the library; it does not change your current project.",
-        "items": [
-          "Inspect project metadata, component scope and file checksums with View",
-          "Transfer supported project data without copying installation credentials",
-          "Use a compatible application version on the receiving installation"
-        ]
+        "text": "Download a ZIP from the library to keep a copy outside the Pi. Upload a compatible archive to add it to the receiving installation’s library. Use View to inspect the project metadata, included components and file checksums before you choose to restore it."
       },
       {
         "image": "backups",
         "title": "Preview each replacement",
-        "text": "Select components from a backup and inspect replacements, removals and dependency checks. To use a full baseline and a newer partial snapshot, restore each archive separately, in that order.",
-        "items": [
-          "No merge mode within selected components",
-          "Optional removal of other managed project content is off by default",
-          "Automatic recovery snapshot before live changes"
-        ]
+        "text": "Review the replacements, removals and dependency checks for your selected components. Restore replaces those components as a whole. Other managed content stays in place by default, and Pinball CTL saves a recovery snapshot before applying the restore. To combine a full baseline with a newer partial snapshot, restore them in that order."
       }
     ],
     "steps": [
@@ -1185,12 +1020,7 @@
       {
         "image": null,
         "title": "Make the game fit your cabinet",
-        "text": "Use the Credits tab to choose free play or set a price per player and map coin inputs. Use Game settings to choose when players can join.",
-        "items": [
-          "Free play and credit-based play",
-          "Player joining policy",
-          "Extra balls and ball save"
-        ]
+        "text": "Let players start for free or set a credit cost per player and map the coin inputs. Decide when the Start button can add another player, and set up a ball-save window for early drains. Award an extra ball to a player from the game overview or through a rule."
       }
     ],
     "steps": [
@@ -1226,30 +1056,17 @@
       {
         "image": "ball-sensors",
         "title": "Map the switches you already have",
-        "text": "Set a role for each mapped input so the controller can tell a launch or drain from a ball parked at a location.",
-        "items": [
-          "Launch and drain switches",
-          "Occupancy switches assigned by location"
-        ]
+        "text": "Assign roles to mapped switches so Pinball CTL can tell a launch or drain from a parked ball. Link occupancy switches to a specific location, such as a trough slot or a lock."
       },
       {
         "image": "ball-locations",
         "title": "Give each location a name",
-        "text": "Set capacities for the trough, locks and catches, and see how many sensors are assigned to each location. On a simple table with an unsensed trough, use the known ball inventory and launcher readings to estimate what is left in the trough.",
-        "items": [
-          "Capacity per location",
-          "Sensor assignments at a glance"
-        ]
+        "text": "Name the trough, locks and catches, set their capacities and see how many sensors are assigned to each location. On a simple table with an unsensed trough, use the known ball inventory and launcher readings to estimate what is left in the trough."
       },
       {
         "image": null,
         "title": "Check the machine as you build",
-        "text": "Compare physical ball positions with the switch readings. Between games, record a manual count at each location, review any sensor differences and inspect ball events in the shared log.",
-        "items": [
-          "Live sensor readings",
-          "Manual location counts shown separately",
-          "Ball Management filter in Events"
-        ]
+        "text": "Compare live switch readings with the balls you can see in the cabinet. Between games, record a manual count at each location and review it alongside the sensor readings. Use the Ball Management filter in Events to follow recent launches, drains and movements."
       }
     ],
     "steps": [
@@ -1285,26 +1102,22 @@
       {
         "text_only": true,
         "title": "Four views of the same results",
-        "text": "All time ranks every score still on the leaderboard. This year and This month show the highest scores for the current calendar year and month. Latest lists finished games newest first, regardless of score.",
-        "items": []
+        "text": "All time ranks every score still on the leaderboard. This year and This month show the highest scores for the current calendar year and month. Latest lists finished games newest first, regardless of score."
       },
       {
         "image": "high-scores-edit",
         "title": "Manage scores from the browser",
-        "text": "Correct a player’s name, initials or score. Remove a single entry or reset the leaderboard while keeping completed game history.",
-        "items": []
+        "text": "Correct a player’s name, initials or score. Remove a single entry or reset the leaderboard while keeping completed game history."
       },
       {
         "image": "high-scores-competition",
         "title": "Run a competition night",
-        "text": "Give the competition its own backglass title and leaderboard. Start fresh for the next event while keeping the regular scores and game history.",
-        "items": []
+        "text": "Give the competition its own backglass title and leaderboard. Start fresh for the next event while keeping the regular scores and game history."
       },
       {
         "image": "high-scores-settings",
         "title": "Choose what the backglass shows",
-        "text": "Display five rows per board by default, or choose up to ten. Qualifying players enter their initials using the cabinet controls on a compatible Godot backglass.",
-        "items": []
+        "text": "Display five rows per board by default, or choose up to ten. Qualifying players enter their initials using the cabinet controls on a compatible Godot backglass."
       }
     ],
     "steps": [

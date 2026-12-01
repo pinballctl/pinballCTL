@@ -3,7 +3,7 @@
     "slug": "hardware",
     "title": "Hardware",
     "heading": "Connect and configure your pinball hardware.",
-    "intro": "Map ESP32-S3 pins to switches, lights, coils and sensors. Name connections, configure supported drivers and sync the mapping to the controller.",
+    "intro": "Map switches, lights, coils and sensors to the ESP32-S3, then give each connection a name you can reuse in Rules and Lighting. Configure the driver and operating limits for each output before syncing the mapping to the controller.",
     "image": "feature-hardware.webp",
     "doc": "user-guide/hardware",
     "points": [
@@ -27,7 +27,7 @@
     "slug": "rule-editor",
     "title": "Rules",
     "heading": "Decide what happens in your game.",
-    "intro": "Connect events to conditions and actions in the visual editor. Track shared or per-player progress with counters, flags and timers, or start with a Rules Wizard draft.",
+    "intro": "Use the visual editor to decide what happens when a switch closes, a timer expires or the game reaches a new mode. Build shared or per-player objectives with counters, flags and timers, or use the Rules Wizard to create a draft you can adapt.",
     "image": "feature-rules.webp",
     "doc": "/docs/user-guide/rules/",
     "points": [
@@ -103,7 +103,7 @@
     "slug": "media",
     "title": "Media",
     "heading": "Create content for your backglass and displays.",
-    "intro": "Build scenes for your backglass, score display and other cabinet screens with text, images, video and Godot.",
+    "intro": "Build scenes for your backglass, score display and other cabinet screens. Layer text, images, video and Godot content, then choose what plays on each screen. Bind text to live game data so scores and other information update as you play.",
     "image": "feature-media-stage.webp",
     "doc": "/docs/user-guide/media/",
     "points": [
@@ -121,7 +121,7 @@
     "slug": "playfield-layout",
     "title": "Playfield",
     "heading": "Arrange your playfield and test it in action.",
-    "intro": "Place mapped components, save keyboard bindings and test the saved layout from the Live View tab. Follow counters, flags and timers in Rules State.",
+    "intro": "Place and customise a virtual copy of your playfield with components linked to your hardware mapping. Test the saved layout in Live View using keyboard controls, and follow counters, flags and timers as your rules run.",
     "image": "feature-live-view.webp",
     "doc": "user-guide/layout",
     "points": [
@@ -145,7 +145,7 @@
     "slug": "performance",
     "title": "Performance",
     "heading": "Monitor event performance.",
-    "intro": "Check the ESP connection, event rates and session totals in one view. Switch between throughput, backlog and latency without losing your place.",
+    "intro": "Follow events from the bridge through the Raspberry Pi and on to the ESP32-S3. Compare throughput, backlog and latency over the same period to see whether work is building up or taking longer to reach the controller.",
     "image": "feature-performance.webp",
     "doc": "/docs/user-guide/performance/",
     "points": [
@@ -183,7 +183,7 @@
     "slug": "backup-restore",
     "title": "Backup / Restore",
     "heading": "Keep a baseline. Restore just what changed.",
-    "intro": "Download a full project or selected components as a ZIP. Preview replacements before restoring and keep a recovery snapshot.",
+    "intro": "Download a complete project as a ZIP, or save just the components you want to keep or transfer. Preview what a restore will replace before applying it. Pinball CTL creates a recovery snapshot before making changes.",
     "image": "tour-backups.webp",
     "doc": "/docs/user-guide/backup-restore/",
     "points": [
