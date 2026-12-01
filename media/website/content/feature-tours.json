@@ -634,8 +634,7 @@
       {
         "title": "Show live scores and game information",
         "text": "Bind a text layer to a live value, such as the current player’s score, so it updates as you play. Combine it with fixed labels and artwork to show the score in a layout that suits your cabinet.",
-        "image": null,
-        "text_only": true,
+        "image": "media-live-score",
         "items": []
       },
       {
