@@ -1,7 +1,7 @@
 {% extends "core/templates/base.html" %}
 {% block head %}
 <link rel="stylesheet" href="{{url_for('game.static',filename='management.css')}}">
-<script defer src="{{url_for('game.static',filename='management.js')}}?v=20261127-actions"></script>
+<script defer src="{{url_for('game.static',filename='management.js')}}?v=20261201-hardware-inputs"></script>
 {% endblock %}
 {% block content %}
 <div id="manager-root" data-manager="{{manager}}">
@@ -35,7 +35,7 @@
     </div>
   </div>
 </div>
-<section id="manager-extra"></section>
+{% if manager == 'ball' %}<div id="ball-sensor-alerts"></div>{% endif %}
 <p><a class="btn btn-outline-secondary d-inline-flex align-items-center" href="{{ url_for('logs_ui.index', target='events', manager=manager) }}"><i class="fa fa-list" aria-hidden="true"></i><span>View Events</span></a></p>
 </section>
 {% if manager == 'ball' %}

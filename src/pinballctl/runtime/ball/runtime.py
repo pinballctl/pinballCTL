@@ -78,12 +78,13 @@ def update_trough_handoff(state, config, role, zone, prior, count, now):
                 state["troughHandoff"] = {"waitingFor": "launch", "at": now}
 
 
-def observe(state, config, sensor, active, now, event, *, track_play=True, simulated=False):
+def observe(state, config, sensor, active, now, event, *, track_play=True):
     mappings = [m for m in config.get("sensors", []) if m["source"] == sensor]
     if not mappings:
         return None
     previous = state["sensors"].get(sensor)
-    state["sensors"][sensor] = {"active": active, "at": now, "simulated": simulated}
+    # Preserve the status field used to distinguish historical simulated readings.
+    state["sensors"][sensor] = {"active": active, "at": now, "simulated": False}
     state.setdefault("alerts", {}).pop(sensor, None)
     if previous and previous["active"] == active:
         mapping = mappings[0]

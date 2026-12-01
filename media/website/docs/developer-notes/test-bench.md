@@ -37,6 +37,8 @@ The ball guide is marked out in pencil on the insert with **10 mm walls** and **
 
 The Test Bench is for testing pinballctl software, specifically **[ball management](../user-guide/ball-management.md), [scoring](../user-guide/scoring.md) and [events](../user-guide/logs.md#find-and-inspect-an-event)**. The ball course, sensors and buttons provide physical inputs for these tests, with lamps, an LCD and addressable lighting for output feedback.
 
+Use mapped hardware switches to exercise Ball and Game Management on the bench. With physical inputs available, both dashboards use those switches for launch and drain testing. With the controller unplugged, stale active readings stay visible as unknown in the observation table. Reconnect to check live readings and any remaining freshness warnings.
+
 The bench uses a **400 × 400 × 135 mm wooden box**, three 27 mm balls, a manual release gate, ten input buttons and two yellow output lamps.
 
 <span id="powered-launch-gate-options"></span>

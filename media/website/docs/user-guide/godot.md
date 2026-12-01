@@ -295,8 +295,8 @@ For a desktop check, open the scoreboard, then reopen **Media → Runtime → La
 To check that gameplay supplies the values, configure your launch and drain sensors in [Ball Management](ball-management.md), then follow these steps.
 
 1. In [Game Management](game-management.md), start a test game and add Player 2 if your joining policy allows it.
-2. With the scoreboard visible, simulate a launch from Game Management. Trigger a configured [Scoring](scoring.md) award and check that Player 1’s score changes on the display.
-3. Simulate a drain once the ball-save window has expired. The scoreboard should show the next player and their score. Continue through the players to see the logical ball number change. Add a test credit from **Game Management → Credits** and check the credit label.
+2. With the scoreboard visible, operate the mapped launch switch. Trigger a configured [Scoring](scoring.md) award and check that Player 1’s score changes on the display.
+3. Operate the mapped drain switch once the ball-save window has expired. The scoreboard should show the next player and their score. Continue through the players to see the logical ball number change. Add a test credit from **Game Management → Credits** and check the credit label.
 
 ![The tutorial scoreboard rendered by PinballCTL showing a sample score, Player 2, Ball 3 and 4 credits](./media/godot-tutorial-scoreboard.webp)
 

@@ -62,29 +62,17 @@ def install_api(bp, kind):
             name = body.get("command")
             params = body.get("params") or {}
             allowed = (
-                {"OBSERVE", "RECONCILE", "REQUEST_BALL_MOVEMENT", "RESET_BALL_LOCATIONS"}
+                {"RECONCILE", "REQUEST_BALL_MOVEMENT", "RESET_BALL_LOCATIONS"}
                 if kind == "ball"
-                else (set(runtime.registry.COMMANDS) - {"REQUEST_BALL_MOVEMENT"}) | {"OBSERVE"}
+                else runtime.registry.COMMANDS.keys() - {"REQUEST_BALL_MOVEMENT"}
             )
             runtime.check(name in allowed, "Unsupported command for this module")
-            if name == "OBSERVE":
-                from ..rules import api as rules_api
-
-                devices, _ = build_hardware_devices(rules_api._load_mapping_rows())
-                runtime.check(
-                    isinstance(params, dict) and any(
-                        device["id"] == params.get("sensor")
-                        and device["deviceClass"] in ("button", "switch")
-                        for device in devices
-                    ),
-                    "Map the simulation input to a switch or button in Hardware",
-                )
             result = runtime.execute(
                 current_app.instance_path,
                 name,
                 params,
                 body.get("id"),
-                authority="simulation" if name == "OBSERVE" else "operator",
+                authority="operator",
             )
             return jsonify(result), 200 if result["ok"] else 409
         except (ValueError, TypeError, KeyError) as exc:

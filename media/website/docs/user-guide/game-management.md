@@ -2,13 +2,13 @@
 
 Game Management shows the live game, players, credits, and current turn. Scoring tracks player points, and Ball Management reports launch and drain observations.
 
-<img src="./media/screenshot-feature-game.webp" data-source='{"url": "/login", "dark_mode": true, "settle_ms": 800, "click": [{"action": "type", "selector": "input[name=\"username\"]"}, {"action": "type", "selector": "input[name=\"password\"]"}, {"action": "click", "selector": "button[type=\"submit\"]", "wait_for": "[data-menu-toggle]"}], "next_url": "/game/", "next_click": [{"action": "wait", "selector": "#manager-summary .manager-stat"}]}' alt="Game dashboard showing Waiting for launch, player actions, input simulation and View Events" style="width:100%;height:auto;">
+<img src="./media/screenshot-feature-game.webp" data-source='{"url": "/login", "dark_mode": true, "settle_ms": 800, "click": [{"action": "type", "selector": "input[name=\"username\"]"}, {"action": "type", "selector": "input[name=\"password\"]"}, {"action": "click", "selector": "button[type=\"submit\"]", "wait_for": "[data-menu-toggle]"}], "next_url": "/game/", "next_click": [{"action": "wait", "selector": "#manager-summary .manager-stat"}]}' alt="Game dashboard showing Waiting for launch, player actions and View Events" style="width:100%;height:auto;">
 
 ## Set up a game
 
 Open **Game Management → Settings** while no game is running. Choose maximum players and balls per player. Changes are rejected during an active, paused or recovering game.
 
-Use **Input simulation** on either the Game Management or Ball Management dashboard to simulate a configured sensor. Launch and drain send a press and release with one click. Occupancy stays at the simulated level until you choose **Clear**. For **Simulate launch**, map a button or switch in **Hardware** and assign it the **Launch** role in Ball Management. Simulation uses that mapping without needing the ESP online. Simulated launches and drains can advance the current game. The resulting manager events use the central event system, carry `simulated: true`, and can trigger Rules that listen for manager events. Hardware switch triggers still require their own input events. Keep coil power disconnected when testing.
+Use the mapped launch and drain switches to advance the game. The Dashboard shows the current player, ball and game state as those inputs are received.
 
 Optionally select a mapped start input. Its active edge requests a new game, or adds a player when **Start button during a game** allows joining. Joining can be limited to the first logical ball, before first launch, or disabled. A rejected request does not spend credits. A successful player entry spends the configured credit cost atomically with the transition.
 

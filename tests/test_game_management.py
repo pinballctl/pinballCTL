@@ -163,25 +163,23 @@ class GameManagerTests(unittest.TestCase):
         self.assertTrue(self.sensor("launch")["ok"])
         self.assertFalse(self.command("REQUEST_REMOVE_PLAYER", removal_params(2))["ok"])
 
-    def test_simulation_publishes_manager_events(self):
+    def test_hardware_observation_publishes_manager_events(self):
         self.credit()
         self.assertTrue(self.command("REQUEST_START_GAME")["ok"])
-        params = {"sensor": "launch", "active": True, "pulse": True}
-        result = self.command("OBSERVE", params, "simulated-launch", authority="simulation")
-        self.assertEqual(self.command("OBSERVE", params, "simulated-launch", authority="simulation"), result)
+        params = {"sensor": "launch", "active": True}
+        rejected = self.command("OBSERVE", params, authority="simulation")
+        self.assertFalse(rejected["ok"])
+        self.assertNotIn("launch", game.snapshot(self.root)["ball"]["sensors"])
+        result = self.command("OBSERVE", params, "hardware-launch", authority="hardware")
         self.assertTrue(result["ok"])
+        self.assertEqual(self.command("OBSERVE", params, "hardware-launch", authority="hardware"), result)
         view = game.snapshot(self.root)
         self.assertEqual(view["game"]["status"], "BALL_ACTIVE")
         self.assertEqual(view["ball"]["inPlay"], 1)
-        reading = view["ball"]["sensors"]["launch"]
-        self.assertFalse(reading["active"])
-        self.assertTrue(reading["simulated"])
-        observations = [event["params"] for event in reversed(view["timeline"])
-                        if event["name"] == "BALL_OBSERVED"]
-        self.assertEqual([event["active"] for event in observations], [True, False])
-        self.assertTrue(all(event["simulated"] for event in observations))
+        self.assertTrue(view["ball"]["sensors"]["launch"]["active"])
+        observations = [event["params"] for event in view["timeline"] if event["name"] == "BALL_OBSERVED"]
+        self.assertEqual([event["active"] for event in observations], [True])
         launch = next(event for event in view["timeline"] if event["name"] == "BALL_LAUNCHED")
-        self.assertIs(launch["params"]["simulated"], True)
         from unittest.mock import patch
 
         with (

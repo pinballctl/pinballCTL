@@ -5,6 +5,10 @@
   const drawer=bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('manager-drawer'));
   let view,hardware=[],busy=false,refreshReset;
   let pendingCommand;try{pendingCommand=JSON.parse(sessionStorage.getItem('manager-pending-'+kind)||'null');}catch{}
+  if(pendingCommand?.command==='OBSERVE'){
+    pendingCommand=null;
+    sessionStorage.removeItem('manager-pending-'+kind);
+  }
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   const btn=(text,fn,cls='btn btn-outline-secondary',iconClass)=>{
     const n=el('button',text,cls);n.type='button';n.onclick=()=>run(fn);
@@ -94,8 +98,6 @@
   }
   function render(){
     const g=view.game,b=view.ball,c=view.gameConfig,controls=document.getElementById('manager-controls');controls.replaceChildren();
-    const extra=document.getElementById('manager-extra');
-    extra.replaceChildren();
     if(kind==='game'){
       const labels={IDLE:'Idle',PREPARING:'Waiting for launch',BALL_ACTIVE:'Ball active',PAUSED:'Paused',RECOVERY_REQUIRED:'Recovery required',GAME_ENDED:'Game ended'};
       const idle=['IDLE','GAME_ENDED'].includes(g.status);
@@ -178,11 +180,12 @@
         const observation=stale?'Unknown (last seen active)':reading?(reading.simulated?'Simulated ':'')+(active?'Active':'Inactive'):'Unknown';
         return [inputName(sensor.source),roleLabel(sensor.role),observation,reading?new Date(reading.at).toLocaleTimeString('en-GB'):'Never'];
       }));
-      for(const [source,reason] of Object.entries(b.alerts||{})){
-        const detail=view.bridgeConnected===false
-          ?'Controller disconnected. Last reading was active; current switch level is unknown.'
-          :reason;
-        extra.append(el('p',inputName(source)+': '+detail,'alert alert-warning'));
+      const alerts=document.getElementById('ball-sensor-alerts');
+      alerts.replaceChildren();
+      if(view.bridgeConnected){
+        for(const [source,reason] of Object.entries(b.alerts||{})){
+          alerts.append(el('p',inputName(source)+': '+reason,'alert alert-warning'));
+        }
       }
       const locationStatus=document.getElementById('ball-location-status');
       locationStatus.replaceChildren();
@@ -200,7 +203,6 @@
       }
 
     }
-    extra.append(inputSimulation());
     const reason=document.getElementById('manager-status-reason');
     const recoveryRequired=g.status==='RECOVERY_REQUIRED';
     const settling=view.settlingSeconds>0;
@@ -208,37 +210,6 @@
     reason.className=recoveryRequired?'alert alert-warning':'text-secondary';
     reason.textContent=settling?'Waiting for balls to settle after startup.':reason.hidden?'':g.reason;
 
-  }
-  function inputSimulation(){
-    const card=el('section',undefined,'card mb-3');
-    const header=el('div',undefined,'card-header');
-    header.append(el('h2','Input simulation','h6 mb-0'));
-    const content=el('div',undefined,'card-body');
-    content.append(el('p','Simulated inputs can change the game and trigger Rules. Keep coil power disconnected when testing.','text-secondary'));
-    const sensors=view.ballConfig.sensors;
-    const roleTotals=new Map(),roleNumbers=new Map();
-    for(const sensor of sensors)roleTotals.set(sensor.role,(roleTotals.get(sensor.role)||0)+1);
-    for(const sensor of sensors){
-      const number=(roleNumbers.get(sensor.role)||0)+1;
-      roleNumbers.set(sensor.role,number);
-      const name=sensor.role+(roleTotals.get(sensor.role)>1?' '+number:'');
-      const row=el('div',undefined,'d-flex flex-wrap align-items-center gap-2 mb-2');
-      const mapped=hardware.some(device=>device.id===sensor.source&&['button','switch'].includes(device.deviceClass));
-      const activeLevel=sensor.active??true;
-      const occupancy=sensor.role==='occupancy';
-      const buttons=[[activeLevel,'Simulate','fa-play',!occupancy]];
-      if(occupancy)buttons.push([!activeLevel,'Clear','fa-stop',false]);
-      for(const [active,label,icon,pulse] of buttons){
-        const control=btn(label+' '+name,()=>command('OBSERVE',{sensor:sensor.source,active,pulse}),'btn btn-sm btn-outline-secondary',icon);
-        control.disabled=!mapped||view.settlingSeconds>0;
-        row.append(control);
-      }
-      if(!mapped)row.append(el('span','Map this input in Hardware.','small text-secondary'));
-      content.append(row);
-    }
-    if(!sensors.length)content.append(el('p','Add a mapped sensor in Ball Management to enable its simulation controls.','mb-0'));
-    card.append(header,content);
-    return card;
   }
   function saveGameSettings(edit){
     footer.append(btn('Save settings',async()=>{
