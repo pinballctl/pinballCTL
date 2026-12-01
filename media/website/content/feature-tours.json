@@ -514,7 +514,6 @@
       },
       {
         "id": "custom-timeline",
-        "text_only": true,
         "title": "Create a custom timeline",
         "text": "Set keyframes for individual LEDs to change their colour, brightness or on/off state over time. Tag a moment in the timeline so a rule can start the scene from that point.",
         "items": [],

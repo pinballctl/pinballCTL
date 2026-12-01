@@ -152,6 +152,10 @@ def render_feature(feature, tour, catalog):
                 for video in videos
             )
             visual = '<div class="tour-videos">' + ''.join(figures) + '</div>'
+        elif images := section.get('gallery'):
+            primary, *thumbnails = (picture(image['image'], image['caption']) for image in images)
+            visual = (f'<div class="tour-gallery">{primary}'
+                      f'<div class="tour-gallery-thumbnails">{"".join(thumbnails)}</div></div>')
         elif section['image']:
             visual = picture(section['image'], CAPTIONS[section['image']])
         else:
@@ -160,12 +164,7 @@ def render_feature(feature, tour, catalog):
             sections.append(f'<section class="accel-card accel-card-{i}">{accelerometer_illustration(i)}{copy}</section>')
         else:
             anchor = f' id="{e(section["id"], quote=True)}"' if section.get('id') else ''
-            gallery = ''
-            if images := section.get('gallery'):
-                primary, *thumbnails = (picture(image['image'], image['caption']) for image in images)
-                gallery = (f'<div class="tour-gallery">{primary}'
-                           f'<div class="tour-gallery-thumbnails">{"".join(thumbnails)}</div></div>')
-            sections.append(f'<section{anchor} class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}{gallery}</section>')
+            sections.append(f'<section{anchor} class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}</section>')
     section_content = ''.join(sections)
     if feature['slug'] == 'accelerometer':
         section_content = f'<div class="accelerometer-details">{section_content}</div>'
