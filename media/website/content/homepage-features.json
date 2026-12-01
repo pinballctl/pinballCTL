@@ -17,6 +17,15 @@
       "Deploy supported hardware settings to the ESP32-S3."
     ]
   },
+  "modes": {
+    "heading": "Give players a mission to chase.",
+    "intro": "Start a mission from a shot or a combination of events. Light the available targets, change the music, and unlock the next mission for the player who completed it.",
+    "bullets": [
+      "Build shots to hit in order or in any order.",
+      "Choose a light and sound for each step.",
+      "Carry mission completion across a player’s balls."
+    ]
+  },
   "rule-editor": {
     "heading": "Create your own game rules.",
     "intro": "Use the rule editor to decide what happens when switches are triggered. Create scoring rules, combinations and multipliers, and control how your machine responds during gameplay.",

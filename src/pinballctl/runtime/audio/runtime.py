@@ -461,6 +461,59 @@ class AudioEngine:
         self._orphan_seen_at: Dict[int, float] = {}
         self._mac_last_output: str = ""
         self._media_audio_intents: Dict[str, Dict[str, Any]] = {}
+        self._mode_music_token = ""
+        self._mode_base_cue = ""
+        self._mode_base_requested = False
+        self._mode_events: Dict[str, None] = {}
+
+    def apply_mode_cues(self, cfg: Dict[str, Any], name: str, params: Dict[str, Any]) -> None:
+        effects = params.get("_modeEffects") or {}
+        if not effects:
+            return
+        event_id = params["_eventId"]
+        with self._lock:
+            if event_id in self._mode_events:
+                return
+            self._mode_events[event_id] = None
+            if len(self._mode_events) > 256:
+                self._mode_events.pop(next(iter(self._mode_events)))
+        cues = {cue["id"]: cue for cue in cfg["cues"]}
+        if effects.get("cue") in cues:
+            self.play(cfg, cues[effects["cue"]], event_name=name, source="pi.modes", preview=False)
+        music = effects.get("music")
+        if music not in cues and not effects.get("releaseMusic"):
+            return
+        with self._lock:
+            handles = [h for h in self._active.values() if h.bus == "music" and not h.preview]
+            if music in cues:
+                if not self._mode_music_token:
+                    base = max(handles, key=lambda h: h.started_at_ms, default=None)
+                    self._mode_base_cue = base.cue_id if base else ""
+                    self._mode_base_requested = False
+                self._mode_music_token = params["modeId"]
+                target = music
+            else:
+                if self._mode_music_token != params["modeId"]:
+                    return
+                target = self._mode_base_cue
+                if params.get("reason") in ("game_end", "recovery") and not self._mode_base_requested:
+                    target = ""
+                self._mode_music_token = self._mode_base_cue = ""
+                self._mode_base_requested = False
+        for handle in handles:
+            self._stop_handle(handle)
+        self._wait_for_playback_ids_stopped([handle.playback_id for handle in handles])
+        if target in cues:
+            cue = {**cues[target], "cooldownMs": 0}
+            result = self.play(cfg, cue, event_name=name, source="pi.modes.music", preview=False)
+            if music in cues and not result.get("ok"):
+                with self._lock:
+                    fallback = self._mode_base_cue
+                    self._mode_music_token = self._mode_base_cue = ""
+                    self._mode_base_requested = False
+                if fallback in cues:
+                    self.play(cfg, {**cues[fallback], "cooldownMs": 0}, event_name=name,
+                              source="pi.modes.music", preview=False)
 
     def _media_intent_effects_unlocked(self) -> Dict[str, Any]:
         paused: set[str] = set()
@@ -1107,6 +1160,13 @@ class AudioEngine:
             return {"ok": False, "error": "bus_paused_by_media"}
 
         cue_max = _to_int(cue.get("maxConcurrent"), 3, 1, 64)
+        if bus == "music" and not preview and source != "pi.modes.music":
+            with self._lock:
+                if self._mode_music_token:
+                    self._mode_base_cue = cue_id
+                    self._mode_base_requested = True
+                    return {"ok": True, "deferredByMode": True}
+
         restart_policy = str(cue.get("restartPolicy") or "layer").strip().lower()
         if restart_policy not in ("restart", "ignore", "layer"):
             restart_policy = "layer"
@@ -1425,6 +1485,9 @@ def process_event(instance_path: str | Path, *, name: str, source: str | None,
     event_name = str(name or "").strip().upper()
     event_source = str(source or "").strip()
     payload = params if isinstance(params, dict) else {}
+
+    if event_source == "pi.modes" and payload.get("_managerEventId"):
+        _get_engine(instance_path).apply_mode_cues(cfg, event_name, payload)
 
     if event_name == MEDIA_AUDIO_APPLY:
         eng = _get_engine(instance_path)

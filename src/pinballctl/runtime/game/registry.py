@@ -169,6 +169,8 @@ def extend_rules_registry(base):
 
 
 def rule_issues(rule):
+    from pinballctl.runtime.modes.config import RESULT_PREFIX
+
     issues = []
 
     def items(kind):
@@ -184,7 +186,8 @@ def rule_issues(rule):
         if kind in ("set_flag", "set_counter", "inc_counter") and target in LEGACY:
             issues.append("Manager state is read-only: " + target)
         if kind == "emit_event" and (
-            target in RESERVED or (action.get("params") or {}).get("name") in RESERVED
+            target in RESERVED or str(target).upper().startswith(RESULT_PREFIX)
+            or (action.get("params") or {}).get("name") in RESERVED
         ):
             issues.append("Manager result events cannot be emitted manually")
         if str(kind).upper() in COMMANDS and not command_valid(

@@ -364,7 +364,7 @@ def prepare(instance, sequence, clear_others, stage):
                 removed_records[key]=sorted(old_ids-new_ids)
         records.append({'component':component,'removedRecords':removed_records,'mode':'replace' if component in selected else 'clear',
                         'incomingFiles':len(incoming),'removeFiles':sorted(current-incoming)})
-    if {'game','ball','scoring'} & parts.keys():
+    if {'game','ball','scoring'} & parts.keys() or 'modes' in affected:
         from pinballctl.runtime.game import store as manager_store
         from pinballctl.runtime.game.runtime import initial as initial_game
         from pinballctl.runtime.ball.runtime import initial as initial_ball
@@ -399,6 +399,7 @@ def prepare(instance, sequence, clear_others, stage):
             ball.pop('troughHandoff',None)
             ball.update(inPlay=None,confidence='unknown',pending=[],sensors={},zones={},reason='Physical observations are invalid after restore')
             manager_store.write(database,'game',game);manager_store.write(database,'ball',ball)
+            manager_store.write(database,'modesProgress',{})
             database.execute('DELETE FROM commands');database.execute('DELETE FROM outbox');database.execute('DELETE FROM receipts');database.execute('DELETE FROM ingress');manager_store.write(database,'ingressClock',{})
         with closing(sqlite3.connect(target)) as database:database.execute('PRAGMA wal_checkpoint(TRUNCATE)')
         writes['game/management.sqlite']=target
@@ -421,25 +422,32 @@ def prepare(instance, sequence, clear_others, stage):
             for suffix in ('-wal','-shm'):
                 if (root/(rel+suffix)).exists(): deletes.add(rel+suffix)
     # Build lightweight final configuration view for cross-component validation.
-    config_files=('rules/rules.json','hardware/mapping.json','lighting/lighting.json','audio/audio.json','media/media.json','scoring/scoring.json','playfield/layout.json')
+    config_files=('rules/rules.json','modes/modes.json','hardware/mapping.json','lighting/lighting.json','audio/audio.json','media/media.json','scoring/scoring.json','playfield/layout.json')
     final={}
     for rel in config_files:
         source=writes.get(rel,root/rel)
-        if rel in deletes: final[rel]=[] if rel.startswith('rules/') else {};continue
+        if rel in deletes: final[rel]=[] if rel in ('rules/rules.json','modes/modes.json') else {};continue
         if source.exists():
             check(source.stat().st_size <= MAX_JSON,'Configuration JSON exceeds limit')
             final[rel]=read_json(source)
-        else: final[rel]=[] if rel.startswith('rules/') else {}
+        else: final[rel]=[] if rel in ('rules/rules.json','modes/modes.json') else {}
     def generated_file(relative, content):
         target=stage/'.compiled'/relative;target.parent.mkdir(parents=True,exist_ok=True)
         if isinstance(content,bytes):target.write_bytes(content)
         else:write_json(target,content)
         writes[relative]=target
-    if {'rules','game','ball','hardware'} & selected:
+    if {'rules','modes','game','ball','hardware','lighting','audio'} & (selected | set(affected)):
+        from pinballctl.runtime.modes import config as modes_config
+        lighting_scenes = final['lighting/lighting.json'].get('scenes', [])
+        audio_cues = final['audio/audio.json'].get('cues', [])
+        modes = modes_config.validate(final['modes/modes.json'], modes_config.catalog(final['hardware/mapping.json']),
+                                      {row.get('id') for row in lighting_scenes if isinstance(row, dict)},
+                                      {row.get('id'): row.get('bus', 'sfx') for row in audio_cues if isinstance(row, dict)})
+    if {'rules','modes','game','ball','hardware'} & (selected | set(affected)):
         from pinballctl.runtime.ops.rules_blob import build_rules_pd_bytes, decode_rules_pd_bytes
         from pinballctl.runtime.game.runtime import observation_rules
         manager_instance=stage/'.shared' if 'game/management.sqlite' in writes else root
-        observer=observation_rules(manager_instance,mapping=final['hardware/mapping.json'])
+        observer=observation_rules(manager_instance,mapping=final['hardware/mapping.json'],modes=modes)
         authored=stage/'.compiled-authored.json';write_json(authored,final['rules/rules.json'])
         blob=build_rules_pd_bytes(authored,observer);bundle=decode_rules_pd_bytes(blob)
         generated_file('rules/rules.pd',blob)

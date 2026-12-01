@@ -10,6 +10,7 @@ COMPONENTS = {
     'game': 'Game Management',
     'ball': 'Ball Management',
     'rules': 'Rules and persistent flags/counters',
+    'modes': 'Gameplay modes',
     'scoring': 'Scoring and score history',
     'combos': 'Combos',
     'lighting': 'Lighting',
@@ -28,7 +29,7 @@ TREES = {'rules': ('rules',), 'lighting': ('lighting',), 'hardware': ('hardware'
          'playfield': ('playfield',), 'audio': ('audio/assets',),
          'media': ('media/assets','media/fonts','media/godot/scenes'),
          'service': ('service',), 'wizards': ('wizards/user',)}
-FILES = {'scoring': ('scoring/high_scores.json','scoring/history.json'),
+FILES = {'modes': ('modes/modes.json',), 'scoring': ('scoring/high_scores.json','scoring/history.json'),
          'audio': ('audio/audio.json',), 'media': ('media/godot/scene_registry.json',)}
 VIRTUAL = {'game':'game/snapshot.json','ball':'ball/snapshot.json','scoring': 'scoring/config.json', 'combos': 'combos/config.json',
            'media': 'media/config.json', 'displays': 'displays/config.json',

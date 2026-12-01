@@ -46,6 +46,10 @@ Pause and Resume control logical progression. Observations continue while paused
 
 Choose **View Events** to review game, player, turn and credit events in **Logs → Events**.
 
+## Gameplay modes
+
+The separate [Modes module](modes.md) uses Game Management’s player and turn state to track mission progress.
+
 ## Rules boundaries
 
 Use **Game Management** triggers for committed result events, **Game Management** conditions for read-only state, and manager actions for supported requests such as start, add player, extra ball and ball save. The manager may reject a request. Privileged credit/end/pause/resume controls are operator/adapter operations, not generic Rules actions.

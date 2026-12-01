@@ -321,7 +321,8 @@ def fire(instance_path: str | Path, payload: dict[str, Any]) -> tuple[dict[str, 
         return {"ok": False, "error": "missing_name"}, 400
     name = name.strip()
     from pinballctl.runtime.game.registry import RESERVED
-    if name.upper() in RESERVED:
+    from pinballctl.runtime.modes.config import RESULT_PREFIX
+    if name.upper() in RESERVED or name.upper().startswith(RESULT_PREFIX):
         return {"ok": False, "error": "Use the manager command API; result events are reserved"}, 400
     source = payload.get("source")
     if source is not None and not isinstance(source, str):

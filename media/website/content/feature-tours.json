@@ -1,4 +1,45 @@
 {
+  "modes": {
+    "layout": "split",
+    "hero": "modes",
+    "headline": "Build the sequence around the shots on your machine.",
+    "body": "Start on one event or match a sequence of several. Each step takes a mapped input or an event and can wait for selected earlier steps.",
+    "sections": [
+      {
+        "image": "modes",
+        "title": "Set up a mode in one drawer",
+        "text": "Edit start triggers, shot requirements and presentation cues from the Modes table."
+      },
+      {
+        "image": "modes",
+        "title": "Unlock the next mission per player",
+        "text": "Require one or more completed modes. A player’s completions carry across their balls during the game."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Choose the start",
+        "text": "Select a mapped input, system event or named event and set the count."
+      },
+      {
+        "title": "Add the objectives",
+        "text": "Choose when each step becomes available and select optional light and sound cues."
+      },
+      {
+        "title": "Connect the award",
+        "text": "Use the completion event in Scoring and sync the required input watches."
+      }
+    ],
+    "example": {
+      "title": "A target bank and a finishing shot",
+      "text": "Light three targets together. When the last one is hit, light the right orbit as the finishing shot."
+    },
+    "related": [
+      "game-management",
+      "rule-editor",
+      "scoring"
+    ]
+  },
   "hardware": {
     "layout": "split",
     "hero": "hardware",

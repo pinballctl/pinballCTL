@@ -50,6 +50,10 @@ Archives are stored outside the instance directory, normally `~/.local/share/pin
 
 <img src="./media/screenshot-backup-create.webp" data-source='{"url": "/login", "next_url": "/backups/", "dark_mode": true, "settle_ms": 700, "click": [{"action": "type", "selector": "input[name=\"username\"]"}, {"action": "type", "selector": "input[name=\"password\"]"}, {"action": "click", "selector": "button[type=\"submit\"]", "wait_for": "[data-menu-toggle]"}], "next_click": [{"action": "click", "selector": "#backup-create", "wait_for": "#backup-comment"}]}' alt="Create Backup sidebar with complete component selection" style="width:100%;height:auto;">
 
+### Include gameplay modes
+
+Select **Gameplay modes** to include authored mode definitions. Include Hardware, Lighting, and Audio when a mode references inputs, scenes, or cues that the destination needs. Mission progress belongs to the current game and is not transferred. See [Modes](modes.md).
+
 ### Export a project and import it elsewhere
 
 In this module, **export** means creating a backup and choosing **Download**; **import** means choosing **Upload** to add a compatible ZIP to the backup library. Applying that archive is a separate **Restore** operation.

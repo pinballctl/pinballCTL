@@ -9,6 +9,7 @@ Start with `pinballctl.runtime.game.registry` for editor options, request valida
 | Game | Session, credits/partial units, policy, players, turn ID, logical ball, extra balls/save | Read snapshots; submit typed requests |
 | Ball | Sensor evidence, zone counts/confidence, estimated in-play, pending movements, alerts | Submit trusted observations; request movements or reset location counts |
 | Scoring | Per-player awards, combo state, multiplier, bonus finalisation, history/high scores | Run existing scoring configuration in the current committed turn |
+| Modes | Mission qualification, step progress, deadlines and per-player completion | React to committed mode events |
 | Rules | Custom flags/counters, trigger matching and reactions | Cannot write manager state or emit manager facts |
 | ESP | Physical input observation, output execution, arming/recovery/watchdog/coil limits | Pi requests go through the existing framed safety path |
 | Media/Audio/Lighting | Presentation | Consume committed events/read-model values |
@@ -54,6 +55,8 @@ Physical sensor frames carry `physical:true`; host `EVENT_FIRE` frames carry `sy
 ## Restart, restore and storage
 
 `game/management.sqlite` contains separately owned documents, command receipts and committed outbox. Game, Ball and Scoring backups are logical partitions of this database. Restoring a partition stages a consistent SQLite copy, preserves unselected owner documents and publishes it through the existing restore journal/barrier. Physical evidence is invalidated, pending output/event work is cleared and an interrupted game enters recovery. Trusted coin/payment replay guards are unioned with existing guards so restoring an older balance cannot make the same settlement credit twice.
+
+Modes uses the `modesProgress` document for the current game. Project backups carry the mode definitions separately and restore clears live mode progress.
 
 The restore barrier covers manager transactions and dispatch. Snapshots include durable credits, configuration and scoring data. Physical occupancy must be observed again. Configuration changes are limited to idle or ended state. Manager input watches are included in the compiled blob on Rules Sync. After deployment, the ESP applies its normal automatic arming checks.
 

@@ -14,6 +14,7 @@ def zoom_icon():
 
 GUIDE_SCREENSHOTS = {
     'hardware': '/docs/media/screenshot-feature-hardware.webp',
+    'modes': '/docs/media/screenshot-feature-modes.webp',
     'rules': '/docs/media/screenshot-feature-rules.webp',
     'rule-triggers': '/docs/media/screenshot-feature-rules-tab-triggers.webp',
     'rule-conditions': '/docs/media/screenshot-feature-rules-tab-conditions.webp',
@@ -50,6 +51,7 @@ def picture(key, caption, eager=False):
 
 
 CAPTIONS = {
+    'modes': 'Modes table with the Drop Target Chase settings drawer open',
     'rules-state-timers': 'Rules State and Timers drawer with a per-player countdown',
     'liveview-rules-state': 'Playfield Rules State showing shared and per-player progress',
     'high-scores': 'High Scores with ranked results and browser controls',

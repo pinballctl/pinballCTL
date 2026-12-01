@@ -24,6 +24,35 @@
     "seo_description": "Pinball CTL brings your machine's switches, buttons, lights, coils and supported sensors together in one place."
   },
   {
+    "slug": "modes",
+    "title": "Modes",
+    "heading": "Build missions that unfold as you play.",
+    "intro": "Create timed challenges, target sequences and chains of missions in the Modes editor. Give each step its own lighting and sound, and let each player unlock the next mission as they play.",
+    "image": "feature-modes.webp",
+    "doc": "/docs/user-guide/modes/",
+    "points": [
+      [
+        "Choose how a mission starts",
+        "Use mapped shots, game events or an event from Rules."
+      ],
+      [
+        "Set the order of play",
+        "Make shots available together or unlock a shot when earlier steps are complete."
+      ],
+      [
+        "Build a mission chain",
+        "Track each player’s completed missions across their balls in the current game."
+      ]
+    ],
+    "point_art": [
+      ["rule-editor", 0],
+      ["scoring", 1],
+      ["rule-editor", 1]
+    ],
+    "seo_title": "Build Pinball Missions and Gameplay Modes",
+    "seo_description": "Author pinball missions, timed challenges and per-player progression using Pinball CTL’s visual Modes editor."
+  },
+  {
     "slug": "rule-editor",
     "title": "Rules",
     "heading": "Decide what happens in your game.",

@@ -90,6 +90,31 @@ class BackupRestoreTests(unittest.TestCase):
         self.assertEqual(settings['AUTH_PASSWORD_HASH'],'private');self.assertNotIn('name',settings)
         self.assertTrue(backup.archive_path(self.root,snap['id']).exists())
 
+    def test_modes_restore_rebuilds_watches_without_restoring_progress(self):
+        from pinballctl.runtime.game import store
+        from pinballctl.runtime.modes import config
+        from pinballctl.runtime.ops.rules_blob import load_rules_pd
+
+        source = "ESP32__MAIN__GPIO__10"
+        mapping = {"data": {source: {"function": "Switch", "friendly": "Left Ramp"}}}
+        self.write("hardware/mapping.json", mapping)
+        hardware = {"type": "hardware", "source": source, "fn": "CLOSED"}
+        modes = config.validate([{"id": "ramp_run", "name": "Ramp Run", "start": [hardware],
+                                  "steps": [{"id": "shot", "trigger": hardware}]}],
+                                config.catalog(mapping), set(), {})
+        self.write("modes/modes.json", modes)
+        with store.transaction(self.root) as db:
+            store.write(db, "modesProgress", {"gameId": "prior", "players": {"1": {"completed": ["ramp_run"]}}})
+        archive = backup.create(self.root, ["modes"])
+        self.write("modes/modes.json", [])
+        self.restore(archive["id"], ["modes"])
+        self.assertEqual(config.load(self.root), modes)
+        with store.transaction(self.root, write=False) as db:
+            self.assertEqual(store.read(db, "modesProgress", None), {})
+        watches = [row for row in load_rules_pd(self.root / "rules/rules.pd").rules if not row["actions"]]
+        self.assertEqual(len(watches), 1)
+        self.assertEqual(watches[0]["triggerGroups"]["groups"][0]["items"][0]["source"], source)
+
     def test_baseline_then_partial_applies_latest_component(self):
         baseline=backup.create(self.root,list(COMPONENTS))
         self.write('rules/rules.json',[]);latest=backup.create(self.root,['rules'])

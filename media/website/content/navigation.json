@@ -36,6 +36,10 @@
         "/features/game-management/"
       ],
       [
+        "Modes",
+        "/features/modes/"
+      ],
+      [
         "Ball Management",
         "/features/ball-management/"
       ],

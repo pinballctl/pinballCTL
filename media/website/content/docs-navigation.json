@@ -68,6 +68,10 @@
             "user-guide/game-management"
           ],
           [
+            "Modes",
+            "user-guide/modes"
+          ],
+          [
             "Ball Management",
             "user-guide/ball-management"
           ],
@@ -159,6 +163,10 @@
           [
             "Process Lifecycle",
             "developer-notes/process-lifecycle"
+          ],
+          [
+            "Gameplay Modes",
+            "developer-notes/gameplay-modes"
           ],
           [
             "Releases",

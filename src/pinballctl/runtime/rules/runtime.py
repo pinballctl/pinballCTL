@@ -672,7 +672,13 @@ def _emit_derived_event(
     params=dict(params);params.setdefault('_eventId',uuid4().hex)
     context=capture_ingress(instance_path,params['_eventId'],params)
     params['_turnId']=context['turnId']
-    envelope = get_bus().emit(name=name, source=source, params=params)
+    from pinballctl.runtime.modes import config as modes_config, runtime as modes_runtime
+    manager_ingested = modes_runtime.listens(modes_config.load(instance_path), name)
+    if manager_ingested:
+        from pinballctl.runtime.game.runtime import ingest
+
+        ingest(instance_path, name, source, params)
+    envelope = get_bus().emit(name=name, source=source, params=params, **({"manager_ingested": True} if manager_ingested else {}))
     try:
         mgr = get_event_manager(instance_path=str(instance_path), logger=logger)
         mgr.dispatch(
@@ -758,7 +764,8 @@ def prepare_rules_for_event(instance_path, *, name, source, params):
     from pinballctl.runtime.game import store
     from pinballctl.runtime.game.runtime import ingest, trusted_result
     from pinballctl.runtime.game.registry import RESERVED
-    if name in RESERVED and not trusted_result(instance_path, name, params or {}):
+    from pinballctl.runtime.modes.config import RESULT_PREFIX
+    if (name in RESERVED or name.startswith(RESULT_PREFIX)) and not trusted_result(instance_path, name, params or {}):
         return []
     with store.reuse_connection(instance_path):
         captured = ingest(instance_path, name, source, params or {})
@@ -861,7 +868,9 @@ def apply_rules_for_event(
                 emitted.append(execute(instance_path,action_type.upper(),action.get('params') or {},identity,authority='rules',depth=depth+1))
                 continue
             if action_type == "emit_event":
-                if action.get('target') in RESERVED:continue
+                from pinballctl.runtime.modes.config import RESULT_PREFIX
+                if str(action.get("target") or "").upper().startswith(RESULT_PREFIX) or action.get("target") in RESERVED:
+                    continue
                 target = action.get("target")
                 if not isinstance(target, str) or not target.strip():
                     continue

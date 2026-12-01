@@ -95,6 +95,7 @@ def initialize_host_boot(instance):
         store.write(db, "ball", balls.initial())
         store.write(db, "scores", {})
         store.write(db, "ingressClock", {})
+        store.write(db, "modesProgress", {})
         store.write(db, "hostBoot", {
             "id": boot_id, "settleUntil": time.monotonic() + BOOT_SETTLE_SECONDS,
         })
@@ -333,6 +334,10 @@ def configure(instance, kind, values):
 
 
 def _event(db, game, name, params=None, *, delivered=False):
+    from pinballctl.runtime.modes.config import RESULT_PREFIX
+
+    if name.upper().startswith(RESULT_PREFIX):
+        return None
     ident = uuid4().hex
     payload = {
         **(params or {}),
@@ -349,6 +354,7 @@ def _event(db, game, name, params=None, *, delivered=False):
         "INSERT INTO outbox(id,name,params,delivered,logged) VALUES(?,?,?,?,0)",
         (ident, name, json.dumps(payload), int(delivered)),
     )
+    return ident
 
 
 def _new_turn(game, ball, event, now):
@@ -441,11 +447,23 @@ def execute(
                 "stateVersion": game["version"],
             }
         game["version"] += 1
+        from pinballctl.runtime.modes import config as modes_config, runtime as modes_runtime
+
+        mode_definitions = modes_config.load(instance) if command != "SCORE" else modes_config.EMPTY
+        mode_events = []
+
         def event(name, params=None):
+            nonlocal mode_definitions
+            if command == "SCORE" and not mode_events:
+                mode_definitions = modes_config.load(instance)
             payload = {**(params or {}), "_rulesDepth": depth}
             if authority == "simulation":
                 payload["simulated"] = True
-            return _event(db, game, name, payload)
+            ident = _event(db, game, name, payload)
+            if mode_definitions:
+                mode_events.append((name, "pi.scoring" if command == "SCORE" else "pi.game",
+                                    {**payload, "_turnId": game["turnId"]}, ident))
+            return ident
         db.execute("SAVEPOINT transition")
         try:
             if command in registry.COMMANDS:
@@ -827,6 +845,8 @@ def execute(
 
             finalize_game(db, game, scores)
         play_clock.transition(before, game, play_clock.now_ms())
+        if mode_definitions and result["ok"]:
+            modes_runtime.transition(instance, db, before, game, scores, mode_events, mode_definitions)
         store.write(db, "game", game)
         store.write(db, "ball", ball)
         store.write(db, "scores", scores)
@@ -922,7 +942,9 @@ def trusted_result(instance, name, params):
 @guarded
 def ingest(instance, name, source, params, event_id=None):
     """Called in existing event execution order; stable IDs survive retries."""
-    if name in registry.RESERVED:
+    from pinballctl.runtime.modes.config import RESULT_PREFIX
+
+    if name in registry.RESERVED or name.startswith(RESULT_PREFIX):
         return
     payload = params or {}
     ident = event_id or payload.get("_eventId")
@@ -947,6 +969,8 @@ def ingest(instance, name, source, params, event_id=None):
         else:
             ident = uuid4().hex
     with store.event_transaction(instance) as db:
+        if payload.get("_managerEventId") and "turnId" in payload and "_turnId" not in payload:
+            payload = {**payload, "_turnId": payload["turnId"]}
         captured = capture_ingress(instance, ident, payload)
         if captured["rejected"]:
             return
@@ -975,6 +999,14 @@ def ingest(instance, name, source, params, event_id=None):
         score_managed_event(
             instance, name=name, source=source, params=payload, event_id=ident
         )
+        from pinballctl.runtime.modes import config as modes_config, runtime as modes_runtime
+
+        mode_definitions = modes_config.load(instance)
+        if modes_runtime.listens(mode_definitions, name):
+            game_state = store.read(db, "game", initial())
+            scores = store.read(db, "scores", {})
+            modes_runtime.consume(instance, db, game_state, scores, name, source, payload, ident, mode_definitions)
+            store.write(db, "scores", scores)
         event_type = str(payload.get("eventType") or "").upper()
         if (
             event_type in ("PRESSED", "RELEASED", "CLOSED", "OPENED")
@@ -1038,12 +1070,14 @@ def dispatch(instance):
             if unlogged:
                 from pinballctl.runtime.events.audit_log import append_event_log
 
+                from pinballctl.runtime.modes.config import RESULT_PREFIX
+
                 logged = []
                 for ident, name, raw in unlogged:
                     is_ball = name in registry.BALL_EVENTS or name == "BALL_LOCATIONS_RESET"
                     if append_event_log(
                         origin="manager", direction="pi->pi", name=name,
-                        source="pi.ball" if is_ball else "pi.game",
+                        source="pi.modes" if name.startswith(RESULT_PREFIX) else ("pi.ball" if is_ball else "pi.game"),
                         params=json.loads(raw), meta={"eventId": ident},
                     ):
                         logged.append((ident,))
@@ -1056,24 +1090,34 @@ def dispatch(instance):
             from pinballctl.runtime.rules.evaluation import reuse_state_connection
             from pinballctl.runtime.rules.runtime import apply_rules_for_event
 
+            from pinballctl.runtime.modes.config import RESULT_PREFIX
+            from pinballctl.runtime.modes.runtime import dispatch_effects
+
             with reuse_state_connection(instance):
                 for ident, name, raw in pending:
                     params = json.loads(raw)
                     if name == "BALL_MOVEMENT_REQUESTED":
                         _send_release_once(instance, ident, params)
-                    get_bus().emit(name, source="pi.game", params=params)
+                    is_mode = name.startswith(RESULT_PREFIX)
+                    source = "pi.modes" if is_mode else "pi.game"
+                    if is_mode:
+                        dispatch_effects(instance, params)
+                    if is_mode:
+                        get_bus().emit(name, source=source, params=params, manager_ingested=True)
+                    else:
+                        get_bus().emit(name, source=source, params=params)
                     get_event_manager(instance_path=str(instance)).dispatch(
                         EventContext(
                             id=ident,
                             ts=time.time(),
                             name=name,
-                            source="pi.game",
+                            source=source,
                             params=params,
                             origin="manager",
                         )
                     )
                     apply_rules_for_event(
-                        instance, name=name, source="pi.game", params=params, origin="manager"
+                        instance, name=name, source=source, params=params, origin="manager"
                     )
                     with store.transaction(instance) as db:
                         db.execute("UPDATE outbox SET delivered=1 WHERE id=?", (ident,))
@@ -1117,6 +1161,7 @@ def sample_occupancy(instance):
 
 def ensure_worker(instance):
     from pinballctl.runtime.rules.runtime import dispatch_timer_expirations
+    from pinballctl.runtime.modes.runtime import tick as tick_modes
 
     initialize_host_boot(instance)
     import logging
@@ -1160,6 +1205,7 @@ def ensure_worker(instance):
                             delivered = dispatch(key)
                             if maintenance_due:
                                 dispatch_timer_expirations(key)
+                                tick_modes(key)
                                 if time.monotonic() >= next_sample:
                                     next_sample = time.monotonic() + 5
                                     settle_delay = sample_occupancy(key)
@@ -1277,7 +1323,7 @@ def award_verified_settlement(instance, settlement_id, units):
     )
 
 
-def observation_rules(instance, game_config=None, ball_config=None, mapping=None):
+def observation_rules(instance, game_config=None, ball_config=None, mapping=None, modes=None):
     """Compiled input watches, never user-visible gameplay rules or outputs."""
     if mapping is None:
         file = Path(instance) / "hardware/mapping.json"
@@ -1328,7 +1374,9 @@ def observation_rules(instance, game_config=None, ball_config=None, mapping=None
                 "actions": [],
             }
         )
-    return result
+    from pinballctl.runtime.modes import config as modes_config
+
+    return result + modes_config.watches(modes_config.load(instance) if modes is None else modes)
 
 
 def capture_ingress(instance, ident, payload):
