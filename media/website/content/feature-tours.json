@@ -520,12 +520,12 @@
         "items": [],
         "gallery": [
           {
-            "image": "lighting-timeline-setup",
-            "caption": "Custom Timeline selected on the Stage, with the timeline below the preview"
+            "image": "lighting-timeline-keyframes",
+            "caption": "Custom Timeline with the Stage, scrubber and Pixel Inspector visible at 1,600 ms"
           },
           {
-            "image": "lighting-timeline-keyframes",
-            "caption": "Pixel Inspector with 12 selected bumper pixels set to amber at 1,600 ms"
+            "image": "lighting-timeline-setup",
+            "caption": "Custom Timeline selected on the Stage, with the timeline below the preview"
           },
           {
             "image": "lighting-timeline-tag",
