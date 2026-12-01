@@ -52,6 +52,8 @@ def picture(key, caption, eager=False):
 
 CAPTIONS = {
     'modes': 'Modes table with the Drop Target Chase settings drawer open',
+    'modes-step': 'Right orbit step with all three earlier steps required and lighting and sound cues selected',
+    'modes-chain': 'Orbit Finale settings with Drop Target Chase checked under Requires completed modes',
     'rules-state-timers': 'Rules State and Timers drawer with a per-player countdown',
     'liveview-rules-state': 'Playfield Rules State showing shared and per-player progress',
     'high-scores': 'High Scores with ranked results and browser controls',

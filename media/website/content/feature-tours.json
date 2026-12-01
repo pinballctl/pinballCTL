@@ -6,14 +6,14 @@
     "body": "Start on one event or match a sequence of several. Each step takes a mapped input or an event and can wait for selected earlier steps.",
     "sections": [
       {
-        "image": "modes",
-        "title": "Set up a mode in one drawer",
-        "text": "Edit start triggers, shot requirements and presentation cues from the Modes table."
+        "image": "modes-step",
+        "title": "Set the shot and cues for each step",
+        "text": "Open a mode’s Settings to edit its steps in one drawer. In Drop Target Chase, the right orbit lights up after all three target steps are complete. Hitting it plays the completion cue."
       },
       {
-        "image": "modes",
+        "image": "modes-chain",
         "title": "Unlock the next mission per player",
-        "text": "Require one or more completed modes. A player’s completions carry across their balls during the game."
+        "text": "Orbit Finale requires Drop Target Chase to be complete. Each player’s completions carry across their balls during the game."
       }
     ],
     "steps": [
