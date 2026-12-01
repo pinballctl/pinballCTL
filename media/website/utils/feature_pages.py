@@ -141,12 +141,16 @@ def render_feature(feature, tour, catalog):
         copy = f'<div class="tour-copy"><h2>{e(section["title"])}</h2><p>{e(section["text"])}</p><ul class="tour-checks">{bullets}</ul>{after}</div>'
         if text_only:
             visual = ''
-        elif video := section.get('video'):
-            visual = (f'<figure class="tour-figure"><video controls muted playsinline preload="metadata" '
-                      f'width="{video["width"]}" height="{video["height"]}" '
-                      f'poster="{e(video["poster"], quote=True)}" aria-label="{e(video["caption"], quote=True)}">'
-                      f'<source src="{e(video["source"], quote=True)}" type="video/mp4"></video>'
-                      f'<figcaption>{e(video["caption"])}</figcaption></figure>')
+        elif videos := section.get('videos'):
+            figures = (
+                f'<figure class="tour-figure"><video controls muted playsinline preload="metadata" '
+                f'width="{video["width"]}" height="{video["height"]}" '
+                f'poster="{e(video["poster"], quote=True)}" aria-label="{e(video["caption"], quote=True)}">'
+                f'<source src="{e(video["source"], quote=True)}" type="video/mp4"></video>'
+                f'<figcaption>{e(video["caption"])}</figcaption></figure>'
+                for video in videos
+            )
+            visual = '<div class="tour-videos">' + ''.join(figures) + '</div>'
         elif section['image']:
             visual = picture(section['image'], CAPTIONS[section['image']])
         else:

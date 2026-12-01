@@ -487,13 +487,22 @@
           "href": "/docs/user-guide/lighting/#pattern-reference",
           "text": "See each pattern’s settings"
         },
-        "video": {
-          "source": "/assets/img/tour-lighting-sparkle.mp4",
-          "poster": "/assets/img/tour-lighting-sparkle.webp",
-          "caption": "Sparkle playing across the rails, bumper rings and inserts in the Lighting editor",
-          "width": 1508,
-          "height": 726
-        }
+        "videos": [
+          {
+            "source": "/assets/img/tour-lighting-sparkle.mp4",
+            "poster": "/assets/img/tour-lighting-sparkle.webp",
+            "caption": "Sparkle playing across the rails, bumper rings and inserts in the Lighting editor",
+            "width": 1508,
+            "height": 726
+          },
+          {
+            "source": "/assets/img/tour-lighting-radar.mp4",
+            "poster": "/assets/img/tour-lighting-radar.webp",
+            "caption": "Radar sweeping an amber beam around the playfield in the Lighting editor",
+            "width": 1508,
+            "height": 726
+          }
+        ]
       },
       {
         "image": "lighting-fixtures",
