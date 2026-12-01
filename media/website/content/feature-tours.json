@@ -516,24 +516,18 @@
         "id": "custom-timeline",
         "text_only": true,
         "title": "Create a custom timeline",
-        "text": "Build a two-second bonus cue that changes selected bumper LEDs from cyan to amber.",
+        "text": "Set keyframes for individual LEDs to change their colour, brightness or on/off state over time. Tag a moment in the timeline so a rule can start the scene from that point.",
         "items": [],
-        "walkthrough": [
+        "gallery": [
           {
-            "title": "Create the scene",
-            "text": "On the Stage tab, choose Add Scene. Open the Pattern dropdown and select Custom Timeline. The timeline appears below the preview. Set Duration to two seconds and choose the bumper rings in Cast settings.",
             "image": "lighting-timeline-setup",
-            "caption": "Stage with Custom Timeline selected in the Pattern dropdown and the timeline visible below the preview"
+            "caption": "Custom Timeline selected on the Stage, with the timeline below the preview"
           },
           {
-            "title": "Set two keyframes",
-            "text": "Select the bumper pixels on the Stage at 0 ms. In Pixel Inspector, choose cyan and select Apply On. Move the scrubber to 1,600 ms and apply amber to the same pixels.",
             "image": "lighting-timeline-keyframes",
             "caption": "Pixel Inspector with 12 selected bumper pixels set to amber at 1,600 ms"
           },
           {
-            "title": "Tag and preview the cue",
-            "text": "At 1,600 ms, select Tag current frame and save it as bonus-gold. A rule can start the scene at that tag. Move the scrubber back to the beginning and press Play to check the whole cue.",
             "image": "lighting-timeline-tag",
             "caption": "Frame Tag dialog naming the amber keyframe bonus-gold"
           }

@@ -80,6 +80,12 @@ Use the frame-step buttons to move one frame at a time, **Clear Frame** to reset
 
 The current preview holds pixel values until the next authored keyframe, including when **Linear** is selected. Add intermediate keyframes when you want a gradual change.
 
+#### Example: A two-second bonus cue
+
+1. On the **Stage** tab, choose **Add Scene** and select **Custom Timeline** in **Scene Settings**. Set the duration to two seconds and choose the bumper rings in **Cast settings**.
+2. At **0 ms**, select the bumper pixels on the stage. In **Pixel Inspector**, choose cyan and select **Apply On**. Move the scrubber to **1,600 ms** and apply amber to the same pixels.
+3. At **1,600 ms**, select **Tag current frame** and save the tag as `bonus-gold`. Move the scrubber back to the beginning and select **Play** to check the whole cue.
+
 ### Timeline Tags
 
 Manage frame tags in the tag dialog. Each tag must be unique within its scene and use up to 64 lowercase letters, digits, underscores or hyphens. In a Rule’s **Apply Lighting Scene** action, choose **Tag** in **Start at** to start from a named frame.
