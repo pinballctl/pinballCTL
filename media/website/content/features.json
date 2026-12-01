@@ -150,28 +150,16 @@
     "doc": "/docs/user-guide/performance/",
     "points": [
       [
-        "Compare event rates",
-        "Compare incoming events, host processing and ESP confirmations with one- and five-minute charts."
+        "Understand overloads",
+        "A protective stop pauses activations. Check the overload counters and recovery status before running another test."
       ],
       [
-        "Spot queues and delays",
-        "See queued work, the oldest waiting event and delivery latency together, so a busy machine is easier to diagnose."
+        "Investigate performance problems",
+        "Match a chart spike to the same period in the Bridge or Events logs. Use ESPLink to check the connection and recent controller traffic."
       ],
       [
-        "Review overload status",
-        "View overload status and recovery behaviour without changing the firmware\u2019s coil safety limits."
-      ],
-      [
-        "Monitor event delivery",
-        "Track incoming events, confirmations, queue depth and delivery latency in the Performance module."
-      ],
-      [
-        "Find useful log messages",
-        "Inspect event and service logs without unchanged coil status messages overwhelming the view."
-      ],
-      [
-        "Understand protective stops",
-        "Isolated delivery overloads pause activations and recover after cooldown and healthy queues. Repeated overloads and firmware faults remain disarmed."
+        "Different rates can be normal",
+        "Scoring and sound can run entirely on the host. The confirmation rate counts events the ESP actually accepted."
       ]
     ],
     "seo_title": "Pinball Event Throughput & Latency Monitoring",
@@ -179,27 +167,15 @@
     "point_art": [
       [
         "performance",
-        0
-      ],
-      [
-        "performance",
-        1
-      ],
-      [
-        "performance",
         2
-      ],
-      [
-        "diagnostics",
-        0
       ],
       [
         "diagnostics",
         1
       ],
       [
-        "diagnostics",
-        2
+        "performance",
+        0
       ]
     ]
   },

@@ -816,27 +816,6 @@
         ],
         "items": [],
         "after_text": "A delivery p95 of 20 ms means roughly 95% of recently confirmed deliveries took 20 ms or less."
-      },
-      {
-        "title": "Understand overloads",
-        "text": "Review protective stop and recovery information before resetting or testing again.",
-        "image": null,
-        "items": [],
-        "text_only": true
-      },
-      {
-        "title": "Investigate performance problems",
-        "text": "Compare event rates, queues and latency to find where a delay starts. Use the separate Logs and ESPLink tools when you need more detail.",
-        "image": null,
-        "items": [],
-        "text_only": true
-      },
-      {
-        "title": "Different rates can be normal",
-        "text": "Incoming events, host-processed work and ESP confirmations describe different parts of the system. A host-only scoring or sound event need not produce a matching ESP transmission.",
-        "image": null,
-        "items": [],
-        "text_only": true
       }
     ],
     "steps": [
@@ -860,7 +839,8 @@
     "related": [
       "event-logs",
       "rule-editor"
-    ]
+    ],
+    "benefits_after_sections": true
   },
   "event-logs": {
     "layout": "wide",

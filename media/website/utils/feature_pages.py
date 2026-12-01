@@ -173,6 +173,11 @@ def render_feature(feature, tour, catalog):
     section_content = ''.join(sections)
     if feature['slug'] == 'accelerometer':
         section_content = f'<div class="accelerometer-details">{section_content}</div>'
+    benefit_cards = f'<div class="tour-benefits">{benefits}</div>'
+    if tour.get('benefits_after_sections'):
+        section_content += benefit_cards
+    else:
+        section_content = benefit_cards + section_content
     workflow_steps = ''.join(f'<li><span>0{i+1}</span><h3>{e(step["title"])}</h3><p>{e(step["text"])}</p></li>' for i,step in enumerate(tour['steps']))
     related = ''.join(f'<a href="/features/{slug}/"><span class="eyebrow">Explore next</span><h3>{e(catalog[slug]["title"])} ↗</h3><p>{e(catalog[slug]["intro"])}</p></a>' for slug in tour['related'])
     walkthrough = ''
@@ -194,7 +199,7 @@ def render_feature(feature, tour, catalog):
         f'<main id="main" class="wrap feature-tour feature-{e(feature["slug"])} tour-{tour["layout"]}">'
         f'<section class="tour-hero">{intro}{hero}</section>'
         f'<section class="tour-overview" id="explore"><h2>{e(tour["headline"])}</h2><p>{e(tour["body"])}</p></section>'
-        f'<div class="tour-benefits">{benefits}</div>'+section_content+
+        +section_content+
         f'<section class="tour-journey"><span class="eyebrow">A practical workflow</span><h2>From idea to working behaviour.</h2><ol>{workflow_steps}</ol></section>'
         f'<aside class="tour-example"><span class="eyebrow">In your machine</span><h2>{e(tour["example"]["title"])}</h2><p>{e(tour["example"]["text"])}</p></aside>'
         f'<section class="tour-related"><h2>Keep exploring.</h2><div>{related}</div></section>'
