@@ -84,20 +84,20 @@
     "doc": "user-guide/lighting",
     "points": [
       [
-        "Arrange lights on your playfield",
-        "Position fixtures on a visual stage and build scenes around the layout of your playfield."
+        "Use playfield components as guides",
+        "Show bumpers, lanes and other components on the Stage to line up your fixtures."
       ],
       [
-        "Make built-in patterns your own",
-        "Choose an effect like Sparkle, Chase or Ripple and tune its colour, timing and other settings for your scene."
+        "Choose which lights take part",
+        "Give each scene its own cast, from a single insert to every fixture on the machine."
       ],
       [
-        "Preview and deploy",
-        "Test your ideas visually. Compiled lighting files reduce runtime data, while supported ESP rules execute without a duplicate host action."
+        "Try it on the machine",
+        "Start a synced scene directly on the ESP32-S3 to see it on the physical LEDs."
       ]
     ],
     "seo_title": "Pinball LED Lighting & Scene Editor",
-    "seo_description": "Design LED lighting for your homebrew pinball machine with 40 configurable patterns. Arrange fixtures, preview scenes and sync lighting to the ESP32."
+    "seo_description": "Build pinball LED scenes with 40 configurable patterns or custom keyframe timelines. Preview effects in Pinball CTL and sync them to the ESP32-S3."
   },
   {
     "slug": "media",

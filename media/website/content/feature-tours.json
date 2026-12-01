@@ -456,13 +456,13 @@
   "lighting": {
     "layout": "wide",
     "hero": "lighting",
-    "headline": "Design light in the shape of your machine.",
-    "body": "Arrange lights on your playfield, create scenes and patterns, and preview effects as you build. Configure fixtures, timing and layered lighting so your game can respond to events with the effects you choose.",
+    "headline": "Give game events a lighting cue.",
+    "body": "Use Rules to trigger a scene when a bumper fires, a player earns a bonus or a new game mode starts.",
     "sections": [
       {
         "id": "built-in-patterns",
-        "title": "Build scenes with built-in patterns",
-        "text": "Choose a pattern and the lights it should animate. Depending on the effect, you can adjust colour, brightness, speed, direction or timing. Pinball CTL calculates the frames from your settings so you can preview the effect on your playfield as you tune it.",
+        "title": "Tune a built-in pattern",
+        "text": "Adjust the settings each effect offers, such as colour, brightness, speed or direction. Pinball CTL calculates the lighting frames from those settings.",
         "items": [
           "Sparkle — control how often lights twinkle and how long each one stays lit.",
           "Chase — send a band of colour along a strip and set its speed and width.",
@@ -508,48 +508,40 @@
       },
       {
         "image": "lighting-fixtures",
-        "title": "Arrange your fixtures",
-        "text": "Set up lighting fixtures, position them on the stage and organise how they appear on your playfield.",
-        "items": [
-          "Fixture and layout context",
-          "Targeted scene scope",
-          "Selection on the stage"
-        ]
+        "title": "Configure LEDs and strips",
+        "text": "Set a default colour for individual LEDs. For RGB strips, enter the pixel count and space the pixels along a line or position each one manually.",
+        "items": []
       },
       {
-        "image": "lighting",
-        "title": "Build and preview scenes",
-        "text": "Create effects for events such as a bumper hit, bonus award or game mode, and preview how the lighting will look before syncing it.",
+        "text_only": true,
+        "title": "Animate a custom timeline",
+        "text": "Set keyframes for individual pixels. Hold each value until the next keyframe or use a linear tween for a gradual change. You can also tag a frame and use a rule to start playback from that point.",
         "items": []
       },
       {
         "image": "lighting-runtime",
-        "title": "Control lighting at runtime",
-        "text": "Use the Runtime view to inspect and test supported lighting behaviour on your connected setup.",
-        "items": [
-          "Scene priority and blending",
-          "Active playback context",
-          "Pixel override visibility"
-        ]
+        "title": "See what’s playing",
+        "text": "The Runtime tab shows which scenes are running or paused, their priority and blend mode, and any pixel overrides holding individual lights.",
+        "items": []
       }
     ],
     "steps": [
       {
-        "title": "Arrange",
-        "text": "Check fixture placement and select the intended cast."
+        "title": "Set the timing",
+        "text": "Choose a duration in seconds, minutes or frames and decide whether the scene stops, repeats or bounces."
       },
       {
-        "title": "Compose",
-        "text": "Choose patterns or edit frames and timeline markers."
+        "title": "Inspect the preview",
+        "text": "Use Play for a full pass or scrub a custom timeline to check a specific frame."
       },
       {
         "title": "Deploy",
-        "text": "Save, compile and sync before validating the physical result."
+        "text": "Save Changes stores your edits on the Pi. Sync Lighting compiles the scenes and sends them to the ESP32-S3."
       }
     ],
     "example": {
       "title": "Attract mode meets a bonus",
-      "text": "A background scene can provide the cabinet’s atmosphere while a higher-priority response marks a game event. The blend mode determines how those layers interact."
+      "text": "Use Pause Lower on a higher-priority bonus scene to suspend your attract lighting during the celebration. The attract scene resumes when the bonus effect ends."
     },
     "related": [
       "hardware",
