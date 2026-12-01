@@ -74,7 +74,11 @@ Use **Play** and **Stop** to preview the selected scene locally. The preview fol
 
 ### Custom Timeline
 
-Choose **Custom Timeline** to control the colour and on/off state of each pixel frame by frame. Use the scrubber or frame-step controls to navigate, use the clear-frame action to reset the selected frame, and use the marker pins to locate tags.
+Choose **Custom Timeline** in **Scene Settings**. Select pixels on the stage, move the scrubber to the frame you want, then use **Pixel Inspector** to set their colour, brightness and on/off state. An edit records a keyframe for the selected pixels at that time.
+
+Use the frame-step buttons to move one frame at a time, **Clear Frame** to reset the current frame, and the marker pins to jump to tagged frames. Select **Play** to check the scene before syncing it.
+
+The current preview holds pixel values until the next authored keyframe, including when **Linear** is selected. Add intermediate keyframes when you want a gradual change.
 
 ### Timeline Tags
 

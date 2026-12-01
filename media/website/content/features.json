@@ -79,7 +79,7 @@
     "slug": "lighting",
     "title": "Lighting",
     "heading": "Design your playfield lighting.",
-    "intro": "Arrange lights on your playfield and build scenes with configurable presets or custom timelines with keyframes and tweened transitions. Preview your scenes before syncing them to the ESP32-S3.",
+    "intro": "Arrange lights on your playfield and build scenes with configurable presets or custom timelines with per-pixel keyframes. Preview your scenes before syncing them to the ESP32-S3.",
     "image": "feature-lighting-stage.webp",
     "doc": "user-guide/lighting",
     "points": [

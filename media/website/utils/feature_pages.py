@@ -160,7 +160,15 @@ def render_feature(feature, tour, catalog):
             sections.append(f'<section class="accel-card accel-card-{i}">{accelerometer_illustration(i)}{copy}</section>')
         else:
             anchor = f' id="{e(section["id"], quote=True)}"' if section.get('id') else ''
-            sections.append(f'<section{anchor} class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}</section>')
+            walkthrough = ''
+            if section.get('walkthrough'):
+                steps = ''.join(
+                    f'<li><div><h3>{e(step["title"])}</h3><p>{e(step["text"])}</p></div>'
+                    f'{picture(step["image"], step["caption"])}</li>'
+                    for step in section['walkthrough']
+                )
+                walkthrough = f'<ol class="tour-walkthrough">{steps}</ol>'
+            sections.append(f'<section{anchor} class="tour-section {"reverse" if i % 2 else ""}{" text-only" if text_only else ""}">{copy}{visual}{walkthrough}</section>')
     section_content = ''.join(sections)
     if feature['slug'] == 'accelerometer':
         section_content = f'<div class="accelerometer-details">{section_content}</div>'

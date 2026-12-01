@@ -309,6 +309,13 @@ h1{font-size:3rem}
 
 .tour-section.text-only,.tour-section.text-only.reverse{grid-template-columns:1fr}
 .tour-section.text-only .tour-copy{order:0;max-width:900px}
+.tour-section:has(.tour-walkthrough){gap:26px;scroll-margin-top:110px}
+.tour-walkthrough{margin:0;padding:0;list-style:none;counter-reset:tour-step}
+.tour-walkthrough li{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line);counter-increment:tour-step}
+.tour-walkthrough h3{margin:0}
+.tour-walkthrough h3:before{content:counter(tour-step) ". ";color:var(--green)}
+.tour-walkthrough figure{width:100%;max-width:max-content}
+@media(max-width:760px){.tour-walkthrough li{grid-template-columns:minmax(0,1fr);gap:12px}}
 .tour-section:has(.tour-disclosure){align-items:start;scroll-margin-top:110px}
 .tour-disclosure{margin:16px 0;color:#c6d9df}
 .tour-disclosure summary{width:fit-content;padding:8px 0;color:var(--green);cursor:pointer;font-weight:600}
