@@ -961,24 +961,23 @@
       {
         "image": "hardware",
         "title": "Check dependencies",
-        "text": "Check links between hardware, rules, layouts, lighting, audio and scoring so changes in one area don't leave broken references elsewhere.",
-        "items": [
-          "OK, error and unused states",
-          "Kind and keyword filters",
-          "Individual issue review"
-        ]
+        "text": "Scan saved references across Hardware, Rules, Playfield, Lighting, Audio and Scoring. Use the Kind and Keyword filters to narrow the report to a particular type, name or identifier.",
+        "items": [],
+        "after_text": "The Details / Used By column names the module and saved setting that reference an item. You can see where a switch is used in a rule trigger or where a fixture appears in a lighting scene."
       },
       {
         "image": "integrity",
         "title": "Find unused or broken items",
-        "text": "Review missing links and orphaned configuration entries.",
-        "items": []
+        "text": "Open Errors to find references that point to missing items. A rule might still call a deleted audio cue, or a lighting scene might refer to a fixture you removed from the hardware mapping. The report shows where the missing item is still referenced.",
+        "items": [],
+        "after_text": "Use Unused to look for items with no saved references, such as an uploaded sound that no cue uses yet. Review those results with your plans for the game in mind, especially when you’re preparing assets for a future mode."
       },
       {
         "image": "integrity",
         "title": "Resolve carefully",
-        "text": "Review flagged references and supported fixes before syncing, helping you avoid problems caused by removed or renamed components.",
-        "items": []
+        "text": "If a missing item still belongs in your game, restore it or update the reference in its source module. For an issue with a supported cleanup, use Resolve on its row and review the confirmation. The report refreshes after the cleanup.",
+        "items": [],
+        "after_text": "Changes to Rules or Lighting can rebuild files on the Pi. Check the updated report and the affected settings, then sync from the relevant module when you’re ready to deploy."
       }
     ],
     "steps": [
