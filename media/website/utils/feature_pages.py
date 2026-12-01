@@ -94,6 +94,7 @@ CAPTIONS = {
     'lighting': 'Lighting stage and scene editor',
     'lighting-fixtures': 'Lighting Fixtures tab',
     'lighting-runtime': 'Lighting Runtime tab',
+    'lighting-timeline-keyframes': 'Custom Timeline with the Stage, scrubber and Pixel Inspector visible at 1,600 ms',
     'liveview': 'Playfield Live View tab and runtime controls',
     'performance': 'Performance overview with ESP connection status, session totals and the throughput chart',
 }
@@ -118,7 +119,7 @@ def render_feature(feature, tour, catalog):
     doc = feature['doc'] if feature['doc'].startswith('/') else '/docs/' + feature['doc'] + '/'
     actions = f'<div class="actions"><a class="tour-guide-link" href="{doc}">Technical guide →</a></div>'
     intro = f'<div class="tour-heading"><a class="eyebrow" href="/features/">Features / {e(feature["title"])}</a><h1>{e(feature["heading"])}</h1><p>{e(feature["intro"])}</p>{actions}</div>'
-    if tour.get('hero_text_only'):
+    if tour['layout'] == 'text':
         hero = ''
     elif tour['hero']:
         hero = picture(tour['hero'], CAPTIONS[tour['hero']], eager=True)
@@ -152,10 +153,6 @@ def render_feature(feature, tour, catalog):
                 for video in videos
             )
             visual = '<div class="tour-videos">' + ''.join(figures) + '</div>'
-        elif images := section.get('gallery'):
-            primary, *thumbnails = (picture(image['image'], image['caption']) for image in images)
-            visual = (f'<div class="tour-gallery">{primary}'
-                      f'<div class="tour-gallery-thumbnails">{"".join(thumbnails)}</div></div>')
         elif section['image']:
             visual = picture(section['image'], CAPTIONS[section['image']])
         else:

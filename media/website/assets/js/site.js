@@ -276,6 +276,11 @@
   const imageScroll=$('.image-scroll'), preview=imageScroll.querySelector('img');
   const zoomIn=$('[data-image-zoom-in]'), zoomOut=$('[data-image-zoom-out]');
   const zoomLevel=$('[data-image-zoom-level]');
+  const imageNavigation=$('[data-image-navigation]'), imagePosition=$('[data-image-position]');
+  const previousImage=$('[data-image-prev]'), nextImage=$('[data-image-next]');
+  const pageImages=[...document.querySelectorAll('[data-image-open] img, .doc-body img')];
+  let imageIndex=0;
+  let imageSwipe=null;
   const imageScales=[1, 2, 4];
   let imageScale=1;
   const imageTouches=new Map();
@@ -324,6 +329,9 @@
 
   imageScroll.addEventListener('pointerdown',event=>{
     if(event.pointerType!=='touch' || !preview.naturalWidth) return;
+    imageSwipe=imageTouches.size===0 && imageScale===1
+      ? {id:event.pointerId,x:event.clientX,y:event.clientY}
+      : null;
     imageScroll.setPointerCapture(event.pointerId);
     imageTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
   });
@@ -338,18 +346,48 @@
       imageScroll.scrollBy(before.x-after.x,before.y-after.y);
     }
   });
-  imageScroll.addEventListener('lostpointercapture',event=>imageTouches.delete(event.pointerId));
-  imageDialog.addEventListener('close',()=>imageTouches.clear());
+  imageScroll.addEventListener('pointerup',event=>{
+    if(imageSwipe?.id!==event.pointerId || imageScale!==1) return;
+    const dx=event.clientX-imageSwipe.x, dy=event.clientY-imageSwipe.y;
+    if(Math.abs(dx)>=60 && Math.abs(dx)>Math.abs(dy)*1.5) moveImage(dx<0?1:-1);
+  });
+  imageScroll.addEventListener('lostpointercapture',event=>{
+    imageTouches.delete(event.pointerId);
+    if(imageSwipe?.id===event.pointerId) imageSwipe=null;
+  });
+  imageDialog.addEventListener('close',()=>{
+    imageTouches.clear();
+    imageSwipe=null;
+  });
 
-  function showImage(img, opener=img) {
+  function selectImage(index) {
+    imageIndex=index;
+    const img=pageImages[index];
     imageScale=1;
     preview.style.width='';
     preview.alt=img.alt;
     preview.src=img.dataset.fullSrc||img.currentSrc||img.src;
-    opener.focus({preventScroll:true});
-    imageDialog.showModal();
     imageScroll.scrollTo(0,0);
     layoutImage();
+
+    imageNavigation.hidden=pageImages.length<2;
+    imagePosition.value=`${index+1} / ${pageImages.length}`;
+    const focused=document.activeElement;
+    previousImage.disabled=index===0;
+    nextImage.disabled=index===pageImages.length-1;
+    if(focused===previousImage && previousImage.disabled) nextImage.focus({preventScroll:true});
+    if(focused===nextImage && nextImage.disabled) previousImage.focus({preventScroll:true});
+  }
+
+  function moveImage(offset) {
+    const index=imageIndex+offset;
+    if(index>=0 && index<pageImages.length) selectImage(index);
+  }
+
+  function showImage(index, opener) {
+    opener.focus({preventScroll:true});
+    imageDialog.showModal();
+    selectImage(index);
     track('screenshot_open');
   }
 
@@ -357,8 +395,30 @@
   new ResizeObserver(layoutImage).observe(imageScroll);
   zoomIn.addEventListener('click',()=>stepImageZoom(imageScales.find(scale=>scale>imageScale)));
   zoomOut.addEventListener('click',()=>stepImageZoom(imageScales.findLast(scale=>scale<imageScale)));
-  document.querySelectorAll('[data-image-open]').forEach(b=>b.addEventListener('click',()=>showImage(b.querySelector('img'),b)));
-  document.querySelectorAll('.doc-body img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+img.alt);img.addEventListener('click',()=>showImage(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showImage(img);}});});
+  previousImage.addEventListener('click',()=>moveImage(-1));
+  nextImage.addEventListener('click',()=>moveImage(1));
+  imageDialog.addEventListener('keydown',event=>{
+    if(imageScale!==1 || imageNavigation.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+    if(event.key==='ArrowLeft' || event.key==='ArrowRight') {
+      event.preventDefault();
+      moveImage(event.key==='ArrowLeft'?-1:1);
+    }
+  });
+  pageImages.forEach((img,index)=>{
+    const button=img.closest('[data-image-open]');
+    const opener=button||img;
+    opener.addEventListener('click',()=>showImage(index,opener));
+    if(button) return;
+    img.tabIndex=0;
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label','Enlarge '+img.alt);
+    img.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' ') {
+        event.preventDefault();
+        showImage(index,img);
+      }
+    });
+  });
   $('[data-image-close]')?.addEventListener('click',()=>imageDialog.close());
   imageDialog?.addEventListener('click',e=>{if(e.target===imageDialog)imageDialog.close();});
 

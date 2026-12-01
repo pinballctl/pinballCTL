@@ -136,7 +136,7 @@
     ]
   },
   "firmware": {
-    "layout": "focus",
+    "layout": "split",
     "hero": "firmware",
     "headline": "A clearer path from release to controller.",
     "body": "Review version information before downloading a firmware image. The local library shows which releases are ready to apply, while ESPLink handles the connected device.",
@@ -517,20 +517,7 @@
         "title": "Create a custom timeline",
         "text": "Set keyframes for individual LEDs to change their colour, brightness or on/off state over time. Tag a moment in the timeline so a rule can start the scene from that point.",
         "items": [],
-        "gallery": [
-          {
-            "image": "lighting-timeline-keyframes",
-            "caption": "Custom Timeline with the Stage, scrubber and Pixel Inspector visible at 1,600 ms"
-          },
-          {
-            "image": "lighting-timeline-setup",
-            "caption": "Custom Timeline selected on the Stage, with the timeline below the preview"
-          },
-          {
-            "image": "lighting-timeline-tag",
-            "caption": "Frame Tag dialog naming the amber keyframe bonus-gold"
-          }
-        ],
+        "image": "lighting-timeline-keyframes",
         "guide": {
           "href": "/docs/user-guide/lighting/#custom-timeline",
           "text": "Read the Custom Timeline guide"
@@ -849,7 +836,7 @@
     ]
   },
   "performance": {
-    "layout": "focus",
+    "layout": "text",
     "hero": null,
     "headline": "Measure waiting time, not just event counts.",
     "body": "Throughput is useful, but responsiveness also depends on how long work waits. Performance puts event rates, queued work and confirmation latency together so you can read a busy period in context.",
@@ -914,8 +901,7 @@
     "related": [
       "event-logs",
       "rule-editor"
-    ],
-    "hero_text_only": true
+    ]
   },
   "event-logs": {
     "layout": "wide",
@@ -971,7 +957,7 @@
     ]
   },
   "service-log": {
-    "layout": "split",
+    "layout": "text",
     "hero": null,
     "headline": "A maintenance history for your pinball machine.",
     "body": "Whether you're replacing a coil, adjusting a switch or carrying out routine cleaning, Service Log helps you keep track of the work. Record the details while they're fresh, so you know what's been done when you return to the machine later.",
@@ -1025,11 +1011,10 @@
       "hardware",
       "dashboard",
       "settings"
-    ],
-    "hero_text_only": true
+    ]
   },
   "integrity-check": {
-    "layout": "focus",
+    "layout": "split",
     "hero": "integrity",
     "headline": "Find the references left behind as a game evolves.",
     "body": "Deleting or renaming one element can affect another. Integrity Check brings cross-module references into view so cleanup is guided by what the project actually uses.",
@@ -1135,7 +1120,7 @@
     ]
   },
   "wifi": {
-    "layout": "focus",
+    "layout": "text",
     "hero": null,
     "headline": "Manage your pinball machine from your network.",
     "body": "With your Raspberry Pi connected to Wi-Fi, you can open Pinball CTL on your phone, tablet or computer while you're building or testing your machine. Adjust game settings, check what the system is doing and make changes without working directly on the Pi.",
@@ -1192,8 +1177,7 @@
       "dashboard",
       "esp-connection",
       "settings"
-    ],
-    "hero_text_only": true
+    ]
   },
   "backup-restore": {
     "layout": "split",

@@ -23,6 +23,19 @@ Use the Pinball CTL vector sample for public backglass examples and screenshots.
 The [Godot Backglass tutorial](../user-guide/godot.md) introduces the sample and
 shows how to build a backglass from a blank Godot project.
 
+## Feature page layouts and screenshot viewer
+
+Use the split layout for feature heroes with a screenshot beside the title and
+summary. Use the wide layout for dense screenshots that benefit from the full
+page width, such as the Rules editor. Use the text layout when the screenshots
+belong in the sections below the introduction. Side-by-side heroes and panels
+align at the top and stack with the text first at mobile widths.
+
+The screenshot viewer follows the page order of zoomable images. Use the
+previous and next controls to browse. In Fit view, the left and right arrow keys
+and horizontal touch swipes also change screenshots. Each image opens at Fit.
+Pinch to zoom and drag to pan a zoomed image.
+
 ## Build output
 
 Run commands from the repository root. Use the project's `.venv` with Python 3.12
