@@ -499,6 +499,7 @@
             "source": "/assets/img/tour-lighting-radar.mp4",
             "poster": "/assets/img/tour-lighting-radar.webp",
             "caption": "Radar sweeping an amber beam around the playfield in the Lighting editor",
+            "loop": true,
             "width": 1508,
             "height": 726
           }

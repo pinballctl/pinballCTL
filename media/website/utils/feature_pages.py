@@ -143,7 +143,8 @@ def render_feature(feature, tour, catalog):
             visual = ''
         elif videos := section.get('videos'):
             figures = (
-                f'<figure class="tour-figure"><video controls muted playsinline preload="metadata" '
+                '<figure class="tour-figure"><video controls muted playsinline preload="metadata" '
+                f'{"loop " if video.get("loop") else ""}'
                 f'width="{video["width"]}" height="{video["height"]}" '
                 f'poster="{e(video["poster"], quote=True)}" aria-label="{e(video["caption"], quote=True)}">'
                 f'<source src="{e(video["source"], quote=True)}" type="video/mp4"></video>'
