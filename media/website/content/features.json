@@ -79,7 +79,7 @@
     "slug": "lighting",
     "title": "Lighting",
     "heading": "Design your playfield lighting.",
-    "intro": "Arrange lights on your playfield and build scenes with configurable presets or custom timelines with per-pixel keyframes. Preview your scenes before syncing them to the ESP32-S3.",
+    "intro": "Arrange lights on your playfield and build scenes from configurable patterns or custom timelines with per-pixel keyframes. Use cast masks to choose which lights a scene affects, then set priorities and blend modes to control how scenes play together. Run a scene on the virtual Stage or sync it to the ESP32-S3 and trigger it on your machine.",
     "image": "feature-lighting-stage.webp",
     "doc": "user-guide/lighting",
     "points": [
