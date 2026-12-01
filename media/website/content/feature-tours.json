@@ -610,95 +610,65 @@
     ]
   },
   "media": {
-    "layout": "wide",
+    "layout": "split",
     "hero": "media",
-    "headline": "Compose a scene, not a pile of files.",
-    "body": "Create scenes for your backglass and other displays using text, images, video and Godot content. Manage reusable assets, configure displays and update supported live values as your game runs.",
+    "headline": "Tie your displays to game events.",
+    "body": "Use a rule to play a scene when a player earns a bonus or a new mode begins.",
     "sections": [
       {
-        "title": "Build display scenes",
-        "text": "Combine text, images, video and supported Godot content into scenes for your backglass and other displays.",
-        "image": null,
-        "items": [
-          "Images, video and Godot packs",
-          "Text and visuals in one authoring environment"
-        ],
-        "text_only": true
-      },
-      {
         "title": "Media library and fonts",
-        "text": "Organise images, videos, scene packs and fonts so you can reuse them throughout your game.",
+        "text": "Check file formats, processing status and usage in the Library. Uploaded fonts become available to text layers across your scenes.",
         "image": "media-fonts",
-        "items": [
-          "Asset types and usage visibility",
-          "Manage custom fonts for display text",
-          "Reusable typography across scenes"
-        ]
+        "items": []
       },
       {
         "title": "Displays and startup content",
-        "text": "Choose which screens show each scene and set what appears when your machine starts.",
+        "text": "Enable detected displays as scene targets. Give each display a default scene and choose whether it plays when the machine starts.",
         "image": "media-displays",
-        "items": [
-          "Display destinations",
-          "Startup scenes"
-        ]
-      },
-      {
-        "title": "Import videos and build your scenes",
-        "text": "Upload video clips and use them alongside text and images for attract sequences, animations and gameplay screens.",
-        "image": null,
-        "text_only": true,
         "items": []
       },
       {
         "title": "Show live scores and game information",
-        "text": "Use supported live values to update scores, player information and other text on your displays as the game progresses.",
+        "text": "Bind a text layer to a live value, such as the current player’s score, so it updates as you play.",
         "image": null,
         "text_only": true,
         "items": []
       },
       {
         "title": "Godot integration",
-        "text": "Create animated backglass scenes, menus and custom displays in Godot, then import them as scene packs. Map cabinet inputs to menu controls, send updated text values into your scenes and use supported custom events to communicate back to Pinball CTL's Rules system.",
+        "text": "Import a Godot scene pack for an animated backglass or interactive menu. Map cabinet buttons to menu controls and send custom events back to Rules.",
         "image": "godot",
-        "items": [
-          "Import reusable Godot scene packs.",
-          "Control menus with supported cabinet inputs.",
-          "Update text and send supported events back to Rules."
-        ],
-        "after_text": "Custom Godot projects should be tested before use in a cabinet. See the Godot integration guide for supported runtime hooks and event conventions.",
+        "items": [],
+        "after_text": "Test custom packs in the Godot runtime to check input mappings and event handling.",
         "guide": {
           "href": "/docs/user-guide/godot/",
           "text": "Godot integration"
         }
       },
       {
-        "title": "Test your content",
-        "text": "Preview scenes and inspect the media runtime while developing your game.",
+        "title": "See what’s playing",
+        "text": "Use Runtime to see which scenes are running and on which displays. Stop a single launch or clear all playback from the same view.",
         "image": "media-runtime",
-        "items": [
-          "Runtime visibility"
-        ]
+        "items": []
       }
     ],
     "steps": [
       {
-        "title": "Layer",
-        "text": "Add the visual elements and adjust them on the stage."
+        "title": "Prepare",
+        "text": "Check that video conversion has finished before adding a clip to a scene."
       },
       {
-        "title": "Shape",
-        "text": "Set timing, priority and interruption behaviour for the scene."
+        "title": "Set playback behaviour",
+        "text": "Set the scene’s loop, priority and interruption settings so it can play alongside the rest of your game."
       },
       {
-        "title": "Present",
-        "text": "Choose the target display and validate playback on the machine."
+        "title": "Check the output",
+        "text": "Open a Godot test window or run fullscreen to check the rendered scene."
       }
     ],
     "example": {
       "title": "A score display with its own identity",
-      "text": "Combine an image background with live text and a custom font, then use scene policies to control how it appears alongside other game content."
+      "text": "Show the current player’s score on a small cabinet screen while the backglass plays the mode animation."
     },
     "related": [
       "audio",

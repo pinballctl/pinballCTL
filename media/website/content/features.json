@@ -103,17 +103,17 @@
     "slug": "media",
     "title": "Media",
     "heading": "Create content for your backglass and displays.",
-    "intro": "Build display scenes with text, images, video or a Godot backglass. Choose which display plays each scene and show live game values.",
+    "intro": "Build scenes for your backglass, score display and other cabinet screens with text, images, video and Godot.",
     "image": "feature-media-stage.webp",
     "doc": "/docs/user-guide/media/",
     "points": [
       [
-        "Build display scenes",
-        "Bring visual layers and custom fonts together in the Media workspace."
+        "Arrange layers on the stage",
+        "Drag layers to change their stacking order and adjust each layer’s size, rotation and opacity."
       ],
       [
-        "Choose where scenes appear",
-        "Choose scene destinations and startup content for configured displays."
+        "Play a scene on multiple screens",
+        "Select more than one target display in the same scene settings."
       ]
     ]
   },
