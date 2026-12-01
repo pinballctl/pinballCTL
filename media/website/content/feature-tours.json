@@ -454,7 +454,7 @@
     ]
   },
   "lighting": {
-    "layout": "wide",
+    "layout": "split",
     "hero": "lighting",
     "headline": "Give game events a lighting cue.",
     "body": "Use Rules to trigger a scene when a bumper fires, a player earns a bonus or a new game mode starts.",
