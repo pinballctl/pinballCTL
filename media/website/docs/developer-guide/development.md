@@ -30,20 +30,27 @@ media and logs. Keep those files and `.local/` backups out of source commits.
 ## Run the application
 
 ```sh
-.venv/bin/pinballctl start
+.venv/bin/pinballctl all start
 .venv/bin/pinballctl status
-.venv/bin/pinballctl stop
+.venv/bin/pinballctl all stop
 ```
 
 The UI normally listens on port 8888. Test against a separate configuration when
 changing runtime behaviour. Starting the application may start its configured
 services and connect to local devices; disconnect output power for initial tests.
 
-For a manual checkout, use `pinballctl start --web-only`, `pinballctl reload --web-only`
-or `pinballctl stop --web-only` to control Gunicorn independently of the serial
-bridge and Godot supervisor. The supervisor owns display autoplay.
-For a systemd installation, use `pinballctl service start web`, `pinballctl service reload web`
-or `pinballctl service stop web`. The `runtime` selector manages the bridge and Godot supervisor.
+Each component accepts `start`, `stop` and `restart`.
+
+| Component command | Scope |
+| --- | --- |
+| `pinballctl all start` | Gunicorn, serial bridge and Godot supervisor |
+| `pinballctl webapp restart` | Gunicorn |
+| `pinballctl bridge start` | Serial bridge |
+| `pinballctl godot restart` | Godot supervisor and display autoplay |
+
+Use `pinballctl --help` for the command list and `pinballctl webapp start --help` for action options. In manual mode, pass any custom startup options again on restart, such as `pinballctl webapp restart --host 127.0.0.1` or `pinballctl bridge restart --port /dev/ttyACM0`. On a systemd installation, the component commands use the installed units and their configured settings.
+
+`pinballctl webapp reload` reloads Gunicorn workers. The original `start`, `stop`, `reload`, `--web-only` options and `pinballctl service` commands remain available. Bare `pinballctl bridge` still runs the bridge in the foreground.
 
 ## Module interface layout
 

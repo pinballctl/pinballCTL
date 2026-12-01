@@ -390,7 +390,7 @@
       {
         "id": "built-in-patterns",
         "title": "Tune a built-in pattern",
-        "text": "Adjust the settings each effect offers, such as colour, brightness, speed or direction. Pinball CTL calculates the lighting frames from those settings.",
+        "text": "Set Scene type to Built-in Pattern to choose an effect and adjust its settings, such as colour, brightness, speed or direction. Pinball CTL calculates the lighting frames from those settings.",
         "after_text": "Sparkle lets you set how often lights twinkle and how long each one stays on. With Chase you can change the width and speed of a band of colour. Adjust the colour cycle in Rainbow, the ring thickness in Ripple or the fade speed in Breath.",
         "disclosure": {
           "summary": "All 40 built-in patterns",
@@ -415,7 +415,7 @@
             "poster": "/assets/img/tour-lighting-sparkle.webp",
             "caption": "Sparkle playing across the rails, bumper rings and inserts in the Lighting editor",
             "loop": true,
-            "width": 1508,
+            "width": 1488,
             "height": 726
           },
           {
@@ -423,7 +423,7 @@
             "poster": "/assets/img/tour-lighting-radar.webp",
             "caption": "Radar sweeping an amber beam around the playfield in the Lighting editor",
             "loop": true,
-            "width": 1508,
+            "width": 1488,
             "height": 726
           }
         ]
@@ -436,7 +436,7 @@
       {
         "id": "custom-timeline",
         "title": "Create a custom timeline",
-        "text": "Set keyframes for individual LEDs to change their colour, brightness or on/off state over time. Tag a moment in the timeline so a rule can start the scene from that point.",
+        "text": "Set Scene type to Custom Timeline to edit keyframes for individual LEDs. Change their colour, brightness or on/off state over time, and tag a frame so a rule can start the scene from that point.",
         "image": "lighting-timeline-keyframes",
         "guide": {
           "href": "/docs/user-guide/lighting/#custom-timeline",

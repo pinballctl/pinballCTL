@@ -114,13 +114,13 @@ For a **System** trigger, choose a category such as **Game**, **Credits**, **Mod
 
 ### Conditions tab
 
-<img src="./media/screenshot-feature-rules-tab-conditions.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-conditions","wait_for":"#rules-pane-conditions.show.active"}]}' alt="Conditions tab for the shared jackpot collection rule" style="width: 100%;height: auto;">
+<img src="./media/screenshot-feature-rules-tab-conditions.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-conditions","wait_for":"#rules-pane-conditions.show.active"}]}' alt="Conditions tab showing a counter comparison in words" style="width: 100%;height: auto;">
 
 Conditions are optional checks that run after a trigger matches. Use **Add Condition Group** and **Add Condition** to organise them. Select **ALL** or **ANY** within each group and between groups. The group’s remove button deletes the group and its conditions.
 
-For **Flag**, select a known flag or choose **Custom…** and enter a key. Choose **True** or **False** for the equality check. For **Counter**, select a preset or discovered counter, or enter a custom name of up to 32 uppercase letters, digits or underscores. Choose a numeric value and one of the six comparison operators (`==`, `!=`, `<`, `<=`, `>` or `>=`). Known counters appear below the selector.
+For **Flag**, select a known flag or choose **Custom…** and enter a key. Choose **True** or **False** for the equality check. For **Counter**, select a preset or discovered counter, or enter a custom name of up to 32 uppercase letters, digits or underscores. Choose a numeric value and an operator such as **Equals**, **Does not equal** or **Is greater than or equal to**. Known counters appear below the selector.
 
-For **Time Since Event**, choose a **System**, **Hardware** or **Custom** event and compare the elapsed time in milliseconds with `>`, `>=`, `<` or `<=`. For **Device State**, select a device and a state offered for its hardware type, such as open or closed for a switch.
+For **Time Since Event**, choose a **System**, **Hardware** or **Custom** event and compare the elapsed time in milliseconds using **Is greater than**, **Is greater than or equal to**, **Is less than** or **Is less than or equal to**. For **Device State**, select a device and a state offered for its hardware type, such as open or closed for a switch.
 
 ### Actions tab
 
@@ -136,9 +136,9 @@ With **Apply Lighting Scene**, select the scene and choose **Play immediately** 
 
 ### Summary tab
 
-<img src="./media/screenshot-feature-rules-tab-summary.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-summary","wait_for":"#rules-pane-summary.show.active"}]}' alt="Summary tab for the shared jackpot collection rule" style="width: 100%;height: auto;">
+<img src="./media/screenshot-feature-rules-tab-summary.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-summary","wait_for":"#rules-pane-summary.show.active"}]}' alt="Summary tab showing a counter comparison in a sentence" style="width: 100%;height: auto;">
 
-**Summary** displays the selected rule as formatted JSON. Use it to check how trigger and condition groups are arranged and to confirm action fields before saving and syncing.
+Use **Summary** to read the selected rule’s triggers, conditions and actions before saving and syncing.
 
 ### Validation
 

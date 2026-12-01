@@ -27,9 +27,9 @@ Within the firmware, `protocol/` handles commands and deployment, `runtime/` han
 | `pinball-bridge.service` | Serial connection, heartbeat, event ingress and ordered Pi-side rule work |
 | `pinball-media.service` | Godot supervisor and display autoplay |
 
-On systemd, `pinballctl service stop web` closes the admin listener. The runtime target, bridge, and media processes continue running. The Godot supervisor supplies a private authenticated loopback interface for scene events and leaderboard requests. Scene events use the same runtime ingress as other host events.
+Use `pinballctl all start` for the stack or select `webapp`, `bridge` or `godot` to manage one process. On systemd, these commands control the installed units. `pinballctl webapp stop` closes the admin listener while the serial bridge and media supervisor keep running.
 
-For manual development, `pinballctl start` starts local processes. Use `--web-only` with `start`, `reload` or `stop` to manage only Gunicorn. [Development and testing](../developer-guide/development.md)
+The Godot supervisor supplies a private authenticated loopback interface for scene events and leaderboard requests. Scene events use the same runtime ingress as other host events. [Development and testing](../developer-guide/development.md)
 
 ## Trace a change
 

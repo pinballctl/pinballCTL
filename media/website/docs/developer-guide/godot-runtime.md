@@ -19,6 +19,8 @@ through the shared ingress used by the webapp and handles leaderboard state,
 initials submission and skipping through the same scoring store. These functions
 work with Gunicorn stopped.
 
+Use `pinballctl godot start`, `pinballctl godot stop` or `pinballctl godot restart` to manage the supervisor independently. Starting it confirms that its control socket is responding. Stopping or restarting it ends playback, and starting it runs configured autoplay.
+
 A timed imported scene can declare a zero-argument
 `pinballctl_scene_finished` signal. The host completes the active scene's
 Media session and advances its display queue. The host selects the display and

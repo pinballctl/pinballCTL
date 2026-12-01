@@ -112,6 +112,8 @@ The **Runtime Engine** and **Launches** tables show the engine status, Godot lau
 
 Select **Launch** beside **Save Changes** to choose a display, window mode and scene. **Windowed** opens a separate test window. A successful **Launch / Play** closes the panel, and a failed launch leaves it open so you can adjust the settings.
 
+If a launch reports `godot_daemon_unavailable`, run `pinballctl godot start` on the machine running Pinball CTL, then try the scene again. If the daemon is running and playback is still unresponsive, `pinballctl godot restart` restarts the supervisor and its players. The webapp and serial bridge keep running.
+
 <img src="./media/screenshot-media-launch-panel.webp" data-source='{"url":"/login","next_url":"/media/","dark_mode":true,"settle_ms":1100,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"}],"next_click":[{"action":"click","selector":"#media-tab-runtime"},{"action":"click","selector":"#media-launch-button","wait_for":"#media-launch-settings.show"}]}' alt="Media launch settings panel" style="width: 100%;height: auto;">
 
 To update text in a running scene, enter the token name without braces, such as `score` for `{{SCORE}}`. Enter the new value and choose **Update Token**.

@@ -17,7 +17,7 @@ Use Python 3.11 or later and a virtual environment. For a development checkout:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
-.venv/bin/pinballctl start
+.venv/bin/pinballctl all start
 ```
 
 Open `http://localhost:8888` (or the Pi's hostname). Follow the getting-started guide

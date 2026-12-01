@@ -1,6 +1,7 @@
-"""CLI entrypoint and process helpers for pinballctl web + bridge control."""
+"""CLI entrypoint and process helpers for PinballCTL."""
 
 import argparse
+import fcntl
 import os
 import sys
 import signal
@@ -25,6 +26,7 @@ from pinballctl.runtime.ops.service import (
     print_service_status,
     service_action,
     service_install,
+    service_installed,
     service_uninstall,
 )
 
@@ -94,7 +96,8 @@ def _log_paths():
 def _read_pid(pidfile: Path) -> int | None:
     """Read an integer PID from a pidfile or return None."""
     try:
-        return int(pidfile.read_text().strip())
+        pid = int(pidfile.read_text().strip())
+        return pid if pid >= 2 else None
     except Exception:
         return None
 
@@ -129,22 +132,17 @@ def _wait_for_pidfile(pidfile: Path, timeout=5.0) -> int | None:
         time.sleep(0.05)
     return _read_pid(pidfile)
 
-def _stop_pidfile(pidfile: Path, sig=signal.SIGTERM, wait_cycles=100) -> bool:
-    """Send a signal to the PID in pidfile and clean up; return True if signaled."""
-    pid = _read_pid(pidfile)
-    if not pid or not _is_running(pid):
-        _rm_pidfile(pidfile)
-        return False
+def _stop_pid(pid: int, sig: signal.Signals, wait_cycles: int) -> None:
     try:
         os.kill(pid, sig)
-    except Exception:
-        pass
+    except ProcessLookupError:
+        return
     for _ in range(wait_cycles):
         if not _is_running(pid):
-            break
+            return
         time.sleep(0.05)
-    _rm_pidfile(pidfile)
-    return True
+    if _is_running(pid):
+        raise RuntimeError(f"Process {pid} did not stop. Check its log and retry.")
 
 def _bridge_lockfile() -> Path:
     """Path to bridge single-instance lock file."""
@@ -153,38 +151,25 @@ def _bridge_lockfile() -> Path:
 def _bridge_lock_pid() -> int | None:
     """Best-effort lock holder PID from bridge.lock metadata."""
     try:
-        raw = _bridge_lockfile().read_text(encoding="utf-8", errors="replace").strip()
-    except Exception:
+        with _bridge_lockfile().open(encoding="utf-8", errors="replace") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raw = lock.read()
+            else:
+                return None
+    except OSError:
         return None
-    m = re.search(r"\bpid=(\d+)\b", raw or "")
-    if not m:
-        return None
-    try:
-        return int(m.group(1))
-    except Exception:
-        return None
+    match = re.match(r"pid=(\d+)\b", raw)
+    return int(match.group(1)) if match and int(match.group(1)) >= 2 else None
 
 def _stop_bridge_process(pidfile: Path, wait_cycles=100) -> bool:
-    """Stop bridge using pidfile and lock-holder PID to avoid split-brain runners."""
-    stopped_any = False
-    pid_from_file = _read_pid(pidfile)
-    if _stop_pidfile(pidfile, sig=signal.SIGTERM, wait_cycles=wait_cycles):
-        stopped_any = True
-    # Always also check the lock holder; pidfile may have pointed at a different process.
-    lpid = _bridge_lock_pid()
-    if lpid and _is_running(lpid) and lpid != pid_from_file:
-        try:
-            os.kill(lpid, signal.SIGTERM)
-            stopped_any = True
-        except Exception:
-            pass
-        for _ in range(wait_cycles):
-            if not _is_running(lpid):
-                break
-            time.sleep(0.05)
-    # Clean stale pidfile after stop attempts.
+    """Stop the process holding the bridge lock."""
+    running, pid = _bridge_running_via_lock()
+    if running:
+        _stop_pid(pid, signal.SIGTERM, wait_cycles)
     _rm_pidfile(pidfile)
-    return stopped_any
+    return running
 
 def _bridge_running_via_lock() -> tuple[bool, int | None]:
     """Return whether lock holder bridge appears alive and its PID."""
@@ -375,6 +360,7 @@ def _signal_web_only(pidfile: Path, sig: signal.Signals) -> None:
         if time.monotonic() >= deadline:
             raise SystemExit(f"Gunicorn (pid {pid}) did not stop within 35 seconds.")
         time.sleep(0.1)
+    _rm_pidfile(pidfile)
     print("Stopped web.")
 
 
@@ -408,7 +394,6 @@ def _start_bridge_background(port: str, baud: int, pidfile: Path, logfile: Path)
 def _start_media_daemon_background(pidfile: Path, logfile: Path) -> int | None:
     """Start the Godot media daemon in the background."""
     cmd = [sys.executable, "-m", "pinballctl.runtime.media.godot_daemon", str(_instance_dir())]
-    sock_path = _instance_dir() / "media" / "godot" / "daemon.sock"
     logfile.parent.mkdir(parents=True, exist_ok=True)
     logf = open(logfile, "ab", buffering=0)
     proc = subprocess.Popen(
@@ -423,18 +408,9 @@ def _start_media_daemon_background(pidfile: Path, logfile: Path) -> int | None:
     while time.time() < deadline:
         if proc.poll() is not None:
             return None
-        if sock_path.exists():
-            try:
-                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-                    s.settimeout(0.5)
-                    s.connect(str(sock_path))
-                    s.sendall(b'{"op":"ping","payload":{}}\n')
-                    raw = s.recv(4096)
-                if raw and b'"ok":true' in raw and b'"pong":true' in raw:
-                    _write_pid(pidfile, proc.pid)
-                    return proc.pid
-            except Exception:
-                pass
+        if _media_ready() and proc.poll() is None:
+            _write_pid(pidfile, proc.pid)
+            return proc.pid
         time.sleep(0.05)
     if proc.poll() is None:
         proc.terminate()
@@ -446,13 +422,11 @@ def _start_media_daemon_background(pidfile: Path, logfile: Path) -> int | None:
     return None
 
 
-def _wait_for_path_gone(path: Path, timeout: float = 3.0) -> None:
-    """Best-effort wait for a path to disappear."""
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        if not path.exists():
-            return
-        time.sleep(0.05)
+def _media_ready() -> bool:
+    from pinballctl.runtime.media.godot_runtime import _daemon_rpc
+
+    reply = _daemon_rpc(_instance_dir(), "ping", timeout=0.5)
+    return reply.get("ok") is True and reply.get("pong") is True
 
 # ---- log tailing ------------------------------------------------------------
 
@@ -581,48 +555,223 @@ def print_status_cli():
     print("ESP32:   ", ", ".join(ports) if ports else "(none connected)")
     print()
 
+# ---- Manual lifecycle ------------------------------------------------------
+
+_COMPONENTS = ("webapp", "bridge", "godot")
+
+
+def _lifecycle_options(parser, components, action, *, explicit=False):
+    """Register the shared process options for legacy and component commands."""
+    defaults = {}
+
+    def add(*flags, default, **kwargs):
+        option = parser.add_argument(*flags, default=argparse.SUPPRESS if explicit else default, **kwargs)
+        defaults[option.dest] = default
+
+    starts = action in ("start", "restart")
+    if "webapp" in components:
+        add("--pidfile", default=str(_default_pidfile()), help="Gunicorn PID file")
+        if starts:
+            add("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
+            add("--port", type=int, default=8888, help="Bind port (default: 8888)")
+            add("--workers", type=int, default=2, help="Gunicorn workers (default: 2)")
+            add("--threads", type=int, default=4, help="Gunicorn threads per worker (default: 4)")
+            add("--accesslog", default=str(_default_gunicorn_access_log()), help="Gunicorn access log")
+            add("--errorlog", default=str(_default_gunicorn_error_log()), help="Gunicorn error log")
+            add("--reload", action="store_true", default=False, help="Enable Gunicorn auto-reload")
+            add("--devmode", action="store_true", default=False, help="Enable development mode")
+    if "bridge" in components:
+        add("--bridge-pidfile", default=str(_default_bridge_pidfile()), help="Bridge PID file")
+        if starts or action == "reload":
+            port_flags = ("--bridge-port", "--port") if components == ("bridge",) else ("--bridge-port",)
+            baud_flags = ("--bridge-baud", "--baud") if components == ("bridge",) else ("--bridge-baud",)
+            add(*port_flags, default="auto", help="Bridge serial port (default: auto-detect)")
+            add(*baud_flags, type=int, default=460800, help="Bridge baud rate (default: 460800)")
+            add("--bridge-log", default=str(_default_bridge_log()), help="Bridge log file")
+    if "godot" in components:
+        add("--media-pidfile", default=str(_default_media_pidfile()), help="Godot daemon PID file")
+        if starts or action == "reload":
+            add("--media-log", default=str(_default_media_log()), help="Godot daemon log file")
+    return defaults
+
+
+def _add_component_actions(parser, component, *, required=False):
+    actions = parser.add_subparsers(dest="component_action", required=required)
+    components = _COMPONENTS if component == "all" else (component,)
+    for action in ("start", "stop", "restart"):
+        sub = actions.add_parser(action, help=f"{action.title()} {component}")
+        sub.set_defaults(manual_defaults=_lifecycle_options(sub, components, action, explicit=True))
+    if component == "webapp":
+        reload_parser = actions.add_parser("reload", help="Reload Gunicorn workers")
+        reload_parser.set_defaults(manual_defaults=_lifecycle_options(reload_parser, components, "reload", explicit=True))
+
+
+def _start_web(args) -> None:
+    pidfile = Path(args.pidfile)
+    pid = _read_pid(pidfile)
+    if pid and _is_running(pid):
+        if not _is_gunicorn_master(pid):
+            raise RuntimeError(f"PID file does not identify a pinballctl Gunicorn master: {pidfile}")
+        print(f"Web already running (pid {pid}).")
+        return
+    if args.devmode:
+        args.reload = True
+        args.workers = 2
+        args.threads = 4
+        os.environ["PINBALLCTL_DEVMODE"] = "1"
+    bind = f"{args.host}:{args.port}"
+    _run_gunicorn_subprocess(bind, args.workers, args.threads, Path(args.accesslog), Path(args.errorlog),
+                             reload_=args.reload, pidfile=pidfile)
+    pid = _wait_for_pidfile(pidfile)
+    if not pid or not _is_gunicorn_master(pid):
+        raise RuntimeError(f"Web startup could not be confirmed. See log: {args.errorlog}")
+    print(f"Started web on {bind} (pid {pid}).")
+
+
+def _start_bridge(args, *, optional: bool) -> None:
+    pidfile = Path(args.bridge_pidfile)
+    running, pid = _bridge_running_via_lock()
+    if running:
+        _write_pid(pidfile, pid)
+        print(f"Bridge already running (pid {pid}).")
+        return
+    port = _resolve_bridge_port(args.bridge_port)
+    logfile = Path(args.bridge_log)
+    if not port:
+        _append_line(logfile, f"[{_now()}] Bridge: no serial port detected; skipping start.")
+        if optional:
+            print("Bridge: no serial port detected; skipping start (connect ESP32 and retry).")
+            return
+        raise RuntimeError("No ESP32 serial port detected. Connect it or specify --port.")
+    pid = _start_bridge_background(port, args.bridge_baud, pidfile, logfile)
+    running, owner_pid = _bridge_running_via_lock()
+    if not running:
+        raise RuntimeError(f"Bridge failed to start on {port}. See log: {logfile}")
+    _write_pid(pidfile, owner_pid)
+    if pid == owner_pid:
+        _append_line(logfile, f"[{_now()}] Bridge started on {port} @ {args.bridge_baud} (pid {pid}).")
+        print(f"Started bridge on {port} @ {args.bridge_baud} (pid {pid}).")
+    else:
+        print(f"Bridge already running (pid {owner_pid}).")
+
+
+def _media_pid(pidfile: Path) -> int | None:
+    pid = _read_pid(pidfile)
+    if pid and _is_running(pid):
+        command = _read_cmd(["ps", "-ww", "-p", str(pid), "-o", "command="])
+        if " -m pinballctl.runtime.media.godot_daemon " in command and command.endswith(f" {_instance_dir()}"):
+            return pid
+    return None
+
+
+def _start_godot(args) -> None:
+    if _media_ready():
+        print("Godot media daemon already running.")
+        return
+    pidfile = Path(args.media_pidfile)
+    if _media_pid(pidfile):
+        raise RuntimeError(f"Godot media daemon is running but unresponsive. See log: {args.media_log}")
+    pid = _start_media_daemon_background(pidfile, Path(args.media_log))
+    if not pid:
+        raise RuntimeError(f"Godot media daemon failed to start. See log: {args.media_log}")
+    print(f"Started Godot media daemon (pid {pid}).")
+
+
+def _stop_component(component, args) -> None:
+    if component == "webapp":
+        _signal_web_only(Path(args.pidfile), signal.SIGTERM)
+    elif component == "bridge":
+        stopped = _stop_bridge_process(Path(args.bridge_pidfile))
+        if stopped:
+            _append_line(Path(getattr(args, "bridge_log", _default_bridge_log())), f"[{_now()}] Bridge stopped.")
+        print("Stopped bridge." if stopped else "Bridge not running.")
+    else:
+        pidfile = Path(args.media_pidfile)
+        pid = _media_pid(pidfile)
+        if pid is None and _media_ready():
+            raise RuntimeError(f"Running Godot media daemon is not identified by {pidfile}.")
+        if pid:
+            _stop_pid(pid, signal.SIGTERM, wait_cycles=600)
+        _rm_pidfile(pidfile)
+        print("Stopped Godot media daemon." if pid else "Godot media daemon not running.")
+
+
+def _start_component(component, args, *, bridge_optional: bool) -> None:
+    if component == "webapp":
+        _start_web(args)
+    elif component == "bridge":
+        _start_bridge(args, optional=bridge_optional)
+    else:
+        _start_godot(args)
+
+
+def _run_manual_lifecycle(action, components, args, *, legacy=False) -> None:
+    """Serialize manual lifecycle operations and keep independent components manageable."""
+    with (_ensure_state_dir() / "lifecycle.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit("Another pinballctl lifecycle command is running.") from None
+
+        failed = False
+        whole_stack = components == _COMPONENTS
+        for component in components:
+            try:
+                if action == "reload" and component == "webapp":
+                    _signal_web_only(Path(args.pidfile), signal.SIGHUP)
+                    continue
+                if action in ("stop", "restart", "reload"):
+                    _stop_component(component, args)
+                if action in ("start", "restart", "reload"):
+                    _start_component(component, args, bridge_optional=whole_stack)
+            except (OSError, RuntimeError, SystemExit) as exc:
+                print(str(exc), file=sys.stderr)
+                failed = True
+        if failed and (not legacy or not whole_stack):
+            raise SystemExit(1)
+
+
+def _run_component_command(parser, args) -> None:
+    target = "web" if args.cmd == "webapp" else args.cmd
+    components = _COMPONENTS if target == "all" else (args.cmd,)
+    defaults = args.manual_defaults
+    if args.cmd == "bridge":
+        for foreground, managed in (("port", "bridge_port"), ("baud", "bridge_baud")):
+            if hasattr(args, foreground):
+                if managed not in defaults:
+                    parser.error(f"--{foreground} applies to bridge start or restart.")
+                if not hasattr(args, managed):
+                    setattr(args, managed, getattr(args, foreground))
+    if _has_systemd() and service_installed(target):
+        if defaults.keys() & vars(args).keys():
+            parser.error("Process options are for manual operation. Configure the installed systemd units instead.")
+        service_action(args.component_action, target)
+        return
+    for name, value in defaults.items():
+        if not hasattr(args, name):
+            setattr(args, name, value)
+    _run_manual_lifecycle(args.component_action, components, args)
+
+
 # ---- CLI -------------------------------------------------------------------
 
 def main():
     """Entry point for the pinballctl CLI; dispatch subcommands."""
-    parser = argparse.ArgumentParser(prog="pinballctl", description="Pinball controller utilities")
+    parser = argparse.ArgumentParser(
+        prog="pinballctl",
+        description="Pinball controller utilities",
+        epilog="Manage a component with pinballctl {all,webapp,bridge,godot} {start,stop,restart}. "
+               "For options, try pinballctl webapp start --help.",
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {PINBALLCTL_VERSION}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    # Start/Stop/Reload control BOTH (web + bridge)
-    p_start = sub.add_parser("start", help="Start web (Gunicorn) and the serial bridge in the background")
-    p_start.add_argument("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
-    p_start.add_argument("--port", type=int, default=8888, help="Bind port (default: 8888)")
-    p_start.add_argument("--workers", type=int, default=2, help="Gunicorn workers (default: 2)")
-    p_start.add_argument("--threads", type=int, default=4, help="Gunicorn threads per worker (default: 4)")
-    p_start.add_argument("--accesslog", default=str(_default_gunicorn_access_log()), help="Gunicorn access log")
-    p_start.add_argument("--errorlog", default=str(_default_gunicorn_error_log()), help="Gunicorn error log")
-    p_start.add_argument("--pidfile", default=str(_default_pidfile()), help="PID file (web)")
-    p_start.add_argument("--reload", action="store_true", help="Gunicorn auto-reload on code changes (dev only)")
-    p_start.add_argument("--bridge-port", default="auto", help="Bridge serial port (default: auto-detect)")
-    p_start.add_argument("--bridge-baud", type=int, default=460800, help="Bridge baud rate (default: 460800)")
-    p_start.add_argument("--bridge-pidfile", default=str(_default_bridge_pidfile()), help="PID file (bridge)")
-    p_start.add_argument("--bridge-log", default=str(_default_bridge_log()), help="Log file (bridge)")
-    p_start.add_argument("--media-pidfile", default=str(_default_media_pidfile()), help="PID file (media daemon)")
-    p_start.add_argument("--media-log", default=str(_default_media_log()), help="Log file (media daemon)")
-    p_start.add_argument("--devmode", action="store_true", help="Enable fast dev mode (auto-reload, 1 worker, threads=4)")
-
-    p_stop = sub.add_parser("stop", help="Stop web and bridge")
-    p_stop.add_argument("--pidfile", default=str(_default_pidfile()), help="PID file (web)")
-    p_stop.add_argument("--bridge-pidfile", default=str(_default_bridge_pidfile()), help="PID file (bridge)")
-    p_stop.add_argument("--media-pidfile", default=str(_default_media_pidfile()), help="PID file (media daemon)")
-
-    p_reload = sub.add_parser("reload", help="Reload web (SIGHUP) and restart bridge")
-    p_reload.add_argument("--pidfile", default=str(_default_pidfile()), help="PID file (web)")
-    p_reload.add_argument("--bridge-port", default="auto", help="Bridge serial port (default: auto-detect)")
-    p_reload.add_argument("--bridge-baud", type=int, default=460800, help="Bridge baud rate (default: 460800)")
-    p_reload.add_argument("--bridge-pidfile", default=str(_default_bridge_pidfile()), help="PID file (bridge)")
-    p_reload.add_argument("--bridge-log", default=str(_default_bridge_log()), help="Log file (bridge)")
-    p_reload.add_argument("--media-pidfile", default=str(_default_media_pidfile()), help="PID file (media daemon)")
-    p_reload.add_argument("--media-log", default=str(_default_media_log()), help="Log file (media daemon)")
-
-    for action in (p_start, p_stop, p_reload):
-        action.add_argument("--web-only", action="store_true", help="Manage only Gunicorn in manual mode")
+    p_start = sub.add_parser("start", help="Start the stack in manual mode")
+    p_stop = sub.add_parser("stop", help="Stop the stack in manual mode")
+    p_reload = sub.add_parser("reload", help="Reload Gunicorn and restart bridge and Godot in manual mode")
+    for action, legacy_parser in (("start", p_start), ("stop", p_stop), ("reload", p_reload)):
+        _lifecycle_options(legacy_parser, _COMPONENTS, action)
+        legacy_parser.add_argument("--web-only", action="store_true", help="Manage only Gunicorn in manual mode")
 
     # Dev web (foreground)
     p_web = sub.add_parser("web", help="Run the Flask dev server (foreground, not for production)")
@@ -630,9 +779,17 @@ def main():
     p_web.add_argument("--port", type=int, default=8000)
 
     # Manual bridge (foreground)
-    p_bridge = sub.add_parser("bridge", help="Run the serial bridge daemon (foreground)")
-    p_bridge.add_argument("--port", default="auto", help="Serial port (or 'auto' to detect)")
-    p_bridge.add_argument("--baud", type=int, default=460800)   # <-- fixed
+    p_bridge = sub.add_parser("bridge", help="Manage the serial bridge, or run it in the foreground with no action")
+    p_bridge.add_argument("--port", default=argparse.SUPPRESS, help="Foreground serial port (default: auto-detect)")
+    p_bridge.add_argument("--baud", type=int, default=argparse.SUPPRESS, help="Foreground baud rate (default: 460800)")
+    _add_component_actions(p_bridge, "bridge")
+
+    for component, description in (
+        ("all", "Manage the webapp, serial bridge and Godot"),
+        ("webapp", "Manage the Gunicorn webapp"),
+        ("godot", "Manage the Godot media daemon"),
+    ):
+        _add_component_actions(sub.add_parser(component, help=description), component, required=True)
 
     # Status
     sub.add_parser("status", help="Show local runtime (web/bridge), service status, log locations, network/IP, and ESP ports")
@@ -686,7 +843,7 @@ def main():
     p_install.add_argument("--workdir", default=None, help="Working directory for service (defaults to current dir)")
     p_install.add_argument("--venv-bin", default=None, help="Path to venv bin (defaults to <workdir>/.venv/bin if exists)")
     service_sub.add_parser("uninstall", help="Disable and remove installed systemd unit")
-    for action in ("start", "stop", "reload"):
+    for action in ("start", "stop", "restart", "reload"):
         p_act = service_sub.add_parser(action, help=f"{action} PinballCTL services via systemd")
         p_act.add_argument("which", choices=SERVICE_TARGETS, help="Service or group to manage")
 
@@ -699,149 +856,11 @@ def main():
             if service_state in {"active", "activating", "reloading", "deactivating"}:
                 parser.error(f"--web-only is for manual mode. {unit} manages Gunicorn.")
 
-    if args.cmd == "start":
-        # --- dev mode tweaks (fast reloads, lighter worker model) ---
-        if getattr(args, "devmode", False):
-            args.reload = True
-            args.workers = 2
-            args.threads = 4  # keep multithreaded even in dev
-            os.environ["PINBALLCTL_DEVMODE"] = "1"
-
-        # Start web
-        web_pidfile = Path(args.pidfile)
-        existing = _read_pid(web_pidfile)
-        if existing and _is_running(existing):
-            if args.web_only and not _is_gunicorn_master(existing):
-                parser.error(f"PID file does not identify a pinballctl Gunicorn master: {web_pidfile}")
-            print(f"Web already running (pid {existing}).")
-        else:
-            bind = f"{args.host}:{args.port}"
-            _run_gunicorn_subprocess(
-                bind=bind,
-                workers=args.workers,
-                threads=args.threads,
-                accesslog=Path(args.accesslog),
-                errorlog=Path(args.errorlog),
-                reload_=args.reload,
-                pidfile=web_pidfile,
-            )
-            web_pid = _wait_for_pidfile(web_pidfile, timeout=5.0)
-            if web_pid and _is_running(web_pid):
-                print(f"Started web on {bind} (pid {web_pid}). PID file: {web_pidfile}")
-            else:
-                print("Started web, but couldn't confirm pidfile. Check logs.", file=sys.stderr)
-                if args.web_only:
-                    sys.exit(1)
-
-        if args.web_only:
-            return
-
-        # Start bridge (auto-detect port if needed)
-        bridge_pidfile = Path(args.bridge_pidfile)
-        b_existing = _read_pid(bridge_pidfile)
-        if b_existing and _is_running(b_existing):
-            print(f"Bridge already running (pid {b_existing}).")
-        else:
-            port = _resolve_bridge_port(args.bridge_port)
-            if not port:
-                _append_line(Path(args.bridge_log), f"[{_now()}] Bridge: no serial port detected; skipping start.")
-                print("Bridge: no serial port detected; skipping start (connect ESP32 and retry).")
-            else:
-                try:
-                    bpid = _start_bridge_background(port, args.bridge_baud, bridge_pidfile, Path(args.bridge_log))
-                    if bpid and _is_running(bpid):
-                        _append_line(Path(args.bridge_log), f"[{_now()}] Bridge started on {port} @ {args.bridge_baud} (pid {bpid}).")
-                        print(f"Started bridge on {port} @ {args.bridge_baud} (pid {bpid}). PID file: {bridge_pidfile}")
-                    else:
-                        running, lpid = _bridge_running_via_lock()
-                        if running and lpid:
-                            _write_pid(bridge_pidfile, lpid)
-                            _append_line(Path(args.bridge_log), f"[{_now()}] Bridge already running via lock holder (pid {lpid}).")
-                            print(f"Bridge already running on {port} (pid {lpid}). PID file synced: {bridge_pidfile}")
-                        else:
-                            _append_line(Path(args.bridge_log), f"[{_now()}] Bridge failed to start on {port}.")
-                            print(f"Bridge failed to start (port {port}). See log: {args.bridge_log}", file=sys.stderr)
-                except Exception as e:
-                    _append_line(Path(args.bridge_log), f"[{_now()}] Bridge exception: {e}")
-                    print(f"Failed to start bridge: {e}", file=sys.stderr)
-
-        media_pidfile = Path(args.media_pidfile)
-        m_existing = _read_pid(media_pidfile)
-        if m_existing and _is_running(m_existing):
-            print(f"Media daemon already running (pid {m_existing}).")
-        else:
-            try:
-                mpid = _start_media_daemon_background(media_pidfile, Path(args.media_log))
-                if mpid and _is_running(mpid):
-                    print(f"Started media daemon (pid {mpid}). PID file: {media_pidfile}")
-                else:
-                    print(f"Media daemon failed to start. See log: {args.media_log}", file=sys.stderr)
-            except Exception as e:
-                print(f"Failed to start media daemon: {e}", file=sys.stderr)
-
-    elif args.cmd == "stop":
-        if args.web_only:
-            _signal_web_only(Path(args.pidfile), signal.SIGTERM)
-            return
-        web_stopped = _stop_pidfile(Path(args.pidfile))
-        print("Stopped web." if web_stopped else "Web not running.")
-        bridge_stopped = _stop_bridge_process(Path(args.bridge_pidfile))
-        if bridge_stopped:
-            _append_line(_default_bridge_log(), f"[{_now()}] Bridge stopped.")
-        print("Stopped bridge." if bridge_stopped else "Bridge not running.")
-        media_stopped = _stop_pidfile(Path(args.media_pidfile))
-        print("Stopped media daemon." if media_stopped else "Media daemon not running.")
-
-    elif args.cmd == "reload":
-        if args.web_only:
-            _signal_web_only(Path(args.pidfile), signal.SIGHUP)
-            return
-        # Reload web
-        web_pidfile = Path(args.pidfile)
-        web_pid = _read_pid(web_pidfile)
-        if not web_pid or not _is_running(web_pid):
-            print("Web not running; cannot reload.", file=sys.stderr)
-        else:
-            os.kill(web_pid, signal.SIGHUP)
-            print("Reload signal sent to web (SIGHUP).")
-
-        # Restart bridge (auto-detect port if needed)
-        bridge_pidfile = Path(args.bridge_pidfile)
-        _stop_bridge_process(bridge_pidfile)
-        port = _resolve_bridge_port(args.bridge_port)
-        if not port:
-            _append_line(Path(args.bridge_log), f"[{_now()}] Bridge: no serial port detected; skipping restart.")
-            print("Bridge: no serial port detected; skipping restart (connect ESP32 and retry).")
-        else:
-            try:
-                bpid = _start_bridge_background(port, args.bridge_baud, bridge_pidfile, Path(args.bridge_log))
-                if bpid and _is_running(bpid):
-                    _append_line(Path(args.bridge_log), f"[{_now()}] Bridge restarted on {port} @ {args.bridge_baud} (pid {bpid}).")
-                    print(f"Restarted bridge on {port} @ {args.bridge_baud} (pid {bpid}).")
-                else:
-                    running, lpid = _bridge_running_via_lock()
-                    if running and lpid:
-                        _write_pid(bridge_pidfile, lpid)
-                        _append_line(Path(args.bridge_log), f"[{_now()}] Bridge already running via lock holder (pid {lpid}).")
-                        print(f"Bridge already running on {port} (pid {lpid}). PID file synced: {bridge_pidfile}")
-                    else:
-                        _append_line(Path(args.bridge_log), f"[{_now()}] Bridge restart failed on {port}.")
-                        print(f"Bridge restart failed (port {port}). See log: {args.bridge_log}", file=sys.stderr)
-            except Exception as e:
-                _append_line(Path(args.bridge_log), f"[{_now()}] Bridge restart exception: {e}")
-                print(f"Failed to restart bridge: {e}", file=sys.stderr)
-
-        media_pidfile = Path(args.media_pidfile)
-        _stop_pidfile(media_pidfile, sig=signal.SIGTERM)
-        _wait_for_path_gone(_instance_dir() / "media" / "godot" / "daemon.sock", timeout=3.0)
-        try:
-            mpid = _start_media_daemon_background(media_pidfile, Path(args.media_log))
-            if mpid and _is_running(mpid):
-                print(f"Restarted media daemon (pid {mpid}).")
-            else:
-                print(f"Media daemon restart requested, but the new process was not confirmed.", file=sys.stderr)
-        except Exception as e:
-            print(f"Failed to restart media daemon: {e}", file=sys.stderr)
+    if getattr(args, "component_action", None):
+        _run_component_command(parser, args)
+    elif args.cmd in ("start", "stop", "reload"):
+        components = ("webapp",) if args.web_only else _COMPONENTS
+        _run_manual_lifecycle(args.cmd, components, args, legacy=True)
 
     elif args.cmd == "web":
         from pinballctl.webapp import create_app
@@ -851,13 +870,14 @@ def main():
 
     elif args.cmd == "bridge":
         # Foreground bridge now supports auto-detect too
-        port = _resolve_bridge_port(args.port)
+        port = _resolve_bridge_port(getattr(args, "port", "auto"))
+        baud = getattr(args, "baud", 460800)
         if not port:
             print("No ESP32 serial port detected. Plug it in and try again.\n"
                   "Tip: run `pinballctl status` to see detected ports.", file=sys.stderr)
             sys.exit(1)
-        print(f"Connecting to {port} @ {args.baud} (Ctrl+C to quit)...")
-        run_bridge(port=port, baud=args.baud)
+        print(f"Connecting to {port} @ {baud} (Ctrl+C to quit)...")
+        run_bridge(port=port, baud=baud)
 
     elif args.cmd == "status":
         print_status_cli()
@@ -919,5 +939,5 @@ def main():
             service_install(user=args.user, systemd_dir=args.systemd_dir, workdir=args.workdir, venv_bin=args.venv_bin)
         elif args.svc_cmd == "uninstall":
             service_uninstall(systemd_dir=args.systemd_dir)
-        elif args.svc_cmd in ("start", "stop", "reload"):
+        elif args.svc_cmd in ("start", "stop", "restart", "reload"):
             service_action(args.svc_cmd, args.which)

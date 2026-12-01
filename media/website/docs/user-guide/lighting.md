@@ -50,7 +50,7 @@ Next: [Hardware](hardware.md), [Rules](rules.md), [Playfield Live View](layout.m
 
 Use **Browse Scenes** to select a scene or **Add Scene** to create one. The preview sits beside **Scene Settings** on desktop, and pixel controls appear when you select a fixture or light. Draft edits remain local to the editor until you select **Save Changes**.
 
-In **Scene Settings**, name the scene, select a pattern and choose its cast. Set the duration in seconds, minutes or frames, and choose an end behaviour such as **Stop**, **Repeat** or **Bounce**. Set priority and blend mode when several scenes may run together.
+In **Scene Settings**, name the scene and choose its cast. Set the duration in seconds, minutes or frames, and choose an end behaviour such as **Stop**, **Repeat** or **Bounce**. Below **End behavior**, select the **Built-in Pattern** radio button to pick and tune a preset from the **Pattern** dropdown. Set priority and blend mode when several scenes may run together.
 
 Select a fixture in **Cast** to locate it and open its controls. A strip selection begins at pixel 0. Click a pixel to select it, drag a box to select several, or hold **Shift** and click to add or remove individual pixels. For a preset pattern, click near a pixel on a line-layout strip to select the strip, or drag from there to move it. This also works just outside the playfield outline.
 
@@ -74,7 +74,7 @@ Use **Play** and **Stop** to preview the selected scene locally. The preview fol
 
 ### Custom Timeline
 
-Choose **Custom Timeline** in **Scene Settings**. Select pixels on the stage, move the scrubber to the frame you want, then use **Pixel Inspector** to set their colour, brightness and on/off state. An edit records a keyframe for the selected pixels at that time.
+In **Scene Settings**, set **Scene type** to **Custom Timeline** to show the timeline below the preview. Select pixels on the stage, move the scrubber to the frame you want, then use **Pixel Inspector** to set their colour, brightness and on/off state. An edit records a keyframe for the selected pixels at that time.
 
 Use the frame-step buttons to move one frame at a time, **Clear Frame** to reset the current frame, and the marker pins to jump to tagged frames. Select **Play** to check the scene before syncing it.
 

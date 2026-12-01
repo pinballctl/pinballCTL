@@ -38,7 +38,7 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
 pinballctl --version
-pinballctl start
+pinballctl all start
 pinballctl status
 ```
 
@@ -174,13 +174,13 @@ The Godot host project is available under `src/pinballctl/runtime/godot` in the 
 From the checkout with its environment active:
 
 ```bash
-pinballctl start
+pinballctl all start
 pinballctl status
 ```
 
-`pinballctl start` starts the web interface and the Godot supervisor in manual mode. It also starts the serial bridge at **460800** baud when it detects an ESP32-S3. If the ESP32-S3 is unplugged, startup skips the bridge and you can still sign in and use the web interface.
+`pinballctl all start` starts the web interface and Godot supervisor in manual mode. It also starts the serial bridge at **460800** baud when it detects an ESP32-S3. If the ESP32-S3 is unplugged, startup skips the bridge and you can still sign in and use the web interface.
 
-To manage just the web interface in manual mode, use `pinballctl start --web-only`, `pinballctl reload --web-only` or `pinballctl stop --web-only`. These commands leave the serial bridge and Godot supervisor alone. For systemd operation, see [step 9](#9-choose-service-operation-when-ready).
+Use `pinballctl webapp start`, `pinballctl webapp stop` or `pinballctl webapp restart` to manage the web interface independently. The same actions are available for `bridge`, `godot` and `all`. Run `pinballctl --help` to list commands. For systemd operation, see [step 9](#9-choose-service-operation-when-ready).
 
 1. Use `pinballctl status` to check which processes are running and find the Pi’s IP address on the **Network** line. The output also lists detected serial ports and log locations.
 2. On a device on the same trusted network, open the Pi’s IP address in a browser using the default manual port **8888**. For example, if the Pi’s IP address is `192.168.1.50`, enter `http://192.168.1.50:8888`.
@@ -195,7 +195,7 @@ To manage just the web interface in manual mode, use `pinballctl start --web-onl
 
 ### 5. Connect the ESP and verify compatibility
 
-1. Keep output power off and connect the ESP32-S3 with a USB data cable. If the previous manual start skipped the bridge, run `pinballctl start` again to detect the controller and start the bridge.
+1. Keep output power off and connect the ESP32-S3 with a USB data cable. If the previous manual start skipped the bridge, run `pinballctl bridge start` to detect the controller and start the bridge.
 2. Open **ESPLink** and verify live connection state, controller identity and firmware information. Cached identity alone is not a live connection.
 3. If the board is blank or needs an update, use [Firmware](firmware.md) to download the image for your board. Then follow the flashing steps in [ESPLink](esplink.md) and check the reported version after the board reconnects.
 4. If disconnected, check cable, the detected serial device, bridge logs and Linux device access. Recheck after reconnecting.
@@ -240,7 +240,7 @@ Follow [Quick start step 6](#6-create-and-test-a-safe-rule): create **Test targe
 On Linux with systemd, install the services from the checkout with its virtual environment active:
 
 ```bash
-pinballctl stop
+pinballctl all stop
 pinballctl service install --user "$(id -un)" --workdir "$PWD" --venv-bin "$PWD/.venv/bin"
 pinballctl status
 systemctl status pinball-web.service pinball-runtime.target
@@ -248,7 +248,7 @@ systemctl status pinball-web.service pinball-runtime.target
 
 Installation requires sudo. It enables and starts the web service and runtime target. If the older bundled `pinball.service` is installed, installation stops and disables it before starting the new units. The web service listens on port **8000**. The service user needs access to the checkout, project data and serial device. Media requires a suitable display and audio environment.
 
-Use `pinballctl service stop web` to close the admin listener while keeping the ESP bridge and Godot supervisor running. Use `pinballctl service start web` to reopen it. To keep the web service off at boot as well, use `sudo systemctl disable --now pinball-web.service`. The runtime handles Godot scene events, leaderboard requests and initials entry while the web service is stopped.
+After installation, the component commands use systemd. Use `pinballctl webapp stop` to close the admin listener while keeping the ESP bridge and Godot supervisor running. Use `pinballctl webapp start` to reopen it. To keep the web service off at boot as well, use `sudo systemctl disable --now pinball-web.service`. The runtime handles Godot scene events, leaderboard requests and initials entry while the web service is stopped.
 
 The `runtime` selector manages the bridge and Godot supervisor together. The `bridge` selector controls the serial bridge. The `all` selector controls both the runtime and web service. Reload sends Gunicorn a worker reload and restarts the selected active runtime units.
 
@@ -288,11 +288,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
-pinballctl start --host 127.0.0.1
+pinballctl all start --host 127.0.0.1
 pinballctl status
 ```
 
-Open `http://127.0.0.1:8888` on the Mac. Set your own application login under **Settings → Access**. When you are finished, run `pinballctl stop` from the active environment. In a new Terminal window, return to the checkout and run `source .venv/bin/activate` before using the CLI again.
+Open `http://127.0.0.1:8888` on the Mac. Set your own application login under **Settings → Access**. When you are finished, run `pinballctl all stop` from the active environment. In a new Terminal window, return to the checkout and run `source .venv/bin/activate` before using the CLI again.
 
 Use an appropriate USB data cable if you attach an ESP32 for bench development. The systemd installer and Pi Wi-Fi controls are specific to Linux. For actual Godot playback, install a compatible Godot executable separately. See the [Development Platform](../build-notes/development-platform.md) notes for the Mac development setup.
 
@@ -303,7 +303,7 @@ The easiest Windows setup is to run Pinball CTL on the Pi and use a browser on W
 If you want the development app to run on the Windows computer itself, **WSL 2 with Ubuntu** is an experimental option. Pinball CTL does not ship a native Windows build or a supported Docker image.
 
 1. Follow [Microsoft’s WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install) to install WSL 2 and Ubuntu. Open **Ubuntu** from the Start menu and create the Linux account when prompted.
-2. In Ubuntu, check `python3 --version`. Use a distribution with Python 3.11 or later. Run the Linux install commands above from your Ubuntu home directory (`cd ~`), then run `pinballctl start`. Open `http://localhost:8888` in the Windows browser.
+2. In Ubuntu, check `python3 --version`. Use a distribution with Python 3.11 or later. Run the Linux install commands above from your Ubuntu home directory (`cd ~`), then run `pinballctl all start`. Open `http://localhost:8888` in the Windows browser.
 3. Start with browser authoring and simulation. An attached ESP32 needs separate USB forwarding through [Microsoft’s USB/IP instructions](https://learn.microsoft.com/en-us/windows/wsl/connect-usb). That controller path, display and audio output, and cabinet operation have not been verified here.
 
 A Linux virtual machine is another experimental way to try authoring. Docker Desktop requires a custom container and separate handling of persistent project data and devices. Its [USB/IP setup](https://docs.docker.com/desktop/features/usbip/) depends on the backend and device. For a machine that will control physical coils, use the Raspberry Pi setup and verify the actual hardware there.

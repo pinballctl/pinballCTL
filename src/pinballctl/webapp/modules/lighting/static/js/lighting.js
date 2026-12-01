@@ -124,6 +124,7 @@
   const MOBILE_PREVIEW_MEDIA = "(max-width: 1100px)";
   const PANEL_STATE_KEY = "pinballctl.lighting.panelState.v1";
   const SCENE_SELECTION_KEY = "pinballctl.lighting.selectedSceneId.v1";
+  const sceneModeDrafts = new WeakMap();
   const MARKER_SHAPES = [
     "circle",
     "square",
@@ -1944,11 +1945,26 @@
         </select>
       </div>
       <div class="lighting-grid">
-        <label>Pattern</label>
+        <span id="lighting-scene-type-label">Scene type</span>
+        <div role="radiogroup" aria-labelledby="lighting-scene-type-label">
+          <div class="form-check m-0">
+            <input class="form-check-input" type="radio" name="lighting-scene-type" id="lighting-scene-type-preset" value="preset"${custom ? "" : " checked"}>
+            <label class="form-check-label" for="lighting-scene-type-preset">Built-in Pattern</label>
+          </div>
+          <div class="form-check m-0">
+            <input class="form-check-input" type="radio" name="lighting-scene-type" id="lighting-scene-type-custom" value="custom"${custom ? " checked" : ""}>
+            <label class="form-check-label" for="lighting-scene-type-custom">Custom Timeline</label>
+          </div>
+        </div>
+      </div>
+      ${custom ? "" : `
+      <div class="lighting-grid">
+        <label for="lighting-scene-pattern">Pattern</label>
         <select class="form-select form-select-sm" id="lighting-scene-pattern">
-          ${state.patterns.map((p) => `<option value="${escapeHtml(p.id)}"${pattern === p.id ? " selected" : ""}>${escapeHtml(titleLabel(p.label || p.id, "Solid"))}</option>`).join("")}
+          ${state.patterns.filter((p) => p.id !== "custom").map((p) => `<option value="${escapeHtml(p.id)}"${pattern === p.id ? " selected" : ""}>${escapeHtml(titleLabel(p.label || p.id, "Solid"))}</option>`).join("")}
         </select>
       </div>
+      `}
       <div class="lighting-grid">
         <label>Playfield</label>
         <div class="form-check m-0">
@@ -1957,7 +1973,7 @@
         </div>
       </div>
       <div class="lighting-grid">
-        <label>Pattern params</label>
+        <label>${custom ? "Timeline settings" : "Pattern params"}</label>
         <div class="lighting-params-grid" id="lighting-scene-params"></div>
       </div>
       ${custom ? `
@@ -2396,11 +2412,26 @@
       markDirty();
       renderPreview();
     });
-    bind("lighting-scene-pattern", (e) => {
+    editorWrap.querySelectorAll('[name="lighting-scene-type"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        stopLocalPreview();
+        const previousDraft = sceneModeDrafts.get(scene);
+        sceneModeDrafts.set(scene, { pattern: scene.pattern, params: scene.params });
+        scene.pattern = previousDraft?.pattern || (radio.value === "custom" ? "custom" : "solid");
+        scene.params = previousDraft?.params || patternDefaultParams(scene.pattern);
+        markDirty();
+        renderSceneEditor();
+        renderPixelInspector();
+        renderPreview();
+        document.getElementById(radio.id)?.focus({ preventScroll: true });
+      });
+    });
+    document.getElementById("lighting-scene-pattern")?.addEventListener("change", (e) => {
       scene.pattern = normalizePatternId(e.target.value);
       scene.params = patternDefaultParams(scene.pattern);
       markDirty();
       renderSceneEditor();
+      document.getElementById(e.target.id)?.focus({ preventScroll: true });
     });
     bind("lighting-show-layout-guides", (e) => {
       state.showLayoutGuides = !!e.target.checked;

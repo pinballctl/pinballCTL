@@ -66,6 +66,14 @@
 
   const COUNTER_RE = /^[A-Z0-9_]{1,32}$/;
   const PLANNED_ACTIONS = new Set(["led_pattern", "delay"]);
+  const COMPARISON_LABELS = new Map([
+    ["==", "Equals"],
+    ["!=", "Does not equal"],
+    [">", "Is greater than"],
+    [">=", "Is greater than or equal to"],
+    ["<", "Is less than"],
+    ["<=", "Is less than or equal to"],
+  ]);
 
   function uuid() {
     return "r_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -1244,9 +1252,9 @@
       const inner = (g.items || []).map((c) => {
         if (!c) return "Condition";
         if (c.type === "flag") return `${c.key || "Flag"} ${c.value ? "is true" : "is false"}`;
-        if (c.type === "counter") return `${c.key || "Counter"} ${c.op || "=="} ${c.value ?? ""}`.trim();
-        if (c.type === "timer") return `${c.key || "Timer"} remaining ${c.op || "=="} ${c.value ?? ""}ms`;
-        if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${c.op || ">="} ${c.value ?? ""}ms`;
+        if (c.type === "counter") return `${c.key || "Counter"} ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}`.trim();
+        if (c.type === "timer") return `${c.key || "Timer"} remaining ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}ms`;
+        if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${comparisonLabel(c.op || ">=").toLowerCase()} ${c.value ?? ""}ms`;
         if (c.type === "device_state") return `${c.key || "Device"} ${c.value || ""}`.trim();
         return c.key || "Condition";
       }).join(g.logic === "ANY" ? " OR " : " AND ");
@@ -1573,6 +1581,14 @@
     return sel;
   }
 
+  function comparisonLabel(operator) {
+    return COMPARISON_LABELS.get(operator) ?? operator;
+  }
+
+  function buildComparisonSelect(operators, selected) {
+    return buildSelect(operators.map(value => ({ value, label: comparisonLabel(value) })), selected);
+  }
+
   function renderEditor() {
     if (!state.expandedId) {
       drawer?.hide();
@@ -1797,9 +1813,9 @@
         const inner = (g.items || []).map((c) => {
           if (!c) return "Condition";
           if (c.type === "flag") return `${c.key || "Flag"} ${c.value ? "is true" : "is false"}`;
-          if (c.type === "counter") return `${c.key || "Counter"} ${c.op || "=="} ${c.value ?? ""}`.trim();
-          if (c.type === "timer") return `${c.key || "Timer"} remaining ${c.op || "=="} ${c.value ?? ""}ms`;
-          if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${c.op || ">="} ${c.value ?? ""}ms`;
+          if (c.type === "counter") return `${c.key || "Counter"} ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}`.trim();
+          if (c.type === "timer") return `${c.key || "Timer"} remaining ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}ms`;
+          if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${comparisonLabel(c.op || ">=").toLowerCase()} ${c.value ?? ""}ms`;
           if (c.type === "device_state") return `${c.key || "Device"} ${c.value || ""}`.trim();
           return c.key || "Condition";
         }).join(g.logic === "ANY" ? " OR " : " AND ");
@@ -2246,7 +2262,7 @@
 
           const opCol = el("div", "col-6 col-lg-3");
           opCol.appendChild(el("label", "form-label", "Operator"));
-          const opSel = buildSelect((meta.operators || ["=="]).map(o => ({ value: o, label: o })), cond.op || "==");
+          const opSel = buildComparisonSelect(meta.operators || ["=="], cond.op || "==");
           opSel.addEventListener("change", (e) => { cond.op = e.target.value; markDirty(); });
           opCol.appendChild(opSel);
 
@@ -2264,7 +2280,8 @@
           const fields=conditionTypes()[cond.type]?.fields || {};
           const select=buildSelect(Object.keys(fields).map(value=>({value,label:value})),cond.key || "","Select manager state…");
           select.addEventListener("change",e=>{cond.key=e.target.value;cond.value=fields[cond.key]==="boolean"?false:fields[cond.key]==="integer"?0:"";markDirty();renderEditor();});
-          const operator=buildSelect(["==","!=",">",">=","<","<="].map(value=>({value,label:value})),cond.op||"==");operator.onchange=()=>{cond.op=operator.value;markDirty();};
+          const operator = buildComparisonSelect(["==", "!=", ">", ">=", "<", "<="], cond.op || "==");
+          operator.onchange = () => { cond.op = operator.value; markDirty(); };
           const value=fields[cond.key]==="boolean"?buildSelect([{value:"true",label:"True"},{value:"false",label:"False"}],String(cond.value??false)):el("input","form-control mt-2");
           if(fields[cond.key]!=="boolean"){value.type=fields[cond.key]==="integer"?"number":"text";value.value=String(cond.value??"");value.placeholder="Value";}
           value.onchange=()=>{cond.value=fields[cond.key]==="integer"?Number(value.value):fields[cond.key]==="boolean"?value.value==="true":value.value;markDirty();};
@@ -2272,7 +2289,7 @@
         } else if (cond.type === "counter") {
           const meta = conditionTypes().counter || {};
           const row = el("div", "row g-2");
-          const keyCol = el("div", "col-12 col-lg-5");
+          const keyCol = el("div", "col-12");
           keyCol.appendChild(el("label", "form-label", "Counter"));
           const counters = [...(meta.counters || []).map(c => ({ value: c, label: c })), ...namedStateOptions("counter")];
           counters.push({ value: "__custom__", label: "Custom…" });
@@ -2309,13 +2326,13 @@
           keyCol.appendChild(hint);
         }
 
-          const opCol = el("div", "col-6 col-lg-3");
+          const opCol = el("div", "col-12 col-sm-6");
           opCol.appendChild(el("label", "form-label", "Operator"));
-          const opSel = buildSelect((meta.operators || []).map(o => ({ value: o, label: o })), cond.op || ">=");
+          const opSel = buildComparisonSelect(meta.operators || [], cond.op || ">=");
           opSel.addEventListener("change", (e) => { cond.op = e.target.value; markDirty(); });
           opCol.appendChild(opSel);
 
-          const valCol = el("div", "col-6 col-lg-4");
+          const valCol = el("div", "col-6");
           valCol.appendChild(el("label", "form-label", "Value"));
         const valInput = el("input", "form-control form-control-sm");
         valInput.type = "number";
@@ -2331,7 +2348,7 @@
           const select = buildSelect(namedStateOptions("timer"), cond.key || "", "Select timer…");
           select.setAttribute("aria-label", "Timer");
           select.addEventListener("change", () => { cond.key = select.value; markDirty(); });
-          const operator = buildSelect(conditionTypes().timer.operators.map(value => ({value, label: value})), cond.op || "==");
+          const operator = buildComparisonSelect(conditionTypes().timer.operators, cond.op || "==");
           operator.setAttribute("aria-label", "Operator");
           operator.addEventListener("change", () => { cond.op = operator.value; markDirty(); });
           const duration = el("input", "form-control mt-2");
@@ -2429,9 +2446,9 @@
             eventCol.appendChild(wrap);
           }
 
-          const opCol = el("div", "col-6 col-lg-2");
+          const opCol = el("div", "col-12 col-sm-6");
           opCol.appendChild(el("label", "form-label", "Operator"));
-          const opSel = buildSelect([{ value: ">", label: ">" }, { value: ">=", label: ">=" }, { value: "<", label: "<" }, { value: "<=", label: "<=" }], cond.op || ">=");
+          const opSel = buildComparisonSelect([">", ">=", "<", "<="], cond.op || ">=");
           opSel.addEventListener("change", (e) => { cond.op = e.target.value; markDirty(); });
           opCol.appendChild(opSel);
 

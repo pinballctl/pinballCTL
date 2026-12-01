@@ -17,6 +17,7 @@ MEDIA_UNIT = "pinball-media.service"
 SERVICE_TARGETS = {
     "web": (WEB_UNIT,),
     "bridge": (BRIDGE_UNIT,),
+    "godot": (MEDIA_UNIT,),
     "runtime": (RUNTIME_TARGET,),
     "all": (RUNTIME_TARGET, WEB_UNIT),
 }
@@ -116,6 +117,14 @@ def _unit_exists(unit: str) -> bool:
     return _read_systemctl("show", "--property=LoadState", "--value", unit) != "not-found"
 
 
+def service_installed(which: str) -> bool:
+    """Check whether systemd owns the requested component on this machine."""
+    units = SERVICE_TARGETS[which]
+    if which == "all":
+        units += (BRIDGE_UNIT, MEDIA_UNIT)
+    return any(_unit_exists(unit) for unit in (*units, LEGACY_UNIT))
+
+
 def unit_active(unit: str) -> bool:
     if not Path("/run/systemd/system").is_dir():
         return False
@@ -182,7 +191,7 @@ def service_action(action: str, which: str) -> None:
     """Route systemd operations to the requested PinballCTL service."""
     if which not in SERVICE_TARGETS:
         raise SystemExit(f"Unknown service target: {which}")
-    if action not in ("start", "stop", "reload"):
+    if action not in ("start", "stop", "restart", "reload"):
         raise SystemExit(f"Unsupported service action: {action}")
 
     if not _unit_exists(RUNTIME_TARGET) and _unit_exists(LEGACY_UNIT):
@@ -192,13 +201,15 @@ def service_action(action: str, which: str) -> None:
     elif action == "reload":
         if which != "web":
             # Targets do not support reload; restart their member services.
-            runtime_unit = BRIDGE_UNIT if which == "bridge" else RUNTIME_TARGET
+            runtime_unit = SERVICE_TARGETS[which][0]
             _systemctl("try-restart", runtime_unit)
         if which in ("web", "all"):
             web_action = "reload" if which == "web" else "try-reload-or-restart"
             _systemctl(web_action, WEB_UNIT)
-    elif action == "stop" and which in ("runtime", "all"):
-        _systemctl("stop", *SERVICE_TARGETS[which], BRIDGE_UNIT, MEDIA_UNIT)
+    elif which in ("runtime", "all"):
+        # Include members explicitly so previously stopped members are started
+        # even if the runtime target itself is already active.
+        _systemctl(action, *SERVICE_TARGETS[which], BRIDGE_UNIT, MEDIA_UNIT)
     else:
         _systemctl(action, *SERVICE_TARGETS[which])
     print_service_status()

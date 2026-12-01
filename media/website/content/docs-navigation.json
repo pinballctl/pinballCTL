@@ -157,6 +157,10 @@
             "developer-guide/development"
           ],
           [
+            "Process Lifecycle",
+            "developer-notes/process-lifecycle"
+          ],
+          [
             "Releases",
             "developer-guide/releases"
           ],
