@@ -91,24 +91,23 @@
       {
         "image": "esplink",
         "title": "Check the controller",
-        "text": "Confirm that your ESP32-S3 is connected and recognised before you send hardware settings or test your machine.",
-        "items": []
+        "text": "The Device card shows the chip model, revision and controller identity. Select the ESP you want to work on and check its connection indicator and reported firmware version before sending settings.",
+        "items": [],
+        "after_text": "After reconnecting a cable, use Refresh to find the device again. When the controller stops responding, ESPLink labels previously reported firmware as last known."
       },
       {
         "image": "esplink",
         "title": "Manage the bridge",
-        "text": "Check communication between the Raspberry Pi and ESP32-S3 and use the available connection tools when a controller needs attention.",
-        "items": []
+        "text": "The Bridge card shows the process state and the serial port it uses. Use Echo Test to check that the selected controller replies. In manual mode, the card also gives you controls to start, stop or restart the bridge.",
+        "items": [],
+        "after_text": "The connection tools also let you check whether the ESP filesystem is mounted, see how much room is available and list the files stored on the controller."
       },
       {
         "image": "firmware",
         "title": "Prepare for updates",
-        "text": "Use compatibility checks and the supported local firmware apply workflow before changing controller software.",
-        "items": [
-          "Device and firmware visibility",
-          "Local firmware selection",
-          "Progress and diagnostic feedback"
-        ]
+        "text": "ESPLink lists the firmware images saved on the Pi. Current marks the version reported by the selected controller, while Latest marks the newest version in the local list. Check that the image is compatible with your board and app before applying it.",
+        "items": [],
+        "after_text": "Follow the flash in the Upload Console. Once the controller reconnects, check that ESPLink reports the expected firmware version before syncing configuration."
       }
     ],
     "steps": [
@@ -144,24 +143,23 @@
       {
         "image": "firmware",
         "title": "Review available versions",
-        "text": "Check available firmware versions so you can choose an appropriate release for your ESP32-S3.",
-        "items": []
+        "text": "The versions table lists release dates, notes and file sizes. Use the notes to see what changed and choose an image that matches your controller and Pinball CTL app version.",
+        "items": [],
+        "after_text": "The Latest badge identifies the newest entry in the catalogue for the selected source. Check the release details when choosing a version for a particular installation."
       },
       {
         "image": "firmware",
         "title": "Manage release sources",
-        "text": "Use the default firmware feed or a supported custom source when appropriate.",
-        "items": []
+        "text": "Default opens the configured firmware catalogue. Use Custom URL to load another trusted version manifest when you want to work with a different release source or a build you maintain.",
+        "items": [],
+        "after_text": "For private builds, host the images with their versions.json manifest. You can set that manifest as your regular source in the Firmware section of Settings."
       },
       {
         "image": "esplink",
         "title": "Prepare an update",
-        "text": "Prepare a selected firmware version for the ESPLink update process when you need to update or maintain your controller.",
-        "items": [
-          "Available and local versions",
-          "Release notes and file sizes",
-          "Default or custom release sources"
-        ]
+        "text": "Select Download on a Remote version to store the image in the local library on the Pi. The Downloaded status tells you the file is ready to select in ESPLink.",
+        "items": [],
+        "after_text": "In ESPLink, confirm which controller you’re working with before applying the saved image. Check the firmware readout after the device reconnects to verify the version it is running."
       }
     ],
     "steps": [
