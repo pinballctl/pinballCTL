@@ -521,15 +521,15 @@
         "walkthrough": [
           {
             "title": "Create the scene",
-            "text": "On the Stage tab, choose Add Scene and set Pattern to Custom Timeline. Set Duration to two seconds and open Cast settings to choose the bumper rings.",
+            "text": "On the Stage tab, choose Add Scene. Open the Pattern dropdown and select Custom Timeline. The timeline appears below the preview. Set Duration to two seconds and choose the bumper rings in Cast settings.",
             "image": "lighting-timeline-setup",
-            "caption": "Scene Settings with a two-second duration and Custom Timeline selected"
+            "caption": "Stage with Custom Timeline selected in the Pattern dropdown and the timeline visible below the preview"
           },
           {
             "title": "Set two keyframes",
             "text": "Select the bumper pixels on the Stage at 0 ms. In Pixel Inspector, choose cyan and select Apply On. Move the scrubber to 1,600 ms and apply amber to the same pixels.",
             "image": "lighting-timeline-keyframes",
-            "caption": "The timeline at 1,600 ms with 12 selected bumper pixels set to amber in Pixel Inspector"
+            "caption": "Pixel Inspector with 12 selected bumper pixels set to amber at 1,600 ms"
           },
           {
             "title": "Tag and preview the cue",
@@ -545,7 +545,7 @@
       },
       {
         "image": "lighting-runtime",
-        "title": "See what’s playing",
+        "title": "Check playback in the Runtime tab",
         "text": "The Runtime tab shows which scenes are running or paused, their priority and blend mode, and any pixel overrides holding individual lights.",
         "items": []
       }
