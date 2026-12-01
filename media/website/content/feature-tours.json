@@ -810,10 +810,12 @@
       {
         "title": "Find slowdowns",
         "text": "Use Backlog to see how much work is queued. The counters show how long the oldest event has been waiting. In Latency, compare delivery p95, which includes queue wait, with round-trip p95, which measures from the moment the event is sent. If delivery p95 rises while round-trip p95 stays steady, check the send queue.",
-        "image": null,
+        "images": [
+          "performance-backlog",
+          "performance-latency"
+        ],
         "items": [],
-        "after_text": "A delivery p95 of 20 ms means roughly 95% of recently confirmed deliveries took 20 ms or less.",
-        "text_only": true
+        "after_text": "A delivery p95 of 20 ms means roughly 95% of recently confirmed deliveries took 20 ms or less."
       },
       {
         "title": "Understand overloads",

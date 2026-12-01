@@ -100,6 +100,8 @@ CAPTIONS = {
     'lighting-timeline-keyframes': 'Custom Timeline with the Stage, scrubber and Pixel Inspector visible at 1,600 ms',
     'liveview': 'Playfield Live View tab and runtime controls',
     'performance': 'Performance overview with ESP connection status, session totals and the throughput chart',
+    'performance-backlog': 'Sample Backlog chart showing the send queue build up and drain',
+    'performance-latency': 'Sample Latency chart showing delivery p95 rise while serial round-trip p95 stays steady',
 }
 
 
