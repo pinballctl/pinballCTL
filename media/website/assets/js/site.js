@@ -276,6 +276,7 @@
   const imageScroll=$('.image-scroll'), preview=imageScroll.querySelector('img');
   const zoomIn=$('[data-image-zoom-in]'), zoomOut=$('[data-image-zoom-out]');
   const zoomLevel=$('[data-image-zoom-level]');
+  const imageCaption=$('[data-image-caption]');
   const imageNavigation=$('[data-image-navigation]'), imagePosition=$('[data-image-position]');
   const previousImage=$('[data-image-prev]'), nextImage=$('[data-image-next]');
   const pageImages=[...document.querySelectorAll('[data-image-open] img, .doc-body img')];
@@ -366,6 +367,9 @@
     imageScale=1;
     preview.style.width='';
     preview.alt=img.alt;
+    const caption=img.closest('figure')?.querySelector('figcaption')?.textContent.trim();
+    imageCaption.textContent=caption || img.title.trim() || img.alt.trim();
+    imageCaption.hidden=!imageCaption.textContent;
     preview.src=img.dataset.fullSrc||img.currentSrc||img.src;
     imageScroll.scrollTo(0,0);
     layoutImage();

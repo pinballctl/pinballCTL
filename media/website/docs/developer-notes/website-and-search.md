@@ -33,7 +33,8 @@ align at the top and stack with the text first at mobile widths.
 
 The screenshot viewer follows the page order of zoomable images. Use the
 previous and next controls to browse. In Fit view, the left and right arrow keys
-and horizontal touch swipes also change screenshots. Each image opens at Fit.
+and horizontal touch swipes also change screenshots. The caption below the image
+uses the figure caption, image title or alt text. Each image opens at Fit.
 Pinch to zoom and drag to pan a zoomed image.
 
 ## Build output
