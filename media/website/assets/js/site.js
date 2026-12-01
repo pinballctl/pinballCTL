@@ -376,16 +376,12 @@
 
     imageNavigation.hidden=pageImages.length<2;
     imagePosition.value=`${index+1} / ${pageImages.length}`;
-    const focused=document.activeElement;
-    previousImage.disabled=index===0;
-    nextImage.disabled=index===pageImages.length-1;
-    if(focused===previousImage && previousImage.disabled) nextImage.focus({preventScroll:true});
-    if(focused===nextImage && nextImage.disabled) previousImage.focus({preventScroll:true});
   }
 
   function moveImage(offset) {
-    const index=imageIndex+offset;
-    if(index>=0 && index<pageImages.length) selectImage(index);
+    const count=pageImages.length;
+    if(count<2) return;
+    selectImage((imageIndex+offset+count)%count);
   }
 
   function showImage(index, opener) {
