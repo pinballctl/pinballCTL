@@ -562,41 +562,27 @@
     "sections": [
       {
         "title": "Sound library",
-        "text": "Upload, name and preview audio files so you can find and reuse them throughout your game.",
-        "image": null,
-        "items": [
-          "Review asset usage",
-          "Keep related cues organised",
-          "Return to the library with context"
-        ],
-        "text_only": true
+        "text": "Upload, name and preview audio files in one place. Each asset’s usage count shows which cues use it and lets you open those cues from the Library.",
+        "image": "audio-library",
+        "items": []
       },
       {
         "title": "Audio cues",
-        "text": "Create cues that your rules can trigger, and configure how playback behaves when another event occurs.",
+        "text": "Name a cue once and reuse it across rules. Choose a bus and an output, then set looping, repeat count and cooldown to control how the cue plays.",
         "image": "audio-cues",
-        "items": [
-          "Named reusable cues",
-          "Bus and output routing",
-          "Loop, repeat and cooldown options"
-        ]
+        "items": []
       },
       {
         "title": "Outputs and routing",
-        "text": "Choose which configured audio outputs play each cue, so you can plan sound for your cabinet.",
+        "text": "See which playback devices the host detects. Choose the output for each cue so it plays through the intended device.",
         "image": "audio-outputs",
-        "items": [
-          "Host playback device visibility"
-        ]
+        "items": []
       },
       {
         "title": "Audio usage",
-        "text": "Use the Audio Usage Map to see where sounds are referenced across your project.",
+        "text": "Use the Audio Usage Map to trace a rule’s event to the cue and sound file it uses. Open the Runtime tab to see or stop active playback.",
         "image": "audio-usage",
-        "items": [
-          "Cue reference inspection",
-          "Runtime playback tools"
-        ]
+        "items": []
       }
     ],
     "steps": [

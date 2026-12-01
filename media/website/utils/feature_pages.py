@@ -73,6 +73,7 @@ CAPTIONS = {
     'combos': 'Scoring Combos tab',
     'playfield': 'Playfield layout editor',
     'audio': 'Audio asset library',
+    'audio-library': 'Audio Library with imported sounds and individual preview controls',
     'audio-cues': 'Audio Cues tab with playback configuration',
     'audio-outputs': 'Audio Outputs tab',
     'audio-usage': 'Audio Usage Map tab',
