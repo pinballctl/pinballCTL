@@ -153,7 +153,10 @@ def render_feature(feature, tour, catalog):
                 f'<figcaption>{e(video["caption"])}</figcaption></figure>'
                 for video in videos
             )
-            visual = '<div class="tour-videos">' + ''.join(figures) + '</div>'
+            visual = '<div class="tour-media-stack">' + ''.join(figures) + '</div>'
+        elif images := section.get('images'):
+            figures = (picture(key, CAPTIONS[key]) for key in images)
+            visual = '<div class="tour-media-stack">' + ''.join(figures) + '</div>'
         elif section['image']:
             visual = picture(section['image'], CAPTIONS[section['image']])
         else:

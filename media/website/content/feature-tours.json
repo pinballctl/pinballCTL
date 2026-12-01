@@ -617,26 +617,30 @@
     "sections": [
       {
         "title": "Media library and fonts",
-        "text": "Check file formats, processing status and usage in the Library. Uploaded fonts become available to text layers across your scenes.",
-        "image": "media-fonts",
-        "items": []
+        "text": "Upload images, video clips and Godot scene packs to the Library. Each file shows its format, processing status and whether a scene uses it. Check that a video is ready before adding it, or see whether a file is still in use before removing it.",
+        "items": [],
+        "after_text": "In Fonts, upload a TrueType font or a ZIP containing several fonts. Any text layer can use an uploaded font, so you can carry the same typeface from attract screens to score and mode displays.",
+        "images": [
+          "media-library",
+          "media-fonts"
+        ]
       },
       {
         "title": "Displays and startup content",
-        "text": "Enable detected displays as scene targets. Give each display a default scene and choose whether it plays when the machine starts.",
+        "text": "Refresh display detection to see each screen’s resolution and mapping, then enable the screens you want to target. Set a default scene per display. For example, the backglass can play an attract loop at startup while an auxiliary screen waits for a scene.",
         "image": "media-displays",
         "items": []
       },
       {
         "title": "Show live scores and game information",
-        "text": "Bind a text layer to a live value, such as the current player’s score, so it updates as you play.",
+        "text": "Bind a text layer to a live value, such as the current player’s score, so it updates as you play. Combine it with fixed labels and artwork to show the score in a layout that suits your cabinet.",
         "image": null,
         "text_only": true,
         "items": []
       },
       {
         "title": "Godot integration",
-        "text": "Import a Godot scene pack for an animated backglass or interactive menu. Map cabinet buttons to menu controls and send custom events back to Rules.",
+        "text": "Import a Godot scene pack for an animated backglass or an interactive menu players can browse with the flipper buttons. Add it as one layer in an existing composition or let it take over the runtime window. Godot scenes can send custom events back to Rules.",
         "image": "godot",
         "items": [],
         "after_text": "Test custom packs in the Godot runtime to check input mappings and event handling.",
@@ -647,7 +651,7 @@
       },
       {
         "title": "See what’s playing",
-        "text": "Use Runtime to see which scenes are running and on which displays. Stop a single launch or clear all playback from the same view.",
+        "text": "The Runtime tab shows the engine status and a list of active launches, with the scene and target display for each one. If a scene is missing from a screen, check whether it launched and where it is playing. Stop an individual launch or use Stop All to clear playback.",
         "image": "media-runtime",
         "items": []
       }
@@ -668,7 +672,7 @@
     ],
     "example": {
       "title": "A score display with its own identity",
-      "text": "Show the current player’s score on a small cabinet screen while the backglass plays the mode animation."
+      "text": "Show the current player’s score on a small cabinet screen while the backglass plays the mode animation. The score stays visible as the backglass changes between scenes."
     },
     "related": [
       "audio",
