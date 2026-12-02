@@ -1,8 +1,8 @@
-# Godot Media Runtime
+# Godot Runtime
 
-`src/pinballctl/runtime/godot/` contains the Godot 4 runtime scaffold used by `pinballctl` as an externally controlled media renderer.
+The Pi runs the packaged Godot 4 project in `src/pinballctl/runtime/godot/` as its display player.
 
-Current responsibilities:
+The player supports these operations.
 
 - Accept runtime commands from `pinballctl`
 - Switch scenes and load uploaded scene content
@@ -14,7 +14,7 @@ The Python integration layer lives in `src/pinballctl/runtime/media/godot_runtim
 
 The Godot supervisor starts displays configured for autoplay. It gives its player
 processes an authenticated endpoint bound to loopback for scene events, scene
-completion and high scores. Scene packs still emit the same signals. The runtime submits those events
+completion and high scores. The runtime submits scene events
 through the shared ingress used by the webapp and handles leaderboard state,
 initials submission and skipping through the same scoring store. These functions
 work with Gunicorn stopped.
@@ -49,4 +49,4 @@ Examples:
 ```
 
 These are Godot host commands, separate from the framed Pi/ESP serial protocol.
-The receiver is `src/pinballctl/runtime/godot/scripts/NetworkListener.gd`. See [Backglass development](backglass.md) for scene integration and export.
+The receiver is `src/pinballctl/runtime/godot/scripts/NetworkListener.gd`. For scene integration and export, see the [Godot Backglass tutorial](../user-guide/godot.md#run-and-export-the-vector-sample).

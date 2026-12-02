@@ -209,7 +209,7 @@ Delay and LED Pattern remain explicitly planned registry entries, hidden from th
 
 Validate with coils disabled first: increment a counter on repeated input, check its threshold, verify a flag blocks the reward, test ALL/ANY timing and confirm a single reward event reaches scoring/audio/media. Then test on the target Pi/ESP, including lost connection, release while the Pi is busy, re-sync, reboot and re-arming. Host tests and a successful firmware build do not replace physical timing and safety verification.
 
-See [Game Management](game-management.md), [Ball Management](ball-management.md) and the [ownership contract](../technical-notes/management-ownership.md).
+See [Game Management](game-management.md), [Ball Management](ball-management.md) and the [ownership contract](../technical-notes/app-layout.md#game-state-ownership).
 
 <span id="guided-rule-creation"></span>
 

@@ -1,4 +1,6 @@
-# Test Bench: Course & layout
+# Design ideas
+
+The bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The course designs below use the same controller and console. See [Wiring](test-bench/wiring.md) for electrical connections and [Components](test-bench/shopping-list.md) for the parts list.
 
 ## Prototype 2
 
@@ -25,17 +27,15 @@ The second prototype separates the removable MDF course from the electronics. Th
   </figure>
 </div>
 
-The right-hand solenoid launches the ball up the straight lane. From the top turn, the course is designed to carry the ball downhill through either the main route or the servo-selected trap lane. The trap has an electromagnet mounted beneath the insert with its face flush with the MDF. Both routes feed the lower return trough, which drops the ball back into the launch lane above the coil.
+In the proposed powered layout, a solenoid launches the ball up the right-hand lane. A servo at the top turn selects the main route or the trap lane. The trap design places an electromagnet beneath the insert, with its face flush with the MDF. Both routes lead to the lower trough and return the ball to the launch lane.
 
 ### Box and course dry fit
 
-The removable insert sits in the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** protects the LED strip mounted along the inside of the box. The 6 mm wall provides enough clearance for the strip, so the proposed 12 mm wall was unnecessary.
+The removable insert sits in the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** clears and protects the LED strip mounted inside the box.
 
 The ball guide is marked out in pencil on the insert with **10 mm walls** and **30 mm clear width** between them. A 27 mm ball leaves 3 mm of total clearance in a straight lane at that width. The guide layout is provisional. A roll test will check the bends and the return into the launch lane. The trap still needs a catch-and-release test.
 
 ## Prototype 1
-
-The Test Bench is for testing pinballctl software, specifically **[ball management](../user-guide/ball-management.md), [scoring](../user-guide/scoring.md) and [events](../user-guide/logs.md#find-and-inspect-an-event)**. The ball course, sensors and buttons provide physical inputs for these tests, with lamps, an LCD and addressable lighting for output feedback.
 
 Use mapped hardware switches to exercise Ball and Game Management on the bench. With physical inputs available, both dashboards use those switches for launch and drain testing. With the controller unplugged, stale active readings stay visible as unknown in the observation table. Reconnect to check live readings and any remaining freshness warnings.
 
@@ -62,8 +62,8 @@ The render shows the overall arrangement. The **dimensioned plan below shows com
 
 <div hidden>
 <ul>
-<li id="switch-event-performance"><a data-section-redirect href="../developer-guide/switch-event-performance.md">Switch-event performance</a></li>
-<li id="400-event-load-target"><a data-section-redirect href="../developer-guide/switch-event-performance.md#400-event-load-target">400-event load target</a></li>
+<li id="switch-event-performance"><a data-section-redirect href="../technical-notes/bridge-protocol.md#measure-on-the-bench">Switch-event performance</a></li>
+<li id="400-event-load-target"><a data-section-redirect href="../technical-notes/bridge-protocol.md#sustained-load">400-event load target</a></li>
 <li id="lighting-and-electrical-connections"><a data-section-redirect href="test-bench/wiring.md#lighting-and-electrical-connections">Lighting and electrical connections</a></li>
 <li id="direct-sensor-connections"><a data-section-redirect href="test-bench/wiring.md#direct-sensor-connections">Direct sensor connections</a></li>
 <li id="flipper-inputs-and-coil-output-lamps"><a data-section-redirect href="test-bench/wiring.md#flipper-inputs-and-coil-output-lamps">Flipper inputs and coil-output lamps</a></li>
@@ -73,9 +73,9 @@ The render shows the overall arrangement. The **dimensioned plan below shows com
 <li id="wiring-diagram-and-harness"><a data-section-redirect href="test-bench/interface-board.md#wiring-diagram-and-harness">Wiring diagram and harness</a></li>
 <li id="copper-side-links"><a data-section-redirect href="test-bench/interface-board.md#copper-side-links">Copper-side links</a></li>
 <li id="mounting-assembly-and-checks"><a data-section-redirect href="test-bench/interface-board.md#mounting">Board mounting</a></li>
-<li id="power-and-host-connections"><a data-section-redirect href="test-bench/power.md#power-and-host-connections">Power and host connections</a></li>
-<li id="single-power-inlet"><a data-section-redirect href="test-bench/power.md#single-power-inlet">Single power inlet</a></li>
-<li id="normal-mac-use-and-portable-pi-demos"><a data-section-redirect href="test-bench/power.md#usb-connection">USB connection</a></li>
+<li id="power-and-host-connections"><a data-section-redirect href="test-bench/wiring.md#power-and-distribution">Power and host connections</a></li>
+<li id="single-power-inlet"><a data-section-redirect href="test-bench/wiring.md#single-power-inlet">Single power inlet</a></li>
+<li id="normal-mac-use-and-portable-pi-demos"><a data-section-redirect href="test-bench/wiring.md#usb-connection">USB connection</a></li>
 <li id="amazoncouk-shopping-list"><a data-section-redirect href="test-bench/shopping-list.md#amazoncouk-shopping-list">Amazon.co.uk shopping list</a></li>
 <li id="products"><a data-section-redirect href="test-bench/shopping-list.md#products">Products</a></li>
 <li id="components-taken-from-the-electronics-kit"><a data-section-redirect href="test-bench/interface-board.md#board-layout-and-fitted-parts">Interface-board parts</a></li>

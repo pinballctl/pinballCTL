@@ -1,7 +1,7 @@
 # Development and testing
 
 Run these commands from the repository root. Use Python 3.11 or later for the
-application; the website build uses Python 3.12 or later.
+application. The GitHub Pages workflow uses Python 3.12.
 
 ```sh
 python3 -m venv .venv
@@ -27,17 +27,19 @@ See [App Layout](../technical-notes/app-layout.md) to trace requests and locate 
 The normal editable-checkout instance is `src/instance/`; it contains machine data,
 media and logs. Keep those files and `.local/` backups out of source commits.
 
+## Development targets
+
+Use an editable checkout for the webapp, runtime and configuration flow. Use a Pi and USB-connected ESP32-S3 to verify deployment, reconnects and controller behaviour. The [Test Bench](../developer-notes/test-bench.md) supplies physical inputs and indicator loads. Check real switches, driver timing and shutdown under load on the target machine.
+
 ## Run the application
 
 ```sh
-.venv/bin/pinballctl all start
+.venv/bin/pinballctl webapp start --host 127.0.0.1
 .venv/bin/pinballctl status
-.venv/bin/pinballctl all stop
+.venv/bin/pinballctl webapp stop
 ```
 
-The UI normally listens on port 8888. Test against a separate configuration when
-changing runtime behaviour. Starting the application may start its configured
-services and connect to local devices; disconnect output power for initial tests.
+The local webapp normally listens on port 8888. Use a separate instance for runtime testing. Use `all start` to run the webapp, bridge and media supervisor together. Disconnect output power before initial hardware tests.
 
 Each component accepts `start`, `stop` and `restart`.
 
@@ -96,10 +98,9 @@ c++ -std=c++17 -Isrc/firmware/src tests/firmware/coil_safety_test.cpp -o /tmp/pi
 ```
 
 The native policy test does not qualify physical switching timing, current or
-thermal behaviour. Use [firmware regression checks](firmware-checks.md) when
+thermal behaviour. Use [firmware regression checks](../technical-notes/coil-safety.md#firmware-regression-checks) when
 validating on hardware. Keep arming, watchdogs, timeouts and fault handling intact.
-All Pi/ESP commands use a four-byte big-endian length followed by UTF-8 JSON;
-never introduce newline-delimited serial commands.
+The [USB Bridge reference](../technical-notes/bridge-protocol.md) specifies serial framing, including typed JSON, binary blobs and compact events.
 
 ## Firmware and media builds
 
@@ -107,7 +108,7 @@ Use `utils/build-firmware.sh` for firmware builds so the application can discove
 registered artifacts. Read its options before running it: the utility updates
 firmware version/artifact files and can interact with local setup. Build outputs
 and generated instance files are not a substitute for reviewing source changes.
-See [Godot](godot-runtime.md) and [Backglass](backglass.md) for media-specific commands.
+See [Godot Runtime](godot-runtime.md) for host commands and the [Godot Backglass tutorial](../user-guide/godot.md#run-and-export-the-vector-sample) for sample commands.
 
 ## Generated files and local work
 

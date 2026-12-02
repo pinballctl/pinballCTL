@@ -1,0 +1,41 @@
+# Supported Components
+
+Match the exact board, driver and supply to the hardware mapping before wiring. A discovered device confirms communication. Check the manufacturer's electrical limits and pin assignments separately.
+
+## Support levels
+
+| Status | Meaning |
+| --- | --- |
+| ✅ Supported | Used and verified in this project |
+| ⚠️ Limited | Partially tested or expected to work, but not fully validated |
+| ❓ Unknown | Not tested yet |
+
+## Core platform
+
+| Component | Status | Notes |
+| --- | --- | --- |
+| Raspberry Pi 5 | ✅ Supported | Main runtime platform |
+| Raspberry Pi OS (64-bit) | ✅ Supported | Recommended for Pi 5 |
+| macOS (development host) | ✅ Supported | Used for development workflow |
+| Other Linux distributions | ⚠️ Limited | Likely workable but not formally tested |
+| Windows development host | ❓ Unknown | Not validated yet |
+
+## Control hardware
+
+| Component | Status | Notes |
+| --- | --- | --- |
+| ESP32-S3 board used by this project | ✅ Supported | Primary real-time controller |
+| Other ESP32 variants | ⚠️ Limited | May require firmware/protocol adjustments |
+| USB serial bridge (Pi ↔ ESP32) | ✅ Supported | Required for normal operation |
+
+## I/O and peripherals
+
+| Component | Status | Notes |
+| --- | --- | --- |
+| MCP23017 I2C expanders | ✅ Supported | Used in current hardware stack |
+| Basic switches/buttons | ✅ Supported | Via mapped input flow |
+| Solenoids/coils | ✅ Supported | Requires a suitable power driver. The ESP firmware enforces configured output limits. |
+| RGB strips (configured in mapping) | ✅ Supported | Supported in current lighting flow |
+| Other lighting drivers/chipsets | ⚠️ Limited | Depends on firmware support |
+
+For detection and configuration, see [Hardware](hardware.md). For the parts in the bench design, see [Test Bench Components](../developer-notes/test-bench/shopping-list.md).

@@ -31,6 +31,10 @@
             "user-guide/hardware"
           ],
           [
+            "Supported Components",
+            "user-guide/supported-components"
+          ],
+          [
             "ESPLink",
             "user-guide/esplink"
           ],
@@ -150,23 +154,44 @@
         "developer-guide/index"
       ],
       {
-        "title": "Development & Releases",
+        "title": "Runtimes",
         "links": [
           [
-            "Development Platform",
-            "build-notes/development-platform"
+            "System Overview",
+            "technical-notes/index"
           ],
           [
-            "Development & Testing",
-            "developer-guide/development"
+            "Pi Runtime",
+            "technical-notes/app-layout"
           ],
           [
-            "Process Lifecycle",
-            "developer-notes/process-lifecycle"
+            "USB Bridge",
+            "technical-notes/bridge-protocol"
+          ],
+          [
+            "ESP32-S3 Firmware",
+            "technical-notes/coil-safety"
+          ],
+          [
+            "Godot Runtime",
+            "developer-guide/godot-runtime"
+          ],
+          [
+            "Web API",
+            "technical-notes/modules-api-surface"
           ],
           [
             "Gameplay Modes",
             "developer-notes/gameplay-modes"
+          ]
+        ]
+      },
+      {
+        "title": "Development",
+        "links": [
+          [
+            "Development & Testing",
+            "developer-guide/development"
           ],
           [
             "Releases",
@@ -177,125 +202,29 @@
             "developer-notes/website-and-search"
           ]
         ]
-      },
-      {
-        "title": "Architecture & APIs",
-        "links": [
-          [
-            "System Overview",
-            "technical-notes/index"
-          ],
-          [
-            "Architecture",
-            "technical-notes/architecture"
-          ],
-          [
-            "App Layout",
-            "technical-notes/app-layout"
-          ],
-          [
-            "Event Dispatch Internals",
-            "technical-notes/event-manager"
-          ],
-          [
-            "Modules API Surface",
-            "technical-notes/modules-api-surface"
-          ],
-          [
-            "Game and Ball Ownership",
-            "technical-notes/management-ownership"
-          ]
-        ]
-      },
-      {
-        "title": "Bridge, Firmware & Coil Safety",
-        "links": [
-          [
-            "Bridge Event Flow",
-            "technical-notes/bridge-event-flow"
-          ],
-          [
-            "Bridge Protocol",
-            "technical-notes/bridge-protocol"
-          ],
-          [
-            "Bridge Performance",
-            "technical-notes/bridge-performance"
-          ],
-          [
-            "Switch-event performance",
-            "developer-guide/switch-event-performance"
-          ],
-          [
-            "Firmware Checks",
-            "developer-guide/firmware-checks"
-          ],
-          [
-            "Coil Safety",
-            "technical-notes/coil-safety"
-          ],
-          [
-            "Coil Operating Modes",
-            "technical-notes/coil-operating-modes"
-          ]
-        ]
-      },
-      {
-        "title": "Godot & Backglass",
-        "links": [
-          [
-            "Godot Runtime",
-            "developer-guide/godot-runtime"
-          ],
-          [
-            "Backglass Development",
-            "developer-guide/backglass"
-          ],
-          [
-            "Asset Provenance",
-            "developer-guide/backglass-assets"
-          ]
-        ]
-      },
-      {
-        "title": "Test Bench & Hardware",
-        "links": [
-          [
-            "Supported Components",
-            "developer-guide/supported-components"
-          ],
-          {
-            "title": "Test Bench",
-            "reading_order": true,
-            "links": [
-              [
-                "Course & layout",
-                "developer-notes/test-bench"
-              ],
-              [
-                "Lighting & wiring",
-                "developer-notes/test-bench/wiring"
-              ],
-              [
-                "Interface board",
-                "developer-notes/test-bench/interface-board"
-              ],
-              [
-                "Power & USB",
-                "developer-notes/test-bench/power"
-              ],
-              [
-                "Shopping list",
-                "developer-notes/test-bench/shopping-list"
-              ]
-            ]
-          },
-          [
-            "Hardware Inventory",
-            "developer-notes/hardware-inventory"
-          ]
-        ]
       }
+    ]
+  },
+  {
+    "title": "Test Bench",
+    "reading_order": true,
+    "links": [
+      [
+        "Design ideas",
+        "developer-notes/test-bench"
+      ],
+      [
+        "Wiring",
+        "developer-notes/test-bench/wiring"
+      ],
+      [
+        "Interface board",
+        "developer-notes/test-bench/interface-board"
+      ],
+      [
+        "Components",
+        "developer-notes/test-bench/shopping-list"
+      ]
     ]
   }
 ]

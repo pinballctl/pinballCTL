@@ -1,4 +1,6 @@
-# Test Bench: Interface board
+# Interface board
+
+The bench wiring design uses a custom perfboard between the ESP32-S3 and the console peripherals. It gives the ten button inputs defined idle levels, holds the lamp-driver controls low while the ESP pins are undriven, buffers 3.3 V LED data for the 5 V pixels and shifts the LCD's I²C signals between 3.3 V and 5 V. The eight optical sensors connect separately to the ESP. The perfboard is specific to this bench wiring and the drawings are assembly references for the proposed layout.
 
 ## Single soldered interface board
 
@@ -35,7 +37,7 @@ U1's notch points left; **pin 1 is C14**. R1–R10 lie flat; R11–R14 stand upr
 
 **5V_LED** supplies the buffer and reservoir capacitors; **5V_LOGIC** supplies the LCD and level-shifter high side. These fused feeds and **ESP USB VBUS** remain separate. Ground is common; **3V3** comes from the USB-powered ESP.
 
-U1 channel 1 is enabled by grounding pin 1. This is not a safety interlock; output protection remains in the ESP firmware.
+Grounding U1 pin 1 enables its first buffer channel. The ESP firmware enforces output protection.
 
 | Connection | Board pad(s) | Other end |
 | --- | --- | --- |

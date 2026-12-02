@@ -32,7 +32,7 @@ For sync and transport errors, use **Bridge**. For application errors, use **Web
 
 ## Related guides
 
-See [Hardware](hardware.md), [Rules](rules.md), [ESPLink](esplink.md), [Performance](performance.md) and [Troubleshooting](troubleshooting.md). For the runtime path, see [Event Dispatch Internals](../technical-notes/event-manager.md) and [Bridge Event Flow](../technical-notes/bridge-event-flow.md).
+See [Hardware](hardware.md), [Rules](rules.md), [ESPLink](esplink.md), [Performance](performance.md) and [Troubleshooting](troubleshooting.md). For the runtime path, see [Pi event dispatch](../technical-notes/app-layout.md#ingress-and-routing) and [Bridge event flow](../technical-notes/bridge-protocol.md#physical-and-live-view-inputs).
 
 ## Log controls and JSON inspector
 

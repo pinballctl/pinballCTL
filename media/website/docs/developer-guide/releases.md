@@ -17,8 +17,7 @@ Review the diff and make the release commit before creating its tag.
 
 ## Building and publishing
 
-Required tools: Python 3.11+, the `build` package, Git and an authenticated GitHub
-CLI (`gh auth login`). Release operations are separate from the public CLI.
+Build the packages with Python 3.11 or later and the `build` package. Publishing uses Git and an authenticated GitHub CLI.
 
 Build packages without deleting firmware artifacts:
 
@@ -29,14 +28,7 @@ python -m build --outdir dist/releases/vX.Y.Z
 For reproducible releases, build in a clean checkout or an isolated export of the
 reviewed commit. Do not package machine-local configuration or generated caches.
 
-The legacy publishing helper is `utils/create-release.sh` (not
-`utils/build-release.sh`). Run `--help` for its supported options. It builds,
-creates/pushes tags and publishes to GitHub; it defaults to a **prerelease**.
-For a stable release its flags are `--prerelease 0 --latest 1`.
-
-**The current helper deletes the entire `dist/` directory before building.**
-Do not use it when preserving local firmware/release artifacts. The separate
-build/tag/upload flow below avoids that deletion:
+The following workflow preserves existing firmware and release output.
 
 1. Bump versions and write release notes, then validate and commit.
 2. Build the packages from that exact commit into `dist/releases/vX.Y.Z/`.
@@ -48,11 +40,9 @@ build/tag/upload flow below avoids that deletion:
    `--prerelease` instead of `--latest` for a prerelease.
 6. Verify the published tag target, notes and downloaded asset checksums.
 
-Prefer explicit asset paths to `dist/*`, which also contains firmware and release
-subdirectories. Existing releases should not be overwritten without an explicit
-request. The helper's `--replace 1` uploads assets with `--clobber`; it does not
-regenerate release notes. Custom notes can be supplied with `--notes-file`,
-`--notes`, or `--generate 1`.
+Pass the exact asset paths to GitHub. The `utils/create-release.sh` helper
+deletes `dist/` before building and defaults to a prerelease. Its `--replace 1`
+option overwrites matching assets while preserving existing release notes.
 
 Troubleshooting:
 

@@ -109,7 +109,7 @@ For the Raspberry Pi setup below, you’ll need a Raspberry Pi 5, a suitable pow
 
 For development, you can [run PinballCTL directly on a Mac](#run-directly-on-a-mac) with Git and Python 3.11 or later. You can build rules, set up scoring and preview displays before connecting an ESP32-S3 or moving your project to a Raspberry Pi.
 
-When you’re ready to connect the controller, use an ESP32-S3 and a USB data cable. You can install and run PinballCTL before wiring any inputs. For your first hardware test, use one supported input and check your board’s pin map and voltage limits before wiring it. See [Supported Components](../developer-guide/supported-components.md) for the scope of hardware testing.
+When you’re ready to connect the controller, use an ESP32-S3 and a USB data cable. You can install and run PinballCTL before wiring any inputs. For your first hardware test, use one supported input and check your board’s pin map and voltage limits before wiring it. See [Supported Components](supported-components.md) for the scope of hardware testing.
 
 <img src="./media/manual-topology.svg" alt="The browser connects to the Raspberry Pi over the network. The Pi bridge exchanges commands, status and events with the ESP32-S3 over USB." style="width:100%;height:auto;">
 
@@ -294,7 +294,7 @@ pinballctl status
 
 Open `http://127.0.0.1:8888` on the Mac. Set your own application login under **Settings → Access**. When you are finished, run `pinballctl all stop` from the active environment. In a new Terminal window, return to the checkout and run `source .venv/bin/activate` before using the CLI again.
 
-Use an appropriate USB data cable if you attach an ESP32 for bench development. The systemd installer and Pi Wi-Fi controls are specific to Linux. For actual Godot playback, install a compatible Godot executable separately. See the [Development Platform](../build-notes/development-platform.md) notes for the Mac development setup.
+Use an appropriate USB data cable if you attach an ESP32 for bench development. The systemd installer and Pi Wi-Fi controls are specific to Linux. For actual Godot playback, install a compatible Godot executable separately. See the [Development and Testing](../developer-guide/development.md) guide for the Mac development setup.
 
 ## Windows, WSL and Docker
 

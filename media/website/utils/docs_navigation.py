@@ -2,6 +2,21 @@
 from html import escape
 
 REDIRECTS = {
+    '/docs/developer-guide/supported-components/': '/docs/user-guide/supported-components/',
+    '/docs/developer-guide/backglass/': '/docs/user-guide/godot/#run-and-export-the-vector-sample',
+    '/docs/developer-guide/backglass-assets/': '/docs/user-guide/godot/#pinball-ctl-vector-sample',
+    '/docs/developer-guide/firmware-checks/': '/docs/technical-notes/coil-safety/#firmware-regression-checks',
+    '/docs/developer-guide/switch-event-performance/': '/docs/technical-notes/bridge-protocol/#sustained-load',
+    '/docs/technical-notes/architecture/': '/docs/technical-notes/',
+    '/docs/technical-notes/bridge-event-flow/': '/docs/technical-notes/bridge-protocol/#physical-and-live-view-inputs',
+    '/docs/technical-notes/bridge-performance/': '/docs/technical-notes/bridge-protocol/#read-the-timings',
+    '/docs/technical-notes/coil-operating-modes/': '/docs/technical-notes/coil-safety/#coil-operating-modes',
+    '/docs/technical-notes/event-manager/': '/docs/technical-notes/app-layout/#ingress-and-routing',
+    '/docs/technical-notes/management-ownership/': '/docs/technical-notes/app-layout/#game-state-ownership',
+    '/docs/build-notes/development-platform/': '/docs/developer-guide/development/#development-targets',
+    '/docs/developer-notes/process-lifecycle/': '/docs/technical-notes/app-layout/#cabinet-services',
+    '/docs/developer-notes/hardware-inventory/': '/docs/user-guide/hardware/',
+    '/docs/developer-notes/test-bench/power/': '/docs/developer-notes/test-bench/wiring/#power-and-distribution',
     '/docs/developer-notes/backglass-motion/': '/docs/user-guide/godot/',
     '/docs/developer-notes/test-bench-enclosure-study/': '/docs/developer-notes/test-bench/',
     '/docs/developer-notes/': '/docs/developer-notes/test-bench/',
@@ -11,7 +26,7 @@ REDIRECTS = {
     '/docs/developer-log/tags/website/': '/docs/developer-notes/website-and-search/',
     '/docs/developer-log/tags/documentation/': '/docs/developer-notes/website-and-search/',
     '/docs/developer-log/tags/repository/': '/docs/developer-notes/test-bench/',
-    '/docs/developer-log/tags/backglass/': '/docs/developer-guide/backglass/',
+    '/docs/developer-log/tags/backglass/': '/docs/user-guide/godot/#run-and-export-the-vector-sample',
     '/docs/developer-guide/writing-the-log/': '/docs/developer-notes/test-bench/',
     '/docs/developer-guide/website/': '/docs/developer-notes/website-and-search/',
     '/docs/build-notes/test-bench/': '/docs/developer-notes/test-bench/',
@@ -23,8 +38,7 @@ REDIRECTS = {
     '/docs/user-guide/live-view/': '/docs/user-guide/layout/#live-view',
     '/docs/user-guide/quick-start/': '/docs/user-guide/getting-started/#quick-start',
     '/docs/user-guide/integraty-check/': '/docs/user-guide/integrity-check/',
-    '/docs/user-guide/supported-components/': '/docs/developer-guide/supported-components/',
-    '/docs/user-guide/hardware-inventory/': '/docs/developer-notes/hardware-inventory/',
+    '/docs/user-guide/hardware-inventory/': '/docs/user-guide/hardware/',
     '/docs/user-guide/featured/': '/docs/#feature-guides',
 }
 

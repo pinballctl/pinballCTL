@@ -1,4 +1,6 @@
-# Test Bench: Lighting & wiring
+# Wiring
+
+The wiring diagrams cover the external DC supply, controller, console and sensors. Use the [Interface board](interface-board.md) pad tables for the connections on the perfboard. Dashed branches show proposed or optional connections.
 
 <span id="overhead-wiring-loom"></span>
 
@@ -18,7 +20,17 @@ ESP terminal labels identify functions until GPIO numbers are assigned in the fi
 
 Follow the input from the **AUCARAUTO adapter** through the **Anderson disconnect**, **main fuse** and **four-way branch fuse block**. Each row shows one branch. The 5 V converter has separate fuses for lighting and logic. GND labels refer to the common DC return. Open circles mark terminals and filled dots mark junctions.
 
-The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The [power notes](power.md#single-power-inlet) cover the proposed removable car-socket lead. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
+The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
+
+<span id="power-and-host-connections"></span>
+<span id="single-power-inlet"></span>
+
+The external 12 V adapter connects to the Anderson inlet through a removable car-socket pigtail. Select the pigtail, conductors and fuses for the verified load and connector ratings. The main fuse feeds the Pi converter, the lighting and logic converter, and the 12 V indicator branch. A fourth position is reserved for the proposed magnet. Lighting and logic use separately fused 5 V feeds with a common ground.
+
+<span id="pi-power-board"></span>
+<span id="usb-connection"></span>
+
+The Pi power board takes protected 12 V at its VIN pads and powers the Pi through USB-C. A data-capable USB cable from the Pi or development host connects to the ESP serial/programming port and powers the ESP. Keep the Pi supply, fused lighting and logic feeds, and USB VBUS separate.
 
 ### Signals and loads
 

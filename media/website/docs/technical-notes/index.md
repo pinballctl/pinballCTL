@@ -1,28 +1,41 @@
-<span id="technical-notes"></span>
-
 # System Overview
 
-Pinball CTL runs across a browser-based admin app, a Raspberry Pi runtime and an ESP32-S3. These notes show which component owns each decision, how configuration reaches the ESP, and how to trace a switch press through to its output.
+<span id="technical-notes"></span>
 
-## How the system is put together
+Pinball CTL gives time-critical hardware work to the ESP32-S3 and runs game logic and presentation on the Raspberry Pi. The admin webapp is a separate process and can be stopped independently on a cabinet.
 
-- [Architecture](architecture.md) covers the webapp, runtime, firmware and backglass boundaries.
-- [App layout and services](app-layout.md) maps the repository, instance files and service entry points.
-- [Management ownership](management-ownership.md) explains how Game, Ball and Scoring share state.
-- [Development platform](../build-notes/development-platform.md) covers the local checkout, cabinet services and controller bench.
+## One event pipeline
 
-## Follow an event or deployment
+![The Pi and ESP publish and receive events through the bridge. Each evaluates its own rule actions. The Pi handles game state and presentation, while the ESP handles lighting playback and hardware outputs.](/media/pinballctl-event-pipeline.svg)
 
-- [Bridge event flow](bridge-event-flow.md) traces physical and Live View events and explains where mixed rules run.
-- [Bridge protocol](bridge-protocol.md) describes serial frames, acknowledgements and configuration transfers.
-- [Event dispatch internals](event-manager.md) explains how the Pi routes events and where to inspect them.
-- [Bridge performance](bridge-performance.md) covers queue timing, sync and overload recovery.
-- [Modules API surface](modules-api-surface.md) points to the HTTP and runtime interfaces.
+For a simple flipper rule, the ESP can run the GPIO action as soon as it sees the switch edge. The same event reaches the Pi, where an audio action from that rule can play its cue. Firmware with rules runtime version 3 supports this per-action routing after Rules Sync.
 
-## Coil safety and testing
+When a rule depends on a Pi-owned condition or trigger history, the Pi evaluates it first. Any resulting output request must pass the ESP's freshness and coil safety checks. [USB Bridge](bridge-protocol.md#physical-and-live-view-inputs)
 
-- [Coil Safety](coil-safety.md) explains automatic arming, heartbeat recovery, faults and the Dashboard status.
-- [Coil operating modes](coil-operating-modes.md) covers driver settings, pulse and hold behavior, and paired windings.
-- [Firmware regression checks](../developer-guide/firmware-checks.md) describes software and bench verification.
+## Services and connections
 
-For installation and initial setup, start with [Getting Started](../user-guide/getting-started.md).
+![The admin webapp, bridge, game runtime and backglass run on the Pi. The USB bridge sends configuration, commands and heartbeats to the ESP and receives events and status. The ESP reads switches and drives playfield outputs.](/media/pinballctl-architecture.svg)
+
+| Component | Responsibility |
+| --- | --- |
+| Browser and Flask webapp | Author hardware mappings, rules, scoring and presentation. Save settings, request deployments and display status. |
+| Pi bridge | Own the USB serial connection, send heartbeats, deliver framed commands, correlate replies and queue observations for the runtime. |
+| Pi runtime | Own game and ball state, scoring, rules that need host evaluation, audio and presentation. Persist runtime state and publish committed events. |
+| ESP32-S3 | Debounce inputs, execute supported local rule actions, drive outputs and enforce coil safety. |
+| Godot supervisor | Start and manage display processes. Provide scene events and leaderboard access over a private loopback interface. |
+
+## Save, sync and verify
+
+1. Save a mapping or ruleset in the web interface. The Pi stores the editable source in its instance directory.
+2. Run the relevant Sync action. The Pi builds the deployed files and sends them through the bridge. The sync status reports whether the ESP applied them.
+3. With coil power disconnected, test one mapped input. Compare Logs, the Playfield Live View tab and the Coil safety status with the observed response.
+
+The ESP needs a healthy bridge heartbeat for coil arming. Stopping the admin webapp leaves the bridge, runtime and backglass services running when the systemd units are installed. [Pi Runtime](app-layout.md) · [ESP32-S3 Firmware](coil-safety.md)
+
+## Runtime reference
+
+- [Pi Runtime](app-layout.md) covers the host services, event routes and state ownership.
+- [USB Bridge](bridge-protocol.md) covers the serial connection, deployment and overload recovery.
+- [ESP32-S3 Firmware](coil-safety.md) covers the controller, output limits and verification.
+- [Godot Runtime](../developer-guide/godot-runtime.md) covers display processes and scene integration.
+- [Web API](modules-api-surface.md) covers the admin endpoints and operation status.

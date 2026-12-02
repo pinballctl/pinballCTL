@@ -239,7 +239,7 @@ def render_site(out):
     # Compatibility is a documentation topic, not an application feature.
     retired = out/'features/supported-components/index.html'
     retired.parent.mkdir(parents=True,exist_ok=True)
-    target = '/docs/developer-guide/supported-components/'
+    target = '/docs/user-guide/supported-components/'
     redirect_body = f'<main id="main" class="wrap"><h1>Supported Components</h1><p><a href="{target}">Supported Components →</a></p></main>'
     retired.write_text(shell('Supported Components','Hardware and platform support for Pinball CTL.',target,redirect_body,'Documentation',True).replace('</head>',f'<meta http-equiv="refresh" content="0;url={target}"></head>'))
     # Retired audio/backglass group and integration page now live under Media.
@@ -286,6 +286,8 @@ def render_site(out):
         # Apply the same document header to every guide, without editing its source.
         if slug != 'index':
             category = {'user-guide': 'User guide', 'technical-notes': 'Developer Guide', 'build-notes': 'Developer Guide', 'developer-guide': 'Developer Guide', 'developer-notes': 'Developer Guide'}.get(slug.split('/')[0], 'Documentation')
+            if slug == 'developer-notes/test-bench' or slug.startswith('developer-notes/test-bench/'):
+                category = 'Test Bench'
             content = re.sub(r'(<h1\b[^>]*>.*?</h1>)',
                              lambda m: f'<header class="doc-title"><span class="eyebrow">{category}</span>{m.group(1)}</header>',
                              content, count=1, flags=re.S)

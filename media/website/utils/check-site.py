@@ -94,7 +94,7 @@ def main():
     assert '<meta name="robots" content="noindex,follow">' in redirect
     assert 'href="/features/hardware/"' in redirect, 'Redirect needs a usable fallback link'
     retired_components = '/features/supported-components/'
-    components_guide = '/docs/developer-guide/supported-components/'
+    components_guide = '/docs/user-guide/supported-components/'
     assert retired_components not in urls and components_guide in urls
     redirect = (site / retired_components.lstrip('/') / 'index.html').read_text()
     assert f'<meta http-equiv="refresh" content="0;url={components_guide}">' in redirect
@@ -169,7 +169,7 @@ def main():
     from docs_renderer import _scan_pages
     groups = json.loads((WEB / 'content/docs-navigation.json').read_text())
     assert [group['title'] for group in groups] == [
-        'Getting Started', 'Features', 'Tutorials', 'Developer Guide']
+        'Getting Started', 'Features', 'Tutorials', 'Developer Guide', 'Test Bench']
     features = groups[1]['links']
     assert [group['title'] for group in features] == [
         'Connect & Configure', 'Build Your Game', 'Lights, Sound & Displays', 'Maintenance']
@@ -177,28 +177,28 @@ def main():
     assert ('<details class="docs-nav-group" open><summary>Features</summary><div class="docs-nav-links">'
             '<details class="docs-nav-branch" open><summary>Connect &amp; Configure</summary>') in dashboard
     assert 'href="/docs/user-guide/dashboard/" aria-current="page"' in dashboard
-    guide = groups[-1]
-    guide_overview, *guide_submenus = guide['links']
-    assert guide_overview == ['Overview', 'developer-guide/index']
-    assert [item['title'] for item in guide_submenus] == [
-        'Development & Releases', 'Architecture & APIs', 'Bridge, Firmware & Coil Safety',
-        'Godot & Backglass', 'Test Bench & Hardware']
-    components, test_bench, inventory = guide_submenus[-1]['links']
-    assert components == ['Supported Components', 'developer-guide/supported-components']
-    assert all(slug != components[1] for _, slug in navigation_links(features))
-    assert test_bench['title'] == 'Test Bench'
-    assert inventory == ['Hardware Inventory', 'developer-notes/hardware-inventory']
-    assert guide_submenus[0]['links'][-1] == ['Website', 'developer-notes/website-and-search']
-    assert 'developer-notes/index' not in {slug for _, slug in navigation_links([guide])}
+    guide, test_bench = groups[-2:]
+    overview, runtimes, development = guide['links']
+    assert overview == ['Overview', 'developer-guide/index']
+    assert [runtimes['title'], development['title']] == ['Runtimes', 'Development']
+    assert [label for label, _ in runtimes['links'][:5]] == [
+        'System Overview', 'Pi Runtime', 'USB Bridge', 'ESP32-S3 Firmware', 'Godot Runtime']
+    assert ['Supported Components', 'user-guide/supported-components'] in features[0]['links']
+    assert test_bench['links'] == [
+        ['Design ideas', 'developer-notes/test-bench'],
+        ['Wiring', 'developer-notes/test-bench/wiring'],
+        ['Interface board', 'developer-notes/test-bench/interface-board'],
+        ['Components', 'developer-notes/test-bench/shopping-list'],
+    ]
     assert bookmarks['developer-notes/index'] == '/docs/developer-notes/test-bench/'
     welcome = (site / 'docs/index.html').read_text()
     assert '<h1>Your machine.<br>Your rules.<br>Your game.</h1>' in welcome
     assert 'aria-controls="documentation-subview"' in welcome
     assert 'Browse documentation ☰' not in welcome
     assert '<summary>Advanced Reference</summary>' not in welcome
-    advanced = (site / 'docs/technical-notes/architecture/index.html').read_text()
+    advanced = (site / 'docs/technical-notes/index.html').read_text()
     assert '<details class="docs-nav-group" open><summary>Developer Guide</summary>' in advanced
-    assert '<details class="docs-nav-branch" open><summary>Architecture &amp; APIs</summary>' in advanced
+    assert '<details class="docs-nav-branch" open><summary>Runtimes</summary>' in advanced
     assert bookmarks['technical-notes/index'] == '/docs/technical-notes/'
     assert bookmarks['technical-notes/readme'] == '/docs/technical-notes/'
     overview = (site / 'docs/technical-notes/index.html').read_text()
@@ -206,7 +206,7 @@ def main():
     assert 'id="technical-notes"' in overview
     assert 'href="/docs/technical-notes/coil-safety/"' in overview
     coil_safety = (site / 'docs/technical-notes/coil-safety/index.html').read_text()
-    assert '<h1 id="coil-safety">Coil Safety</h1>' in coil_safety
+    assert '<h1 id="esp32-s3-firmware">ESP32-S3 Firmware</h1>' in coil_safety
     for group in groups:
         assert escape(group['title']) in welcome
         for label, slug in navigation_links([group]):
@@ -227,15 +227,13 @@ def main():
         actual = re.findall(r'<a rel="(prev|next)" href="([^"]+)"><span>(Previous|Next)</span>(.*?)</a>', navigation[0])
         assert actual == expected, (target, actual, expected)
     bench = (site / 'docs/developer-notes/test-bench/index.html').read_text()
-    assert '<details class="docs-nav-group" open><summary>Developer Guide</summary>' in bench
-    assert '<details class="docs-nav-branch" open><summary>Test Bench &amp; Hardware</summary>' in bench
-    assert '<details class="docs-nav-branch" open><summary>Test Bench</summary>' in bench
-    assert '<span class="eyebrow">Developer Guide</span>' in bench
+    assert '<details class="docs-nav-group" open><summary>Test Bench</summary>' in bench
+    assert '<span class="eyebrow">Test Bench</span>' in bench
     assert 'id="how-the-ball-course-works"' in bench
     assert 'data-parts-checklist' not in bench
     assert 'data-section-redirect href="/docs/developer-notes/test-bench/shopping-list/#amazoncouk-shopping-list"' in bench
     assert not (site / 'docs/developer-notes/test-bench/construction/index.html').exists()
-    for slug in ('wiring', 'interface-board', 'power', 'shopping-list'):
+    for slug in ('wiring', 'interface-board', 'shopping-list'):
         url = f'/docs/developer-notes/test-bench/{slug}/'
         assert url in urls
         html = (site / url.lstrip('/') / 'index.html').read_text()

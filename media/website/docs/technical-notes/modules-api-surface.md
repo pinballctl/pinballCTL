@@ -1,4 +1,4 @@
-# Modules API Surface
+# Web API
 
 Start with the route definition and its request validation in the corresponding module under `src/pinballctl/webapp/modules/`. Use an authenticated app session for protected endpoints.
 
@@ -36,4 +36,4 @@ The Godot supervisor exposes scene events and leaderboard requests over its own 
 
 ## Verify a request
 
-Inspect the browser's Network panel while performing the operation in the app. Check the HTTP status and JSON response. For sync, flash and backup jobs, follow the operation's status through completion. For Game and Ball commands, reuse the original ID and identical request after an uncertain response. See [Management Ownership](management-ownership.md) for receipt and replay behaviour.
+Inspect the browser's Network panel while performing the operation in the app. Check the HTTP status and JSON response. For sync, flash and backup jobs, follow the operation's status through completion. For Game and Ball commands, reuse the original ID and identical request after an uncertain response. See [Management Ownership](app-layout.md#game-state-ownership) for receipt and replay behaviour.

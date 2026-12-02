@@ -1,6 +1,6 @@
 # Website
 
-## Current setup
+## Source layout
 
 [www.pinballctl.com](https://www.pinballctl.com/) is a static GitHub Pages site
 containing the project website and documentation. Sources live in this repository;
@@ -15,7 +15,7 @@ backglass project under `media/`. GitHub Actions publishes the checked
 - `media/website/utils/`: site builder, Markdown renderer, link checker and screenshot tools.
 - `.github/workflows/website.yml`: GitHub Actions build and Pages deployment.
 
-Edit source files rather than generated HTML. Update navigation and links when
+Edit the source files and shared templates. Update navigation and links when
 pages change, and review text and images before publication to exclude personal
 information, credentials and private machine data.
 
@@ -70,18 +70,8 @@ Open `http://localhost:8090`. Check changed pages, navigation and images at desk
 and mobile widths. Stop with **Ctrl+C** to close the server and remove the preview
 files. Use `--preview 8091` if another port is needed.
 
-Documentation uses the full viewport width by default. The width icon at the
-right of the breadcrumbs toggles between full width and a **1440 px** maximum.
-Your saved preference applies across documentation pages and overrides the default.
-
-At mobile widths, all documentation pages use one **16 px content gutter** and
-a full-width reading surface. Breadcrumbs sit directly above the content, with
-compact title spacing and no extra outer card padding.
-
-Documentation pages stay within the viewport. Wide tables scroll inside their
-own frame, with a dashed edge while columns remain off-screen; horizontal gestures
-at a table edge must not move the whole page sideways. The shopping table includes
-a Type column and uses the wide parts layout; other tables retain their normal sizing.
+Documentation uses the full viewport by default and offers a 1440 px reading
+width. At narrow widths, wide tables scroll inside their frames.
 
 Automation that needs files for upload can use `--output build/site`, followed by
 `media/website/utils/check-site.py --site build/site`. This explicitly retains a checked
@@ -120,83 +110,39 @@ on a later crawl.
 
 ## Documentation navigation
 
-**Features** follows **Getting Started** in the documentation menu. It groups the
-module guides under Connect & Configure, Build Your Game, Lights, Sound & Displays
-and Maintenance.
+The Developer Guide groups the system reference under **Runtimes** and checkout,
+release and website workflows under **Development**. **Test Bench** has its own
+top-level menu for Design ideas, Wiring, Interface board and Components.
+**Supported Components** sits with Hardware under Features → Connect & Configure.
+Use the [Test Bench Components](test-bench/shopping-list.md) page for the
+specific parts in the bench design.
 
-The **Developer Guide** has an overview followed by Development & Releases,
-Architecture & APIs, Bridge, Firmware & Coil Safety, Godot & Backglass, and Test
-Bench & Hardware. This brings development workflows and technical references
-together while preserving their published URLs.
+`media/website/content/docs-navigation.json` sets the sidebar, mobile menu,
+and Previous and Next links. Each group's `links` can contain nested groups.
+Set `reading_order` on a topic group whose first page represents the topic in
+breadcrumbs. The desktop sidebar opens the current group. The mobile menu
+shows one group at a time and returns focus to the selected group when going back.
 
-**Developer Guide → Test Bench & Hardware → Test Bench** opens the bench topic pages.
-Test Bench opens on **Course & layout**, followed by Materials & construction,
-Lighting & wiring, Interface board, Power & USB and Shopping list.
-Hardware Inventory shares the bench submenu, and Website is under Development &
-Releases. Their URLs use `/docs/developer-notes/`, whose index redirects to Test
-Bench.
+When consolidating pages, update links in the source and preserve old paths in
+`media/website/utils/docs_navigation.py` and bookmark mappings in
+`media/website/content/docs-legacy.json`. Bench pages also use section anchors
+for earlier bookmarks. The Components checklist uses the same browser storage
+key as the shopping list.
 
-`media/website/content/docs-navigation.json` sets the order for the documentation
-menus and the Previous and Next links on each page. A group's `links` can contain
-another `{title, links}` group. The links follow that order through nested groups
-and across section boundaries. The first page has only Next, and the last has
-only Previous. Set `reading_order` to `true` for a topic such as Test Bench to use
-its group title in the breadcrumb. Desktop uses a collapsible sidebar. On mobile, **Menu → Documentation**
-shows the categories; selecting a category or nested topic slides its child
-panel into view. Each level has a Back button. Back, Escape or a left-to-right
-swipe across the panel returns one level, restoring focus to the selected
-category; Escape from the main menu closes it. The swipe gesture also works in
-Features. Vertical swipes scroll the panel, and short drags do not change levels.
-Panels scroll independently, and returning to a parent preserves its scroll
-position. The current page and its parent categories are highlighted. Selecting
-a page closes the menu; closing without navigating restores the page's scroll
-position. Breadcrumbs and previous/next links provide additional routes between
-related pages.
+Run the website build after changing navigation. Check the current page,
+parent groups, previous/next order, redirects and search at desktop and
+mobile widths. Hardware validation and supplier pricing are separate checks.
 
-The original Test Bench URL now contains the course and layout. Its old section
-bookmarks link to the moved sections and forward there when JavaScript is
-available. With JavaScript disabled, the original page retains an expandable
-list of direct section links. The shopping checklist keeps its existing browser
-storage key, so moving its page does not reset saved Need selections.
+<span id="shopping-list-purchase-panel"></span>
 
-When adding or moving topics, validate the build and check desktop/mobile menu
-navigation, keyboard focus, old section bookmarks, search results and any page
-interactions. The build checks local links and destinations; browser checks are
-still needed for focus, scrolling and responsive layout.
+## Components checklist
 
-Validation for this change passed the complete site/link check and 14 documentation
-tests. Chromium and WebKit checks covered 320, 390, 740 and 1440 px widths, keyboard
-navigation, menu back/close controls, scroll restoration, all 21 moved section
-bookmarks, search and saved shopping selections. Direct section links and the
-shopping table also remained readable with JavaScript disabled. These checks do
-not validate the bench hardware or refresh supplier prices.
+**Shop selected items** opens a panel for products ticked **Need**. The panel
+shows variants, buy quantities and individual product links. Opening a product
+preserves its selection. Need sorting acts within each table. The subtotal and
+purchase panel include selections across all tables.
 
-## Shopping-list purchase panel
-
-**21 November 2026:** **Shop selected items** beside the Test Bench subtotal opens
-a local panel containing only the products ticked **Need**, with their variants,
-purchase quantities and individual Amazon links. Links open in a new tab; the
-visitor adds each product to their basket on Amazon. P03 needs one pack of two sheets, P05
-eight sensor pairs and P06 three packs of buttons. Whole-pack quantities are
-preserved, including notes about how many pieces are actually fitted. The button
-is disabled with no selections. Saved selections, subtotals and Need sorting
-continue to work; opening a product does not clear its selection. The current
-24 first-purchase items are grouped by type, starting with the box and MDF;
-the remaining 15 items follow in their own type groups. Need sorting acts within
-each table, while subtotals and the selected-items panel cover all groups.
-
-This replaces the bulk basket button introduced earlier that day. It used
-Amazon's [historically documented cart form](https://s3.amazonaws.com/awsdocs/ECS/20071029/ecs-dg-20071029.pdf#page=169),
-but a reported empty basket was reproduced in a signed-in browser for both a
-selected list and a single-product request. Correct outgoing product IDs and
-quantities, and reaching a sign-in page, did not demonstrate successful insertion.
-The individual product page still offered its normal Add to basket control.
-
-The old form was removed instead of retaining an unreliable action. Amazon's
-[current Creators API reference](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference)
-lists product-catalogue operations, without a basket-writing operation. No
-verified replacement bulk handoff has been established. Reconsider automatic
-adding only after a supported route is confirmed and its actual basket result
-is tested. The panel needs no affiliate identifier, API credentials, shopper
-login or payment details. Prices, availability and sellers must still be checked
-on Amazon; the documentation estimates are not refreshed by opening the panel.
+Individual product links avoid relying on an automatic basket handoff. Testing
+of the legacy bulk-cart endpoint returned an empty basket for single-product
+and multi-product requests. The panel requires no shopper credentials and
+displays the prices recorded in the documentation.

@@ -23,3 +23,5 @@ a shuffled library of sixteen. The scene plays until Media replaces it.
 
 See the [Godot user guide](../../website/docs/user-guide/godot.md#pinball-ctl-vector-sample)
 for export, cabinet button mappings, placeholders and queue setup.
+
+The sample wordmark uses outlines from Inter 4.1, distributed under the [SIL Open Font License](https://rsms.me/inter/).
