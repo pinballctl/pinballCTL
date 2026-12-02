@@ -1,4 +1,4 @@
-# Releases
+# Create Releases
 
 Run commands from the repository root. Website publication is described in [Website](../developer-notes/website-and-search.md#publishing).
 

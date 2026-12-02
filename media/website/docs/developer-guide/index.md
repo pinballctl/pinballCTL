@@ -42,7 +42,7 @@ The Pi evaluates rules that depend on host state or trigger history. If a host r
 ## Development
 
 - [Development and Testing](development.md) covers the source layout, local services, firmware builds and tests.
-- [Releases](releases.md) covers package contents, versioning and release verification.
+- [Create Releases](releases.md) covers package contents, versioning and release verification.
 - [Website](../developer-notes/website-and-search.md) covers the documentation build and publishing workflow.
 
 See [Hardware Compatibility](hardware-compatibility.md) when choosing a host, controller or peripheral. The [Test Bench](../developer-notes/test-bench.md) documents the physical course, wiring and parts.
