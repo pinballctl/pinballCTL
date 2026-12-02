@@ -198,16 +198,15 @@ def source_icon(x, y, w, h):
         s.wire([(x+offset, y+h-18), (x+offset, y+h-10)], "#748b94", 2)
 
 
-band("Power entry, protection and conversion", "12 V DC enters at the left. The factory mains lead and car socket stay intact.", 142, 46)
-p24 = "Host power board"
-pi = "Host computer"
+band("Power entry, protection and conversion", "The PSU DC lead goes straight to the cable disconnect. The factory mains lead stays intact.", 142, 46)
+p24 = "Pi power board"
+pi = "Raspberry Pi 5"
 esp = "Microcontroller"
 iface = "Interface perfboard"
 pca = "PWM lamp controller"
 power_parts = (
-    ("12 V PSU", (46, 239, 172, 94), [], [("Car socket", 304, CABLE)], "#354a54", "External AC–DC adapter", source_icon),
-    ("Car plug lead", (247, 239, 175, 122), [("Plug", 304, CABLE)],
-     pins(("+", "−"), 304, (RED, BLACK), 24), "#fff9ee", "Selection pending", None),
+    ("12 V PSU", (46, 239, 236, 122), [], pins(("DC +", "DC −"), 304, (RED, BLACK), 24),
+     "#354a54", "External AC–DC adapter", source_icon),
     ("Cable disconnect", (465, 239, 155, 122), pins(("+", "−"), 304, (RED, BLACK), 24),
      pins(("Mate +", "Mate −"), 304, (RED, BLACK), 24), "#e0e9ed", "", None),
     ("Panel disconnect", (655, 239, 155, 122), pins(("Mate +", "Mate −"), 304, (RED, BLACK), 24),
@@ -219,7 +218,7 @@ power_parts = (
      [("USB-C out", 272, CABLE)], BOARD, "12 V input pads", None),
     (pi, (1644, 205, 195, 117), [("USB-C in", 272, CABLE)],
      pins(("USB-A", "Fan header"), 260, (CABLE, CABLE), 27), BOARD, "Host", chip_icon),
-    ("Host cooler", (1960, 202, 166, 91), [("Fan plug", 287, CABLE)], [], "#e0e9ed", "Factory lead", None),
+    ("Pi active cooler", (1960, 202, 166, 91), [("Fan plug", 287, CABLE)], [], "#e0e9ed", "Factory lead", None),
     ("12 → 5 V", (1405, 338, 166, 122), pins(("IN+", "IN−"), 391, (RED, BLACK)),
      pins(("OUT+", "OUT−"), 386, (GOLD, BLACK)), BOARD, "5 V DC converter", chip_icon),
     ("LED fuse", (1980, 340, 160, 56), [("Source", 366, GOLD)], [("Load", 366, GOLD)], "#f9ecdb", "", None),
@@ -227,16 +226,17 @@ power_parts = (
 )
 for name, box, left, right, fill, subtitle, icon in power_parts:
     component(name, box, left, right, fill=fill, subtitle=subtitle, icon=icon)
-connect(("12 V PSU", "Car socket"), ("Car plug lead", "Plug"), CABLE)
+s.text(371, 278, "12 V DC output lead", 15, bold=True, anchor="mt")
+s.text(371, 346, "Verify connector fit", 13, anchor="mt", color=MUTED)
 for symbol, color in (("+", RED), ("−", BLACK)):
-    connect(("Car plug lead", symbol), ("Cable disconnect", symbol), color)
+    connect(("12 V PSU", "DC "+symbol), ("Cable disconnect", symbol), color)
     connect(("Cable disconnect", "Mate "+symbol), ("Panel disconnect", "Mate "+symbol), color)
 connect(("Panel disconnect", "+"), ("Main fuse", "Source"), RED)
 connect(("Main fuse", "Load"), ("12 V fuse block", "Feed"), RED)
 connect(("12 V fuse block", "Way 1"), (p24, "VIN V"), RED, gutter=1357)
 connect(("12 V fuse block", "Way 2"), ("12 → 5 V", "IN+"), RED, gutter=1344)
 connect((p24, "USB-C out"), (pi, "USB-C in"), CABLE)
-connect((pi, "Fan header"), ("Host cooler", "Fan plug"), CABLE)
+connect((pi, "Fan header"), ("Pi active cooler", "Fan plug"), CABLE)
 line([point("Panel disconnect", "−"), (837, 328), (837, 480), (1860, 480)], BLACK)
 line([(1860, 480), (1380, 480), (1380, 289), point(p24, "VIN G")], BLACK)
 line([(1380, 409), point("12 → 5 V", "IN−")], BLACK)

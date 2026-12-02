@@ -70,7 +70,7 @@ The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed
 <span id="power-and-host-connections"></span>
 <span id="single-power-inlet"></span>
 
-The external 12 V adapter connects to the Anderson inlet through a removable car-socket pigtail. Select the pigtail, conductors and fuses for the verified load and connector ratings. The main fuse feeds the Pi converter, the lighting and logic converter, and the 12 V indicator branch. A fourth position is reserved for the proposed magnet. Lighting and logic use separately fused 5 V feeds with a common ground.
+The plan shows the external PSU’s 12 V DC lead going directly to the cable half of the Anderson disconnect, replacing the factory DC socket. The factory mains lead stays intact. Verify DC polarity, contact fit, strain relief and fuse ratings against the actual parts before assembly. The main fuse feeds the Pi converter, the lighting and logic converter, and the 12 V indicator branch. A fourth position is reserved for the proposed magnet. Lighting and logic use separately fused 5 V feeds with a common ground.
 
 <span id="pi-power-board"></span>
 <span id="usb-connection"></span>

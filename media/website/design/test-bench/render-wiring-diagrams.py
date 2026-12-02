@@ -131,13 +131,12 @@ def power_sheet():
     s.text(390, 190, "BENCH BOUNDARY", 12, anchor="rt", color=MUTED)
 
     # Keep the 12 V negative outside the fuse block.
-    s.pair(176, 221, 451, RED)
-    s.pair(309, 342, 451, RED)
+    s.pair(176, 342, 451, RED)
     s.wire([(380, 451), (457, 451)], RED)
     s.wire([(527, 451), (585, 451)], RED)
     s.wire([(380, 471), (407, 471), (407, 547), (430, 547)], BLACK)
 
-    # External adapter, socket, removable plug and two Anderson halves.
+    # External DC lead and the two disconnect halves.
     s.box((57, 425, 176, 493), "#34454e", "#20333e", 12, 2)
     s.wire([(91, 425), (91, 385), (66, 385)], BLACK, 6)
     s.box((49, 374, 67, 395), "#34454e", "#20333e", 4)
@@ -147,11 +146,8 @@ def power_sheet():
         s.wire([(x, 432), (x, 442)], "#64767f", 2)
     s.text(117, 464, "12 V DC", 18, bold=True, anchor="mm", color="#ffffff")
     s.terminal_pair(176, 451, RED)
-    s.caption(116, 510, "AUCARAUTO", "UK adapter · factory socket")
-    s.box((221, 438, 258, 485), "#465460", "#233a46", 9, 2)
-    s.box((258, 445, 308, 478), "#586974", "#283d48", 5, 2)
-    s.wire([(256, 442), (256, 481)], "#b5c5c9", 2)
-    s.caption(267, 516, "Car plug lead", "Selection pending")
+    s.caption(116, 510, "12 V PSU", "External AC–DC adapter")
+    s.caption(258, 512, "12 V DC lead", "Verify connector fit")
     for x in (342, 361):
         s.box((x, 434, x+19, 487), "#cdd9de", "#6b838f", 3, 2)
     s.terminal_pair(342, 451, RED)
@@ -421,10 +417,9 @@ def detail_sheet(filename, title, subtitle, groups, footer, *, illustration=None
 
 def power_connections():
     return [
-        ("Adapter and DC inlet", "Keep the UK mains lead and factory car socket intact.", [
-            ("AUCARAUTO car socket", "Removable car plug", CABLE),
-            ("Car plug · positive", "Cable Anderson +", RED),
-            ("Car plug · return", "Cable Anderson −", BLACK),
+        ("PSU and DC inlet", "Keep the factory mains lead intact. Verify the DC termination.", [
+            ("12 V PSU · DC positive", "Cable Anderson +", RED),
+            ("12 V PSU · DC return", "Cable Anderson −", BLACK),
             ("Cable Anderson +", "Panel Anderson +", RED),
             ("Cable Anderson −", "Panel Anderson −", BLACK),
         ]),
