@@ -6,7 +6,7 @@
 
 **External 12 V supply → inlet → main fuse → separately protected branches.** Mains remains outside the box.
 
-The [external supply and XT60 connector set](shopping-list.md#power-and-interfaces) include the UK mains lead, panel inlet and matching cable connector. The supply's low-voltage car socket is replaced by the **XT60H-M male cable plug**, with insulated joints and strain relief. The capped **XT60E-F female inlet** mounts on the right side of the box; the mains lead remains unchanged. The supply is unplugged from mains before connecting or disconnecting the XT60, so the exposed cable contacts are unpowered.
+The [AUCARAUTO adapter and SENTORISE kit](shopping-list.md#power-and-interfaces) replace the earlier 10 A supply and XT60 inlet. Keep the adapter's factory UK plug and 12 V car socket intact. The layout shows a removable, suitably rated car plug pigtail feeding one Anderson half, with the matching covered half mounted on the bench. The pigtail still needs to be selected. Verify its continuous rating, polarity, strain relief and wire-to-contact fit before assembly. Disconnect the adapter from mains before mating or separating the DC connection. The Anderson connector rating does not set the fuse rating.
 
 | Branch | Connection |
 | --- | --- |
@@ -15,10 +15,11 @@ The [external supply and XT60 connector set](shopping-list.md#power-and-interfac
 | Logic | 5 V converter → separate logic fuse → LCD, I²C high side and sensor power. |
 | Yellow output lamps | Protected 12 V → two independent MOSFET lamp circuits. |
 | Blue button rings | Protected 12 V → steady backlight bus. |
+| Trap magnet, planned | Reserve the fourth 12 V way. Leave it unwired until the driver, inductive suppression, branch protection and duty limit have been verified. |
 
 All low-voltage circuits share a common ground. LED load current returns directly to the converter, not through the ESP or USB. The Pi supply, fused lighting/logic feeds and USB VBUS remain separate: converter outputs are not paralleled and branch fuses are not bridged. Each five-way WAGO joins all five ports into one node.
 
-The four-way fuse block uses three positions for the **Pi converter, lighting/logic converter and 12 V indicators**; one is spare. Three inline holders provide the **main 12 V**, **5 V lighting** and **5 V logic** fuses. Fuse ratings and wire sizes must match the loads, cables and connectors.
+The four-way fuse block uses three positions for the **Pi converter, lighting/logic converter and 12 V indicators**; the fourth stays spare until the trap branch is ready. Three inline holders provide the **main 12 V**, **5 V lighting** and **5 V logic** fuses. Fuse ratings and wire sizes must match the loads, cables and connectors.
 
 ### Pi power board
 
@@ -40,7 +41,7 @@ The [Pi bay](../test-bench.md#layout-and-illustrations) includes clearance for t
 | Sensors, LCD and interfaces | 5 W |
 | 12 V lamps and button rings | 10 W |
 
-At 80–90% converter efficiency, the estimated demand is **6.5–7.2 A at 12 V**. The supply specification is an enclosed **12 V / 10 A** unit. These are design allowances rather than measured consumption; real coils are outside this budget.
+At 80–90% converter efficiency, the estimated demand is **6.5–7.2 A at 12 V**. The AUCARAUTO adapter is advertised at **12 V / 15 A / 180 W**. The socket, proposed pigtail, contacts, conductors and fuses each have their own limits. The 6.5–7.2 A estimate covers the existing electronics and lighting. It excludes the planned trap magnet, launcher and route servo.
 
 <span id="normal-mac-use-and-portable-pi-demos"></span>
 

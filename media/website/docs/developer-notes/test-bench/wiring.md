@@ -1,5 +1,15 @@
 # Test Bench: Lighting & wiring
 
+## Overhead wiring loom
+
+[![Overhead photo layout of the bench wiring loom, with power at the top and sensor, button and lighting branches below.](./media/test-bench-wiring-loom.webp)](./media/test-bench-wiring-loom.webp)
+
+Open the image to zoom. The flat lay combines product photos with drawn wiring routes and groups individual conductors into labelled harnesses. Component sizes and cable entry points are illustrative. Use the terminal and pad tables below and in the [interface-board drawings](interface-board.md) for assembly. ESP GPIO assignments follow the firmware manifest.
+
+The [power notes](power.md#single-power-inlet) describe the external AUCARAUTO adapter, matched Anderson inlet and the proposed removable car-socket lead. The dashed 12 V spur ends at the planned KK-P20/15 trap magnet branch. Its branch fuse, driver, inductive suppression and verified duty limit are pending. The Prototype 2 launch solenoid and route servo are mechanical design positions whose electrical parts, supplies and control assignments are still open.
+
+Photo references for the new parts include the [AUCARAUTO listing](https://www.amazon.co.uk/dp/B0CYBNYB55), [SENTORISE kit](https://www.sentorise.com/products/anderson-quick-connector) and a [same-pattern KK-P20/15 magnet](https://quartzcomponents.com/products/kk-p20-15-3kg-lifting-solenoid-electromagnet-12vdc). The plug pigtail is illustrated.
+
 ## Lighting and electrical connections
 
 ### Direct sensor connections
