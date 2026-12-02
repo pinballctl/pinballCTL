@@ -1,14 +1,22 @@
 # Test Bench: Lighting & wiring
 
-## Overhead wiring loom
+<span id="overhead-wiring-loom"></span>
 
-[![Overhead photo layout of the bench wiring loom, with power at the top and sensor, button and lighting branches below.](./media/test-bench-wiring-loom.webp)](./media/test-bench-wiring-loom.webp)
+## Illustrated wiring diagrams
 
-Open the image to zoom. The flat lay combines product photos with drawn wiring routes and groups individual conductors into labelled harnesses. Component sizes and cable entry points are illustrative. Use the terminal and pad tables below and in the [interface-board drawings](interface-board.md) for assembly. ESP GPIO assignments follow the firmware manifest.
+### Power and distribution
 
-The [power notes](power.md#single-power-inlet) describe the external AUCARAUTO adapter, matched Anderson inlet and the proposed removable car-socket lead. The dashed 12 V spur ends at the planned KK-P20/15 trap magnet branch. Its branch fuse, driver, inductive suppression and verified duty limit are pending. The Prototype 2 launch solenoid and route servo are mechanical design positions whose electrical parts, supplies and control assignments are still open.
+[![Illustrated wiring diagram showing the 12 V supply, Anderson disconnect and fuses from left to right, followed by separate conversion and load branches.](./media/test-bench-wiring-power.webp)](./media/test-bench-wiring-power.webp)
 
-Photo references for the new parts include the [AUCARAUTO listing](https://www.amazon.co.uk/dp/B0CYBNYB55), [SENTORISE kit](https://www.sentorise.com/products/anderson-quick-connector) and a [same-pattern KK-P20/15 magnet](https://quartzcomponents.com/products/kk-p20-15-3kg-lifting-solenoid-electromagnet-12vdc). The plug pigtail is illustrated.
+Follow the input from the **AUCARAUTO adapter** through the **Anderson disconnect**, **main fuse** and **four-way branch fuse block**. Each row shows one branch. The 5 V converter has separate fuses for lighting and logic. GND labels refer to the common DC return. Open circles mark terminals and filled dots mark junctions.
+
+The dashed branch reserves space for the **KK-P20/15 trap magnet**. Keep this branch open until its driver, fuse, inductive suppression and duty limit are verified. The [power notes](power.md#single-power-inlet) cover the proposed removable car-socket lead. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
+
+### Signals and loads
+
+[![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
+
+Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [interface board’s pad tables](interface-board.md#wiring-diagram-and-harness). ESP GPIO assignments follow the firmware manifest.
 
 ## Lighting and electrical connections
 
