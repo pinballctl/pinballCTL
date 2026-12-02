@@ -294,7 +294,12 @@
       {
         "image": "rule-conditions",
         "title": "Set up conditions",
-        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. For example, a flag can make a lane award available only during a bonus mode. The Raspberry Pi evaluates these checks before dispatching the actions."
+        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. For example, a flag can make a lane award available only during a bonus mode. The Raspberry Pi evaluates these checks before dispatching the actions.",
+        "after_text": "Open a definition dropdown and type to filter the choices. The list shows names such as Enabled, and you can also search using the saved code. Use Add Definition in the Definitions module to create an item for reuse across editors.",
+        "guide": {
+          "href": "/docs/user-guide/definitions/#search-a-definition-dropdown",
+          "text": "Search a definition dropdown"
+        }
       },
       {
         "image": "rules-state-timers",

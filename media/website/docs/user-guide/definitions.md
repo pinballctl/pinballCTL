@@ -8,7 +8,15 @@ Open **Definitions** from the menu to find the codes used by Rules, Modes, Scori
 
 In **Custom**, select **Add Definition**, then choose a type in the dialog. Give it a stable code such as `JACKPOT_COLLECTED`, a short title and an optional description. Choose a scope for flags, counters and timers. Timers also need a duration and clock. See [State and timers](rules.md#state-and-timers) for scope and clock behaviour.
 
-Open an editor dropdown to see every applicable definition. Type in the filter at the top of the dropdown to search by title, code or prefixed token. Use the arrow keys and Enter to choose an option, or Escape to close the list. The Definitions page shows the token and, for flags, counters and timers, the scope in the usage panel. Use **Add Definition** in this module to create a missing definition, then return to the editor to select it. System choices depend on the field. **Ball in play** (`GAME_BALL_ACTIVE`) is a condition value. **Ball launched** (`BALL_LAUNCHED`) is a trigger event owned by Ball Management. Ball confidence conditions offer **Confirmed** (`BALL_CONFIRMED`), **Inferred** (`BALL_INFERRED`) and **Unknown** (`BALL_UNKNOWN`).
+## Search a definition dropdown
+
+1. Open a definition dropdown in an editor. It lists every definition available for that field.
+2. Type a title, code or prefixed token in **Type to filter**. For example, open a **Flag** condition in Rules and type **Enabled** or `SYSTEM_ENABLED`. The results show **Enabled**.
+3. Select the result, or use the arrow keys and **Enter**. Press **Escape** to close the list and keep the current selection.
+
+To add a missing item, use **Definitions → Add Definition**, then return to the editor to select it. The Definitions usage panel shows the token and, for flags, counters and timers, the scope.
+
+System choices depend on the field. **Ball in play** (`GAME_BALL_ACTIVE`) is a condition value. **Ball launched** (`BALL_LAUNCHED`) is a trigger event owned by Ball Management. Ball confidence conditions offer **Confirmed** (`BALL_CONFIRMED`), **Inferred** (`BALL_INFERRED`) and **Unknown** (`BALL_UNKNOWN`).
 
 Built-in tokens use an owner prefix, such as `BALL_`, `GAME_`, `SYSTEM_`, `GODOT_`, `MEDIA_`, `MODE_` or `SCORE_`. The picker saves the underlying code expected by the runtime. For example, choosing **UI accept** sends Godot the action `ui_accept`, and choosing **Score** uses the backglass placeholder `{{SCORE}}`.
 

@@ -61,8 +61,8 @@
     "doc": "/docs/user-guide/rules/",
     "points": [
       [
-        "Connect events and actions",
-        "Select an input or a named gameplay event, then see where its definition is used."
+        "Find definitions as you edit",
+        "Search for events, flags, counters and timers directly in the dropdown. Create a definition once and reuse it across editors."
       ],
       [
         "Review your rules",
