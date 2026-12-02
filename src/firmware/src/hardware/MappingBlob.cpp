@@ -2,11 +2,14 @@
 // MappingBlob: validation + apply for mapping.pb blobs stored on LittleFS.
 
 #include "hardware/MappingBlob.h"
+#include "drivers/Button/MCP23017.h"
 
 namespace {
 constexpr size_t kHeaderLen = 12;
 MappingButtonPins applied_button_pins;
 bool button_mapping_applied = false;
+std::vector<MappingDriverBindingEntry> applied_mcp_buttons;
+uint32_t mcp_mapping_revision = 0;
 
 struct MappingHeader {
   uint8_t version;
@@ -62,7 +65,7 @@ bool read_header(fs::File& f, MappingHeader* out, String* error) {
   out->type = hdr[3];
   out->payload_len = read_le32(hdr + 4);
   out->payload_crc = read_le32(hdr + 8);
-  if (out->version < 3 || out->version > 6 || out->type != 1) {
+  if (out->version < 3 || out->version > 7 || out->type != 1) {
     if (error) *error = "unsupported_version";
     return false;
   }
@@ -150,6 +153,7 @@ bool validateMappingBlob(const char* path, uint16_t* out_count, String* error) {
   }
   consumed += 2;
   uint16_t binding_count = read_le16(binding_count_buf);
+  uint16_t mcp_seen = 0;
   for (uint16_t i = 0; i < binding_count; ++i) {
     uint8_t len_buf[1];
     if (!read_exact(f, len_buf, sizeof(len_buf))) {
@@ -227,6 +231,16 @@ bool validateMappingBlob(const char* path, uint16_t* out_count, String* error) {
       }
       ++consumed;
     }
+    if (hdr.version >= 7) {
+      uint8_t channel;
+      if (consumed >= hdr.payload_len || !read_exact(f, &channel, 1) ||
+          (channel != 0xFF && (!mcp23017::validChannel(channel) || (mcp_seen & (1U << channel))))) {
+        if (error) *error = "invalid_mcp23017_channel";
+        return false;
+      }
+      if (channel != 0xFF) mcp_seen |= 1U << channel;
+      ++consumed;
+    }
   }
   if (consumed != hdr.payload_len) {
     if (error) *error = "length_mismatch";
@@ -237,6 +251,7 @@ bool validateMappingBlob(const char* path, uint16_t* out_count, String* error) {
 }
 
 int mappingBindingPin(const MappingDriverBindingEntry& binding) {
+  if (binding.mcp_channel >= 0) return -1;
   const int separator = binding.target_id.lastIndexOf("__GPIO__");
   if (separator < 0) return -1;
   const char* number = binding.target_id.c_str() + separator + sizeof("__GPIO__") - 1;
@@ -246,12 +261,32 @@ int mappingBindingPin(const MappingDriverBindingEntry& binding) {
   return pin;
 }
 
-static bool loadMappingPins(const char* path, MappingButtonPins& button_pins, bool* coil_pins, String* error) {
+static bool loadMappingPins(const char* path, MappingButtonPins& button_pins, bool* coil_pins,
+                            std::vector<MappingDriverBindingEntry>* mcp_buttons, String* error) {
   std::vector<MappingDriverBindingEntry> bindings;
   if (!loadMappingDriverBindings(path, &bindings, error)) return false;
   button_pins.fill(kUnmappedButton);
+  bool has_expander = false;
   for (const auto& binding : bindings) {
-    const int pin = mappingBindingPin(binding);
+    if (binding.mcp_channel < 0) continue;
+    has_expander = true;
+    if (!binding.function_name.equalsIgnoreCase("Button") && !binding.function_name.equalsIgnoreCase("Switch")) {
+      if (error) *error = "mcp23017_input_only";
+      return false;
+    }
+    if (mcp_buttons) mcp_buttons->push_back(binding);
+  }
+  for (const auto& binding : bindings) {
+    const int gpio = mappingBindingPin(binding);
+    const bool lcd = binding.function_name.equalsIgnoreCase("LCD Display") ||
+                     binding.function_name.equalsIgnoreCase("LCD1602");
+    if (has_expander && (gpio == mcp23017::kSda || gpio == mcp23017::kScl || lcd) &&
+        (!lcd || binding.lcd_sda_pin != mcp23017::kSda || binding.lcd_scl_pin != mcp23017::kScl ||
+         binding.lcd_i2c_addr == mcp23017::kAddress)) {
+      if (error) *error = "mcp23017_bus_conflict";
+      return false;
+    }
+    const int pin = gpio;
     if (pin < 0) continue;
     if (binding.function_name.equalsIgnoreCase("Button") || binding.function_name.equalsIgnoreCase("Switch")) {
       button_pins[pin] = binding.button_idle_level;
@@ -263,7 +298,7 @@ static bool loadMappingPins(const char* path, MappingButtonPins& button_pins, bo
 }
 
 bool loadMappingButtonPins(const char* path, MappingButtonPins& pins, String* error) {
-  return loadMappingPins(path, pins, nullptr, error);
+  return loadMappingPins(path, pins, nullptr, nullptr, error);
 }
 
 int8_t mappedButtonIdleLevel(int pin) {
@@ -272,13 +307,37 @@ int8_t mappedButtonIdleLevel(int pin) {
   return applied_button_pins[pin];
 }
 
+int mappedMcpButton(const String& target, int8_t* idle_level) {
+  for (const auto& binding : applied_mcp_buttons) {
+    if (binding.target_id != target) continue;
+    if (idle_level) *idle_level = binding.button_idle_level == LOW ? LOW : HIGH;
+    return binding.mcp_channel;
+  }
+  return -1;
+}
+
+uint32_t mcpButtonMappingRevision() { return mcp_mapping_revision; }
+
 bool applyMappingBlob(const char* path, uint16_t* out_count, String* error) {
   coil_safety::setMappingCoils(nullptr, 0);
   std::vector<MappingSafeStateEntry> safe_states;
   if (!loadMappingSafeStates(path, &safe_states, error)) return false;
   MappingButtonPins button_pins;
   bool coil_pins[GPIO_NUM_MAX] = {};
-  if (!loadMappingPins(path, button_pins, coil_pins, error)) return false;
+  std::vector<MappingDriverBindingEntry> next_mcp_buttons;
+  if (!loadMappingPins(path, button_pins, coil_pins, &next_mcp_buttons, error)) return false;
+  uint16_t mask = 0;
+  uint16_t pullups = 0;
+  for (const auto& binding : next_mcp_buttons) {
+    mask |= 1U << binding.mcp_channel;
+    if (binding.button_idle_level != LOW) pullups |= 1U << binding.mcp_channel;
+  }
+  if (mask && (!coil_safety::claimPeripheral(mcp23017::kSda) ||
+               !coil_safety::claimPeripheral(mcp23017::kScl))) {
+    if (error) *error = "mcp23017_bus_conflict";
+    return false;
+  }
+  mcp23017::configure(mask, pullups);
 
   for (int pin = 0; pin < GPIO_NUM_MAX; ++pin) {
     if (button_pins[pin] != kUnmappedButton && !coil_pins[pin] && !coil_safety::mappingSafe(pin)) {
@@ -290,6 +349,7 @@ bool applyMappingBlob(const char* path, uint16_t* out_count, String* error) {
   coil_levels.fill(-1);
   for (const auto& entry : safe_states) {
     const uint16_t pin = entry.pin;
+    if (mcp23017::usesPin(pin)) continue;
     if (pin < GPIO_NUM_MAX && button_pins[pin] != kUnmappedButton) continue;
     if (pin < GPIO_NUM_MAX && coil_pins[pin]) coil_levels[pin] = entry.safe_high;
     if (coil_safety::mappingSafe(pin)) continue;
@@ -301,6 +361,15 @@ bool applyMappingBlob(const char* path, uint16_t* out_count, String* error) {
   }
   coil_safety::setMappingCoils(coil_levels.data(), coil_levels.size());
   applied_button_pins = button_pins;
+  bool mcp_changed = applied_mcp_buttons.size() != next_mcp_buttons.size();
+  for (size_t i = 0; !mcp_changed && i < next_mcp_buttons.size(); ++i) {
+    const auto& previous = applied_mcp_buttons[i];
+    const auto& next = next_mcp_buttons[i];
+    mcp_changed = previous.target_id != next.target_id || previous.mcp_channel != next.mcp_channel ||
+                  previous.button_idle_level != next.button_idle_level;
+  }
+  applied_mcp_buttons.swap(next_mcp_buttons);
+  if (mcp_changed) ++mcp_mapping_revision;
   button_mapping_applied = true;
   if (out_count) *out_count = safe_states.size();
   return true;
@@ -473,12 +542,19 @@ bool loadMappingDriverBindings(const char* path, std::vector<MappingDriverBindin
       out_entries->clear();
       return false;
     }
+    uint8_t mcp_channel = 0xFF;
+    if (hdr.version >= 7 && !read_exact(f, &mcp_channel, 1)) {
+      if (error) *error = "invalid_mcp23017_channel";
+      out_entries->clear();
+      return false;
+    }
     if (!target_id.length()) continue;
     if (!driver.length()) driver = "Default";
     MappingDriverBindingEntry row;
     row.target_id = target_id;
     row.function_name = function_name;
     row.driver = driver;
+    row.mcp_channel = mcp_channel == 0xFF ? -1 : static_cast<int8_t>(mcp_channel);
     row.button_idle_level = static_cast<int8_t>(idle_code) - 1;
     if (row.function_name.equalsIgnoreCase("LCD Display") ||
         row.function_name.equalsIgnoreCase("LCD1602")) {

@@ -146,6 +146,7 @@
     const name = element("th", "", device.name);
     name.scope = "row";
     if (Number.isInteger(device.pin)) name.append(element("div", "small text-secondary fw-normal", `GPIO ${device.pin}`));
+    else if (device.channel) name.append(element("div", "small text-secondary fw-normal", `MCP23017 ${device.channel}`));
     name.append(element("div", "small text-secondary fw-normal d-md-none", `${device.function} · ${device.driver || "Default"}`));
     const driver = element("td", "d-none d-md-table-cell", device.function);
     driver.append(element("div", "small text-secondary", device.driver || "Default"));

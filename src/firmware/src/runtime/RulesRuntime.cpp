@@ -11,6 +11,7 @@
 #include "drivers/DriverRegistry.h"
 #include "core/FramedSerial.h"
 #include "hardware/MappingBlob.h"
+#include "drivers/Button/MCP23017.h"
 #include "runtime/LightingRuntime.h"
 
 namespace rules_runtime_internal {
@@ -942,7 +943,9 @@ void RulesRuntime::executeActions(const std::vector<RuleAction>& actions, const 
 
 int RulesRuntime::watchedInputLevel(const String& source) const {
   for (const auto& watch : source_watches_) {
-    if (watch.source == source && !coil_safety::reserved(watch.pin)) return watch.button.stableLevel();
+    if (watch.source != source) continue;
+    if (watch.mcp_channel >= 0 && mcp23017::level(watch.mcp_channel) < 0) return -1;
+    if (!coil_safety::reserved(watch.pin) && !mcp23017::usesPin(watch.pin)) return watch.button.stableLevel();
   }
   return -1;
 }
@@ -951,9 +954,11 @@ compact_event::State RulesRuntime::readDeviceState(const String& target) {
   using namespace compact_event;
   State input = Unknown;
   for (const auto& watch : source_watches_)
-    if (watch.source == target) input = watch.button.active() ? Closed : Open;
+    if (watch.source == target && (watch.mcp_channel < 0 ||
+        (watch.button.stableLevel() >= 0 && mcp23017::level(watch.mcp_channel) >= 0)))
+      input = watch.button.active() ? Closed : Open;
   int pin = -1;
-  if (!parseTargetGpio(target, &pin) || pin > 48) return input;
+  if (!parseTargetGpio(target, &pin) || pin > 48 || mcp23017::usesPin(pin)) return input;
   String fn, driver, impl;
   if (!driver_registry::resolveDriverForTarget(rules_runtime_internal::kMappingBlobPath,
         target, "", "", &fn, &driver, &impl)) return input;
@@ -1074,12 +1079,15 @@ void RulesRuntime::clear() {
 }
 
 void RulesRuntime::rebuildSourceWatches(const std::vector<EventRule>& compiled_rules) {
+  mcp_mapping_revision_ = mcpButtonMappingRevision();
   source_watches_.clear();
   for (const auto& rule : compiled_rules) {
     if (!rule.source.length()) continue;
     int pin = -1;
-    if (!parseTargetGpio(rule.source, &pin)) continue;
-    SourceWatch* watch = findOrCreateWatch(rule.source, pin);
+    int8_t idle = HIGH;
+    const int channel = mappedMcpButton(rule.source, &idle);
+    if (channel < 0 && !parseTargetGpio(rule.source, &pin)) continue;
+    SourceWatch* watch = findOrCreateWatch(rule.source, pin, channel, idle);
     if (!watch) continue;
     appendWatchEventNameUnique(watch, rule.event_name);
     if (rule.event_type == "CLOSED" || rule.event_type == "OPENED" || rule.event_type == "CHANGED" ||
@@ -1104,21 +1112,29 @@ void RulesRuntime::rebuildSourceWatches(const std::vector<EventRule>& compiled_r
     }
   }
   for (const auto& target : condition_devices_) {
+    int8_t idle = HIGH;
+    const int channel = mappedMcpButton(target, &idle);
+    if (channel >= 0) {
+      findOrCreateWatch(target, -1, channel, idle);
+      continue;
+    }
     int pin = -1;
     if (!parseTargetGpio(target, &pin) || pin > 48) continue;
     String fn, driver, impl;
     if (!driver_registry::resolveDriverForTarget(rules_runtime_internal::kMappingBlobPath,
           target, "", "", &fn, &driver, &impl)) continue;
     fn = driver_registry::normalizeFunctionName(fn);
-    if (fn.equalsIgnoreCase("Button") || fn.equalsIgnoreCase("Switch")) findOrCreateWatch(target, pin);
+    if (fn.equalsIgnoreCase("Button") || fn.equalsIgnoreCase("Switch")) findOrCreateWatch(target, pin, -1, HIGH);
   }
   for (auto& watch : source_watches_) {
     watch.button.bindPin(watch.pin);
     watch.button.configure(watch.button_cfg);
+    if (watch.mcp_channel >= 0) watch.button.setIdleLevel(watch.mcp_idle_level);
   }
 }
 
-RulesRuntime::SourceWatch* RulesRuntime::findOrCreateWatch(const String& source, int pin) {
+RulesRuntime::SourceWatch* RulesRuntime::findOrCreateWatch(
+    const String& source, int pin, int mcp_channel, int8_t mcp_idle_level) {
   for (auto& watch : source_watches_) {
     if (watch.source != source) continue;
     if (watch.pin != pin) {
@@ -1133,6 +1149,8 @@ RulesRuntime::SourceWatch* RulesRuntime::findOrCreateWatch(const String& source,
   SourceWatch watch;
   watch.source = source;
   watch.pin = pin;
+  watch.mcp_channel = mcp_channel;
+  watch.mcp_idle_level = mcp_idle_level;
   watch.button_cfg = ButtonDefault::Config();
   watch.button.bindPin(pin);
   source_watches_.push_back(watch);
@@ -1186,10 +1204,49 @@ void RulesRuntime::dispatchWatchEvent(SourceWatch& watch, const String& event_ty
 }
 
 void RulesRuntime::serviceInputWatches(unsigned long now_ms) {
+  if (mcp_mapping_revision_ != mcpButtonMappingRevision()) {
+    auto previous_watches = std::move(source_watches_);
+    for (const auto& watch : previous_watches) {
+      if (watch.mcp_channel < 0) continue;
+      forceReleasePairsForSource(watch.source);
+      clearHeldOutputsForSource(watch.source);
+    }
+    rebuildSourceWatches(rules_);
+    // Keep the debounce and release tracking for unaffected direct inputs.
+    for (auto& watch : source_watches_) {
+      if (watch.mcp_channel >= 0) continue;
+      auto previous = std::find_if(previous_watches.begin(), previous_watches.end(),
+          [&watch](const SourceWatch& existing) {
+            return existing.mcp_channel < 0 && existing.source == watch.source && existing.pin == watch.pin;
+          });
+      if (previous != previous_watches.end()) watch = std::move(*previous);
+    }
+  }
   for (auto& watch : source_watches_) {
     std::vector<ButtonDefault::Event> events;
-    watch.button.setIdleLevel(mappedButtonIdleLevel(watch.pin));
-    watch.button.service(now_ms, &events);
+    if (watch.mcp_channel >= 0) {
+      const int level = mcp23017::level(watch.mcp_channel);
+      if (level < 0) {
+        if (watch.button.stableLevel() >= 0) {
+          forceReleasePairsForSource(watch.source);
+          clearHeldOutputsForSource(watch.source);
+          watch.button.reset();
+          watch.timing_initialized = false;
+        }
+        continue;
+      }
+      // After boot or a bus outage, a held button must first go idle.
+      if (watch.button.stableLevel() < 0) {
+        if (level != watch.mcp_idle_level) continue;
+        auto& blocked = recovery_blocked_sources_;
+        blocked.erase(std::remove(blocked.begin(), blocked.end(), watch.source), blocked.end());
+      }
+      watch.button.serviceLevel(level == HIGH, now_ms, &events);
+    } else {
+      if (mcp23017::usesPin(watch.pin)) continue;
+      watch.button.setIdleLevel(mappedButtonIdleLevel(watch.pin));
+      watch.button.service(now_ms, &events);
+    }
     for (const auto& evt : events) {
       const char* event_type = nullptr;
       switch (evt.type) {

@@ -2,13 +2,14 @@
 #include "protocol/core/ProtocolSupport.h"
 #include "safety/CoilSafety.h"
 #include "hardware/PinCatalog.h"
+#include "drivers/Button/MCP23017.h"
 
 namespace {
 constexpr unsigned long kHardwareTestTimeoutMs = 1600;
 constexpr const char* kHardwareTestMapping = "/cfg/mapping.pb";
 
 bool testableGpio(int pin) {
-  if (pin < 0) return false;
+  if (pin < 0 || mcp23017::usesPin(pin)) return false;
   for (size_t i = 0; i < PinCatalog::count(); ++i) {
     const auto& entry = PinCatalog::at(i);
     if (entry.gpio == pin && entry.safe) return true;
@@ -77,11 +78,14 @@ void ProtocolHandler::handleHardwareTest(const String& req_id, JsonObject reques
           using driver_registry::TestKind;
           if (device.kind == TestKind::Input || device.kind == TestKind::Lamp ||
               device.kind == TestKind::Coil || device.kind == TestKind::Strip) {
-            if (!testableGpio(device.pin)) device.kind = TestKind::Unsupported;
+            const bool expander_input = device.kind == TestKind::Input &&
+                mcp23017::validChannel(binding.mcp_channel);
+            if (!expander_input && !testableGpio(device.pin)) device.kind = TestKind::Unsupported;
           }
           if (device.kind == TestKind::Input) {
             device.idle_high = binding.button_idle_level == kAutoButtonIdle
-                ? digitalRead(device.pin) == HIGH : binding.button_idle_level == HIGH;
+                ? (binding.mcp_channel >= 0 || digitalRead(device.pin) == HIGH)
+                : binding.button_idle_level == HIGH;
           }
           if (device.kind == TestKind::Lamp || device.kind == TestKind::Coil) {
             bool found = false;
@@ -102,7 +106,9 @@ void ProtocolHandler::handleHardwareTest(const String& req_id, JsonObject reques
             device.pixel_count = constrain(lighting_runtime_.mappedPixelCount(binding.target_id), 1, 2048);
           }
           if (device.kind == TestKind::Display &&
-              (!testableGpio(binding.lcd_sda_pin) || !testableGpio(binding.lcd_scl_pin))) {
+              ((!testableGpio(binding.lcd_sda_pin) || !testableGpio(binding.lcd_scl_pin)) &&
+               !(mcp23017::enabled() && binding.lcd_sda_pin == mcp23017::kSda &&
+                 binding.lcd_scl_pin == mcp23017::kScl && binding.lcd_i2c_addr != mcp23017::kAddress))) {
             device.kind = TestKind::Unsupported;
           }
           driver_registry::sampleTestDevice(device, now);

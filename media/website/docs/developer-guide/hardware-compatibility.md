@@ -32,7 +32,7 @@ This reference lists the hosts, controller boards and peripherals used or evalua
 
 | Component | Status | Notes |
 | --- | --- | --- |
-| MCP23017 I2C expanders | Planned | Current Hardware UI examples are mock data. Firmware input support is pending. |
+| MCP23017 I2C expander | Button inputs | One 3.3 V expander at 0x20 on GPIO12/13, with fourteen input channels. See the [test-bench expander wiring](../developer-notes/test-bench/wiring.md#i2c-button-expander). |
 | Basic switches/buttons | ✅ Supported | Via mapped input flow |
 | Solenoids/coils | ✅ Supported | Requires a suitable power driver. The ESP firmware enforces configured output limits. |
 | RGB strips (configured in mapping) | ✅ Supported | Supported in current lighting flow |

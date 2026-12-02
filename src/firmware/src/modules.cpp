@@ -10,6 +10,7 @@
 #include "hardware/RulesBlob.cpp"
 #include "drivers/LcdDisplay/LCD1602I2C.cpp"
 #include "drivers/Button/Default.cpp"
+#include "drivers/Button/MCP23017.cpp"
 #include "drivers/Coil/Default.cpp"
 #include "drivers/LED/Default.cpp"
 #include "drivers/RgbStrip/Default.cpp"

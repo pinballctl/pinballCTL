@@ -104,6 +104,8 @@ to **Disabled**. An enabled coil can respond to rules after the ESP arms
 automatically. The **Coil safety** badge above the table shows the ESP's
 reported state and any latched fault. [Coil safety and operating modes](../technical-notes/esp32-s3-firmware.md#coil-safety). See [Hardware Compatibility](../developer-guide/hardware-compatibility.md) for controller and peripheral compatibility.
 
+With matching Pi and ESP32 firmware, **Hardware** lists optional MCP23017 buttons under `EXP_I2C0_ADDR20`. The expander uses the 3.3 V bus on SDA GPIO12 and SCL GPIO13. A display on the same bus needs a different address. The channels are available for Button mappings, and Hardware Test reports input state after Hardware Sync. [Expander wiring and setup](../developer-notes/test-bench/wiring.md#i2c-button-expander)
+
 ### Show All Pins Toggle
 
 `Show all Pins` displays normally-hidden reserved/limited pins.

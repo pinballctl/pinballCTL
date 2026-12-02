@@ -3,6 +3,7 @@
 
 #include "hardware/HardwareStreamer.h"
 #include "hardware/MappingBlob.h"
+#include "drivers/Button/MCP23017.h"
 
 namespace {
 constexpr const char* kMappingBlobPath = "/cfg/mapping.pb";
@@ -112,6 +113,9 @@ void HardwareStreamer::service(unsigned long now_ms) {
   last_tick_ms_ = now_ms;
 
   const size_t gcount = PinCatalog::count();
+  constexpr const char* kChannels[] = {"A0", "A1", "A2", "A3", "A4", "A5", "A6",
+                                      "B0", "B1", "B2", "B3", "B4", "B5", "B6"};
+  constexpr size_t kExpansionCount = sizeof(kChannels) / sizeof(kChannels[0]);
 
   if (!begin_sent_) {
     if (!serial_.enqueue("{\"t\":\"HW_STATUS\",\"stage\":\"begin\"}")) return;
@@ -140,7 +144,7 @@ void HardwareStreamer::service(unsigned long now_ms) {
 
   if (index_ < gcount) {
     const PinEntry& p = PinCatalog::at(index_);
-    const bool do_probe = shouldProbePin(p) && !coil_safety::reserved(p.gpio);
+    const bool do_probe = shouldProbePin(p) && !coil_safety::reserved(p.gpio) && !mcp23017::usesPin(p.gpio);
     size_t needed = do_probe ? 2 : 1;
     if (serial_.queueFree() < needed) return;
 
@@ -177,6 +181,20 @@ void HardwareStreamer::service(unsigned long now_ms) {
     if (serial_.enqueue(msg)) {
       index_++;
     }
+    return;
+  }
+
+  if (index_ < gcount + kExpansionCount) {
+    const size_t offset = index_ - gcount;
+    const int level = mcp23017::level(offset < 7 ? offset : offset + 1);
+    const PinEntry pin = {mcp23017::kBoard, mcp23017::kType, kChannels[offset],
+                          "DIGITAL_IN", "Optional button input, I2C GPIO12/13 at 0x20", -1, true};
+    String msg = "{\"t\":\"HW_PIN\",\"controller\":\"";
+    msg += controller_id_;
+    msg += "\",\"pin\":";
+    appendPinJson(msg, pin, level >= 0, level);
+    msg += "}";
+    if (serial_.enqueue(msg)) ++index_;
     return;
   }
 

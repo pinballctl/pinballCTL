@@ -8,6 +8,7 @@
 #include "drivers/RgbStrip/Default.h"
 #include "drivers/RgbStrip/NeoPixel.h"
 #include "hardware/MappingBlob.h"
+#include "drivers/Button/MCP23017.h"
 
 namespace {
 
@@ -221,6 +222,7 @@ bool writeOutputByDriver(
     bool high) {
   const String fn = normalizeFunctionName(function_name);
   const String dn = normalizeDriverName(function_name, driver_name);
+  if (mcp23017::usesPin(pin)) return false;
 
   if (fn.equalsIgnoreCase("Coil")) {
     return dn.equalsIgnoreCase("Default") && CoilDefault::writePin(pin, high);
@@ -267,6 +269,10 @@ bool writeRgbPixelsByDriver(
     uint16_t blink_count,
     uint32_t blink_interval_ms,
     String* error) {
+  if (mcp23017::usesPin(pin)) {
+    if (error) *error = "mcp23017_bus_conflict";
+    return false;
+  }
   const String fn = normalizeFunctionName(function_name);
   const String dn = normalizeDriverName(function_name, driver_name);
   if (fn.equalsIgnoreCase("RgbStrip") && dn.equalsIgnoreCase("Default")) {
@@ -419,10 +425,13 @@ void stopTestDevice(TestDevice& device) {
 
 void sampleTestDevice(TestDevice& device, unsigned long now) {
   if (device.duration_ms && now - device.started_ms >= device.duration_ms) stopTestDevice(device);
-  if (device.kind == TestKind::Input && device.pin >= 0 && !coil_safety::reserved(device.pin)) {
-    const int level = digitalRead(device.pin) == HIGH;
+  if (device.kind == TestKind::Input) {
+    int level = -1;
+    if (device.binding.mcp_channel >= 0) level = mcp23017::level(device.binding.mcp_channel);
+    else if (device.pin >= 0 && !coil_safety::reserved(device.pin) && !mcp23017::usesPin(device.pin))
+      level = digitalRead(device.pin) == HIGH;
     // Count a short observed pulse even when it ends before the browser refresh.
-    if (device.level >= 0 && device.level != level && level != device.idle_high &&
+    if (level >= 0 && device.level >= 0 && device.level != level && level != device.idle_high &&
         (!device.activity || now - device.last_hit_ms >= 8)) {
       ++device.activity;
       device.last_hit_ms = now;

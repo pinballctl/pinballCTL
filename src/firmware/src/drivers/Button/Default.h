@@ -37,6 +37,7 @@ class ButtonDefault {
     void configure(const Config& config);
     void setIdleLevel(int level);
     void service(unsigned long now_ms, std::vector<Event>* out_events);
+    void serviceLevel(bool raw_high, unsigned long now_ms, std::vector<Event>* out_events);
     void reset();
     bool active() const { return active_; }
     int stableLevel() const { return initialized_ ? int(stable_high_) : -1; }

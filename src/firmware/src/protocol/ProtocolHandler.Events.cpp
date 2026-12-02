@@ -1,3 +1,4 @@
+#include "drivers/Button/MCP23017.h"
 #include "protocol/ProtocolHandler.h"
 #include "protocol/core/ProtocolSupport.h"
 #include "drivers/Accelerometer/MMA8452.h"
@@ -228,6 +229,7 @@ void ProtocolHandler::service(unsigned long now_ms) {
     rules_runtime_.pauseForRecovery();
     rules_runtime_.resumeAfterRecovery();
   }
+  mcp23017::service(now_ms);
   rules_runtime_.service(now_ms);
   serviceHardwareTest(now_ms);
   const bool testing = hardware_test_session_.length() != 0;

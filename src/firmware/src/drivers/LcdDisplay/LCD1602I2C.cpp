@@ -1,7 +1,8 @@
 #include "safety/CoilSafety.h"
 #include "drivers/LcdDisplay/LCD1602I2C.h"
 
-#include <Wire.h>
+#include "hardware/SharedI2c.h"
+#include "drivers/Button/MCP23017.h"
 
 namespace {
 constexpr uint8_t kRs = 0x01;
@@ -148,6 +149,8 @@ bool LcdDisplayLCD1602I2C::writeText(
 
   if (sda_pin == scl_pin || !coil_safety::claimPeripheral(sda_pin) || !coil_safety::claimPeripheral(scl_pin)) return false;
   if (i2c_addr < 0x03 || i2c_addr > 0x77) return false;
+  if (mcp23017::enabled() && (sda_pin != mcp23017::kSda || scl_pin != mcp23017::kScl ||
+                              i2c_addr == mcp23017::kAddress)) return false;
   if (cols < 8) cols = 8;
   if (cols > 40) cols = 40;
   if (rows < 1) rows = 1;
@@ -206,9 +209,11 @@ bool LcdDisplayLCD1602I2C::writeText(
 
 void LcdDisplayLCD1602I2C::service(unsigned long now_ms) {
   if (!g_cfg_valid) return;
+  if (mcp23017::enabled() && (g_cfg_sda != mcp23017::kSda || g_cfg_scl != mcp23017::kScl ||
+                              g_cfg_addr == mcp23017::kAddress)) return;
+  if (!shared_i2c::begin(g_cfg_sda, g_cfg_scl)) return;
 
   if (g_lcd_wire_sda != g_cfg_sda || g_lcd_wire_scl != g_cfg_scl) {
-    Wire.begin(g_cfg_sda, g_cfg_scl);
     g_lcd_wire_sda = g_cfg_sda;
     g_lcd_wire_scl = g_cfg_scl;
     markNeedsInit();

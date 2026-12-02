@@ -14,7 +14,7 @@ ESP terminal labels show the [GPIO plan for the Freenove Lite board](#esp32-s3-g
 
 ## ESP32-S3 GPIO assignments
 
-Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. Use the direct GPIO rows for the Hardware mapping. The new expander and reserved actuator controls are a proposed wiring plan. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
+Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. Use the direct GPIO rows for the Hardware mapping. The expander wiring and reserved actuator controls describe the test-bench build. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
 
 | Function | Controller terminal | Connection |
 | --- | --- | --- |
@@ -49,11 +49,17 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 - The map excludes GPIO0/3/45/46 for boot strapping, GPIO26–37 for the memory bus or unavailable headers, GPIO2 for the onboard indicator and GPIO48 for the onboard RGB LED. GPIO18 is on the buffered pixel input because Espressif documents a power-up glitch on that pin. Confirm that the lamp drivers remain OFF through power-up and reset before testing with 12 V applied. [Espressif ESP32-S3 hardware design guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
 - The PCA9685 shares the 3.3 V I²C bus electrically. Its status-lamp outputs still need firmware support.
 
-### Planned I²C button expander
+<span id="planned-i2c-button-expander"></span>
 
-Move **Lock, Ramp and Orbit** to GPA0–GPA2 of a **3.3 V MCP23017 breakout** at 7-bit address `0x20`. The reference breakout marks those input pins `A0`–`A2`. Its address selections are marked separately as `D0`–`D2`. Leave the address jumpers open for `0x20`. Connect VIN to ESP 3V3, GND to common ground, SDA to GPIO12 and SCL to GPIO13 on the 3.3 V side of the LCD level shifter. Confirm the combined pull-ups and that the bus addresses are distinct. The plan uses polled inputs, so the interrupt outputs remain open. [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) · [Reference breakout pinout](https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts)
+### I²C button expander
 
-Keep the perfboard pull-ups and contact return. Move only the three controller-side wires from ESP GPIO16, GPIO17 and GPIO1 to the expander. The eight break-beams, Fire and both flipper buttons stay on direct inputs. Current firmware has no MCP23017 input driver. Until it supports polling and debounce for these channels, the three buttons can stay on their original pins and the reserved actuator outputs stay disconnected.
+Move **Lock, Ramp and Orbit** to GPA0–GPA2 of a **3.3 V MCP23017 breakout** at 7-bit address `0x20`. The reference breakout marks those input pins `A0`–`A2`. Its address selections are marked separately as `D0`–`D2`. Leave the address jumpers open for `0x20`. Connect VIN to ESP 3V3, GND to common ground, SDA to GPIO12 and SCL to GPIO13 on the 3.3 V side of the LCD level shifter. Confirm the combined pull-ups and that the bus addresses are distinct. Firmware polls the inputs, so the interrupt outputs remain open. Leave GPA7 and GPB7 disconnected. The firmware holds those two reserved pins low to avoid the input erratum. [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) · [Reference breakout pinout](https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts)
+
+Keep the perfboard pull-ups and contact return. Move only the three controller-side wires from ESP GPIO16, GPIO17 and GPIO1 to the expander. The eight break-beams, Fire and both flipper buttons stay on direct inputs. The three actuator outputs stay disconnected during input bring-up.
+
+With the updated Pi app and ESP32 firmware installed, refresh **Hardware**. In the `EXP_I2C0_ADDR20` group set **A0**, **A1** and **A2** to **Button**, leave the driver at **Default**, and set the idle level to **High**. Name them Lock, Ramp and Orbit. Clear their former GPIO button mappings. Save and run **Hardware Sync**, then use **Hardware Test** to check each input. Update any Rules referencing the old GPIO sources and run **Rules Sync**.
+
+The expander is polled every 5 ms and uses the same debounce and gesture handling as direct inputs. Hardware shows the optional channel list even when the chip is disconnected. A failed read makes the mapped inputs unavailable. Firmware cancels existing gestures, releases held outputs controlled by the affected sources, and waits for each button to return to idle before accepting a fresh press.
 
 The three reserved GPIOs are **logic signals**. GPIO16 and GPIO17 require verified actuator drivers and inactive boot/reset behaviour. GPIO1 is reserved for the servo signal interface. Verify logic levels and provide a separately regulated servo supply with common signal ground. The actuator branches remain open pending firmware integration and hardware checks.
 

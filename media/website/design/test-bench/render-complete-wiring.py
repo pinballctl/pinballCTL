@@ -169,7 +169,7 @@ def render():
     s.text(53, 856, "Dashed sensor pull-ups apply only where an external 3.3 V pull-up is needed.", 14, color=MUTED)
     s.text(53, 880, "Verify each receiver output before connecting it to the ESP.", 14, color=MUTED)
     s.text(53, 952, "Planned button expander", 21, bold=True)
-    s.text(53, 981, "Lock, Ramp and Orbit use GPA0–GPA2 once firmware supports the expander.", 15, color=MUTED)
+    s.text(53, 981, "Lock, Ramp and Orbit use GPA0–GPA2 with expander-capable firmware.", 15, color=MUTED)
     s.text(53, 1006, "GPIO16, GPIO17 and GPIO1 are then available for the three actuator controls.", 15, color=MUTED)
     s.text(53, 1350, "Interface board · internal connections", 23, bold=True)
     for file, y in (("bench-interface-layout-v1.png", 1390), ("bench-interface-solder-v1.png", 1955)):
@@ -318,7 +318,7 @@ expander_pins = [(channel, button_rows[index-1][1]+24, TEAL)
                  for index, channel in EXPANDER_BUTTONS.items()]
 component(expander, (1163, 1518, 249, 247),
           pins(("SDA", "SCL", "VIN · 3.3 V", "GND"), 1608, (VIOLET, VIOLET, LOGIC_3V3, BLACK)),
-          expander_pins, fill="#fbefda", outline="#bb9a57", subtitle="0x20 · firmware support pending")
+          expander_pins, fill="#fbefda", outline="#bb9a57", subtitle="0x20 · requires updated firmware")
 for esp_pin, port, color, gutter in (
     ("SDA", "SDA", VIOLET, 1125), ("SCL", "SCL", VIOLET, 1132),
     ("3V3", "VIN · 3.3 V", LOGIC_3V3, 1139), ("GND", "GND", BLACK, 1146),

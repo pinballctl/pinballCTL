@@ -133,6 +133,8 @@ class RulesRuntime {
     std::vector<DurationWatch> durations;
     String source;
     int pin = -1;
+    int mcp_channel = -1;
+    int8_t mcp_idle_level = HIGH;
     std::vector<String> event_names;
     ButtonDefault::Config button_cfg;
     ButtonDefault::Instance button;
@@ -140,7 +142,7 @@ class RulesRuntime {
 
   bool acceptEventSeq(const String& event_name, const String& source, uint32_t seq);
   void rebuildSourceWatches(const std::vector<EventRule>& compiled_rules);
-  SourceWatch* findOrCreateWatch(const String& source, int pin);
+  SourceWatch* findOrCreateWatch(const String& source, int pin, int mcp_channel, int8_t mcp_idle_level);
   void appendWatchEventNameUnique(SourceWatch* watch, const String& event_name);
   void serviceInputWatches(unsigned long now_ms);
   void dispatchWatchEvent(SourceWatch& watch, const String& event_type, unsigned long now_ms, uint32_t detail_ms = 0);
@@ -173,6 +175,7 @@ class RulesRuntime {
   std::vector<HeldOutput> held_outputs_;
   std::vector<EventSeqState> event_seq_state_;
   std::vector<SourceWatch> source_watches_;
+  uint32_t mcp_mapping_revision_ = 0;
   std::deque<std::vector<uint8_t>> emitted_events_;
   size_t emitted_event_bytes_ = 0;
   uint32_t emitted_event_seq_ = 0;

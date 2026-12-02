@@ -9,7 +9,7 @@ from typing import Dict, List, Any
 from flask import request, jsonify, current_app
 from pinballctl.runtime.bridge.state import connection_live, queue_blob_put, read_state as read_bridge_state, enqueue_command
 from pinballctl.runtime.game import store as game_store
-from pinballctl.runtime.ops.mapping_blob import build_mapping_pb
+from pinballctl.runtime.ops.mapping_blob import build_mapping_pb, mcp23017_bindings, mcp23017_channel
 from pinballctl.runtime.ops.coil_config import normalize_coil_settings, build_coil_configs
 from pinballctl.runtime.bridge.state import rpc_command
 from pinballctl.webapp.sync_state import update_sync_state
@@ -584,13 +584,15 @@ def _preview_test_devices() -> list:
         if driver not in drivers:
             continue
         pin = _parse_gpio_pin_from_uid(uid)
-        if pin is None:
+        channel = mcp23017_channel(uid) if function == "Button" else None
+        if pin is None and channel is None:
             continue
         target = str(row.get("componentId") or uid)
         devices.setdefault(target, {
             "id": target, "pin": pin, "function": function, "driver": driver,
             "name": str(row.get("friendly") or "").strip() or target,
             "actions": actions[function],
+            **({"channel": f"GP{'AB'[channel // 8]}{channel % 8}"} if channel is not None else {}),
         })
     return list(devices.values())
 
@@ -1283,6 +1285,11 @@ def mapping_save():
             build_coil_configs(data)
         except ValueError as exc:
             errors.append({"uid": "Coil", "field": "driver", "error": str(exc)})
+    if not errors:
+        try:
+            mcp23017_bindings(data)
+        except ValueError as exc:
+            errors.append({"uid": "MCP23017", "field": "function", "error": str(exc)})
     if errors:
         return jsonify({"ok": False, "errors": errors}), 422
 

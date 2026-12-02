@@ -101,6 +101,56 @@ def _parse_gpio_pin(uid: str) -> int | None:
     return pin
 
 
+_MCP_BUS_PINS = {12: "SDA", 13: "SCL"}
+
+
+def mcp23017_channel(uid: str) -> int | None:
+    """Decode an input on the optional 0x20 board reported by the firmware."""
+    parts = uid.rsplit("__", 3)
+    if len(parts) != 4 or parts[1:3] != ["EXP_I2C0_ADDR20", "MCP23017"]:
+        return None
+    channel = parts[3]
+    if len(channel) != 2 or channel[0] not in "AB" or channel[1] not in "0123456":
+        return None
+    return int(channel[1]) + (8 if channel[0] == "B" else 0)
+
+
+def mcp23017_bindings(mapping: Dict[str, dict]) -> dict[str, int]:
+    channels: dict[str, int] = {}
+    seen: set[int] = set()
+    for uid, row in mapping.items():
+        if not isinstance(row, dict) or not row.get("function") or "__MCP23017__" not in uid:
+            continue
+        channel = mcp23017_channel(uid)
+        target = str(row.get("componentId") or uid).strip()
+        if channel is None or str(row["function"]).strip().lower() not in ("button", "switch"):
+            raise ValueError("mcp23017_input_only")
+        if channel in seen or target in channels or row.get("linkedPrimaryUid"):
+            raise ValueError("mcp23017_duplicate_input")
+        channels[target] = channel
+        seen.add(channel)
+    if not channels:
+        return channels
+    for uid, row in mapping.items():
+        if not isinstance(row, dict) or not row.get("function") or mcp23017_channel(uid) is not None:
+            continue
+        if str(row.get("componentId") or uid).strip() in channels:
+            raise ValueError("mcp23017_duplicate_input")
+        pin = _parse_gpio_pin(uid)
+        function = str(row["function"]).strip()
+        if function in ("LCD Display", "LCD1602"):
+            role = str(row.get("componentRole") or "").strip().upper()
+            try:
+                address = int(str(row.get("i2cAddress") or "0x27"), 0)
+            except ValueError:
+                address = -1
+            if pin not in _MCP_BUS_PINS or role != _MCP_BUS_PINS[pin] or not 0x03 <= address <= 0x77 or address == 0x20:
+                raise ValueError("mcp23017_bus_conflict")
+        elif pin in _MCP_BUS_PINS:
+            raise ValueError("mcp23017_bus_conflict")
+    return channels
+
+
 def _iter_mapping_entries(mapping: Dict[str, dict], discovered_states: Dict[str, str]) -> Iterable[Tuple[int, int]]:
     by_pin: Dict[int, int] = {}
     for uid, row in mapping.items():
@@ -253,15 +303,20 @@ def build_mapping_blob_bytes(mapping_path: Path) -> bytes:
     discovered_states = _load_discovered_state(discovered_path if discovered_path.exists() else None)
     entries = list(_iter_mapping_entries(mapping, discovered_states))
     component_entries = list(_iter_component_driver_entries(mapping))
+    expander_channels = mcp23017_bindings(mapping)
+    if expander_channels:
+        entries = [(pin, state) for pin, state in entries if pin not in _MCP_BUS_PINS]
     idle_codes = {"LOW": 1, "HIGH": 2}
     button_idle = {
-        uid: idle_codes.get(str(row.get("buttonIdleLevel") or "").strip().upper(), 0)
+        str(row.get("componentId") or uid).strip(): idle_codes.get(str(row.get("buttonIdleLevel") or "").strip().upper(), 0)
         for uid, row in mapping.items()
         if isinstance(row, dict) and str(row.get("function") or "").strip().lower() in ("button", "switch")
     }
     # Version 6 adds one idle-level byte per binding. Keep emitting v5 for
     # mappings without explicit button levels so they can sync to older ESPs.
     version = 6 if any(button_idle.get(entry[0]) for entry in component_entries) else 5
+    if expander_channels:
+        version = 7
     count = len(entries)
 
     payload = bytearray()
@@ -295,8 +350,10 @@ def build_mapping_blob_bytes(mapping_path: Path) -> bytes:
         payload.extend(struct.pack("<B", lcd_i2c_addr))
         payload.extend(struct.pack("<B", lcd_cols))
         payload.extend(struct.pack("<B", lcd_rows))
-        if version == 6:
+        if version >= 6:
             payload.append(button_idle.get(component_id, 0))
+        if version >= 7:
+            payload.append(expander_channels.get(component_id, 0xFF))
 
     payload_crc = zlib.crc32(payload) & 0xFFFFFFFF
     header = struct.pack("<2sBBII", b"PB", version, 1, len(payload), payload_crc)

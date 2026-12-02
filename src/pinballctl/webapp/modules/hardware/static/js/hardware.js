@@ -911,7 +911,9 @@
         : (p.type || "-");
       const typeClass = reportedKey === "GPIO_FREE" ? "text-success" : "";
       const canMap = p.safe !== false;
-      const isGpioPin = String(p.type || "").toUpperCase() === "GPIO";
+      const pinType = String(p.type || "").toUpperCase();
+      const isGpioPin = pinType === "GPIO";
+      const isExpanderInput = pinType === "MCP23017";
       const r = row(p.uid);
       r.function = normalizeFunction(r.function);
       const isCoil = r.function === "Coil";
@@ -959,7 +961,7 @@
         });
       }
       const safetyCell = tr.children[6];
-      if (isGpioPin && !isLocked) {
+      if ((isGpioPin || (isExpanderInput && isButton)) && !isLocked) {
         const safetySelect = document.createElement("select");
         safetySelect.className = "form-select form-select-sm";
         safetySelect.innerHTML = `
@@ -1005,7 +1007,8 @@
 
       const fnSelect = document.createElement("select");
       fnSelect.className = "form-select form-select-sm";
-      fnSelect.innerHTML = `<option value="">(None)</option>${functions.map(fn => `<option value="${fn}">${fn}</option>`).join("")}`;
+      const pinFunctions = isExpanderInput ? functions.filter(fn => fn === "Button") : functions;
+      fnSelect.innerHTML = `<option value="">(None)</option>${pinFunctions.map(fn => `<option value="${fn}">${fn}</option>`).join("")}`;
       fnSelect.value = r.function || "";
       fnSelect.disabled = isLinkedBoundReadonly;
       const fnCell = tr.children[8];

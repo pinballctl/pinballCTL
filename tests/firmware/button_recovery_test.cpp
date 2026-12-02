@@ -4,6 +4,18 @@ int button_level=HIGH;
 int button_mode=0;
 namespace coil_safety { bool claimPeripheral(int) { return true; } }
 int main() {
+  ButtonDefault::Instance sampled_button;
+  sampled_button.setIdleLevel(HIGH);
+  std::vector<ButtonDefault::Event> sampled_events;
+  sampled_button.serviceLevel(true, 0, &sampled_events);
+  sampled_button.serviceLevel(false, 5, &sampled_events);
+  sampled_button.serviceLevel(false, 10, &sampled_events);
+  assert(sampled_events.empty());
+  sampled_button.serviceLevel(false, 15, &sampled_events);
+  assert(sampled_events.size() == 1 && sampled_button.active());
+  sampled_button.reset();
+  assert(sampled_button.stableLevel() == -1 && !sampled_button.active());
+
   for (int idle : {LOW, HIGH}) {
     ButtonDefault::Instance explicit_button;
     explicit_button.bindPin(10);

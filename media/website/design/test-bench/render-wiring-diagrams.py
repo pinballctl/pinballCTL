@@ -476,7 +476,7 @@ def sensor_connections():
 
 
 def button_connections():
-    groups = [("Planned I²C input expander", "3.3 V breakout at 0x20. Firmware input support is pending.", [
+    groups = [("Planned I²C input expander", "3.3 V breakout at 0x20. Requires updated firmware.", [
         ("ESP GPIO12 · SDA", "Expander SDA", PLAN),
         ("ESP GPIO13 · SCL", "Expander SCL", PLAN),
         ("ESP 3V3", "Expander VIN", PLAN),

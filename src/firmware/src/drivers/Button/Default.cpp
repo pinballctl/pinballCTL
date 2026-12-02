@@ -90,7 +90,13 @@ void ButtonDefault::Instance::service(unsigned long now_ms, std::vector<Event>* 
 
   if (!initialized_) {
     pinMode(pin_, configured_idle_level_ == LOW ? INPUT_PULLDOWN : INPUT_PULLUP);
-    bool initial_high = (digitalRead(pin_) == HIGH);
+  }
+  serviceLevel(digitalRead(pin_) == HIGH, now_ms, out_events);
+}
+
+void ButtonDefault::Instance::serviceLevel(bool raw_high, unsigned long now_ms, std::vector<Event>* out_events) {
+  if (!initialized_) {
+    const bool initial_high = raw_high;
     initialized_ = true;
     stable_high_ = initial_high;
     raw_high_ = initial_high;
@@ -107,7 +113,6 @@ void ButtonDefault::Instance::service(unsigned long now_ms, std::vector<Event>* 
     return;
   }
 
-  bool raw_high = (digitalRead(pin_) == HIGH);
   if (raw_high != raw_high_) {
     raw_high_ = raw_high;
     raw_changed_ms_ = now_ms;

@@ -20,6 +20,7 @@ struct MappingDriverBindingEntry {
   String target_id;
   String function_name;
   String driver;
+  int8_t mcp_channel = -1;
   int8_t button_idle_level = kAutoButtonIdle;
   uint16_t lcd_auto_off_sec = 0;
   uint16_t lcd_sda_pin = 0xFFFF;
@@ -35,6 +36,8 @@ bool validateMappingBlob(const char* path, uint16_t* out_count, String* error);
 bool applyMappingBlob(const char* path, uint16_t* out_count, String* error);
 bool loadMappingButtonPins(const char* path, MappingButtonPins& pins, String* error);
 int8_t mappedButtonIdleLevel(int pin);
+int mappedMcpButton(const String& target, int8_t* idle_level);
+uint32_t mcpButtonMappingRevision();
 bool loadMappingSafeStates(const char* path, std::vector<MappingSafeStateEntry>* out_entries, String* error);
 bool loadMappingDriverBindings(const char* path, std::vector<MappingDriverBindingEntry>* out_entries, String* error);
 bool loadMappingDriverBindingForTarget(
