@@ -32,6 +32,10 @@
         "/features/rule-editor/"
       ],
       [
+        "Definitions",
+        "/features/definitions/"
+      ],
+      [
         "Game Management",
         "/features/game-management/"
       ],

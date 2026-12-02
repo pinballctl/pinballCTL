@@ -92,6 +92,44 @@
     ]
   },
   {
+    "slug": "definitions",
+    "title": "Definitions",
+    "heading": "Give your game’s events and state names you can reuse.",
+    "intro": "Manage shared events, flags, counters and timers in Definitions. Find them by name as you edit Rules, Modes, Scoring and Media, and check where each definition is used before changing it.",
+    "image": "/docs/media/screenshot-definitions.webp",
+    "doc": "/docs/user-guide/definitions/",
+    "points": [
+      [
+        "Create a definition once",
+        "Give each item a stable code and a readable title. Set a scope for flags, counters and timers."
+      ],
+      [
+        "Find the right choice",
+        "Filter the dropdown in an editor by title, code or prefixed token."
+      ],
+      [
+        "Trace saved references",
+        "See which saved items use a definition and open the relevant editor. Preview replacements before applying them."
+      ]
+    ],
+    "point_art": [
+      [
+        "rule-editor",
+        1
+      ],
+      [
+        "event-logs",
+        1
+      ],
+      [
+        "integrity-check",
+        0
+      ]
+    ],
+    "seo_title": "Definitions for Pinball Events, Flags, Counters and Timers",
+    "seo_description": "Create and reuse named pinball events and state in pinballCTL. Search editor dropdowns, trace saved references and preview replacements."
+  },
+  {
     "slug": "scoring",
     "title": "Scoring",
     "heading": "Make your shots count.",

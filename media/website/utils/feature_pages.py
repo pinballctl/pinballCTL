@@ -16,6 +16,7 @@ GUIDE_SCREENSHOTS = {
     'hardware': '/docs/media/screenshot-feature-hardware.webp',
     'modes': '/docs/media/screenshot-feature-modes.webp',
     'modes-completion': '/docs/media/screenshot-modes-completion.webp',
+    'definitions': '/docs/media/screenshot-definitions.webp',
     'rules': '/docs/media/screenshot-feature-rules.webp',
     'rule-triggers': '/docs/media/screenshot-feature-rules-tab-triggers.webp',
     'rule-conditions': '/docs/media/screenshot-feature-rules-tab-conditions.webp',
@@ -52,6 +53,7 @@ def picture(key, caption, eager=False):
 
 
 CAPTIONS = {
+    'definitions': 'Definitions showing custom titles, tokens, types and usage actions',
     'modes': 'Modes table showing two missions with Settings and Remove icons on each row',
     'modes-step': 'Right orbit step with all three earlier steps required and an objective lighting scene selected',
     'modes-chain': 'Orbit Finale settings with Drop Target Chase checked under Requires completed modes',

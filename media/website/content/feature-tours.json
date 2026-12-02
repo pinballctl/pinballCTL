@@ -280,6 +280,55 @@
       "event-logs"
     ]
   },
+  "definitions": {
+    "layout": "split",
+    "hero": "definitions",
+    "headline": "Manage shared names in one place.",
+    "body": "The Custom and System tabs show the names you define and those supplied by pinballCTL. Definitions also discovers names already used in saved configurations, including disabled rules.",
+    "sections": [
+      {
+        "image": "rule-conditions",
+        "title": "Search where you make the choice",
+        "text": "Open a definition dropdown and type to filter the choices. For example, type Enabled or SYSTEM_ENABLED in a Flag condition to find Enabled. Add new definitions in the Definitions module.",
+        "guide": {
+          "href": "/docs/user-guide/definitions/#search-a-definition-dropdown",
+          "text": "Search a definition dropdown"
+        }
+      },
+      {
+        "image": null,
+        "title": "Check what uses a definition",
+        "text": "Open Where used to see the saved items that listen for an event, emit it, or check and update state. Follow a link to the editor. For a custom definition, preview where a replacement will apply before confirming it.",
+        "guide": {
+          "href": "/docs/user-guide/definitions/#find-and-replace-saved-references",
+          "text": "Find and replace saved references"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Define it",
+        "text": "Add an event or state definition and give it a code and title."
+      },
+      {
+        "title": "Reuse it",
+        "text": "Search the applicable choices in an editor and select the definition by name."
+      },
+      {
+        "title": "Review usage",
+        "text": "Use Where used to check references before replacing or deleting a custom definition."
+      }
+    ],
+    "example": {
+      "title": "Connect a jackpot event to its award",
+      "text": "Define Jackpot collected, emit it from a rule, and choose it in Scoring for the points award. Where used lists both saved references."
+    },
+    "related": [
+      "modes",
+      "scoring",
+      "rule-editor"
+    ]
+  },
   "rule-editor": {
     "layout": "wide",
     "hero": "rule-triggers",
@@ -294,17 +343,7 @@
       {
         "image": "rule-conditions",
         "title": "Set up conditions",
-        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. For example, a flag can make a lane award available only during a bonus mode. The Raspberry Pi evaluates these checks before dispatching the actions.",
-        "after_text": "Open a definition dropdown and type to filter the choices. The list shows names such as Enabled, and you can also search using the saved code. Use Add Definition in the Definitions module to create an item for reuse across editors.",
-        "guide": {
-          "href": "/docs/user-guide/definitions/#search-a-definition-dropdown",
-          "text": "Search a definition dropdown"
-        }
-      },
-      {
-        "image": "rules-state-timers",
-        "title": "Share objectives or track each player",
-        "text": "Set counters, flags and timers to Global, Per game or Per player. Build a shared jackpot or let each player resume their own countdown on their next ball."
+        "text": "Use flags, counters, elapsed time and observed device states to decide when a rule can run. For example, a flag can make a lane award available only during a bonus mode. The Raspberry Pi evaluates these checks before dispatching the actions."
       },
       {
         "image": "rule-actions",
@@ -342,7 +381,8 @@
     },
     "related": [
       "playfield-layout",
-      "event-logs"
+      "event-logs",
+      "definitions"
     ],
     "walkthrough": {
       "title": "An example game sequence",

@@ -56,13 +56,13 @@
     "slug": "rule-editor",
     "title": "Rules",
     "heading": "Decide what happens in your game.",
-    "intro": "Use the visual editor to decide what happens when a switch closes, a timer expires or the game reaches a new mode. Use Definitions to give events, counters, flags and timers names you can reuse across editors. Use the Rules Wizard to create a draft you can adapt.",
+    "intro": "Use the visual editor to decide what happens when a switch closes, a timer expires or the game reaches a new mode. Use the Rules Wizard to create a draft you can adapt.",
     "image": "feature-rules.webp",
     "doc": "/docs/user-guide/rules/",
     "points": [
       [
-        "Find definitions as you edit",
-        "Search for events, flags, counters and timers directly in the dropdown. Create a definition once and reuse it across editors."
+        "Choose what starts a rule",
+        "React to a mapped input, a named event or the expiry of a timer."
       ],
       [
         "Review your rules",
