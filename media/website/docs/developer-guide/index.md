@@ -18,7 +18,7 @@ Pinball CTL separates playfield control from game logic. The ESP32-S3 reads swit
 | --- | --- |
 | [Pi Runtime](../technical-notes/app-layout.md) | Owns game and ball state, scoring, host rule evaluation and audio. Persists game state and publishes committed events. |
 | [USB Bridge](../technical-notes/bridge-protocol.md) | Owns the serial connection. Sends commands and heartbeats, correlates replies, and queues playfield events for the Pi runtime. |
-| [ESP32-S3 Firmware](../technical-notes/coil-safety.md) | Debounces inputs, runs supported local rule actions, drives outputs and enforces coil safety. |
+| [ESP32-S3 Firmware](../technical-notes/esp32-s3-firmware.md) | Debounces inputs, runs supported local rule actions, drives outputs and enforces coil safety. |
 | [Godot Runtime](godot-runtime.md) | Runs the display player. The media supervisor manages display processes and provides scene events and leaderboard access over a private loopback interface. |
 
 The Flask admin webapp handles configuration and diagnostics through the [Web API](../technical-notes/modules-api-surface.md). On a systemd installation, the bridge, game runtime and display playback can continue while the admin web service is stopped.

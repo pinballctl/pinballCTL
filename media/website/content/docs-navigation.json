@@ -166,7 +166,7 @@
           ],
           [
             "ESP32-S3 Firmware",
-            "technical-notes/coil-safety"
+            "technical-notes/esp32-s3-firmware"
           ],
           [
             "Godot Runtime",

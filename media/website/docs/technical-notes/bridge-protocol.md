@@ -33,7 +33,7 @@ The flags use bits 0–1 for input level (0 unknown, 1 low, 2 high), bits 2–3 
 
 Diagnostic stream frames use the same type with physical provenance absent, an empty event type and rules version 0. The ESP retains physical events in order when the transmit queue is temporarily full. If the input buffer overflows, the ESP reports the number discarded in `EVENT_INPUT_LOSS` and the Bridge enters overload recovery. Expanded physical events appear in both the ESP raw log and the event audit log.
 
-An ESP event reports which rules runtime version was active for that event. Version 3 applies supported local actions from mixed rules. Pi-side output decisions still go through `RULE_ACTIONS`, which validates timing and input state before sending an action through the coil policy. [Coil Safety](coil-safety.md)
+An ESP event reports which rules runtime version was active for that event. Version 3 applies supported local actions from mixed rules. Pi-side output decisions still go through `RULE_ACTIONS`, which validates timing and input state before sending an action through the coil policy. [Coil Safety](esp32-s3-firmware.md#coil-safety)
 
 ### Hardware Test
 
@@ -50,7 +50,7 @@ An ESP event reports which rules runtime version was active for that event. Vers
 
 Rules runtime version 3 keeps mixed rules in one authored definition. For a simple switch trigger, the ESP can run supported GPIO and lighting actions while the Pi runs audio or other host actions from the same event. The Pi uses the ESP's event acknowledgement to avoid resending locally owned actions.
 
-Rules that need Pi-side conditions or trigger history wait for that evaluation. Output requests from the Pi still pass the ESP's freshness checks and coil safety policy. A controller acknowledgement confirms event handling. Bench observation is how you verify electrical output. [Coil Safety](coil-safety.md)
+Rules that need Pi-side conditions or trigger history wait for that evaluation. Output requests from the Pi still pass the ESP's freshness checks and coil safety policy. A controller acknowledgement confirms event handling. Bench observation is how you verify electrical output. [Coil Safety](esp32-s3-firmware.md#coil-safety)
 
 ## Read the timings
 
@@ -70,7 +70,7 @@ Scoring notifications stay local when neither authored nor confirmed deployed ru
 
 ## Startup and sync
 
-The bridge discards activations queued before startup or reconnection is ready. Hardware Sync drains in-flight events before coil configuration, mapping transfer and accelerometer configuration. During the exclusive serial work, new activations are discarded. Releases remain eligible after the transfer, and the planned wait is excluded from their normal send budget. When the heartbeat and deployment checks pass, the ESP can arm. [Coil Safety](coil-safety.md)
+The bridge discards activations queued before startup or reconnection is ready. Hardware Sync drains in-flight events before coil configuration, mapping transfer and accelerometer configuration. During the exclusive serial work, new activations are discarded. Releases remain eligible after the transfer, and the planned wait is excluded from their normal send budget. When the heartbeat and deployment checks pass, the ESP can arm. [Coil Safety](esp32-s3-firmware.md#coil-safety)
 
 ## Overload and recovery
 

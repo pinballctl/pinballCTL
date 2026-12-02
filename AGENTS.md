@@ -112,7 +112,7 @@ The bridge sends commands through `runtime/bridge/daemon.py`. `src/firmware/src/
 3. The bridge queues an immutable blob snapshot, then transfers it with `BLOB_BEGIN`, binary chunks and `BLOB_END` to `/cfg/rules.pd` on the ESP. Confirm the firmware's `RULES_APPLY` result and manifest update before treating the deployment as complete. The ESP loads the stored blob from LittleFS on boot.
 4. Rules runtime v3 lets one authored rule run eligible hardware actions on the ESP and host actions on the Pi from the same event. Rules requiring Pi-side conditions or trigger history wait for the Pi's decision. Any resulting output request still passes the ESP's freshness and coil safety checks. Keep input watches for host-evaluated rules and manager observations.
 
-Hardware mapping and lighting have their own sync flows. See [App layout and services](media/website/docs/technical-notes/app-layout.md), [Bridge Protocol](media/website/docs/technical-notes/bridge-protocol.md) and [Coil Safety](media/website/docs/technical-notes/coil-safety.md).
+Hardware mapping and lighting have their own sync flows. See [App layout and services](media/website/docs/technical-notes/app-layout.md), [Bridge Protocol](media/website/docs/technical-notes/bridge-protocol.md) and [Coil Safety](media/website/docs/technical-notes/esp32-s3-firmware.md#coil-safety).
 
 ---
 

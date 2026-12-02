@@ -212,8 +212,17 @@ def main():
     pi_runtime = (site / 'docs/technical-notes/app-layout/index.html').read_text()
     assert '<details class="docs-nav-group" open><summary>Technical Guide</summary>' in pi_runtime
     assert '<details class="docs-nav-branch" open><summary>Runtimes</summary>' in pi_runtime
-    coil_safety = (site / 'docs/technical-notes/coil-safety/index.html').read_text()
-    assert '<h1 id="esp32-s3-firmware">ESP32-S3 Firmware</h1>' in coil_safety
+    firmware_url = '/docs/technical-notes/esp32-s3-firmware/'
+    legacy_firmware_url = '/docs/technical-notes/coil-safety/'
+    assert firmware_url in urls and legacy_firmware_url not in urls
+    assert bookmarks['technical-notes/coil-safety'] == firmware_url
+    firmware = (site / firmware_url.lstrip('/') / 'index.html').read_text()
+    assert '<h1 id="esp32-s3-firmware">ESP32-S3 Firmware</h1>' in firmware
+    assert firmware.index('<h2 id="startup-and-configuration">') < firmware.index('<h2 id="coil-safety">')
+    redirect = (site / legacy_firmware_url.lstrip('/') / 'index.html').read_text()
+    assert f'<meta http-equiv="refresh" content="0;url={firmware_url}">' in redirect
+    assert f'id="redirect-target" href="{firmware_url}"' in redirect
+    assert 'document.getElementById("redirect-target").href + location.hash' in redirect
     for group in groups:
         assert escape(group['title']) in welcome
         for label, slug in navigation_links([group]):

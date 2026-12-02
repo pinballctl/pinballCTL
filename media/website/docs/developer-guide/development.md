@@ -92,7 +92,7 @@ c++ -std=c++17 -Isrc/firmware/src tests/firmware/coil_safety_test.cpp -o /tmp/pi
 ```
 
 The native policy test does not qualify physical switching timing, current or
-thermal behaviour. Use [firmware regression checks](../technical-notes/coil-safety.md#firmware-regression-checks) when
+thermal behaviour. Use [firmware regression checks](../technical-notes/esp32-s3-firmware.md#firmware-regression-checks) when
 validating on hardware. Keep arming, watchdogs, timeouts and fault handling intact.
 The [USB Bridge reference](../technical-notes/bridge-protocol.md) specifies serial framing, including typed JSON, binary blobs and compact events.
 

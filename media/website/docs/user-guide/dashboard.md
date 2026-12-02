@@ -36,7 +36,7 @@ Expand **Detailed metrics** to inspect pending host work, processing and deliver
 
 **Rules Sync**, **Hardware Sync** and **Lighting Sync** compare the Pi’s saved configuration with what is deployed on the ESP. Each row shows **In Sync** or **Out of Sync**, with a last sync time when available. **Not Connected** means the dashboard could not verify the sync state. If a row is **Out of Sync**, review the saved changes and deploy from the corresponding [Rules](rules.md), [Hardware](hardware.md) or [Lighting](lighting.md) page.
 
-**Coil safety** reports **Armed**, **Disarmed**, **Fault** or **Unknown**. **Unknown** means there is no fresh safety report. Open Hardware for fault details. Keep coil power disconnected while investigating connectivity or sync. The controller can arm automatically when its safety checks pass. [Coil Safety](../technical-notes/coil-safety.md)
+**Coil safety** reports **Armed**, **Disarmed**, **Fault** or **Unknown**. **Unknown** means there is no fresh safety report. Open Hardware for fault details. Keep coil power disconnected while investigating connectivity or sync. The controller can arm automatically when its safety checks pass. [Coil Safety](../technical-notes/esp32-s3-firmware.md#coil-safety)
 
 ## Dependencies
 

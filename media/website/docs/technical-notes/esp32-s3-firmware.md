@@ -1,6 +1,47 @@
 # ESP32-S3 Firmware
 
-The ESP32-S3 reads mapped inputs, evaluates supported local rules, drives outputs and enforces coil safety. In `src/firmware/src/`, `System.cpp` receives framed commands, `protocol/` handles commands and deployment, `runtime/` handles rules and lighting, `drivers/` implements devices and `safety/` enforces coil policy. The [USB Bridge](bridge-protocol.md) supplies configuration, host decisions and heartbeats.
+The ESP32-S3 runs the playfield hardware. It reads switches and sensors, runs eligible rule actions close to the hardware, drives mapped outputs and plays lighting effects. It sends input events and controller status to the Raspberry Pi over USB. The Pi owns game and ball state, scoring, audio and presentation. [Pi Runtime](app-layout.md)
+
+## Inputs, outputs and device drivers
+
+The hardware mapping binds each device to a pin or peripheral and selects its firmware driver. Drivers handle device-specific work such as switch debouncing and gesture timing, reading accelerometer samples, switching lamps, updating RGB strips and writing to a character LCD. The firmware reports resolved bindings at boot so you can check which driver is in use. [Hardware Compatibility](../developer-guide/hardware-compatibility.md)
+
+## From switch input to rule action
+
+1. The input driver turns a debounced switch change into an event. The firmware evaluates eligible local actions, such as switching a lamp or starting a lighting effect.
+2. The firmware sends the physical event to the Pi with its sequence, timing and rules runtime version. The Pi uses that information to process the event and avoid repeating actions already assigned to the ESP.
+3. A mixed rule can use the same event for a local action and a Pi action such as sound. Rules that depend on Pi-side conditions or trigger history wait for the Pi's decision. When the Pi requests a hardware action, the firmware checks its freshness and applies the output's safety policy.
+
+See [USB Bridge](bridge-protocol.md#physical-and-live-view-inputs) for the physical and simulated event paths.
+
+## Startup and configuration
+
+At boot the firmware mounts LittleFS and loads the applied hardware mapping, rules, lighting and accelerometer settings when available. The Pi keeps the editable configuration. Use Hardware Sync, Rules Sync or Lighting Sync to send the relevant configuration through the bridge. For each blob transfer, check the firmware's apply result and manifest entry. [USB Bridge deployment](bridge-protocol.md#deployment)
+
+The bridge negotiates the framed serial protocol, reads the firmware version and capabilities, sends commands and receives events and diagnostics. Hardware Test uses the applied drivers and reports the available actions for each mapped device. [Hardware Test protocol](bridge-protocol.md#hardware-test)
+
+## Firmware source layout
+
+| Location under `src/firmware/src/` | Responsibility |
+| --- | --- |
+| `System.cpp` and `core/` | Start the firmware, service the main loop and handle serial framing. |
+| `hardware/` and `drivers/` | Discover pins, resolve mappings and read or drive devices. |
+| `protocol/` | Handle bridge commands, configuration transfers and status reports. |
+| `runtime/` | Run local rules and lighting effects. |
+| `safety/` | Enforce coil arming, timing limits and fault handling. |
+
+## Firmware regression checks
+
+Disconnect real coils and use appropriate bench loads for initial verification.
+
+| Area | What to check |
+| --- | --- |
+| Boot and mapping | `MAP_BOOT` reports `ok`. The `DRIVER_WIRING` report lists the expected number of bindings and the resolved target, function, driver and implementation. |
+| Buttons | Verify press, release and click events, the configured double-click window, and held timing and repeats. Exercise stale input and recovery. |
+| LCD | Verify SDA/SCL mapping, both lines and column truncation. Check the configured backlight timeout and wake on `LCD_SET`. |
+| Outputs | Verify driver selection, PIN Safe, arming and disarming, pulse and hold limits, cooldown, watchdogs and recovery. Check physical inputs and synthetic events according to their allowed rule paths. |
+
+Run the native tests under `tests/firmware/` for policy and framing changes. Measure switch timing and verify the actual current, temperature and shutdown response before commissioning physical loads. [Development and Testing](../developer-guide/development.md#validation)
 
 ## Coil safety
 
@@ -77,16 +118,3 @@ watchdogs independently of rule timers. Removing a reserved coil pin or changing
 its PIN Safe during a live boot is rejected. Native policy tests and ESP32-S3
 compilation do not qualify the electrical hardware: actual PWM timing, current,
 thermal behaviour and shutdown under load still need hardware validation.
-
-## Firmware regression checks
-
-Disconnect real coils and use appropriate bench loads for initial verification.
-
-| Area | What to check |
-| --- | --- |
-| Boot and mapping | `MAP_BOOT` reports `ok`. The `DRIVER_WIRING` report lists the expected number of bindings and the resolved target, function, driver and implementation. |
-| Buttons | Verify press, release and click events, the configured double-click window, and held timing and repeats. Exercise stale input and recovery. |
-| LCD | Verify SDA/SCL mapping, both lines and column truncation. Check the configured backlight timeout and wake on `LCD_SET`. |
-| Outputs | Verify driver selection, PIN Safe, arming and disarming, pulse and hold limits, cooldown, watchdogs and recovery. Check physical inputs and synthetic events according to their allowed rule paths. |
-
-Run the native tests under `tests/firmware/` for policy and framing changes. Measure switch timing and verify the actual current, temperature and shutdown response before commissioning physical loads. [Development and Testing](../developer-guide/development.md#validation)

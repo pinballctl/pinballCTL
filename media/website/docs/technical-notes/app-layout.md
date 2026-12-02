@@ -102,7 +102,7 @@ Scoring's `finalize_turn` applies the configured fixed bonus once for the turn I
 
 State and result intent commit together. Outbox delivery is **at least once**. Rules and Scoring use stable result IDs to deduplicate delivery. Audit IDs and state versions survive a retry. Third-party listeners must deduplicate effects they apply.
 
-A physical release is deliberately **not retried** after an uncertain send. A durable receipt is reserved before RPC. A fresh `GET_RUNTIME_CLOCK` response supplies ESP time for the 250 ms `RULE_ACTIONS` guard. Rejection, missing clock support, timeout or restart enters game recovery. Coil arming and output limits remain ESP decisions. [Coil Safety](coil-safety.md#coil-safety)
+A physical release is deliberately **not retried** after an uncertain send. A durable receipt is reserved before RPC. A fresh `GET_RUNTIME_CLOCK` response supplies ESP time for the 250 ms `RULE_ACTIONS` guard. Rejection, missing clock support, timeout or restart enters game recovery. Coil arming and output limits remain ESP decisions. [Coil Safety](esp32-s3-firmware.md#coil-safety)
 
 Physical sensor frames carry `physical:true`; host `EVENT_FIRE` frames carry `synthetic:true`. Only trusted physical ingress drives bound coins/start inputs or physical observations. The generic Events API rejects reserved names and internal metadata.
 
