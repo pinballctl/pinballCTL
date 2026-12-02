@@ -25,7 +25,7 @@ Start with one mapped input whose actual name/source you have observed in Logs. 
 
 ## State and timers
 
-Open [Definitions](definitions.md) while the game is idle. Add a **Counter**, **Flag** or **Timer**, give it a name and choose its scope. Select the same name in your triggers, conditions or actions. Existing flags and counters use **Global** until you change them. Changing scope clears the previous value for that name.
+While the game is idle, open [Definitions](definitions.md) from the main menu. Add a **Counter**, **Flag** or **Timer**, give it a name and choose its scope. Select the same name in your triggers, conditions or actions. Existing flags and counters use **Global** until you change them. Changing scope clears the previous value for that name.
 
 
 | Scope | Lifetime | Example |

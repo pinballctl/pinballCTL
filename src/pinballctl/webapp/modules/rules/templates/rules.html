@@ -13,9 +13,6 @@
       <p class="module-page-summary text-secondary m-0">Build triggers, conditions, and actions for your game.</p>
     </div>
     <div class="module-page-actions">
-      {% if definitions_available %}
-      <a class="btn btn-outline-secondary" href="{{ url_for('definitions.index') }}">Definitions</a>
-      {% endif %}
       <button type="button" class="btn btn-outline-secondary" id="rules-wizard-open"><i class="fa fa-wand-magic-sparkles" aria-hidden="true"></i> Wizard</button>
       <button type="button" class="btn btn-outline-success d-inline-flex align-items-center gap-2" id="rules-add">
         <i class="fa fa-plus" aria-hidden="true"></i>
