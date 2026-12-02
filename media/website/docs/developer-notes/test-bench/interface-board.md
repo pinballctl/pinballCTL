@@ -6,11 +6,14 @@ The bench wiring design uses a custom perfboard between the ESP32-S3 and the con
 
 A **70 × 50 mm isolated-pad perfboard** carries the button pull-ups, lamp-control pull-downs, LED buffer, LCD level shifter and reservoir capacitors. Sensors connect separately to the ESP under the [sensor wiring requirements](wiring.md#direct-sensor-connections).
 
-![Photorealistic render of the proposed interface board with four upright resistors, each mounting to two separate pads.](./media/bench-interface-realistic-v1.png)
+![Photorealistic render of the proposed interface board and wiring harness, with both solder joints visible on each upright resistor.](./media/bench-interface-realistic-v1.png)
 
-The render shows the proposed component assembly before the harness is fitted.
-The render and drawings use the same pad coordinates. Physical fit and
-electrical operation still require bench verification.
+The render shows the harness at the board. Teal leads are the controller
+button inputs on row 7. Amber leads go to the button contacts on row 8. The
+heavier red and black pair connects to the reservoir capacitor leads underneath
+the board. Match connections by the [pad tables](#wiring-diagram-and-harness).
+The bends and free ends illustrate routing. Physical fit and electrical
+operation still require bench verification.
 
 ![Enlarged side views identify the separate lead holes for R11, R12, R13 and R14.](./media/bench-interface-resistor-pads-v1.png)
 

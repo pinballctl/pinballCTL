@@ -1,7 +1,7 @@
 """Render the proposed board using the Blender 5.3 Python module.
 
 Usage: python render-interface-board.py OUTPUT.png [--draft]
-The model takes all fitted component coordinates from interface-board.py.
+The model takes its pad coordinates from interface-board.py.
 """
 import argparse
 import math
@@ -83,6 +83,17 @@ def mark(name, text, center, size, mat):
 def pad_position(pad, z=0):
     x, y = point(pad)
     return (x, -y, z)
+
+
+def rounded_route(points, bend):
+    points = list(map(Vector, points))
+    rounded = [points[0]]
+    for before, corner, after in zip(points, points[1:], points[2:]):
+        start = corner.lerp(before, min(0.4, bend / (before - corner).length))
+        end = corner.lerp(after, min(0.4, bend / (after - corner).length))
+        for t in (0, 0.2, 0.4, 0.6, 0.8, 1):
+            rounded.append(start.lerp(corner, t).lerp(corner.lerp(end, t), t))
+    return [*rounded, points[-1]]
 
 
 def perforations(mask, copper, hole):
@@ -240,10 +251,135 @@ def make_board():
         mark(f"{ref} polarity", "−", (xx + 3.1, y - 3.75, 0.02), 1.0, white)
 
 
+def make_harness():
+    jackets = {
+        name: material(f"{name} wire insulation", color, 0.46)
+        for name, color in {
+            "button": (0.04, 0.40, 0.45), "contact": (0.64, 0.28, 0.06),
+            "ground": (0.030, 0.033, 0.039), "5V": (0.62, 0.045, 0.037),
+            "3V3": (0.34, 0.14, 0.47), "data": (0.13, 0.45, 0.10),
+            "clock": (0.74, 0.48, 0.06), "lamp": (0.085, 0.22, 0.52),
+        }.items()
+    }
+    solder = bpy.data.materials["Solder and leads"]
+    nets = {pad: net for net, pads in layout["NETS"].items() for pad in pads}
+    runs = {}
+
+    def lead(pad, net, label, color, route, *, spur=False):
+        assert pad not in runs and nets[pad] == net, (pad, net)
+        name = f"Harness {pad} · {label}"
+        foot = pad_position(pad, -1.75 if spur else 0.03)
+        jacket = pad_position(pad, -2.62 if spur else 0.72)
+        radius = 0.93 if spur else 0.36
+        points = rounded_route([jacket, *route], 2.6 if spur else 1.6)
+        runs[pad] = (points, radius)
+        cylinder(f"{name} solder", foot, jacket, 0.50 if spur else 0.29, solder)
+        wire(name, points, radius, jackets[color])
+
+    def tie(label, pads, axis, position):
+        transverse = 1 - axis
+        envelope = []
+        for pad in pads:
+            points, radius = runs[pad]
+            a, b = next((a, b) for a, b in zip(points, points[1:])
+                        if min(a[axis], b[axis]) < position < max(a[axis], b[axis]))
+            center = a.lerp(b, (position - a[axis]) / (b[axis] - a[axis]))
+            envelope.append((center, radius))
+        width, height = [(min(p[i] - r for p, r in envelope) - 0.12,
+                          max(p[i] + r for p, r in envelope) + 0.12)
+                         for i in (transverse, 2)]
+        mat = bpy.data.materials["Molded black plastic"]
+        width_span = width[1] - width[0] + 0.25
+        height_span = height[1] - height[0] + 0.25
+        sides = [(sum(width) / 2, z, width_span, 0.26) for z in height]
+        sides += [(x, sum(height) / 2, 0.26, height_span) for x in width]
+        for across, z, w, h in sides:
+            center, size = [0, 0, z], [0, 0, h]
+            center[axis], center[transverse] = position, across
+            size[axis], size[transverse] = 1.1, w
+            block(f"{label} cable tie", center, size, mat, 0.07)
+
+    # Interleave the two button looms between the flat resistors. They separate
+    # beyond the rear edge, where their routes are at different heights.
+    for index, col in enumerate(layout["BUTTON_COLS"], start=1):
+        button = f"BTN{index:02d}"
+        for row, offset, center, height, label, color in (
+            (7, 1.68, 19, 3.4, "controller", "button"),
+            (8, -1.68, 46, 1.45, "switch contact", "contact"),
+        ):
+            pad = f"{col}{row}"
+            x, y, _ = pad_position(pad)
+            lane = x + offset
+            tail = center + (index - 5.5) * 1.8
+            lead(pad, button, f"{button} {label}", color,
+                 [(lane, y + 1.7, height), (lane, 0, height),
+                  (tail, 17, height), (tail, 29, -10.7)])
+
+    # Rear branches pass above the button runs, with staggered departures to
+    # leave the level shifter and the upright lamp resistors exposed.
+    for pad, net, label, color, tail in (
+        ("K9", "LAMP_L", "left lamp from controller", "lamp", 4.0),
+        ("K10", "LAMP_L", "left lamp to driver", "lamp", 5.90),
+        ("M9", "5V_LOGIC", "logic supply", "5V", 53.0),
+        ("N9", "SDA_5V", "LCD SDA", "data", 57.0),
+        ("O9", "SCL_5V", "LCD SCL", "clock", 58.45),
+        ("P9", "5V_LOGIC", "LCD supply", "5V", 59.90),
+        ("Q9", "GND", "LCD ground", "ground", 61.35),
+    ):
+        x, y, _ = pad_position(pad)
+        lane = x + {"K9": -0.70, "K10": 0.70}.get(pad, 0)
+        lead(pad, net, label, color,
+             [(lane, y + 3.5, 6.1), (lane, 0.5, 6.1),
+              (tail, 17.5, 6.1), (tail, 28.5, -10.7)])
+
+    for pad, net, label, color, tail in (
+        ("K16", "LAMP_R", "right lamp from controller", "lamp", 26.0),
+        ("L16", "LAMP_R", "right lamp to driver", "lamp", 27.2),
+        ("N15", "SDA_3V3", "controller SDA", "data", 43.0),
+        ("O15", "SCL_3V3", "controller SCL", "clock", 44.15),
+        ("P15", "3V3", "controller 3.3 V", "3V3", 45.30),
+        ("Q15", "GND", "controller ground", "ground", 46.45),
+    ):
+        x, y, _ = pad_position(pad)
+        lead(pad, net, label, color,
+             [(x, y - 2.1, 1.65), (x, -51, 1.65),
+              (tail, -56, -1.5), (tail, -65, -10.0)])
+
+    for pad, net, label, color in (
+        ("A8", "GND", "button common return", "ground"),
+        ("A11", "LED_IN", "controller LED data", "data"),
+        ("X12", "GND", "first pixel ground", "ground"),
+        ("X13", "LED_DIN", "first pixel data", "data"),
+    ):
+        x, y, _ = pad_position(pad)
+        edge = 0 if pad.startswith("A") else 70
+        outward = -1 if edge == 0 else 1
+        lead(pad, net, label, color, [(x + 2 * outward, y, 1.35),
+             (edge + 4 * outward, y, 1.35), (edge + 14 * outward, y, -9.8)])
+
+    # The 18 AWG spur joins the capacitor leads on the solder side. Route the
+    # positive lead toward the front of C3 to clear the negative lead and sleeve.
+    for pad, net, label, color, offset in (
+        ("V7", "5V_LED", "C3 positive reservoir spur", "5V", -2.2),
+        ("X7", "GND", "C3 negative reservoir spur", "ground", 0),
+    ):
+        x, y, _ = pad_position(pad)
+        lead(pad, net, label, color,
+             [(x + 1.6, y + offset, -3.2), (72, y + offset, -3.4),
+              (82, y + offset, -8.5), (86, y + offset, -10.3)], spur=True)
+
+    for row, label in ((7, "Controller inputs"), (8, "Switch contacts")):
+        tie(label, [f"{col}{row}" for col in layout["BUTTON_COLS"]], 1, 15.5)
+    tie("LCD", ("N9", "O9", "P9", "Q9"), 1, 15.7)
+    tie("Controller I²C and supply", ("N15", "O15", "P15", "Q15"), 1, -54.5)
+    tie("Reservoir spur", ("V7", "X7"), 0, 76.5)
+
+
 def render(output, draft):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     layout["validate"]()
     make_board()
+    make_harness()
     bench = material("Warm light worktop", (0.45, 0.40, 0.34), 0.83)
     block("Studio worktop", (35, -25, -12.6), (460, 460, 1.7), bench, 0)
     scene = bpy.context.scene
@@ -267,13 +403,13 @@ def render(output, draft):
     across = rotation.inverted() @ Vector((1, 0, 0))
     camera.rotation_euler = (rotation @ Quaternion((0, 0, 1), math.atan2(across.y, across.x))).to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 90
+    camera.data.ortho_scale = 110
     scene.camera = camera
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 12 if draft else 48
     scene.cycles.use_denoising = True
-    scene.render.resolution_x = 1800
-    scene.render.resolution_y = 1250
+    scene.render.resolution_x = 2200
+    scene.render.resolution_y = 1530
     scene.render.resolution_percentage = 50 if draft else 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = str(output.resolve())
