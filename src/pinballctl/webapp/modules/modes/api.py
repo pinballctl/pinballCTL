@@ -15,7 +15,7 @@ def modes_catalog():
     devices, scenes, cues = _mode_catalog(instance)
     return jsonify(
         ok=True, modes=config.load(instance), devices=list(devices.values()),
-        scenes=[{"id": row["id"], "name": row.get("name") or row["id"]} for row in scenes],
+        scenes=[{"id": row["id"], "name": row["title"]} for row in scenes],
         cues=[{"id": row["id"], "name": row["name"], "bus": row["bus"]} for row in cues],
         systemEvents=sorted(_system_event_index(load_registry()) | set(BALL_EVENTS + GAME_EVENTS)),
     )
@@ -24,11 +24,10 @@ def modes_catalog():
 def _mode_catalog(instance):
     from ..rules import api as rules_api
     from pinballctl.runtime.audio.runtime import load_audio_config
-    from pinballctl.runtime.lighting.runtime import load_lighting_config
     from pinballctl.runtime.modes import config
 
     return (config.catalog(rules_api._load_mapping_rows()),
-            load_lighting_config(instance).get("scenes", []),
+            rules_api._lighting_scene_ids(),
             load_audio_config(instance).get("cues", []))
 
 

@@ -61,6 +61,13 @@ def event_name(mode_id, result):
     return f"{RESULT_PREFIX}{mode_id.upper()}_{result}"
 
 
+def completion_options(modes):
+    return [
+        {"id": mode["id"], "name": mode["name"], "eventName": event_name(mode["id"], "COMPLETED")}
+        for mode in modes
+    ]
+
+
 def _require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -118,6 +125,12 @@ def validate(raw, devices, scenes, cues):
                  "Add between 1 and 40 steps.")
         music = mode.get("music", "")
         _require(music == "" or isinstance(music, str) and cues.get(music) == "music", "Choose a Music cue.")
+        completion_scene = mode.get("completionScene", "")
+        completion_cue = mode.get("completionCue", "")
+        _require(isinstance(completion_scene, str) and (not completion_scene or completion_scene in scenes),
+                 "Choose a configured Lighting scene for mode completion.")
+        _require(isinstance(completion_cue, str) and (not completion_cue or completion_cue in cues and cues[completion_cue] != "music"),
+                 "Choose a mode completion sound outside the Music bus.")
         normalized_steps = []
         earlier = []
         for step in steps:
@@ -138,6 +151,8 @@ def validate(raw, devices, scenes, cues):
         modes.append({
             "id": ident, "name": name.strip(), "enabled": mode.get("enabled") is not False,
             "durationMs": milliseconds, "music": music, "finish": finish,
+            "completionScene": completion_scene,
+            **({"completionCue": completion_cue} if "completionCue" in mode else {}),
             "repeat": mode.get("repeat") is True, "carryStart": mode.get("carryStart") is True,
             "requires": _references(mode.get("requires", []), set(ids) - {ident}, "prerequisite modes"),
             "match": _choice(mode.get("match", "all"), ("any", "all", "ordered"), "start matching"),

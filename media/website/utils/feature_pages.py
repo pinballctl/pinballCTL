@@ -15,6 +15,7 @@ def zoom_icon():
 GUIDE_SCREENSHOTS = {
     'hardware': '/docs/media/screenshot-feature-hardware.webp',
     'modes': '/docs/media/screenshot-feature-modes.webp',
+    'modes-completion': '/docs/media/screenshot-modes-completion.webp',
     'rules': '/docs/media/screenshot-feature-rules.webp',
     'rule-triggers': '/docs/media/screenshot-feature-rules-tab-triggers.webp',
     'rule-conditions': '/docs/media/screenshot-feature-rules-tab-conditions.webp',
@@ -54,6 +55,7 @@ CAPTIONS = {
     'modes': 'Modes table showing two missions with Settings and Remove icons on each row',
     'modes-step': 'Right orbit step with all three earlier steps required and an objective lighting scene selected',
     'modes-chain': 'Orbit Finale settings with Drop Target Chase checked under Requires completed modes',
+    'modes-completion': 'On completion settings with a Completion Scene, completion sound and Scoring shortcut',
     'rules-state-timers': 'Rules State and Timers drawer with a per-player countdown',
     'liveview-rules-state': 'Playfield Rules State showing shared and per-player progress',
     'high-scores': 'High Scores with ranked results and browser controls',

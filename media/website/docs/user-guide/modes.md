@@ -8,7 +8,7 @@ Use **Modes** in the control centre to create missions and timed challenges. Eac
 
 1. Name the switches or sensors in [Hardware](hardware.md). Confirm the expected events in **Logs → Events** or **Playfield → Live View**.
 2. If you want an insert to light during a step, create a scene for that insert in [Lighting](lighting.md). Give a repeating objective scene a higher priority than the base scene and a compatible overlay policy. Save and **Sync Lighting**.
-3. For sound, create cues in [Audio](audio.md). Use a Music cue for the mode soundtrack and an SFX, Voice, or Ambient cue for a step sound.
+3. For sound, create cues in [Audio](audio.md). Use a Music cue for the mode soundtrack and an SFX, Voice, or Ambient cue for a step or completion sound.
 
 ## Create a mode
 
@@ -16,6 +16,7 @@ Select **Add Mode**. Select the **Settings** sliders icon at the right of an exi
 
 - **Time limit** is measured in playable seconds. Zero gives an untimed attempt. A pause or saved-ball wait suspends the clock.
 - **Repeat in the same game** controls whether a player who completed the mode can play it again.
+
 To remove a mode, select the trash icon on its row and confirm the removal.
 
 ### Choose how it starts
@@ -36,7 +37,7 @@ For example, add **Left ramp** with a count of 3 and **Top lane** with a count o
 
 1. Open **Steps** and add one step for each of three mapped drop targets. Give each a count of 1 and set **Available when** to **At mode start**.
 2. Add a fourth step for **Right orbit**. Set **Available when** to **After all selected steps** and select the three target steps.
-3. Optionally assign a Lighting scene and completion sound to each step. The scene plays while the step is available. Completing that step clears its scene and plays its sound. When two available steps share a scene, it stays active until neither needs it.
+3. Optionally assign a Lighting scene to a step. It plays while that step is available and clears when the step completes. If two available steps share a scene, it stays active until neither needs it. Add a **Step sound** for steps that leave the mode active. The finishing hit uses the mode’s **Completion sound**.
 4. Open **Completion**. Leave **Finish when** at **All steps**, or select the orbit as the finishing step. Any prerequisite of that step must still be satisfied.
 
 Other availability options cover the immediately previous step, any earlier step, and any selected earlier step. An event counts toward the first matching available step. Use a count on one step for repeated hits on the same shot.
@@ -45,18 +46,28 @@ Other availability options cover the immediately previous step, any earlier step
 
 ## Chain missions
 
-Create a second mode, open **Start**, and select the first under **Requires completed modes**. All selected prerequisites must be complete for the current player.
+Create a second mode, open **Start**, and select the first mode under **Requires completed modes**. All selected prerequisites must be complete for the current player.
 
 - To let the player choose when to start, pick a mapped shot as the start trigger.
-- To start immediately, copy the **Completion event** from the first mode’s **Completion** tab and use it as a **Named event** start trigger in the second mode.
+- To start immediately, copy the first mode’s event code from **Advanced event details** in **Completion**, then enter it as a **Named event** in the second mode.
 
 A player can finish the first mission on one ball and start the second later. Other players have their own mission progress. A new game clears completions. A normal drain ends the active attempt. A saved ball preserves it within the same turn. Game end or recovery clears the active attempt and its cues.
 
-## Connect scoring and Rules
+## On completion
 
-To award completion points, use **Scoring → Base Points**, choose **Event**, and enter the event from the mode’s **Completion** tab. Set the award and save. Ordinary switch scoring still applies. A missed or cancelled attempt does not emit the completion event.
+Open the mode’s settings drawer and select **Completion**.
 
-Rules can react to the mode’s published events. For a mode with ID `drop_target_chase`, the event names are:
+- **Completion Scene** plays after Modes clears the objective lights. Choose a Lighting scene with **Stop** as its end behaviour for a celebration that returns to the underlying lights automatically. Save and sync the scene in Lighting.
+- **Completion sound** plays on the finishing hit. Earlier steps can still play their own sounds.
+- **Configure points in Scoring** opens **Base Points** with **Mode completion** as the source type and the current mode already selected. Set the desired award and select **Save Changes** in Scoring. Reopening the shortcut takes you to the existing matching award if one is already configured.
+
+<img src="./media/screenshot-modes-completion.webp" alt="Mode completion settings with a Completion Scene, completion sound, and Configure points in Scoring" style="width:100%;height:auto;">
+
+Ordinary switch scoring still applies. Successful attempts can earn the award and play the cues once. Timeout and drain skip the completion actions.
+
+## Connect Rules
+
+Rules can react to the mode’s published events. Open **Advanced event details** on the **Completion** tab to find the completion event code. For example, a mode with ID `drop_target_chase` publishes the following events.
 
 - `MODE_RESULT_DROP_TARGET_CHASE_STARTED`
 - `MODE_RESULT_DROP_TARGET_CHASE_STEP_COMPLETED`

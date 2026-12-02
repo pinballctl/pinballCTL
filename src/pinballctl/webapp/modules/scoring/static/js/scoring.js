@@ -19,12 +19,15 @@
   const state = {
     config: { settings: {}, basePoints: [], scoreRules: [], combos: [] },
     sources: [],
+    modeCompletions: [],
     expandedBaseId: null,
     expandedRuleId: null,
     expandedComboId: null,
     dirty: false,
   };
   let saving = false;
+  const modeAwardDrafts = new Set();
+  const modeResult = /^MODE_RESULT_([A-Z][A-Z0-9_]{0,31})_COMPLETED$/;
   const settingsEl = document.getElementById("scoring-settings");
   const settingsBody = document.getElementById("scoring-settings-body");
   const settingsTitle = document.getElementById("scoring-settings-title");
@@ -49,7 +52,7 @@
       emitEvent: "Optional event name for Rules to listen for after the award.",
     };
     const helpByKind = {
-      base: {mode: "Choose whether the trigger comes from hardware or a custom event.", points: "Points awarded each time the trigger matches."},
+      base: {mode: "Choose a hardware trigger, named event, or mode completion.", points: "Points awarded each time the trigger matches."},
       rule: {
         mode: "Choose whether hits come from hardware or a custom event.",
         minHits: "Number of matching hits required before this rule can award points.",
@@ -82,7 +85,8 @@
     body.classList.remove("d-none");
     wrapper.appendChild(body);
     settingsBody.replaceChildren(wrapper);
-    settingsTitle.textContent = card.querySelector(".fw-semibold").textContent;
+    const row = kind === "base" ? state.config.basePoints[Number(card.dataset.baseIdx)] : null;
+    settingsTitle.textContent = row ? baseAwardTitle(row) : card.querySelector(".fw-semibold").textContent;
     if (!settingsEl.classList.contains("show")) {
       returnFocus = document.activeElement;
       settingsModal.show();
@@ -202,31 +206,71 @@
     return "hardware";
   }
 
+  function baseSourceMode(row) {
+    if (row.mode === "event" && !row.source && !row.eventType &&
+        (modeResult.test(row.eventName) || modeAwardDrafts.has(row.id))) return "mode";
+    return row.mode;
+  }
+
+  function modeName(event) {
+    const mode = state.modeCompletions.find(option => option.eventName === event);
+    if (mode) return mode.name;
+    const formerId = (event || "").match(modeResult)?.[1];
+    if (!formerId) return "";
+    const words = formerId.toLowerCase().replaceAll("_", " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
+
+  function modeAwardOptions(event) {
+    const options = [["", "Select a mode"], ...state.modeCompletions.map(mode => [mode.eventName, mode.name])];
+    if (event && !options.some(([value]) => value === event)) {
+      options.push([event, modeName(event) + " (unavailable)"]);
+    }
+    return options.map(([value, label]) => `<option value="${esc(value)}"${value === event ? " selected" : ""}>${esc(label)}</option>`).join("");
+  }
+
+  function baseAwardTitle(row) {
+    const mode = baseSourceMode(row);
+    if (mode === "mode") {
+      const name = modeName(row.eventName);
+      if (name) return `${name} completed`;
+    }
+    if (mode === "event" && row.eventName) return row.eventName;
+    return "Base points";
+  }
+
   function renderBase() {
     const rows = Array.isArray(state.config.basePoints) ? state.config.basePoints : [];
     baseBody.innerHTML = rows.map((row, idx) => {
       row.id = row.id || uid();
       row.mode = rowMode(row);
-      const sourceControl = row.mode === "hardware"
-        ? `<select class="form-select form-select-sm" data-field="source" aria-label="Source">${buttonSourceOptions(row.source)}</select>`
-        : anySourceDisabledSelect();
-      const triggerControl = row.mode === "hardware"
+      const sourceMode = baseSourceMode(row);
+      const sourceControls = sourceMode === "mode" ? "" :
+        `<div class="mb-3"><label class="form-label">Source</label>${row.mode === "hardware"
+          ? `<select class="form-select form-select-sm" data-field="source" aria-label="Source">${buttonSourceOptions(row.source)}</select>`
+          : anySourceDisabledSelect()}</div>`;
+      const sourceTypes = [["hardware", "Hardware"], ["event", "Event"], ["mode", "Mode completion"]]
+        .map(([value, label]) => `<option value="${value}"${value === sourceMode ? " selected" : ""}>${label}</option>`).join("");
+      const triggerControl = sourceMode === "mode"
+        ? `<select class="form-select form-select-sm" data-field="eventName" aria-label="Mode">${modeAwardOptions(row.eventName)}</select>`
+        : row.mode === "hardware"
         ? `<select class="form-select form-select-sm" data-field="eventType" aria-label="Trigger">${eventTypeOptions(row.eventType)}</select>`
-        : `<input class="form-control form-control-sm" data-field="eventName" aria-label="Event name" value="${esc(row.eventName || "")}" placeholder="GAME_STARTED">`;
-      const source = row.mode === "hardware" ? sourceDisplayName(row.source) : "Any source (event)";
+        : `<input class="form-control form-control-sm" data-field="eventName" value="${esc(row.eventName || "")}" aria-label="Event name" placeholder="MODE_STARTED">`;
+      const source = sourceMode === "mode" ? "Mode completion" : row.mode === "hardware" ? sourceDisplayName(row.source) : "Any source (event)";
+      const trigger = sourceMode === "mode" ? modeName(row.eventName) : row.mode === "hardware" ? row.eventType || "CLICKED" : row.eventName;
       return `
         <tr data-base-idx="${idx}" class="${state.expandedBaseId === row.id ? "is-expanded" : ""}">
           <td class="fw-semibold">${esc(source)}</td>
-          <td>${esc(row.mode === "hardware" ? row.eventType || "CLICKED" : row.eventName || "(unset)")}</td>
+          <td>${esc(trigger || "(unset)")}</td>
           <td>${Number(row.points || 0)}</td><td>${esc(row.note || "")}</td>
           <td><div class="d-flex gap-2 justify-content-end text-nowrap">
             <button class="btn btn-sm btn-outline-danger" data-remove="${idx}" type="button" aria-label="Remove base points" title="Remove base points"><i class="fa fa-trash" aria-hidden="true"></i></button>
             <button class="btn btn-sm btn-outline-secondary" data-base-toggle="${idx}" type="button" aria-haspopup="dialog" aria-label="Base points settings" title="Base points settings"><i class="fa fa-sliders" aria-hidden="true"></i></button>
           </div>
           <div class="scoring-rule-body d-none">
-            <div class="mb-3"><label class="form-label">Source type</label><select class="form-select" data-field="mode" aria-label="Source type">${sourceModeOptions(row.mode)}</select></div>
-            <div class="mb-3"><label class="form-label">Source</label>${sourceControl}</div>
-            <div class="mb-3"><label class="form-label">Trigger</label>${triggerControl}</div>
+            <div class="mb-3"><label class="form-label">Source type</label><select class="form-select" data-field="mode" aria-label="Source type">${sourceTypes}</select></div>
+            ${sourceControls}
+            <div class="mb-3"><label class="form-label">${sourceMode === "mode" ? "Mode" : "Trigger"}</label>${triggerControl}</div>
             <div class="mb-3"><label class="form-label">Points</label><input class="form-control" data-field="points" aria-label="Points" type="number" value="${Number(row.points || 0)}"></div>
             <div><label class="form-label">Notes</label><input class="form-control" data-field="note" aria-label="Notes" value="${esc(row.note || "")}" placeholder="Optional"></div>
           </div></td>
@@ -392,7 +436,12 @@
       const field = e.target.getAttribute("data-field");
       if (!field) return;
       if (field === "mode") {
-        row.mode = e.target.value === "event" ? "event" : "hardware";
+        const sourceMode = e.target.value;
+        const previousMode = baseSourceMode(row);
+        row.mode = sourceMode === "hardware" ? "hardware" : "event";
+        if (sourceMode === "mode") modeAwardDrafts.add(row.id);
+        else modeAwardDrafts.delete(row.id);
+        if (previousMode !== sourceMode && (previousMode === "mode" || sourceMode === "mode")) row.eventName = "";
         if (row.mode === "event") {
           row.source = "";
           row.eventType = "";
@@ -416,9 +465,7 @@
     baseBody.addEventListener("click", (e) => {
       const toggle = e.target.closest("[data-base-toggle]");
       if (toggle) {
-        settingsKind = "base";
-        state.expandedBaseId = state.config.basePoints[Number(toggle.dataset.baseToggle)].id;
-        renderBase();
+        editBase(state.config.basePoints[Number(toggle.dataset.baseToggle)]);
         return;
       }
       const btn = e.target.closest("[data-remove]");
@@ -579,12 +626,37 @@
     });
   }
 
-  function addBase() {
-    state.config.basePoints.push({ id: uid(), mode: "hardware", source: state.sources[0]?.id || "", eventType: "CLICKED", eventName: "", points: 10, note: "" });
+  function editBase(row) {
     settingsKind = "base";
-    state.expandedBaseId = state.config.basePoints[state.config.basePoints.length - 1].id;
-    setDirty(true);
+    state.expandedBaseId = row.id;
     renderBase();
+  }
+
+  function addBase(defaults = {}) {
+    const row = { id: uid(), mode: "hardware", source: state.sources[0]?.id || "", eventType: "CLICKED",
+      eventName: "", points: 10, note: "", ...defaults };
+    state.config.basePoints.push(row);
+    setDirty(true);
+    editBase(row);
+  }
+
+  function openModeCompletionAward() {
+    const url = new URL(window.location.href);
+    const mode = state.modeCompletions.find(option => option.id === url.searchParams.get("mode")
+      || option.eventName === url.searchParams.get("modeCompletion"));
+    if (!mode) return;
+    const {eventName} = mode;
+    url.searchParams.delete("mode");
+    url.searchParams.delete("modeCompletion");
+    window.history.replaceState(window.history.state, "", url);
+    bootstrap.Tab.getOrCreateInstance(document.getElementById("tab-base-btn")).show();
+    const existing = state.config.basePoints.find(row => row.mode === "event" && row.eventName === eventName &&
+      !row.source && !row.eventType);
+    if (existing) {
+      editBase(existing);
+    } else {
+      addBase({ mode: "event", source: "", eventType: "", eventName, points: 0 });
+    }
   }
 
   function addRule() {
@@ -708,6 +780,7 @@
     sanitizeExpandedState();
 
     state.sources = Array.isArray(srcJson.sources) ? srcJson.sources : [];
+    state.modeCompletions = Array.isArray(srcJson.modeCompletions) ? srcJson.modeCompletions : [];
     renderBase();
     renderRules();
     renderCombos();
@@ -716,13 +789,14 @@
     wireRules();
     wireCombos();
 
-    baseAddBtn?.addEventListener("click", addBase);
+    baseAddBtn?.addEventListener("click", () => addBase());
     ruleAddBtn?.addEventListener("click", addRule);
     comboAddBtn?.addEventListener("click", addCombo);
     saveBtn?.addEventListener("click", save);
     wireTabPersistence();
-    restoreActiveTab();
     setDirty(false);
+    restoreActiveTab();
+    openModeCompletionAward();
   }
 
   boot();

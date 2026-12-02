@@ -178,7 +178,9 @@
         cues.append(label);
       }
       cues.append(field('Lighting scene', select(sceneOptions(), item.scene, scene => { item.scene = scene; })));
-      cues.append(field('Sound on completion', select(soundOptions(), item.cue, cue => { item.cue = cue; })));
+      if (item.id !== finishingStep()?.id) {
+        cues.append(field('Step sound', select(soundOptions(), item.cue, cue => { item.cue = cue; })));
+      }
       block.append(cues);
     }
     return block;
@@ -201,22 +203,48 @@
     return [['', 'None'], ...catalog.cues.filter(cue => cue.bus !== 'music').map(cue => [cue.id, cue.name])];
   }
 
+  function finishingStep() {
+    if (draft.finish) return draft.steps.find(step => step.id === draft.finish);
+    const last = draft.steps.at(-1);
+    const required = new Set();
+    const depend = step => {
+      if (!step || required.has(step.id)) return;
+      required.add(step.id);
+      if (step.gate === 'previous') {
+        depend(draft.steps[draft.steps.indexOf(step) - 1]);
+      } else if (step.gate === 'all' || (step.gate === 'any' && step.requires.length === 1)) {
+        for (const id of step.requires) depend(draft.steps.find(candidate => candidate.id === id));
+      }
+    };
+    depend(last);
+    return required.size === draft.steps.length ? last : undefined;
+  }
+
   function completionEvent(id) {
     return 'MODE_RESULT_' + id.toUpperCase() + '_COMPLETED';
   }
 
   function renderCompletion() {
     const finish = select([['', 'All steps'], ...draft.steps.map((step, index) => [step.id, 'After step ' + (index + 1)])],
-      draft.finish, value => { draft.finish = value; });
-    const fields = node('div', '', 'mode-card mode-field-grid border rounded');
-    fields.append(field('Finish when', finish, 'mode-field-wide'));
+      draft.finish, value => { draft.finish = value; renderSteps(); });
+    const cues = node('div', '', 'mode-card mode-field-grid border rounded mb-3');
+    cues.append(
+      field('Finish when', finish, 'mode-field-wide'),
+      field('Completion Scene', select(sceneOptions(), draft.completionScene, scene => { draft.completionScene = scene; })),
+      field('Completion sound', select(soundOptions(), draft.completionCue, cue => { draft.completionCue = cue; })),
+    );
+    completion.replaceChildren(cues);
     if (existingId) {
-      const event = node('input', '', 'form-control');
-      event.readOnly = true;
-      event.value = completionEvent(existingId);
-      fields.append(field('Completion event', event, 'mode-field-wide', 'Use this event in Rules or Scoring.'));
+      const link = node('a', 'Configure points in Scoring', 'btn btn-sm btn-outline-secondary');
+      link.href = form.dataset.scoringUrl + '?' + new URLSearchParams({mode: existingId});
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const technical = node('details', '', 'small text-secondary mt-2');
+      technical.append(node('summary', 'Advanced event details'), node('code', completionEvent(existingId)));
+      completion.append(link, technical);
+    } else {
+      completion.append(node('p', 'Save this mode to configure its points award in Scoring.', 'form-text mb-0'));
     }
-    completion.replaceChildren(fields);
   }
 
   function renderSettings() {
@@ -289,6 +317,7 @@
       name: '', enabled: true, durationMs: 30000, music: '', finish: '', repeat: false,
       carryStart: false, requires: [], match: 'all', start: [newTrigger()], steps: [newStep()],
     };
+    draft.completionCue ??= finishingStep()?.cue ?? '';
     showError();
     byId('mode-heading').textContent = mode?.name || 'Add Mode';
     renderSettings();

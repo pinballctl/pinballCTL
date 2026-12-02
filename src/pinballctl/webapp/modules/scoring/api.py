@@ -46,8 +46,11 @@ def scoring_state_reset():
 
 @api_bp.get("/sources")
 def scoring_sources():
-    sources = list_scoring_sources(current_app.instance_path)
-    return jsonify({"ok": True, "sources": sources})
+    from pinballctl.runtime.modes import config as modes
+
+    instance = current_app.instance_path
+    return jsonify(ok=True, sources=list_scoring_sources(instance),
+                   modeCompletions=modes.completion_options(modes.load(instance)))
 
 
 @api_bp.get("/highscores")

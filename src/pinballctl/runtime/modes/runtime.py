@@ -87,10 +87,15 @@ def _start(db, game, state, player, modes, name, source, params, elapsed):
         break
 
 
-def _end(db, game, state, mode, reason, scenes):
+def _end(db, game, state, mode, reason, scenes, completion_cue=""):
     state["active"] = None
-    return _publish(db, game, mode, "ENDED", reason=reason,
-             _modeEffects={"stopScenes": scenes, "releaseMusic": bool(mode["music"])})
+    effects = {"stopScenes": scenes, "releaseMusic": bool(mode["music"])}
+    if reason == "completed":
+        if mode.get("completionScene"):
+            effects["startScenes"] = [mode["completionScene"]]
+        if completion_cue:
+            effects["cue"] = completion_cue
+    return _publish(db, game, mode, "ENDED", reason=reason, _modeEffects=effects)
 
 
 def _award(instance, db, game, scores, name, params):
@@ -141,17 +146,18 @@ def consume(instance, db, game, scores, name, source, params, ident, modes):
                     after = _available(mode, attempt)
                     done = key == mode["finish"] if mode["finish"] else len(attempt["completed"]) == len(mode["steps"])
                     before_scenes, after_scenes = set(_scenes(before)), set(_scenes(after))
-                    effects = {"cue": step["cue"]}
+                    effects = {}
                     if not done:
-                        effects.update(stopScenes=sorted(before_scenes - after_scenes),
-                                       startScenes=sorted(after_scenes - before_scenes))
+                        effects = {"cue": step["cue"], "stopScenes": sorted(before_scenes - after_scenes),
+                                   "startScenes": sorted(after_scenes - before_scenes)}
                     _publish(db, game, mode, "STEP_COMPLETED", stepId=key, _modeEffects=effects)
                     if done:
                         if mode["id"] not in player["completed"]:
                             player["completed"].append(mode["id"])
                         completed, payload = _publish(db, game, mode, "COMPLETED", stepId=key)
                         _award(instance, db, game, scores, completed, payload)
-                        ended, end_payload = _end(db, game, state, mode, "completed", sorted(before_scenes))
+                        ended, end_payload = _end(db, game, state, mode, "completed", sorted(before_scenes),
+                                                  completion_cue=mode.get("completionCue", step["cue"]))
                         _start(db, game, state, player, modes, completed, "pi.modes", payload, elapsed)
                         if not state["active"]:
                             _start(db, game, state, player, modes, ended, "pi.modes", end_payload, elapsed)

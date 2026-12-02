@@ -1,7 +1,7 @@
 {% extends "core/templates/base.html" %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('modes.static', filename='modes.css') }}">
-<script defer src="{{ url_for('modes.static', filename='modes.js') }}?v=mode-settings-tabs"></script>
+<script defer src="{{ url_for('modes.static', filename='modes.js') }}?v=mode-completion-1"></script>
 {% endblock %}
 {% block content %}
 <div class="module-page-header mb-3">
@@ -28,12 +28,12 @@
     <h2 class="h5 mb-0 text-break" id="mode-heading">Mode Settings</h2>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close mode settings"></button>
   </div>
-  <form id="mode-form" class="d-flex flex-column flex-grow-1" novalidate>
+  <form id="mode-form" class="d-flex flex-column flex-grow-1" data-scoring-url="{{ url_for('scoring.index') }}" novalidate>
     {% set tabs = [
       ('settings', 'Settings', 'Set the mode name, time limit, and music.'),
       ('start', 'Start', 'Choose which events start the mode and which missions must be completed first.'),
       ('steps', 'Steps', 'Choose the shots or events that advance the mode.'),
-      ('completion', 'Completion', 'Choose when the mode finishes and find the event it publishes.')
+      ('completion', 'Completion', 'Choose when the mode finishes and what the player earns.')
     ] %}
     <div class="offcanvas-body">
       <div class="nav nav-tabs mode-tabs" role="tablist" aria-label="Mode settings">

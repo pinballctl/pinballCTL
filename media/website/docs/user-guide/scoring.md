@@ -8,7 +8,7 @@ Have a known input/event, saved mapping and running Pi runtime. Use a controlled
 
 ## Test a fixed award first
 
-1. Open **Base Points** and add/edit one row through its Settings sliders panel. Choose Hardware or Event, the observed trigger and a small point value. **Expected:** the row summary names the intended source and award.
+1. Open **Base Points** and add/edit one row through its Settings sliders panel. Choose **Hardware**, **Event**, or **Mode completion**, then set the trigger and a small point value. **Expected:** the row summary names the intended source and award.
 
 2. Choose **Save Changes**. Trigger that input/event once in a controlled test and inspect the scoring result/event log. **Expected:** one matching award in the current game.
 
@@ -42,7 +42,7 @@ Choose the **Settings** sliders icon at the end of a row in **Base Points**, **S
 
 [screenshot-feature-scoring.webp]
 
-Choose **Hardware** to use a mapped input and its event, or **Event** to use a named event. Enter the points to award per match and add notes if needed. Use a fixed award for ordinary switch hits or named gameplay events.
+Choose **Hardware** to use a mapped input and its event, **Event** to enter a named event, or **Mode completion** to select a mission by name. Enter the points to award per match and add notes if needed. You can also open the award from **Configure points in Scoring** on the mode’s **Completion** tab.
 
 ### Scoring Rules Tab
 

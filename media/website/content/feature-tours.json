@@ -8,12 +8,17 @@
       {
         "image": "modes-step",
         "title": "Set the shot and cues for each step",
-        "text": "Open the Steps tab to edit a mode’s objectives. In Drop Target Chase, the right orbit lights up after all three target steps are complete. Hitting it plays the completion cue."
+        "text": "Open the Steps tab to edit a mode’s objectives. In Drop Target Chase, the right orbit lights up after all three target steps are complete."
       },
       {
         "image": "modes-chain",
         "title": "Unlock the next mission per player",
-        "text": "Set prerequisite missions on the Start tab. Orbit Finale requires Drop Target Chase to be complete. Each player’s completions carry across their balls during the game."
+        "text": "Use the Start tab to require another mission. Orbit Finale requires Drop Target Chase to be complete for the current player."
+      },
+      {
+        "image": "modes-completion",
+        "title": "Reward a completed mission",
+        "text": "Use the Completion tab to choose a finishing step, scene, and sound. Open the mode’s points award in Scoring with the mode already selected by name."
       }
     ],
     "steps": [
@@ -27,7 +32,7 @@
       },
       {
         "title": "Connect the award",
-        "text": "Copy the event from the Completion tab to use it in Scoring. Sync the required input watches."
+        "text": "From On completion, choose a celebration and open the points award in Scoring. Sync the required input watches."
       }
     ],
     "example": {

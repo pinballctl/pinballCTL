@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -38,7 +39,15 @@ class ModesTests(TestCase):
         ]})
 
     def define(self, rows):
-        config.write(self.instance, config.validate(rows, {}, {"left", "right"}, {}))
+        scenes = {"left", "right", "celebrate"}
+        cues = {"hit": "sfx", "final_hit": "sfx", "win": "sfx", "music": "music"}
+        config.write(self.instance, config.validate(rows, {}, scenes, cues))
+
+    def mode_results(self, identifier, kind):
+        with store.transaction(self.instance, write=False) as db:
+            name = config.event_name(identifier, kind)
+            return [json.loads(row[0]) for row in db.execute("SELECT params FROM outbox WHERE name=? ORDER BY seq", (name,))]
+
 
     def command(self, name, authority="operator", **fields):
         self.assertTrue(game.execute(self.instance, name, fields, uuid4().hex, authority=authority)["ok"])
@@ -183,3 +192,62 @@ class ModesTests(TestCase):
             engine.apply_mode_cues(cfg, "START", start)
             engine.apply_mode_cues(cfg, "END", end)
         self.assertEqual([args.args[1]["id"] for args in play.call_args_list], ["mission", "base"])
+
+    def test_mode_completion_uses_only_the_mode_sound_and_plays_scene_after_cleanup(self):
+        self.define([mode("chase", [event("START")], [
+            step("left", "LEFT", scene="left", cue="hit"),
+            step("right", "RIGHT", scene="right", cue="final_hit", gate="previous"),
+        ], completionScene="celebrate", completionCue="win")])
+        save_scoring_config(self.instance, {"basePoints": [
+            {"mode": "event", "eventName": config.event_name("chase", "COMPLETED"), "points": 10000}
+        ]})
+        self.command("REQUEST_START_GAME")
+        self.sensor("launch")
+        self.emit("START")
+        self.emit("LEFT")
+        for _ in range(2):
+            self.emit("RIGHT", ident="finishing-hit")
+        left, right = self.mode_results("chase", "STEP_COMPLETED")
+        self.assertEqual(left["_modeEffects"]["cue"], "hit")
+        self.assertNotIn("cue", right["_modeEffects"])
+        ended, = self.mode_results("chase", "ENDED")
+        self.assertEqual(ended["_modeEffects"]["cue"], "win")
+        self.assertEqual(self.snapshot()[1]["1"]["score"], 10000)
+        calls = []
+        with patch("pinballctl.runtime.lighting.runtime.stop_scene", side_effect=lambda scene, **kw: calls.append(("stop", scene))), \
+             patch("pinballctl.runtime.lighting.runtime.play_scene", side_effect=lambda root, scene, **kw: calls.append(("play", scene))):
+            runtime.dispatch_effects(self.instance, ended)
+        self.assertEqual(calls, [("stop", "right"), ("play", "celebrate")])
+
+    def test_drain_and_timeout_skip_completion_cues(self):
+        self.define([mode("chase", [event("START")], [step("left", "LEFT", scene="left")],
+                          durationMs=1000, completionScene="celebrate", completionCue="win")])
+        self.command("REQUEST_START_GAME")
+        self.sensor("launch")
+        self.emit("START")
+        self.clock += 1000
+        runtime.tick(self.instance)
+        self.emit("START")
+        self.sensor("drain")
+        self.assertEqual(self.mode_results("chase", "COMPLETED"), [])
+        for result in self.mode_results("chase", "ENDED"):
+            self.assertEqual(result["_modeEffects"], {"stopScenes": ["left"], "releaseMusic": False})
+        self.assertEqual([item["reason"] for item in self.mode_results("chase", "ENDED")], ["timeout", "turn_end"])
+
+    def test_legacy_final_sound_moves_to_the_end_of_the_mode(self):
+        self.define([mode("chase", [event("START")], [step("last", "LEFT", cue="final_hit")])])
+        self.command("REQUEST_START_GAME")
+        self.sensor("launch")
+        self.emit("START")
+        self.emit("LEFT")
+        result, = self.mode_results("chase", "STEP_COMPLETED")
+        self.assertNotIn("cue", result["_modeEffects"])
+        ended, = self.mode_results("chase", "ENDED")
+        self.assertEqual(ended["_modeEffects"]["cue"], "final_hit")
+
+    def test_mode_completion_cue_validation(self):
+        original = mode("chase", [event("START")], [step("left", "LEFT")])
+        with self.assertRaisesRegex(ValueError, "Lighting scene"):
+            self.define([{**original, "completionScene": "missing"}])
+        with self.assertRaisesRegex(ValueError, "completion sound"):
+            self.define([{**original, "completionCue": "music"}])
