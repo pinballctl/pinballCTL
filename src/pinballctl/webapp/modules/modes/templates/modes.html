@@ -1,6 +1,7 @@
 {% extends "core/templates/base.html" %}
 {% block head %}
-<script defer src="{{ url_for('modes.static', filename='modes.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('modes.static', filename='modes.css') }}">
+<script defer src="{{ url_for('modes.static', filename='modes.js') }}?v=mode-settings-tabs"></script>
 {% endblock %}
 {% block content %}
 <div class="module-page-header mb-3">
@@ -14,7 +15,7 @@
     </div>
     <div class="table-responsive">
       <table class="table table-sm align-middle mb-0" aria-labelledby="mode-table-heading">
-        <thead><tr><th scope="col">Mode</th><th scope="col">Steps</th><th scope="col">Completion event</th><th scope="col">Settings</th></tr></thead>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Steps</th><th scope="col" class="text-end"><span class="visually-hidden">Actions</span></th></tr></thead>
         <tbody id="mode-rows"></tbody>
       </table>
     </div>
@@ -22,20 +23,42 @@
   <p class="mt-2 mb-0" id="mode-notice" role="status"></p>
   <p class="text-secondary small" id="mode-live"></p>
 </section>
-<div class="offcanvas offcanvas-end" tabindex="-1" id="mode-drawer" aria-labelledby="mode-heading" style="--bs-offcanvas-width: min(100vw, 49rem)">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mode-drawer" aria-labelledby="mode-heading">
   <div class="offcanvas-header">
-    <h2 class="h5" id="mode-heading">Mode Settings</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    <h2 class="h5 mb-0 text-break" id="mode-heading">Mode Settings</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close mode settings"></button>
   </div>
-  <div class="offcanvas-body">
-    <form id="mode-form">
-      <div id="mode-fields"></div>
-      <p role="alert" id="mode-error" class="text-danger mt-2"></p>
-      <div class="d-flex justify-content-between gap-2">
-        <button type="button" class="btn btn-outline-danger" id="mode-remove">Remove Mode</button>
-        <button type="submit" class="btn btn-primary ms-auto">Save Changes</button>
+  <form id="mode-form" class="d-flex flex-column flex-grow-1" novalidate>
+    {% set tabs = [
+      ('settings', 'Settings', 'Set the mode name, time limit, and music.'),
+      ('start', 'Start', 'Choose which events start the mode and which missions must be completed first.'),
+      ('steps', 'Steps', 'Choose the shots or events that advance the mode.'),
+      ('completion', 'Completion', 'Choose when the mode finishes and find the event it publishes.')
+    ] %}
+    <div class="offcanvas-body">
+      <div class="nav nav-tabs mode-tabs" role="tablist" aria-label="Mode settings">
+        {% for id, label, help in tabs %}
+        <button id="mode-tab-{{ id }}" class="nav-link{% if loop.first %} active{% endif %}" type="button"
+          role="tab" data-bs-toggle="tab" data-bs-target="#mode-pane-{{ id }}"
+          aria-controls="mode-pane-{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+        {% endfor %}
       </div>
-    </form>
-  </div>
+      <div class="tab-content">
+        {% for id, label, help in tabs %}
+        <section class="tab-pane{% if loop.first %} active{% endif %}" id="mode-pane-{{ id }}" role="tabpanel"
+          aria-labelledby="mode-tab-{{ id }}" tabindex="0">
+          <p class="form-text">{{ help }}</p>
+          <div id="mode-fields-{{ id }}"></div>
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mode-footer">
+      <p role="alert" id="mode-error" class="text-danger mb-0 w-100" hidden></p>
+      <span class="small text-secondary me-auto">Changes stay in your draft until saved.</span>
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas"><i class="fa fa-xmark" aria-hidden="true"></i><span>Close</span></button>
+      <button type="submit" class="btn btn-success" id="mode-save"><i class="fa fa-floppy-disk" aria-hidden="true"></i><span>Save Changes</span></button>
+    </div>
+  </form>
 </div>
 {% endblock %}

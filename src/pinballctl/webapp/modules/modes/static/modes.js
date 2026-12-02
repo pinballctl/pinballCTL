@@ -4,14 +4,21 @@
   const byId = id => document.getElementById(id);
   const editor = byId('mode-drawer');
   const form = byId('mode-form');
-  const fields = byId('mode-fields');
+  const body = editor.querySelector('.offcanvas-body');
+  const settings = byId('mode-fields-settings');
+  const start = byId('mode-fields-start');
+  const steps = byId('mode-fields-steps');
+  const completion = byId('mode-fields-completion');
   const notice = byId('mode-notice');
   const error = byId('mode-error');
-  const remove = byId('mode-remove');
+  const add = byId('mode-add');
+  const saveButton = byId('mode-save');
   const api = '/api/modes/';
   let catalog;
   let draft;
   let existingId;
+  let opener;
+  let fieldNumber = 0;
 
   function node(tag, text = '', className = '') {
     const element = document.createElement(tag);
@@ -20,14 +27,24 @@
     return element;
   }
 
-  function field(label, input, width = 'col-md-6') {
-    const wrapper = node('label', '', width);
-    wrapper.append(node('span', label, 'form-label d-block'), input);
+  function field(label, input, className = '', help = '') {
+    const wrapper = node('div', '', className);
+    const caption = node('label', label, 'form-label d-block');
+    input.id = 'mode-field-' + ++fieldNumber;
+    caption.htmlFor = input.id;
+    wrapper.append(caption, input);
+    if (help) {
+      const description = node('div', help, 'form-text');
+      description.id = input.id + '-help';
+      input.setAttribute('aria-describedby', description.id);
+      wrapper.append(description);
+    }
     return wrapper;
   }
 
-  function select(options, current, change) {
-    const input = node('select', '', 'form-select form-select-sm');
+  function select(options, current, change, required = false) {
+    const input = node('select', '', 'form-select');
+    input.required = required;
     for (const [value, label] of options) input.add(new Option(label, value));
     if (current && !options.some(([value]) => value === current)) {
       input.add(new Option(current + ' (unavailable)', current));
@@ -38,7 +55,7 @@
   }
 
   function input(value, change, options = {}) {
-    const element = node('input', '', 'form-control form-control-sm');
+    const element = node('input', '', 'form-control');
     Object.assign(element, options);
     element.value = value;
     element.addEventListener('input', () => change(element.value));
@@ -71,83 +88,97 @@
     return group;
   }
 
-  function heading(title, addAction, addLabel) {
-    const row = node('div', '', 'd-flex align-items-center justify-content-between gap-2 mb-2');
-    row.append(node('h3', title, 'h6 mb-0'));
-    if (addAction) row.append(button(addLabel, addAction));
-    return row;
+  function buttonIcon(element, name) {
+    const icon = node('i', '', 'fa fa-' + name);
+    icon.setAttribute('aria-hidden', 'true');
+    const label = element.textContent;
+    element.replaceChildren(icon);
+    if (label) element.append(node('span', label));
+    return element;
   }
 
-  function triggerForm(trigger) {
-    const row = node('div', '', 'row g-2');
-    row.append(field('Event source', select([['hardware', 'Mapped Input'], ['system', 'System Event'], ['custom', 'Named Event']], trigger.type, type => {
+  function iconButton(label, icon, action, style) {
+    const control = buttonIcon(button('', action, style), icon);
+    control.title = label;
+    control.setAttribute('aria-label', label);
+    return control;
+  }
+
+  function triggerForm(trigger, render) {
+    const row = node('div', '', 'mode-field-grid');
+    row.append(field('Event source', select([['hardware', 'Mapped input'], ['system', 'System event'], ['custom', 'Named event']], trigger.type, type => {
       Object.assign(trigger, {type, event: '', source: '', fn: ''});
-      renderEditor();
-    }), 'col-sm-3'));
+      render();
+    })));
+    const count = field('Count', input(trigger.hits, value => { trigger.hits = Number(value); },
+      {type: 'number', min: 1, max: 999, required: true}));
     if (trigger.type === 'hardware') {
-      row.append(field('Mapped input', select([['', 'Select input'], ...catalog.devices.map(d => [d.id, d.friendly || d.id])], trigger.source, source => {
+      row.append(field('Mapped input', select([['', 'Select input'], ...catalog.devices.map(device => [device.id, device.friendly || device.id])], trigger.source, source => {
         trigger.source = source;
         trigger.fn = '';
-        renderEditor();
-      }), 'col-sm-4'));
-      const device = catalog.devices.find(d => d.id === trigger.source);
-      row.append(field('Event', select([['', 'Select event'], ...Object.keys(device?.events || {}).map(fn => [fn, fn])], trigger.fn, fn => { trigger.fn = fn; }), 'col-sm-3'));
-    } else if (trigger.type === 'system') {
-      row.append(field('Event', select([['', 'Select event'], ...catalog.systemEvents.map(event => [event, event])], trigger.event, event => { trigger.event = event; }), 'col-sm-7'));
+        render();
+      }, true)));
+      const device = catalog.devices.find(candidate => candidate.id === trigger.source);
+      row.append(field('Event', select([['', 'Select event'], ...Object.keys(device?.events || {}).map(event => [event, event])], trigger.fn,
+        event => { trigger.fn = event; }, true)), count);
     } else {
-      row.append(field('Event name', input(trigger.event, event => { trigger.event = event.trim().toUpperCase(); },
-        {required: true, placeholder: 'COMBO_COMPLETE'}), 'col-sm-7'));
+      row.append(count);
+      if (trigger.type === 'system') {
+        row.append(field('Event', select([['', 'Select event'], ...catalog.systemEvents.map(event => [event, event])], trigger.event,
+          event => { trigger.event = event; }, true), 'mode-field-wide'));
+      } else {
+        row.append(field('Event name', input(trigger.event, event => { trigger.event = event.trim().toUpperCase(); },
+          {required: true, placeholder: 'COMBO_COMPLETE'}), 'mode-field-wide'));
+      }
     }
-    row.append(field('Count', input(trigger.hits, value => { trigger.hits = Number(value); },
-      {type: 'number', min: 1, max: 999, required: true}), 'col-sm-2'));
     return row;
   }
 
-  function reorder(list, index, offset) {
-    const destination = index + offset;
-    [list[index], list[destination]] = [list[destination], list[index]];
-    renderEditor();
-  }
-
-  function rowEditor(label, list, index, steps) {
-    const block = node('fieldset', '', 'border rounded p-2 mb-2');
+  function rowEditor(label, list, index, isStep, render) {
+    const block = node('fieldset', '', 'mode-card border rounded mb-3');
+    block.append(node('legend', label, 'visually-hidden'));
     const item = list[index];
-    const tools = node('div', '', 'd-flex justify-content-between align-items-center gap-2 mb-2');
+    const tools = node('div', '', 'd-flex justify-content-between align-items-center gap-2 mb-3');
     const actions = node('div', '', 'd-flex flex-wrap gap-1');
-    const up = button('Move up', () => reorder(list, index, -1));
-    const down = button('Move down', () => reorder(list, index, 1));
+    const reorder = offset => {
+      const destination = index + offset;
+      [list[index], list[destination]] = [list[destination], list[index]];
+      render();
+    };
+    const up = iconButton('Move up', 'chevron-up', () => reorder(-1));
+    const down = iconButton('Move down', 'chevron-down', () => reorder(1));
     up.disabled = index === 0;
     down.disabled = index === list.length - 1;
-    const discard = button('Remove', () => {
+    const discard = iconButton('Remove', 'trash', () => {
       list.splice(index, 1);
-      if (steps) {
+      if (isStep) {
         if (draft.finish === item.id) draft.finish = '';
         for (const step of list) step.requires = step.requires.filter(id => id !== item.id);
       }
-      renderEditor();
-    });
+      render();
+    }, 'outline-danger');
     discard.disabled = list.length === 1;
     actions.append(up, down, discard);
-    tools.append(node('strong', label), actions);
-    block.append(tools, triggerForm(steps ? item.trigger : item));
-    if (steps) {
+    const title = node('strong', label);
+    title.setAttribute('aria-hidden', 'true');
+    tools.append(title, actions);
+    block.append(tools, triggerForm(isStep ? item.trigger : item, render));
+    if (isStep) {
       const earlier = list.slice(0, index);
       const available = [['start', 'At mode start']];
       if (earlier.length) available.push(['previous', 'After previous step'], ['earlier', 'After any earlier step'],
         ['any', 'After any selected step'], ['all', 'After all selected steps']);
-      const cues = node('div', '', 'row g-2 mt-1');
-      cues.append(
-        field('Available when', select(available, item.gate, gate => { item.gate = gate; renderEditor(); })),
-        field('Lighting scene', select([['', 'None'], ...catalog.scenes.map(scene => [scene.id, scene.name])], item.scene, scene => { item.scene = scene; })),
-        field('Sound on completion', select([['', 'None'], ...catalog.cues.filter(cue => cue.bus !== 'music').map(cue => [cue.id, cue.name])], item.cue, cue => { item.cue = cue; })),
-      );
+      const cues = node('div', '', 'mode-field-grid mt-3 pt-3 border-top');
+      cues.append(field('Available when', select(available, item.gate, gate => { item.gate = gate; render(); }), 'mode-field-wide'));
       if (item.gate === 'any' || item.gate === 'all') {
-        const label = node('div', 'Earlier steps', 'col-12');
+        const label = node('div', 'Earlier steps', 'mode-field-wide');
         label.append(checks(earlier.map((step, i) => [step.id, 'Step ' + (i + 1)]), item.requires, requires => {
           item.requires = requires;
         }));
         cues.append(label);
       }
+      cues.append(field('Lighting scene', select(sceneOptions(), item.scene, scene => { item.scene = scene; })));
+      cues.append(field('Sound on completion', select(soundOptions(), item.cue, cue => { item.cue = cue; })));
       block.append(cues);
     }
     return block;
@@ -162,37 +193,83 @@
     return {id, trigger: newTrigger(), gate: 'start', requires: [], scene: '', cue: ''};
   }
 
-  function renderEditor() {
-    fields.replaceChildren();
-    const setup = node('div', '', 'row g-2 mb-3');
+  function sceneOptions() {
+    return [['', 'None'], ...catalog.scenes.map(scene => [scene.id, scene.name])];
+  }
+
+  function soundOptions() {
+    return [['', 'None'], ...catalog.cues.filter(cue => cue.bus !== 'music').map(cue => [cue.id, cue.name])];
+  }
+
+  function completionEvent(id) {
+    return 'MODE_RESULT_' + id.toUpperCase() + '_COMPLETED';
+  }
+
+  function renderCompletion() {
+    const finish = select([['', 'All steps'], ...draft.steps.map((step, index) => [step.id, 'After step ' + (index + 1)])],
+      draft.finish, value => { draft.finish = value; });
+    const fields = node('div', '', 'mode-card mode-field-grid border rounded');
+    fields.append(field('Finish when', finish, 'mode-field-wide'));
+    if (existingId) {
+      const event = node('input', '', 'form-control');
+      event.readOnly = true;
+      event.value = completionEvent(existingId);
+      fields.append(field('Completion event', event, 'mode-field-wide', 'Use this event in Rules or Scoring.'));
+    }
+    completion.replaceChildren(fields);
+  }
+
+  function renderSettings() {
+    const setup = node('div', '', 'mode-card mode-field-grid border rounded');
     setup.append(
-      field('Mode name', input(draft.name, name => { draft.name = name; }, {required: true, maxLength: 80})),
-      field('Time limit (seconds, 0 for none)', input(draft.durationMs / 1000, value => { draft.durationMs = Number(value) * 1000; },
-        {type: 'number', min: 0, max: 3600, required: true})),
-      field('Mode music', select([['', 'Keep current music'], ...catalog.cues.filter(cue => cue.bus === 'music').map(cue => [cue.id, cue.name])], draft.music, music => { draft.music = music; })),
-      field('Completion', select([['', 'All steps'], ...draft.steps.map((step, index) => [step.id, 'After step ' + (index + 1)])], draft.finish, finish => { draft.finish = finish; })),
+      field('Mode name', input(draft.name, name => { draft.name = name; }, {required: true, maxLength: 80}), 'mode-field-wide'),
+      field('Time limit (seconds)', input(draft.durationMs / 1000, value => { draft.durationMs = Number(value) * 1000; },
+        {type: 'number', min: 0, max: 3600, required: true}), '', 'Use 0 for an untimed mode.'),
       field('Availability', select([['yes', 'Enabled'], ['no', 'Disabled']], draft.enabled ? 'yes' : 'no', enabled => { draft.enabled = enabled === 'yes'; })),
       field('Repeat in the same game', select([['no', 'Once per player'], ['yes', 'Allow repeats']], draft.repeat ? 'yes' : 'no', repeat => { draft.repeat = repeat === 'yes'; })),
+      field('Mode music', select([['', 'Keep current music'], ...catalog.cues.filter(cue => cue.bus === 'music').map(cue => [cue.id, cue.name])], draft.music, music => { draft.music = music; })),
     );
-    fields.append(setup);
-    const parents = catalog.modes.filter(mode => mode.id !== existingId);
-    if (parents.length) {
-      fields.append(node('h3', 'Requires completed modes', 'h6'),
-        checks(parents.map(mode => [mode.id, mode.name]), draft.requires, requires => { draft.requires = requires; }));
-    }
-    const start = node('section', '', 'border-top pt-3 mt-3');
-    start.append(heading('Start when', () => { draft.start.push(newTrigger()); renderEditor(); }, 'Add Trigger'));
-    const match = node('div', '', 'row g-2 mb-2');
+    settings.replaceChildren(setup);
+  }
+
+  function renderStart() {
+    const match = node('div', '', 'mode-card mode-field-grid border rounded mb-3');
     match.append(
       field('Match', select([['any', 'Any trigger'], ['all', 'All triggers, any order'], ['ordered', 'All triggers, in order']], draft.match, value => { draft.match = value; })),
       field('Start progress', select([['turn', 'Reset at turn end'], ['game', 'Carry across player turns']], draft.carryStart ? 'game' : 'turn', value => { draft.carryStart = value === 'game'; })),
     );
-    start.append(match);
-    draft.start.forEach((_, index) => start.append(rowEditor('Trigger ' + (index + 1), draft.start, index, false)));
-    const objectives = node('section', '', 'border-top pt-3 mt-3');
-    objectives.append(heading('Steps', () => { draft.steps.push(newStep()); renderEditor(); }, 'Add Step'));
-    draft.steps.forEach((_, index) => objectives.append(rowEditor('Step ' + (index + 1), draft.steps, index, true)));
-    fields.append(start, objectives);
+    const parents = catalog.modes.filter(mode => mode.id !== existingId);
+    if (parents.length) {
+      const requirements = node('fieldset', '', 'mode-field-wide');
+      requirements.append(node('legend', 'Requires completed modes', 'h6'),
+        checks(parents.map(mode => [mode.id, mode.name]), draft.requires, requires => { draft.requires = requires; }));
+      match.append(requirements);
+    }
+    start.replaceChildren(match, node('h3', 'Start triggers', 'h6 mb-3'));
+    draft.start.forEach((_, index) => start.append(rowEditor('Trigger ' + (index + 1), draft.start, index, false, renderStart)));
+    start.append(buttonIcon(button('Add Trigger', () => {
+      draft.start.push(newTrigger());
+      renderStart();
+      start.querySelector('fieldset:last-of-type select').focus();
+    }, 'outline-primary'), 'plus'));
+  }
+
+  function renderSteps() {
+    steps.replaceChildren(...draft.steps.map((_, index) => rowEditor('Step ' + (index + 1), draft.steps, index, true, () => {
+      renderSteps();
+      renderCompletion();
+    })));
+    steps.append(buttonIcon(button('Add Step', () => {
+      draft.steps.push(newStep());
+      renderSteps();
+      renderCompletion();
+      steps.querySelector('fieldset:last-of-type select').focus();
+    }, 'outline-primary'), 'plus'));
+  }
+
+  function showError(message = '') {
+    error.textContent = message;
+    error.hidden = !message;
   }
 
   async function request(path = '', body) {
@@ -204,51 +281,78 @@
     return result;
   }
 
-  function open(mode) {
-    if (!catalog) return;
+  function open(mode, trigger) {
+    if (!catalog || saveButton.disabled) return;
+    opener = trigger;
     existingId = mode?.id;
     draft = mode ? JSON.parse(JSON.stringify(mode)) : {
       name: '', enabled: true, durationMs: 30000, music: '', finish: '', repeat: false,
       carryStart: false, requires: [], match: 'all', start: [newTrigger()], steps: [newStep()],
     };
-    error.textContent = '';
-    remove.hidden = !existingId;
-    renderEditor();
-    bootstrap.Offcanvas.getOrCreateInstance(editor).show();
+    showError();
+    byId('mode-heading').textContent = mode?.name || 'Add Mode';
+    renderSettings();
+    renderStart();
+    renderSteps();
+    renderCompletion();
+    bootstrap.Tab.getOrCreateInstance(byId('mode-tab-settings')).show();
+    body.scrollTop = 0;
+    bootstrap.Offcanvas.getOrCreateInstance(editor).show(trigger);
   }
 
   function renderList() {
     table.replaceChildren();
     for (const mode of catalog.modes) {
       const row = node('tr');
-      const action = node('td');
-      const settings = button('Settings', () => open(mode));
-      settings.setAttribute('aria-label', 'Settings for ' + mode.name);
-      action.append(settings);
-      row.append(node('td', mode.name + (mode.enabled ? '' : ' (disabled)')), node('td', mode.steps.length),
-        node('td', 'MODE_RESULT_' + mode.id.toUpperCase() + '_COMPLETED', 'text-break'), action);
+      const action = node('td', '', 'text-end text-nowrap');
+      const settings = iconButton('Settings for ' + mode.name, 'sliders', event => open(mode, event.currentTarget));
+      settings.setAttribute('aria-haspopup', 'dialog');
+      const remove = iconButton('Remove ' + mode.name, 'trash', event => {
+        if (saveButton.disabled || !window.confirm('Remove “' + mode.name + '”?')) return;
+        save(catalog.modes.filter(candidate => candidate.id !== mode.id), event.currentTarget);
+      }, 'outline-danger');
+      remove.classList.add('ms-2');
+      action.append(settings, remove);
+      row.append(node('td', mode.name + (mode.enabled ? '' : ' (disabled)')), node('td', mode.steps.length), action);
       table.append(row);
     }
     if (!catalog.modes.length) {
       const row = node('tr');
       const empty = node('td', 'Add a mode to define the shots and events a player needs to complete.', 'text-secondary');
-      empty.colSpan = 4;
+      empty.colSpan = 3;
       row.append(empty);
       table.append(row);
     }
   }
 
-  async function save(modes) {
-    error.textContent = '';
+  async function save(modes, removeButton) {
+    if (saveButton.disabled) return;
+    saveButton.disabled = true;
+    if (removeButton) removeButton.disabled = true;
+    notice.textContent = '';
+    notice.classList.remove('text-danger');
+    showError();
     try {
       const result = await request('', {previous: catalog.modes, modes});
       catalog.modes = result.modes;
       renderList();
-      bootstrap.Offcanvas.getOrCreateInstance(editor).hide();
-      notice.textContent = 'Modes saved. Use Rules → Sync Rules to deploy updated input watches.';
+      notice.textContent = (removeButton ? 'Mode removed.' : 'Modes saved.')
+        + ' Use Rules → Sync Rules to deploy updated input watches.';
     } catch (failure) {
-      error.textContent = failure.message;
+      if (removeButton) {
+        notice.classList.add('text-danger');
+        notice.textContent = failure.message;
+        removeButton.disabled = false;
+        removeButton.focus();
+      } else {
+        showError(failure.message);
+      }
+      return;
+    } finally {
+      saveButton.disabled = false;
     }
+    if (removeButton) add.focus();
+    else bootstrap.Offcanvas.getOrCreateInstance(editor).hide();
   }
 
   async function load() {
@@ -274,21 +378,34 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    showError();
+    const invalid = form.querySelector('input:invalid, select:invalid');
+    if (invalid) {
+      const tab = byId(invalid.closest('.tab-pane').getAttribute('aria-labelledby'));
+      bootstrap.Tab.getOrCreateInstance(tab).show();
+      invalid.reportValidity();
+      return;
+    }
     if (!existingId) {
       const base = draft.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
       draft.id = (/^[a-z]/.test(base) ? base : 'mode_' + base).slice(0, 32);
       if (catalog.modes.some(mode => mode.id === draft.id)) {
-        error.textContent = 'Choose a different mode name.';
+        bootstrap.Tab.getOrCreateInstance(byId('mode-tab-settings')).show();
+        showError('Choose a different mode name.');
         return;
       }
     }
     const modes = existingId ? catalog.modes.map(mode => mode.id === existingId ? draft : mode) : [...catalog.modes, draft];
     save(modes);
   });
-  remove.addEventListener('click', () => {
-    if (window.confirm('Remove this mode?')) save(catalog.modes.filter(mode => mode.id !== existingId));
+  editor.addEventListener('shown.bs.tab', () => { body.scrollTop = 0; });
+  editor.addEventListener('hide.bs.offcanvas', event => {
+    if (saveButton.disabled) event.preventDefault();
   });
-  byId('mode-add').addEventListener('click', () => open());
+  editor.addEventListener('hidden.bs.offcanvas', () => {
+    (opener?.isConnected ? opener : add).focus();
+  });
+  add.addEventListener('click', event => open(undefined, event.currentTarget));
   load();
   refreshProgress();
   window.setInterval(refreshProgress, 2000);

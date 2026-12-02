@@ -6,6 +6,10 @@ Modes has its own control centre entry and Settings drawer. Gameplay modes run o
 
 We considered expressing missions entirely as generated Rules. A Ramp Run trial needed five lifecycle rules and four per-player state definitions, with ordering and cleanup duplicated in the configuration. A dedicated runtime gives missions a single place to own that state. An earlier editor prototype placed settings behind another button on each step. The implemented drawer keeps each step editable inline.
 
+A single scrolling form made it hard to find individual settings. The drawer follows the Rules editor with tabs for Settings, Start, Steps, and Completion. Start groups triggers and prerequisite missions. Steps keeps objectives editable inline. Completion groups the finishing criteria with the published completion event. One draft spans the tabs and the footer saves it together. When an invalid field blocks a save, the editor opens its tab.
+
+Mode removal lives beside Settings on each overview row, where the confirmation names the mode being removed.
+
 ## Storage and event order
 
 Authored settings live in `modes/modes.json`. The runtime maintains a separate `modesProgress` document in the existing `game/management.sqlite` database. A stable player key scopes completions to their owner even when displayed player numbers change. The active attempt carries the original turn ID.

@@ -2,7 +2,7 @@
 
 Use **Modes** in the control centre to create missions and timed challenges. Each mode defines how it starts, which shots or events advance it, and how it ends. A player’s completed missions can unlock other modes later in the same game.
 
-<img src="./media/screenshot-feature-modes.webp" alt="Modes table with the Drop Target Chase settings drawer open" style="width:100%;height:auto;">
+<img src="./media/screenshot-feature-modes.webp" alt="Modes table with Settings and Remove icons on each row" style="width:100%;height:auto;">
 
 ## Prepare the inputs and cues
 
@@ -12,15 +12,15 @@ Use **Modes** in the control centre to create missions and timed challenges. Eac
 
 ## Create a mode
 
-Select **Add Mode**. Use the Settings button on an existing row to edit it. All the settings are in one drawer.
+Select **Add Mode**. Select the **Settings** sliders icon at the right of an existing row to edit it. The drawer opens on **Settings**, where you can name the mode, set its availability, and choose its music. Use **Start**, **Steps**, and **Completion** to work through the rest of the setup. **Save Changes** applies the whole draft from any tab.
 
 - **Time limit** is measured in playable seconds. Zero gives an untimed attempt. A pause or saved-ball wait suspends the clock.
 - **Repeat in the same game** controls whether a player who completed the mode can play it again.
-- **Completion** can require all steps or a selected finishing step. Any prerequisite of the finishing step must still be satisfied.
+To remove a mode, select the trash icon on its row and confirm the removal.
 
 ### Choose how it starts
 
-Add one or more triggers under **Start when**. Choose a mapped input and event, an existing system event, or enter a named event. Set the count for each trigger.
+Open **Start** and select **Add Trigger** to add another event. Choose a mapped input and event, a system event, or enter a named event. Set the count for each trigger.
 
 | Match | Behaviour |
 | --- | --- |
@@ -34,10 +34,10 @@ For example, add **Left ramp** with a count of 3 and **Top lane** with a count o
 
 ### Set up a target bank and a finishing shot
 
-1. Add one step for each of three mapped drop targets. Give each a count of 1 and set **Available when** to **At mode start**.
+1. Open **Steps** and add one step for each of three mapped drop targets. Give each a count of 1 and set **Available when** to **At mode start**.
 2. Add a fourth step for **Right orbit**. Set **Available when** to **After all selected steps** and select the three target steps.
 3. Optionally assign a Lighting scene and completion sound to each step. The scene plays while the step is available. Completing that step clears its scene and plays its sound. When two available steps share a scene, it stays active until neither needs it.
-4. Leave **Completion** at **All steps**, or select the orbit as the finishing step.
+4. Open **Completion**. Leave **Finish when** at **All steps**, or select the orbit as the finishing step. Any prerequisite of that step must still be satisfied.
 
 Other availability options cover the immediately previous step, any earlier step, and any selected earlier step. An event counts toward the first matching available step. Use a count on one step for repeated hits on the same shot.
 
@@ -45,16 +45,16 @@ Other availability options cover the immediately previous step, any earlier step
 
 ## Chain missions
 
-Create a second mode and select the first under **Requires completed modes**. All selected prerequisites must be complete for the current player.
+Create a second mode, open **Start**, and select the first under **Requires completed modes**. All selected prerequisites must be complete for the current player.
 
-- To let the player choose when to start, pick a mapped shot under **Start when**.
-- To start immediately, copy the first mode’s completion event from the Modes table and use it as a **Named Event** start trigger in the second mode.
+- To let the player choose when to start, pick a mapped shot as the start trigger.
+- To start immediately, copy the **Completion event** from the first mode’s **Completion** tab and use it as a **Named event** start trigger in the second mode.
 
 A player can finish the first mission on one ball and start the second later. Other players have their own mission progress. A new game clears completions. A normal drain ends the active attempt. A saved ball preserves it within the same turn. Game end or recovery clears the active attempt and its cues.
 
 ## Connect scoring and Rules
 
-To award completion points, use **Scoring → Base Points**, choose **Event**, and enter the completion event shown in the Modes table. Set the award and save. Ordinary switch scoring still applies. A missed or cancelled attempt does not emit the completion event.
+To award completion points, use **Scoring → Base Points**, choose **Event**, and enter the event from the mode’s **Completion** tab. Set the award and save. Ordinary switch scoring still applies. A missed or cancelled attempt does not emit the completion event.
 
 Rules can react to the mode’s published events. For a mode with ID `drop_target_chase`, the event names are:
 
