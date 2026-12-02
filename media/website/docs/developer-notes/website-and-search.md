@@ -113,7 +113,8 @@ on a later crawl.
 
 ## Documentation navigation
 
-The Technical Guide groups the system reference under **Runtimes** and checkout,
+The Technical Guide overview describes the system architecture and links to each runtime.
+The menu groups the runtime reference under **Runtimes** and checkout,
 release and website workflows under **Development**. **Test Bench** has its own
 top-level menu for Design ideas, Wiring, Interface board and Components.
 **Hardware Compatibility** is a standalone reference in the Technical Guide. Its

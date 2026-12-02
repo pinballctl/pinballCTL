@@ -157,10 +157,6 @@
         "title": "Runtimes",
         "links": [
           [
-            "System Overview",
-            "technical-notes/index"
-          ],
-          [
             "Pi Runtime",
             "technical-notes/app-layout"
           ],

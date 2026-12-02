@@ -181,8 +181,8 @@ def main():
     overview, compatibility, runtimes, development = guide['links']
     assert overview == ['Overview', 'developer-guide/index']
     assert [runtimes['title'], development['title']] == ['Runtimes', 'Development']
-    assert [label for label, _ in runtimes['links'][:5]] == [
-        'System Overview', 'Pi Runtime', 'USB Bridge', 'ESP32-S3 Firmware', 'Godot Runtime']
+    assert [label for label, _ in runtimes['links'][:4]] == [
+        'Pi Runtime', 'USB Bridge', 'ESP32-S3 Firmware', 'Godot Runtime']
     assert compatibility == ['Hardware Compatibility', 'developer-guide/hardware-compatibility']
     assert ['Troubleshooting', 'user-guide/troubleshooting'] in groups[0]['links']
     assert {compatibility[1], 'user-guide/troubleshooting'}.isdisjoint(
@@ -203,15 +203,15 @@ def main():
     technical_guide = (site / 'docs/technical-guide/index.html').read_text()
     assert '<h1 id="technical-guide">Technical Guide</h1>' in technical_guide
     assert 'id="developer-guide"' in technical_guide
-    advanced = (site / 'docs/technical-notes/index.html').read_text()
-    assert '<details class="docs-nav-group" open><summary>Technical Guide</summary>' in advanced
-    assert '<details class="docs-nav-branch" open><summary>Runtimes</summary>' in advanced
-    assert bookmarks['technical-notes/index'] == '/docs/technical-notes/'
-    assert bookmarks['technical-notes/readme'] == '/docs/technical-notes/'
-    overview = (site / 'docs/technical-notes/index.html').read_text()
-    assert '<h1 id="system-overview">System Overview</h1>' in overview
-    assert 'id="technical-notes"' in overview
-    assert 'href="/docs/technical-notes/coil-safety/"' in overview
+    assert 'id="technical-notes"' in technical_guide
+    assert 'id="system-overview"' in technical_guide
+    assert 'id="services-and-connections"' in technical_guide
+    assert 'id="one-event-pipeline"' in technical_guide
+    assert bookmarks['technical-notes/index'] == '/docs/technical-guide/'
+    assert bookmarks['technical-notes/readme'] == '/docs/technical-guide/'
+    pi_runtime = (site / 'docs/technical-notes/app-layout/index.html').read_text()
+    assert '<details class="docs-nav-group" open><summary>Technical Guide</summary>' in pi_runtime
+    assert '<details class="docs-nav-branch" open><summary>Runtimes</summary>' in pi_runtime
     coil_safety = (site / 'docs/technical-notes/coil-safety/index.html').read_text()
     assert '<h1 id="esp32-s3-firmware">ESP32-S3 Firmware</h1>' in coil_safety
     for group in groups:

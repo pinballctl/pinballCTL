@@ -1,12 +1,6 @@
 # Development and testing
 
-Run these commands from the repository root. Use Python 3.11 or later for the
-application. The GitHub Pages workflow uses Python 3.12.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-```
+This guide assumes an installed development checkout. See [Getting Started](../user-guide/getting-started.md#detailed-setup) for installation. Run the commands below from the repository root.
 
 ## Source layout
 
