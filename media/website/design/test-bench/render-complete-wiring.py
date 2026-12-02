@@ -13,6 +13,19 @@ PAPER, INK, MUTED, EDGE, RED, GOLD, BLACK, TEAL, BLUE, VIOLET, PLAN, LOAD, BOARD
 )
 CABLE, LOGIC_3V3 = source["CABLE"], source["LOGIC_3V3"]
 
+# FNK0099 Lite on the FNK0091 breakout. These are GPIO numbers, not header positions.
+SENSOR_GPIOS = dict(zip(source["SENSORS"], range(4, 12), strict=True))
+BUTTON_GPIOS = (14, 15, 16, 17, 1, 38, 39, 40, 41, 42)
+ESP_GPIOS = {
+    **{f"IN · {name}": pin for name, pin in SENSOR_GPIOS.items()},
+    **{f"BTN{index:02}": pin for index, pin in enumerate(BUTTON_GPIOS, 1)},
+    "SDA": 12,
+    "SCL": 13,
+    "LED DATA": 18,
+    "OUT · left lamp": 21,
+    "OUT · right lamp": 47,
+}
+
 s = Sheet("Pinball CTL test bench · Complete wiring",
           "Power enters at the upper left. Follow the individual conductors to the terminal on each illustrated component.", 4120, width=3000)
 terminals = {}
@@ -130,9 +143,11 @@ def render():
             s.text(x+w/2, y+30, subtitle, 13, anchor="mt", color="#e3eeef" if dark else MUTED)
         if icon:
             icon(x, y, w, h)
-    for (_, name), (x, y, color, anchor, step) in terminals.items():
+    for (part, name), (x, y, color, anchor, step) in terminals.items():
         s.terminal(x, y, color)
-        s.text(x+step, y, name, 14, anchor=anchor)
+        pin = ESP_GPIOS.get(name) if part == esp else None
+        label = f"GPIO{pin} · {name}" if pin is not None else name
+        s.text(x+step, y, label, 14, anchor=anchor)
     s.text(53, 548, "Distribution rails · left to right", 22, bold=True)
     legends = (
         ("12 V panel positive", RED), ("12 V panel return", BLACK),
@@ -247,7 +262,7 @@ esp_right += [
     ("Trap trigger · TBD", 2775, PLAN),
 ]
 component(esp, (885, 488, 235, 2343), right=esp_right,
-          subtitle="Connector functions · match final GPIO manifest")
+          subtitle="FNK0099 Lite · FNK0091 breakout")
 connect((pi, "USB-A"), (esp, "Serial USB-C"), CABLE, gutter=1886)
 
 band("Break-beam sensors", "Each TX has two wires. Each RX has two supply wires and a separate input wire.", 529)

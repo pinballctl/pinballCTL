@@ -10,7 +10,41 @@ The wiring diagrams cover the external DC supply, controller, console and sensor
 
 Open the image at full size to trace the wiring. Start at the AUCARAUTO adapter in the upper left and follow the Anderson inlet, fuses and converters to the seven distribution rails. Each take-off line represents one conductor. Filled dots join wires. Crossings with gaps remain separate. The two perfboard insets show the fitted parts and internal solder-side connections.
 
-ESP terminal labels identify functions until GPIO numbers are assigned in the firmware manifest. The distribution rails show electrical nodes; the physical splitter and terminal layout still needs verifying. Optional pull-ups and the proposed magnet, launcher and servo connections use dashed lines. The actuator branches stay open until the parts, protection and controls are verified.
+ESP terminal labels show the [GPIO plan for the Freenove Lite board](#esp32-s3-gpio-assignments). The distribution rails show electrical nodes. Verify the physical splitter and terminal layout. Optional pull-ups and the proposed magnet, launcher and servo connections use dashed lines. The actuator branches stay open until the parts, protection and controls are verified.
+
+## ESP32-S3 GPIO assignments
+
+Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. The drawing is a wiring plan. Set the same pins in Pinball CTL’s Hardware mapping before testing. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
+
+| Input or bus | GPIO | Connection |
+| --- | ---: | --- |
+| Trough T1 | 4 | Receiver OUT |
+| Trough T2 | 5 | Receiver OUT |
+| Trough T3 | 6 | Receiver OUT |
+| Ready | 7 | Receiver OUT |
+| Onfield | 8 | Receiver OUT |
+| Bump 1 sensor | 9 | Receiver OUT |
+| Bump 2 sensor | 10 | Receiver OUT |
+| Drain | 11 | Receiver OUT |
+| I²C SDA | 12 | N15 on the interface board and SDA on the PCA9685 |
+| I²C SCL | 13 | O15 on the interface board and SCL on the PCA9685 |
+| Start · BTN01 | 14 | B7 on the interface board |
+| Fire · BTN02 | 15 | D7 |
+| Lock · BTN03 | 16 | F7 |
+| Ramp · BTN04 | 17 | H7 |
+| Orbit · BTN05 | 1 | J7 |
+| Target · BTN06 | 38 | L7 |
+| Bump 1 manual trigger · BTN07 | 39 | N7 |
+| Bump 2 manual trigger · BTN08 | 40 | P7 |
+| Left flipper button · BTN09 | 41 | R7 |
+| Right flipper button · BTN10 | 42 | T7 |
+| Addressable LED data | 18 | A11 to the 74AHCT125 buffer |
+| Left yellow lamp trigger | 21 | K9 to the F5305S via K10 |
+| Right yellow lamp trigger | 47 | K16 to the F5305S via L16 |
+
+- GPIO39–GPIO42 use the Lite board’s external JTAG pins as button inputs. Leave external GPIO JTAG unused with this map. Keep GPIO19/20 for native USB and GPIO43/44 for the serial/programming interface.
+- The map excludes GPIO0/3/45/46 for boot strapping, GPIO26–37 for the memory bus or unavailable headers, GPIO2 for the onboard indicator and GPIO48 for the onboard RGB LED. GPIO18 is on the buffered pixel input because Espressif documents a power-up glitch on that pin. Confirm that the lamp drivers remain OFF through power-up and reset before testing with 12 V applied. [Espressif ESP32-S3 hardware design guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
+- The 23 assignments use the available pins under those constraints. The magnet, launcher and route servo have no assigned GPIOs. The PCA9685 shares the two 3.3 V I²C lines electrically. The current firmware has no PCA9685 driver, so its status-lamp outputs still need software support.
 
 ## Illustrated wiring diagrams
 
@@ -36,7 +70,7 @@ The Pi power board takes protected 12 V at its VIN pads and powers the Pi throug
 
 [![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
 
-Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [interface board’s pad tables](interface-board.md#wiring-diagram-and-harness). ESP GPIO assignments follow the firmware manifest.
+Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [interface board’s pad tables](interface-board.md#wiring-diagram-and-harness). Use the [GPIO plan](#esp32-s3-gpio-assignments) to configure the matching hardware mapping.
 
 ## Wire-by-wire connections
 
