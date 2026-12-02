@@ -15,7 +15,7 @@ The [AUCARAUTO adapter and SENTORISE kit](shopping-list.md#power-and-interfaces)
 | Logic | 5 V converter → separate logic fuse → LCD, I²C high side and sensor power. |
 | Yellow output lamps | Protected 12 V → two independent MOSFET lamp circuits. |
 | Blue button rings | Protected 12 V → steady backlight bus. |
-| Trap magnet, planned | Reserve the fourth 12 V way. Leave it unwired until the driver, inductive suppression, branch protection and duty limit have been verified. |
+| Trap magnet, planned | Reserve the fourth 12 V way. A third JZK F5305S is proposed. Leave the branch unwired until driver suitability, inductive suppression, branch protection and duty limit have been verified. |
 
 All low-voltage circuits share a common ground. LED load current returns directly to the converter, not through the ESP or USB. The Pi supply, fused lighting/logic feeds and USB VBUS remain separate: converter outputs are not paralleled and branch fuses are not bridged. Each five-way WAGO joins all five ports into one node.
 

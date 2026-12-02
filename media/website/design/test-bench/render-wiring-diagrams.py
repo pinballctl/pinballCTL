@@ -104,10 +104,14 @@ class Sheet:
         y = self.height-70
         self.box((44, y, WIDTH-44, self.height-20), "#e5eeeb", "#d1dfdc", 8)
         x = 64
+        spacing = min(192, (WIDTH-128)//len(entries))
         for name, color in entries:
-            self.wire([(x, y+16), (x+25, y+16)], color)
+            if color == PLAN:
+                self.dashed(x, x+25, y+16)
+            else:
+                self.wire([(x, y+16), (x+25, y+16)], color)
             self.text(x+34, y+10, name, 13, bold=True)
-            x += 192
+            x += spacing
         self.text(64, y+32, detail, 12, color=MUTED)
 
     def save(self, filename):
@@ -372,6 +376,249 @@ def signal_sheet():
     s.save("test-bench-wiring-signals.webp")
 
 
+# Each tuple names the two physical endpoints of a single external conductor.
+# Factory-assembled leads use CABLE and are drawn as complete cables.
+CABLE = "#46638a"
+LOGIC_3V3 = "#755421"
+
+
+def detail_sheet(filename, title, subtitle, groups, footer, *, illustration=None):
+    margin, gap, columns, row_h = 44, 22, 2, 32
+    first_y = 315 if illustration else 139
+    card_width = (WIDTH - 2*margin - (columns-1)*gap) // columns
+    batches = [groups[index:index+columns] for index in range(0, len(groups), columns)]
+    batch_heights = [67 + row_h*max(len(wires) for _, _, wires in batch) for batch in batches]
+    s = Sheet(title, subtitle, first_y + sum(batch_heights) + gap*len(batches) + 70)
+    if illustration:
+        illustration(s)
+    y = first_y
+    for batch, height in zip(batches, batch_heights):
+        for index, (group, detail, wires) in enumerate(batch):
+            x = margin + index*(card_width+gap)
+            s.box((x, y, x+card_width, y+height), "#ffffff", "#ccdbd9")
+            s.text(x+18, y+13, group, 23, bold=True)
+            s.text(x+19, y+43, detail, 15, color=MUTED)
+            left_terminal, right_terminal = x+card_width*0.398, x+card_width*0.59
+            for wire_index, (left, right, color) in enumerate(wires):
+                wire_y = y+73 + wire_index*row_h
+                if wire_index % 2 == 0:
+                    s.box((x+9, wire_y-13, x+card_width-9, wire_y+14),
+                          "#f2f6f4", "#f2f6f4", 4)
+                s.text(left_terminal-12, wire_y, left, 16, bold=True, anchor="rm")
+                s.text(right_terminal+12, wire_y, right, 16, bold=True, anchor="lm")
+                if color == PLAN:
+                    s.dashed(int(left_terminal), int(right_terminal), wire_y)
+                else:
+                    s.wire([(left_terminal, wire_y), (right_terminal, wire_y)], color, 3)
+                s.terminal(left_terminal, wire_y, color)
+                s.terminal(right_terminal, wire_y, color)
+        y += height+gap
+    s.footer((("12 V", RED), ("5 V", GOLD), ("Ground", BLACK), ("Signal", TEAL),
+              ("3.3 V", LOGIC_3V3), ("Factory cable", CABLE), ("Planned / open", PLAN)), footer)
+    s.save(f"test-bench-wires-{filename}.webp")
+
+
+def power_connections():
+    return [
+        ("Adapter and DC inlet", "Keep the UK mains lead and factory car socket intact.", [
+            ("AUCARAUTO car socket", "Removable car plug", CABLE),
+            ("Car plug · positive", "Cable Anderson +", RED),
+            ("Car plug · return", "Cable Anderson −", BLACK),
+            ("Cable Anderson +", "Panel Anderson +", RED),
+            ("Cable Anderson −", "Panel Anderson −", BLACK),
+        ]),
+        ("Main fuse and common return", "Anderson contacts mate at the inlet.", [
+            ("Panel Anderson +", "Main fuse · source", RED),
+            ("Main fuse · load", "12 V fuse block feed", RED),
+            ("Panel Anderson −", "Common DC return", BLACK),
+        ]),
+        ("Fused branch 1 · Raspberry Pi", "P24 input uses the marked VIN pad group.", [
+            ("Fuse way 1 · load", "P24 VIN V", RED),
+            ("Common DC return", "P24 VIN G", BLACK),
+            ("P24 USB-C output", "Pi USB-C power input", CABLE),
+            ("Pi USB-A host port", "ESP serial/program USB-C", CABLE),
+            ("Pi fan header", "Official active cooler lead", CABLE),
+        ]),
+        ("Fused branch 2 · 5 V converter", "Confirm input/output markings on the actual converter.", [
+            ("Fuse way 2 · load", "P15 IN+", RED),
+            ("Common DC return", "P15 IN−", BLACK),
+            ("P15 OUT+", "Unfused 5 V split", GOLD),
+            ("5 V split", "Lighting fuse · source", GOLD),
+            ("5 V split", "Logic fuse · source", GOLD),
+            ("Lighting fuse · load", "5V_LED distribution", GOLD),
+            ("Logic fuse · load", "5V_LOGIC distribution", GOLD),
+            ("P15 OUT−", "5V_LED return node", BLACK),
+            ("P15 OUT−", "5 V logic return node", BLACK),
+            ("P15 OUT− reference", "Common ground bond if required", PLAN),
+        ]),
+        ("Fused branch 3 · Panel", "Individual ring and MOSFET leads appear on their own sheets.", [
+            ("Fuse way 3 · load", "12 V panel supply node", RED),
+            ("Common DC return", "Panel return node", BLACK),
+        ]),
+        ("Fused branch 4 · Held open", "See the proposed magnet circuit on the switched-load sheet.", [
+            ("Fuse way 4 · load", "Planned magnet branch", PLAN),
+        ]),
+    ]
+
+
+SENSORS = ("T1", "T2", "T3", "Ready", "Onfield", "Bump 1", "Bump 2", "Drain")
+BUTTONS = ("Start", "Fire", "Lock", "Ramp", "Orbit", "Target", "Bump 1", "Bump 2",
+           "Left flipper", "Right flipper")
+
+
+def sensor_connections():
+    return [(name, "P05 · one emitter (TX) and one receiver (RX)", [
+        ("5V_LOGIC distribution", f"{name} TX red · +5 V", GOLD),
+        ("5 V logic return node", f"{name} TX black · GND", BLACK),
+        ("5V_LOGIC distribution", f"{name} RX red · +5 V", GOLD),
+        ("5 V logic return node", f"{name} RX black · GND", BLACK),
+        (f"{name} RX white · OUT", f"ESP input assigned to {name}", TEAL),
+        ("ESP 3V3", f"{name} pull-up → OUT if external", PLAN),
+    ]) for name in SENSORS]
+
+
+def button_connections():
+    groups = []
+    for index, (name, pad) in enumerate(zip(BUTTONS, "BDFHJLNPRT"), 1):
+        previous_return = "Interface board A8 · GND" if index == 1 else f"BTN{index-1:02} · COM"
+        groups.append((f"BTN{index:02} · {name}", "P06 · two switch contacts and two ring terminals", [
+            (f"ESP BTN{index:02} input", f"Interface board {pad}7", TEAL),
+            (f"Interface board {pad}8", f"BTN{index:02} · NO", TEAL),
+            (previous_return, f"BTN{index:02} · COM", BLACK),
+            ("12 V panel supply node", f"BTN{index:02} · ring +", RED),
+            ("Panel return node", f"BTN{index:02} · ring −", BLACK),
+        ]))
+    return groups
+
+
+def display_and_pixels():
+    return [
+        ("Interface board supplies", "DC reference and separate lighting-reservoir spur.", [
+            ("ESP 3V3", "Interface P15 · 3V3", LOGIC_3V3),
+            ("ESP GND", "Interface Q15 · GND", BLACK),
+            ("5V_LOGIC distribution", "Interface M9 · 5V_LOGIC", GOLD),
+            ("5V_LED distribution", "Interface V7 · reservoir +", GOLD),
+            ("5V_LED return node", "Interface X7 · reservoir −", BLACK),
+        ]),
+        ("LCD1602 and level shifter", "The board separates the 3.3 V and 5 V I²C sides.", [
+            ("ESP SDA", "Interface N15 · SDA low", VIOLET),
+            ("ESP SCL", "Interface O15 · SCL low", VIOLET),
+            ("Interface N9 · SDA high", "LCD SDA", VIOLET),
+            ("Interface O9 · SCL high", "LCD SCL", VIOLET),
+            ("Interface P9 · 5V_LOGIC", "LCD VCC", GOLD),
+            ("Interface Q9 · GND", "LCD GND", BLACK),
+        ]),
+        ("Perimeter strip · 89 pixels", "The first connector carries data and its ground companion.", [
+            ("ESP LED DATA output", "Interface A11 · LED_IN", TEAL),
+            ("Interface X13 · buffered", "Perimeter first pixel DIN", TEAL),
+            ("Interface X12 · GND", "Perimeter first pixel GND", BLACK),
+            ("5V_LED distribution", "Perimeter start · +5 V", GOLD),
+            ("5V_LED return node", "Perimeter start · GND", BLACK),
+            ("5V_LED distribution", "Perimeter far feed · +5 V", GOLD),
+            ("5V_LED return node", "Perimeter far feed · GND", BLACK),
+        ]),
+        ("Console rows · 6 + 6 pixels", "Three conductors per span. Follow the printed data arrows.", [
+            ("Perimeter end · DOUT", "Status strip · DIN", TEAL),
+            ("Perimeter end · +5 V", "Status strip · +5 V", GOLD),
+            ("Perimeter end · GND", "Status strip · GND", BLACK),
+            ("Status strip · DOUT", "Key-light strip · DIN", TEAL),
+            ("Status strip · +5 V", "Key-light strip · +5 V", GOLD),
+            ("Status strip · GND", "Key-light strip · GND", BLACK),
+        ]),
+    ]
+
+
+def indicator_connections():
+    groups = [
+        ("PCA9685 · Logic connection", "P26 · VCC is the 3.3 V logic supply.", [
+            ("ESP SDA", "PCA9685 SDA", VIOLET),
+            ("ESP SCL", "PCA9685 SCL", VIOLET),
+            ("ESP 3V3", "PCA9685 VCC", LOGIC_3V3),
+            ("ESP GND", "PCA9685 GND", BLACK),
+        ]),
+    ]
+    for number in range(1, 11):
+        groups.append((f"Status lamp {number:02}", f"P25 · proposed PCA9685 channel {number-1}", [
+            ("5V_LOGIC distribution", f"Status lamp {number:02} · positive", GOLD),
+            (f"Status lamp {number:02} · negative", f"PCA9685 LED{number-1} signal", VIOLET),
+        ]))
+    return groups
+
+
+def switched_connections():
+    groups = []
+    for side, input_pad, output_pad in (("Left", "K9", "K10"), ("Right", "K16", "L16")):
+        groups.append((f"{side} yellow output lamp", "P16 · JZK F5305S, one switching board per lamp.", [
+            (f"ESP {side.lower()} lamp output", f"Interface {input_pad}", BLUE),
+            (f"Interface {output_pad}", "P16 trigger signal terminal", BLUE),
+            ("Common DC return", "P16 trigger return terminal", BLACK),
+            ("12 V panel supply node", "P16 DC+", RED),
+            ("Panel return node", "P16 DC−", BLACK),
+            ("P16 OUT+", "Yellow lamp · load lead 1", LOAD),
+            ("P16 OUT−", "Yellow lamp · load lead 2", LOAD),
+        ]))
+    groups.extend([
+        ("Trap magnet · proposed P16", "All connections are planned. Leave the fuse way open.", [
+            ("Fuse way 4 · load", "Magnet P16 DC+", PLAN),
+            ("Common DC return", "Magnet P16 DC−", PLAN),
+            ("ESP output / OFF network TBD", "Magnet P16 trigger signal", PLAN),
+            ("Common DC return", "Magnet P16 trigger return", PLAN),
+            ("Magnet P16 OUT+", "KK-P20/15 load lead A", PLAN),
+            ("Magnet P16 OUT−", "KK-P20/15 load lead B", PLAN),
+            ("Suppression terminal A", "KK-P20/15 load lead A", PLAN),
+            ("Suppression terminal B", "KK-P20/15 load lead B", PLAN),
+        ]),
+        ("Launcher and route servo", "Leave these endpoints open until the actuator designs are selected.", [
+            ("Launcher coil terminal 1", "Launcher driver load · TBD", PLAN),
+            ("Launcher coil terminal 2", "Launcher driver return · TBD", PLAN),
+            ("Route servo supply lead", "Regulated supply · TBD", PLAN),
+            ("Route servo return lead", "Servo return · TBD", PLAN),
+            ("Route servo signal lead", "Servo controller output · TBD", PLAN),
+        ]),
+    ])
+    return groups
+
+
+def draw_p16_terminals(s):
+    s.box((44, 134, 1596, 289), "#e6efeb", "#cdded8")
+    s.box((70, 156, 443, 266), BOARD, BOARD_EDGE, 9, 2)
+    s.chip(182, 194, 68, 38)
+    for x, y, name, color in ((101, 185, "", EDGE), (101, 235, "", EDGE),
+                               (314, 185, "OUT+", LOAD), (396, 185, "OUT−", LOAD),
+                               (314, 235, "DC+", RED), (396, 235, "DC−", BLACK)):
+        s.box((x-23, y-16, x+23, y+16), "#447760", "#254c41", 3)
+        s.terminal(x, y, color)
+        if name:
+            s.text(x, y-27, name, 14, bold=True, anchor="mm")
+    s.text(477, 156, "JZK F5305S terminal reference", 23, bold=True)
+    s.text(477, 194, "Left pair: trigger signal and return. Match polarity to the fitted board.", 17)
+    s.text(477, 222, "Right block: upper pair OUT+ / OUT− to load, lower pair DC+ / DC− to supply.", 17)
+    s.text(477, 251, "Match the orientation before wiring. Check positive trigger at 3.3 V and OFF during reset.", 15, color=MUTED)
+
+
+def render_details():
+    detail_sheet("supply", "Wire by wire · Supply and distribution",
+                 "Trace the 12 V inlet through protection to each converter and distribution node.",
+                 power_connections(), "A named node is a splice or distribution point. Match the actual terminal count and conductor ratings.")
+    detail_sheet("sensors", "Wire by wire · Break-beam sensors",
+                 "Each sensor pair has five device leads. A dashed line shows where a separate pull-up would go.",
+                 sensor_connections(), "Verify receiver output and pull-up voltage with the ESP disconnected. Use a level interface when needed.")
+    detail_sheet("buttons", "Wire by wire · Illuminated buttons",
+                 "Each button has two interface-board pads, a switch return and two separate ring leads.",
+                 button_connections(), "COM returns daisy-chain back to A8. Ring negative leads go to the panel DC return.")
+    detail_sheet("lcd-pixels", "Wire by wire · Display and pixel strips",
+                 "Follow the two separate 5 V supplies, the LCD level shifter and each strip-to-strip span.",
+                 display_and_pixels(), "Use the interface-board copper drawing for internal links. Factory pixel-to-pixel connections stay within the strips.")
+    detail_sheet("indicators", "Wire by wire · Fixed-colour indicator lamps",
+                 "Each lamp gets one 5 V feed and one separate PCA9685 switched return.",
+                 indicator_connections(), "LED10–LED15 are spare in the proposed assignment. Verify open-drain mode, boot behaviour and lamp current.")
+    detail_sheet("switched", "Wire by wire · MOSFET loads and actuators",
+                 "Each module has two supply, two trigger and two load leads.",
+                 switched_connections(), "Trap suppression, control and fuse selection are unresolved.",
+                 illustration=draw_p16_terminals)
+
+
 if __name__ == "__main__":
     power_sheet()
     signal_sheet()
+    render_details()

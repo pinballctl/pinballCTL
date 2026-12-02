@@ -10,13 +10,51 @@
 
 Follow the input from the **AUCARAUTO adapter** through the **Anderson disconnect**, **main fuse** and **four-way branch fuse block**. Each row shows one branch. The 5 V converter has separate fuses for lighting and logic. GND labels refer to the common DC return. Open circles mark terminals and filled dots mark junctions.
 
-The dashed branch reserves space for the **KK-P20/15 trap magnet**. Keep this branch open until its driver, fuse, inductive suppression and duty limit are verified. The [power notes](power.md#single-power-inlet) cover the proposed removable car-socket lead. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
+The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The [power notes](power.md#single-power-inlet) cover the proposed removable car-socket lead. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
 
 ### Signals and loads
 
 [![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
 
 Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [interface board’s pad tables](interface-board.md#wiring-diagram-and-harness). ESP GPIO assignments follow the firmware manifest.
+
+## Wire-by-wire connections
+
+Each line below names both ends of one conductor or factory-assembled cable. A distribution node is a named electrical junction. The physical splitter layout and spare terminal allocation still need checking on the carrier. USB, the adapter’s mains lead, the Pi cooler lead and internal strip copper remain factory assemblies.
+
+### Supply and distribution
+
+[![Point-to-point diagram for the adapter, Anderson inlet, main fuse, four-way block, Pi and 5 V distribution.](./media/test-bench-wires-supply.webp)](./media/test-bench-wires-supply.webp)
+
+Verify that the converter returns share the required common DC reference. If the converter is isolated, establish the output-side ground bond at the intended distribution point. The 5 V lighting return runs back to the converter. Use terminals and splices rated for the conductors and current.
+
+### Eight sensor pairs
+
+[![Five device leads per break-beam pair, showing every emitter and receiver power and return wire, each signal, and conditional external pull-ups.](./media/test-bench-wires-sensors.webp)](./media/test-bench-wires-sensors.webp)
+
+### Ten illuminated buttons
+
+[![Individual switch inputs, interface-board pads, daisy-chained contact returns and separate ring supply and return leads for all ten buttons.](./media/test-bench-wires-buttons.webp)](./media/test-bench-wires-buttons.webp)
+
+### Display and addressable pixels
+
+[![Every external wire for display and interface-board power, both I²C sides, both perimeter power feeds and the two console strip links.](./media/test-bench-wires-lcd-pixels.webp)](./media/test-bench-wires-lcd-pixels.webp)
+
+The [component and copper-side drawings](interface-board.md#board-layout-and-fitted-parts) cover each internal perfboard connection.
+
+### Ten fixed-colour status lamps
+
+[![Separate 5 V lead and PCA9685 signal terminal for each status lamp, plus the four controller leads.](./media/test-bench-wires-indicators.webp)](./media/test-bench-wires-indicators.webp)
+
+LED0–LED9 are proposed channel assignments in physical lamp order. Match them to the final panel configuration. Confirm open-drain mode, lamp current and power-on behaviour on the fitted module. [PCA9685 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf)
+
+### Switched lamps and planned actuators
+
+[![F5305S terminal layout with each supply, trigger and output lead for both yellow lamps, and dashed proposed wires for the trap magnet and unselected actuators.](./media/test-bench-wires-switched.webp)](./media/test-bench-wires-switched.webp)
+
+The selected JZK F5305S is an optocoupled MOSFET switch. The labelled product drawing identifies **DC+ / DC−** as the supply pair and **OUT+ / OUT−** as the load pair. Verify the trigger-side polarity, 3.3 V operation and power-up OFF state on the fitted module. [Labelled F5305S terminal reference](https://m.media-amazon.com/images/I/61LcQgEhVPL._AC_SL1111_.jpg)
+
+A third F5305S is proposed for the trap. Its diagram shows both magnet leads and the intended suppression connection across the load. The branch remains open until the suppression device and orientation, measured load and duty, fuse, controller output and startup OFF behaviour are verified. The launcher and route servo still need their electrical parts and control assignments.
 
 ## Lighting and electrical connections
 
