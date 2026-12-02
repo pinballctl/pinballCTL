@@ -102,7 +102,7 @@ The **Unsaved changes** badge appears after you edit the mapping. Select **Save 
 For a coil, open its driver settings to find **Coil operation**. It defaults
 to **Disabled**. An enabled coil can respond to rules after the ESP arms
 automatically. The **Coil safety** badge above the table shows the ESP's
-reported state and any latched fault. [Coil safety and operating modes](../technical-notes/coil-safety.md#coil-safety). See [Supported Components](supported-components.md) for controller and peripheral compatibility.
+reported state and any latched fault. [Coil safety and operating modes](../technical-notes/coil-safety.md#coil-safety). See [Hardware Compatibility](../developer-guide/hardware-compatibility.md) for controller and peripheral compatibility.
 
 ### Show All Pins Toggle
 

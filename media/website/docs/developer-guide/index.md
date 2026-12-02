@@ -22,4 +22,4 @@ Pinball CTL runs the admin webapp, gameplay logic and presentation on a Raspberr
 - [Releases](releases.md) covers package contents, versioning and release verification.
 - [Website](../developer-notes/website-and-search.md) covers the documentation build and GitHub Pages publishing workflow.
 
-The [Test Bench](../developer-notes/test-bench.md) documents the physical course, wiring and parts. See [Supported Components](../user-guide/supported-components.md) when choosing hardware for a machine.
+The [Test Bench](../developer-notes/test-bench.md) documents the physical course, wiring and parts. See [Hardware Compatibility](hardware-compatibility.md) when choosing a host, controller or peripheral.

@@ -94,7 +94,7 @@ def main():
     assert '<meta name="robots" content="noindex,follow">' in redirect
     assert 'href="/features/hardware/"' in redirect, 'Redirect needs a usable fallback link'
     retired_components = '/features/supported-components/'
-    components_guide = '/docs/user-guide/supported-components/'
+    components_guide = '/docs/developer-guide/hardware-compatibility/'
     assert retired_components not in urls and components_guide in urls
     redirect = (site / retired_components.lstrip('/') / 'index.html').read_text()
     assert f'<meta http-equiv="refresh" content="0;url={components_guide}">' in redirect
@@ -178,12 +178,15 @@ def main():
             '<details class="docs-nav-branch" open><summary>Connect &amp; Configure</summary>') in dashboard
     assert 'href="/docs/user-guide/dashboard/" aria-current="page"' in dashboard
     guide, test_bench = groups[-2:]
-    overview, runtimes, development = guide['links']
+    overview, compatibility, runtimes, development = guide['links']
     assert overview == ['Overview', 'developer-guide/index']
     assert [runtimes['title'], development['title']] == ['Runtimes', 'Development']
     assert [label for label, _ in runtimes['links'][:5]] == [
         'System Overview', 'Pi Runtime', 'USB Bridge', 'ESP32-S3 Firmware', 'Godot Runtime']
-    assert ['Supported Components', 'user-guide/supported-components'] in features[0]['links']
+    assert compatibility == ['Hardware Compatibility', 'developer-guide/hardware-compatibility']
+    assert ['Troubleshooting', 'user-guide/troubleshooting'] in groups[0]['links']
+    assert {compatibility[1], 'user-guide/troubleshooting'}.isdisjoint(
+        slug for _, slug in navigation_links(features))
     assert test_bench['links'] == [
         ['Design ideas', 'developer-notes/test-bench'],
         ['Wiring', 'developer-notes/test-bench/wiring'],

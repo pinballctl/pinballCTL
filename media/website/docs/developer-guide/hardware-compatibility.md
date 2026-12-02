@@ -1,6 +1,6 @@
-# Supported Components
+# Hardware Compatibility
 
-Match the exact board, driver and supply to the hardware mapping before wiring. A discovered device confirms communication. Check the manufacturer's electrical limits and pin assignments separately.
+This reference lists the hosts, controller boards and peripherals used or evaluated with Pinball CTL. Match the exact board, driver and supply to the hardware mapping before wiring. A discovered device confirms communication. Check the manufacturer's electrical limits and pin assignments separately.
 
 ## Support levels
 
@@ -38,4 +38,4 @@ Match the exact board, driver and supply to the hardware mapping before wiring. 
 | RGB strips (configured in mapping) | ✅ Supported | Supported in current lighting flow |
 | Other lighting drivers/chipsets | ⚠️ Limited | Depends on firmware support |
 
-For detection and configuration, see [Hardware](hardware.md). For the parts in the bench design, see [Test Bench Components](../developer-notes/test-bench/shopping-list.md).
+For detection and configuration, see [Hardware](../user-guide/hardware.md). For the parts in the bench design, see [Test Bench Components](../developer-notes/test-bench/shopping-list.md).

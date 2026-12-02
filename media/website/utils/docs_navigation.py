@@ -2,7 +2,8 @@
 from html import escape
 
 REDIRECTS = {
-    '/docs/developer-guide/supported-components/': '/docs/user-guide/supported-components/',
+    '/docs/developer-guide/supported-components/': '/docs/developer-guide/hardware-compatibility/',
+    '/docs/user-guide/supported-components/': '/docs/developer-guide/hardware-compatibility/',
     '/docs/developer-guide/backglass/': '/docs/user-guide/godot/#run-and-export-the-vector-sample',
     '/docs/developer-guide/backglass-assets/': '/docs/user-guide/godot/#pinball-ctl-vector-sample',
     '/docs/developer-guide/firmware-checks/': '/docs/technical-notes/coil-safety/#firmware-regression-checks',

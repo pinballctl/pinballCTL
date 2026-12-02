@@ -116,7 +116,7 @@ on a later crawl.
 The Developer Guide groups the system reference under **Runtimes** and checkout,
 release and website workflows under **Development**. **Test Bench** has its own
 top-level menu for Design ideas, Wiring, Interface board and Components.
-**Supported Components** sits with Hardware under Features → Connect & Configure.
+**Hardware Compatibility** is a standalone reference in the Developer Guide.
 Use the [Test Bench Components](test-bench/shopping-list.md) page for the
 specific parts in the bench design.
 
