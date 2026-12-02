@@ -6,13 +6,16 @@ The bench wiring design uses a custom perfboard between the ESP32-S3 and the con
 
 A **70 × 50 mm isolated-pad perfboard** carries the button pull-ups, lamp-control pull-downs, LED buffer, LCD level shifter and reservoir capacitors. Sensors connect separately to the ESP under the [sensor wiring requirements](wiring.md#direct-sensor-connections).
 
-![Component-side assembly with enlarged side views showing the separate lead holes for each upright resistor.](./media/bench-interface-realistic-v1.png)
+![Photorealistic render of the proposed interface board with four upright resistors, each mounting to two separate pads.](./media/bench-interface-realistic-v1.png)
 
-The enlarged views show the lead beneath each upright resistor and the insulated
-return lead entering a second isolated pad. Both pad labels come from the
-dimensioned layout. The earlier photorealistic render obscured these separate
-connections. The drawings describe the proposed assembly. Physical fit and
+The render shows the proposed component assembly before the harness is fitted.
+The render and drawings use the same pad coordinates. Physical fit and
 electrical operation still require bench verification.
+
+![Enlarged side views identify the separate lead holes for R11, R12, R13 and R14.](./media/bench-interface-resistor-pads-v1.png)
+
+Each upright resistor has a lead beneath the body and an insulated return lead
+entering the next isolated pad in the same column.
 
 The drawings and tables show wiring on a **24 × 16 isolated-pad grid at 2.54 mm pitch**. The perfboard must accommodate this grid and the corner fixings.
 

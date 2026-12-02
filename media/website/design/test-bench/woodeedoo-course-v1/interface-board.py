@@ -199,7 +199,7 @@ def assembly():
     s.text(930, 776, "●", 20, return_pad)
     s.text(954, 776, "Pad for the insulated return lead", 19)
     s.text(930, 812, "Side views enlarged to show the lead paths.", 17)
-    s.save("bench-interface-realistic-v1")
+    s.save("bench-interface-resistor-pads-v1")
 
 
 def layout():
