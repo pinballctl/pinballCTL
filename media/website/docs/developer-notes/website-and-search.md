@@ -8,7 +8,7 @@ the published site is generated from them. The website source sits alongside the
 backglass project under `media/`. GitHub Actions publishes the checked
 `build/site/` artifact, so the source location is independent of public URLs.
 
-- `media/website/docs/`: user guides, technical references, Developer Guide and Developer Notes.
+- `media/website/docs/`: user guides, technical references, Technical Guide and Developer Notes.
 - `media/website/content/`: navigation, feature content and documentation URL mappings.
 - `media/website/templates/`: shared page content and illustrations.
 - `media/website/assets/`: styles, browser scripts, screenshots and documentation images.
@@ -113,10 +113,11 @@ on a later crawl.
 
 ## Documentation navigation
 
-The Developer Guide groups the system reference under **Runtimes** and checkout,
+The Technical Guide groups the system reference under **Runtimes** and checkout,
 release and website workflows under **Development**. **Test Bench** has its own
 top-level menu for Design ideas, Wiring, Interface board and Components.
-**Hardware Compatibility** is a standalone reference in the Developer Guide.
+**Hardware Compatibility** is a standalone reference in the Technical Guide. Its
+pages use `/docs/technical-guide/` URLs, with redirects from `/docs/developer-guide/`.
 Use the [Test Bench Components](test-bench/shopping-list.md) page for the
 specific parts in the bench design.
 

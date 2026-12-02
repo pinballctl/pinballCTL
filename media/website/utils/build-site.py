@@ -239,7 +239,7 @@ def render_site(out):
     # Compatibility is a documentation topic, not an application feature.
     retired = out/'features/supported-components/index.html'
     retired.parent.mkdir(parents=True,exist_ok=True)
-    target = '/docs/developer-guide/hardware-compatibility/'
+    target = '/docs/technical-guide/hardware-compatibility/'
     redirect_body = f'<main id="main" class="wrap"><h1>Hardware Compatibility</h1><p><a href="{target}">Hardware Compatibility →</a></p></main>'
     retired.write_text(shell('Hardware Compatibility','Hardware and platform support for Pinball CTL.',target,redirect_body,'Documentation',True).replace('</head>',f'<meta http-equiv="refresh" content="0;url={target}"></head>'))
     # Retired audio/backglass group and integration page now live under Media.
@@ -285,7 +285,7 @@ def render_site(out):
             content=rewrite(content)
         # Apply the same document header to every guide, without editing its source.
         if slug != 'index':
-            category = {'user-guide': 'User guide', 'technical-notes': 'Developer Guide', 'build-notes': 'Developer Guide', 'developer-guide': 'Developer Guide', 'developer-notes': 'Developer Guide'}.get(slug.split('/')[0], 'Documentation')
+            category = {'user-guide': 'User guide', 'technical-notes': 'Technical Guide', 'build-notes': 'Technical Guide', 'developer-guide': 'Technical Guide', 'developer-notes': 'Technical Guide'}.get(slug.split('/')[0], 'Documentation')
             if slug == 'developer-notes/test-bench' or slug.startswith('developer-notes/test-bench/'):
                 category = 'Test Bench'
             content = re.sub(r'(<h1\b[^>]*>.*?</h1>)',
@@ -318,7 +318,11 @@ def render_site(out):
     for old, target in REDIRECTS.items():
         dest = out/old.lstrip('/')/'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        body = f'<main id="main" class="wrap"><h1>Continue to the manual</h1><p>This guide has moved.</p><a href="{e(target, quote=True)}">Open the current guide →</a></main>'
+        body = f'<main id="main" class="wrap"><h1>Continue to the manual</h1><p>This guide has moved.</p><a id="redirect-target" href="{e(target, quote=True)}">Open the current guide →</a></main>'
+        if not urlsplit(target).fragment:
+            body += ('<script>if (location.hash) {'
+                     'location.replace(document.getElementById("redirect-target").href + location.hash)'
+                     '}</script>')
         dest.write_text(shell('Guide moved', 'Continue to the current Pinball CTL guide.',
                               target.split('#')[0], body, 'Documentation', True).replace(
             '</head>', f'<meta http-equiv="refresh" content="0;url={e(target, quote=True)}"></head>'))

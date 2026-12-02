@@ -94,7 +94,7 @@ def main():
     assert '<meta name="robots" content="noindex,follow">' in redirect
     assert 'href="/features/hardware/"' in redirect, 'Redirect needs a usable fallback link'
     retired_components = '/features/supported-components/'
-    components_guide = '/docs/developer-guide/hardware-compatibility/'
+    components_guide = '/docs/technical-guide/hardware-compatibility/'
     assert retired_components not in urls and components_guide in urls
     redirect = (site / retired_components.lstrip('/') / 'index.html').read_text()
     assert f'<meta http-equiv="refresh" content="0;url={components_guide}">' in redirect
@@ -169,7 +169,7 @@ def main():
     from docs_renderer import _scan_pages
     groups = json.loads((WEB / 'content/docs-navigation.json').read_text())
     assert [group['title'] for group in groups] == [
-        'Getting Started', 'Features', 'Tutorials', 'Developer Guide', 'Test Bench']
+        'Getting Started', 'Features', 'Tutorials', 'Technical Guide', 'Test Bench']
     features = groups[1]['links']
     assert [group['title'] for group in features] == [
         'Connect & Configure', 'Build Your Game', 'Lights, Sound & Displays', 'Maintenance']
@@ -199,8 +199,12 @@ def main():
     assert 'aria-controls="documentation-subview"' in welcome
     assert 'Browse documentation ☰' not in welcome
     assert '<summary>Advanced Reference</summary>' not in welcome
+    assert bookmarks['developer-guide/index'] == '/docs/technical-guide/'
+    technical_guide = (site / 'docs/technical-guide/index.html').read_text()
+    assert '<h1 id="technical-guide">Technical Guide</h1>' in technical_guide
+    assert 'id="developer-guide"' in technical_guide
     advanced = (site / 'docs/technical-notes/index.html').read_text()
-    assert '<details class="docs-nav-group" open><summary>Developer Guide</summary>' in advanced
+    assert '<details class="docs-nav-group" open><summary>Technical Guide</summary>' in advanced
     assert '<details class="docs-nav-branch" open><summary>Runtimes</summary>' in advanced
     assert bookmarks['technical-notes/index'] == '/docs/technical-notes/'
     assert bookmarks['technical-notes/readme'] == '/docs/technical-notes/'

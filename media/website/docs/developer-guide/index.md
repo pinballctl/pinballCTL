@@ -1,4 +1,6 @@
-# Developer Guide
+# Technical Guide
+
+<span id="developer-guide"></span>
 
 Pinball CTL runs the admin webapp, gameplay logic and presentation on a Raspberry Pi. An ESP32-S3 reads the playfield and drives hardware outputs. This guide explains the boundaries between those processes and how to develop and verify changes.
 

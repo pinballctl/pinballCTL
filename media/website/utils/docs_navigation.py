@@ -2,8 +2,13 @@
 from html import escape
 
 REDIRECTS = {
-    '/docs/developer-guide/supported-components/': '/docs/developer-guide/hardware-compatibility/',
-    '/docs/user-guide/supported-components/': '/docs/developer-guide/hardware-compatibility/',
+    '/docs/developer-guide/': '/docs/technical-guide/',
+    '/docs/developer-guide/development/': '/docs/technical-guide/development/',
+    '/docs/developer-guide/godot-runtime/': '/docs/technical-guide/godot-runtime/',
+    '/docs/developer-guide/hardware-compatibility/': '/docs/technical-guide/hardware-compatibility/',
+    '/docs/developer-guide/releases/': '/docs/technical-guide/releases/',
+    '/docs/developer-guide/supported-components/': '/docs/technical-guide/hardware-compatibility/',
+    '/docs/user-guide/supported-components/': '/docs/technical-guide/hardware-compatibility/',
     '/docs/developer-guide/backglass/': '/docs/user-guide/godot/#run-and-export-the-vector-sample',
     '/docs/developer-guide/backglass-assets/': '/docs/user-guide/godot/#pinball-ctl-vector-sample',
     '/docs/developer-guide/firmware-checks/': '/docs/technical-notes/coil-safety/#firmware-regression-checks',
@@ -14,7 +19,7 @@ REDIRECTS = {
     '/docs/technical-notes/coil-operating-modes/': '/docs/technical-notes/coil-safety/#coil-operating-modes',
     '/docs/technical-notes/event-manager/': '/docs/technical-notes/app-layout/#ingress-and-routing',
     '/docs/technical-notes/management-ownership/': '/docs/technical-notes/app-layout/#game-state-ownership',
-    '/docs/build-notes/development-platform/': '/docs/developer-guide/development/#development-targets',
+    '/docs/build-notes/development-platform/': '/docs/technical-guide/development/#development-targets',
     '/docs/developer-notes/process-lifecycle/': '/docs/technical-notes/app-layout/#cabinet-services',
     '/docs/developer-notes/hardware-inventory/': '/docs/user-guide/hardware/',
     '/docs/developer-notes/test-bench/power/': '/docs/developer-notes/test-bench/wiring/#power-and-distribution',
@@ -31,7 +36,7 @@ REDIRECTS = {
     '/docs/developer-guide/writing-the-log/': '/docs/developer-notes/test-bench/',
     '/docs/developer-guide/website/': '/docs/developer-notes/website-and-search/',
     '/docs/build-notes/test-bench/': '/docs/developer-notes/test-bench/',
-    '/docs/changelog/': '/docs/developer-guide/releases/',
+    '/docs/changelog/': '/docs/technical-guide/releases/',
     '/docs/technical-notes/readme/': '/docs/technical-notes/',
     '/docs/technical-notes/esp-plan/': '/docs/technical-notes/',
     '/docs/user-guide/events/': '/docs/user-guide/logs/#find-and-inspect-an-event',
