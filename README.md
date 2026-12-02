@@ -10,6 +10,8 @@ and backglass displays.
 - [Documentation](https://www.pinballctl.com/docs/)
 - [Releases](https://github.com/pinballctl/pinballctl/releases)
 
+![Pinball CTL Control Center with Modes in the Authoring menu](media/website/assets/img/tour-control-centre.webp)
+
 ## Quick start
 
 For a cabinet or test bench, use a Raspberry Pi 5 with 64-bit Raspberry Pi OS.
