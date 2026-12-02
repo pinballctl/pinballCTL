@@ -36,7 +36,10 @@ either end. The previous and next controls sit below the image and caption.
 In Fit view, the left and right arrow keys and horizontal touch swipes
 also browse the screenshots. The caption below the image uses the figure caption,
 image title or alt text. Each image opens at Fit.
-Pinch to zoom and drag to pan a zoomed image.
+Pinch on a touchscreen or touchpad to zoom, or use **+**, **−** or **Ctrl + mouse
+wheel**. Desktop pinch and wheel zoom centre on the pointer. Use two-finger
+scrolling on a touchpad, click and drag with a mouse, or drag on the touchscreen
+to pan a zoomed image.
 
 ## Build output
 

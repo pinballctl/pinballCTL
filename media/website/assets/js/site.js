@@ -285,6 +285,8 @@
   const imageScales=[1, 2, 4];
   let imageScale=1;
   const imageTouches=new Map();
+  let imageDrag=null;
+  let trackpadScale=null;
 
   function layoutImage() {
     if(!imageDialog.open) return;
@@ -303,8 +305,12 @@
     const before=preview.getBoundingClientRect();
     const x=(from.x-before.left)/before.width;
     const y=(from.y-before.top)/before.height;
-    imageScale=Math.max(1,Math.min(scale,imageScales.at(-1)));
+    imageScale=scale<=1.000001?1:Math.min(scale,imageScales.at(-1));
     layoutImage();
+    if(imageScale===1) {
+      imageScroll.scrollTo(0,0);
+      return;
+    }
     const after=preview.getBoundingClientRect();
     imageScroll.scrollBy(after.left+x*after.width-to.x,after.top+y*after.height-to.y);
   }
@@ -318,6 +324,36 @@
     });
   }
 
+  // Chromium and Firefox report trackpad pinch as a Ctrl-modified wheel event.
+  imageScroll.addEventListener('wheel',event=>{
+    if(!event.ctrlKey || !preview.naturalWidth) return;
+    event.preventDefault();
+    const unit=event.deltaMode===WheelEvent.DOM_DELTA_LINE?16:
+      event.deltaMode===WheelEvent.DOM_DELTA_PAGE?imageScroll.clientHeight:1;
+    if(trackpadScale!==null || !event.deltaY) return;
+    zoomImage(imageScale*Math.exp(-event.deltaY*unit/100),{x:event.clientX,y:event.clientY});
+  },{passive:false});
+
+  // Safari exposes the cumulative scale of a trackpad pinch via gesture events.
+  imageScroll.addEventListener('gesturestart',event=>{
+    if(!preview.naturalWidth) return;
+    event.preventDefault();
+    if(!imageTouches.size) trackpadScale=1;
+  });
+  imageScroll.addEventListener('gesturechange',event=>{
+    if(!preview.naturalWidth) return;
+    event.preventDefault();
+    if(trackpadScale===null || imageTouches.size || !(event.scale>0)) return;
+    const scale=imageScale*event.scale/trackpadScale;
+    trackpadScale=event.scale;
+    if(Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
+      zoomImage(scale,{x:event.clientX,y:event.clientY});
+    } else {
+      stepImageZoom(scale);
+    }
+  });
+  imageScroll.addEventListener('gestureend',()=>{trackpadScale=null;});
+
   function imageGesture() {
     const [first,second]=imageTouches.values();
     if(!second) return first;
@@ -329,7 +365,15 @@
   }
 
   imageScroll.addEventListener('pointerdown',event=>{
-    if(event.pointerType!=='touch' || !preview.naturalWidth) return;
+    if(!preview.naturalWidth) return;
+    if(event.pointerType==='mouse' && event.button===0 && imageScale>1 && event.target===preview) {
+      event.preventDefault();
+      imageScroll.setPointerCapture(event.pointerId);
+      imageDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
+      imageScroll.classList.add('is-dragging');
+      return;
+    }
+    if(event.pointerType!=='touch') return;
     imageSwipe=imageTouches.size===0 && imageScale===1
       ? {id:event.pointerId,x:event.clientX,y:event.clientY}
       : null;
@@ -337,6 +381,12 @@
     imageTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
   });
   imageScroll.addEventListener('pointermove',event=>{
+    if(imageDrag?.id===event.pointerId) {
+      imageScroll.scrollBy(imageDrag.x-event.clientX,imageDrag.y-event.clientY);
+      imageDrag.x=event.clientX;
+      imageDrag.y=event.clientY;
+      return;
+    }
     if(!imageTouches.has(event.pointerId)) return;
     const before=imageGesture();
     imageTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
@@ -353,18 +403,26 @@
     if(Math.abs(dx)>=60 && Math.abs(dx)>Math.abs(dy)*1.5) moveImage(dx<0?1:-1);
   });
   imageScroll.addEventListener('lostpointercapture',event=>{
+    if(imageDrag?.id===event.pointerId) {
+      imageDrag=null;
+      imageScroll.classList.remove('is-dragging');
+    }
     imageTouches.delete(event.pointerId);
     if(imageSwipe?.id===event.pointerId) imageSwipe=null;
   });
   imageDialog.addEventListener('close',()=>{
     imageTouches.clear();
     imageSwipe=null;
+    imageDrag=null;
+    trackpadScale=null;
+    imageScroll.classList.remove('is-dragging');
   });
 
   function selectImage(index) {
     imageIndex=index;
     const img=pageImages[index];
     imageScale=1;
+    trackpadScale=null;
     preview.style.width='';
     preview.alt=img.alt;
     const caption=img.closest('figure')?.querySelector('figcaption')?.textContent.trim();
@@ -406,9 +464,17 @@
   });
   pageImages.forEach((img,index)=>{
     const button=img.closest('[data-image-open]');
-    const opener=button||img;
-    opener.addEventListener('click',()=>showImage(index,opener));
-    if(button) return;
+    const link=img.closest('a[href]');
+    const imageLink=link?.href===img.src?link:null;
+    const opener=button||imageLink||img;
+    opener.addEventListener('click',event=>{
+      if(imageLink) {
+        if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+      }
+      showImage(index,opener);
+    });
+    if(button || imageLink) return;
     img.tabIndex=0;
     img.setAttribute('role','button');
     img.setAttribute('aria-label','Enlarge '+img.alt);
