@@ -120,9 +120,7 @@ def board_base(s, mirror=False):
     return xy
 
 
-def layout():
-    s = SVG(1400, 950, "ONE SOLDERED INTERFACE BOARD", "Component side • 70 × 50 mm board • labelled 2.54 mm pad grid")
-    xy = board_base(s)
+def draw_components(s, xy):
     for name, value, a, b in RESISTORS:
         x, y = xy(a); xx, yy = xy(b)
         s.line(x, y, xx, yy, "#69747b", 4)
@@ -163,6 +161,50 @@ def layout():
             s.text((x + xx) / 2, y + 18, "470 µF", 13, anchor="middle")
             s.text(x - 12, y + 12, "+", 18, "#e45e32")
             s.text(xx + 12, y + 12, "−", 18)
+
+
+def assembly():
+    s = SVG(1485, 880, "INTERFACE BOARD ASSEMBLY", "Component side • R11–R14 each connect to two separate pads")
+    xy = board_base(s)
+    draw_components(s, xy)
+    body_pad, return_pad = "#157162", "#a85916"
+    upright = RESISTORS[10:]
+    for index, (ref, value, a, b) in enumerate(upright):
+        s.circle(*xy(a), 7, body_pad, "#fff")
+        s.circle(*xy(b), 7, return_pad, "#fff")
+
+        x = 930 + index % 2 * 265
+        y = 150 + index // 2 * 282
+        s.rect(x, y, 250, 262, "#fff", "#b8c4c8", 10)
+        resistance = f"{value[:-1]} kΩ" if value.endswith("k") else f"{value} Ω"
+        s.text(x + 20, y + 32, f"{ref} · {resistance}", 23, "#203541")
+        body_x, return_x = x + 69, x + 181
+        pad_y = y + 205
+        s.rect(x + 24, pad_y, 202, 15, "#d7e4d4", "#506d54", 2)
+        s.line(body_x, y + 145, body_x, pad_y, "#53616a", 4)
+        s.parts.append(
+            f'<path d="M {body_x} {y + 109} V {y + 70} '
+            f'Q {body_x} {y + 57} {body_x + 13} {y + 57} H {return_x - 13} '
+            f'Q {return_x} {y + 57} {return_x} {y + 70} V {pad_y}" '
+            'fill="none" stroke="#53616a" stroke-width="4"/>'
+        )
+        s.line(return_x, y + 85, return_x, y + 185, "#384855", 8)
+        s.rect(body_x - 15, y + 101, 30, 68, "#a4d6e8", "#47738b", 8)
+        for lead_x, pad, color in ((body_x, a, body_pad), (return_x, b, return_pad)):
+            s.circle(lead_x, pad_y, 8, color, "#fff")
+            s.text(lead_x, y + 247, pad, 19, color, "middle")
+
+    s.text(930, 748, "●", 20, body_pad)
+    s.text(954, 748, "Pad under the resistor body", 19)
+    s.text(930, 776, "●", 20, return_pad)
+    s.text(954, 776, "Pad for the insulated return lead", 19)
+    s.text(930, 812, "Side views enlarged to show the lead paths.", 17)
+    s.save("bench-interface-realistic-v1")
+
+
+def layout():
+    s = SVG(1400, 950, "ONE SOLDERED INTERFACE BOARD", "Component side • 70 × 50 mm board • labelled 2.54 mm pad grid")
+    draw_components(s, board_base(s))
     items = [
         ("R1–R10", "10 × 4.7 kΩ button pull-ups"),
         ("R11 / R12", "10 kΩ lamp-input pull-downs"),
@@ -304,6 +346,7 @@ def net_table():
 
 if __name__ == "__main__":
     validate()
+    assembly()
     layout()
     solder()
     circuit_diagram()
