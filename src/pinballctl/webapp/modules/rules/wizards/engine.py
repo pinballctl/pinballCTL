@@ -206,7 +206,12 @@ def resolve_answers(d, raw, choices, partial=False):
             if not predicate(field.get('when'), clean): continue
             fields.append(field)
             key, kind = field['id'], field['type']
-            value = raw.get(key, field.get('default', CREATE_NEW if kind in ('flag', 'counter') else None))
+            state_field = kind in ('flag', 'counter')
+            if state_field and choices.get('useDefinitions'):
+                value = raw.get(key, field.get('default'))
+                require(value != CREATE_NEW, f"{field['label']}: choose an existing definition")
+            else:
+                value = raw.get(key, field.get('default', CREATE_NEW if state_field else None))
             if value is None or value == '' or value == []:
                 require(partial or not field.get('required', True), f"{field['label']} is required")
                 continue
@@ -226,6 +231,8 @@ def resolve_answers(d, raw, choices, partial=False):
                     require(value in {o['id'] for o in choices.get(kind, [])}, f'{key}: reference no longer exists')
                 if kind == 'event':
                     require(re.fullmatch('[A-Z][A-Z0-9_]{0,79}', value), f'{key}: use an uppercase event name')
+                    if choices.get('useDefinitions') and value != field.get('default'):
+                        require(value in {row['id'] for row in choices['event']}, f'{key}: event is not in Definitions')
             clean[key] = value
         visible.append(dict(step, fields=fields))
     return clean, visible

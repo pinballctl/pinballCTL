@@ -711,8 +711,8 @@ def api_rules_list():
 
 @api_bp.post("/save")
 def api_rules_save():
-    from .wizards.api import rules_lock
-    with rules_lock():
+    from ..definitions.api import authoring
+    with authoring():
         return _api_rules_save_locked()
 
 
@@ -724,6 +724,11 @@ def _api_rules_save_locked():
         return jsonify({"ok": False, "error": "rules must be a list"}), 400
     normalized = _normalize_rules(rules)
     issues = _validate_rules_before_save(normalized)
+    try:
+        from ..definitions.catalog import validate_changes
+        validate_changes(current_app.instance_path, "rules", _normalize_rules(_load_rules_list()), normalized)
+    except ValueError as error:
+        issues.append(str(error))
     if issues:
         return jsonify({"ok": False, "error": "rules_validation_failed", "issues": issues}), 400
     rules_path = _rules_path()
@@ -919,6 +924,12 @@ def state_definitions():
 
 @api_bp.put("/state-definitions/<kind>/<key>")
 def save_state_definition(kind, key):
+    from ..definitions.api import authoring
+    with authoring():
+        return _save_state_definition(kind, key)
+
+
+def _save_state_definition(kind, key):
     from pinballctl.runtime.rules.evaluation import state_transaction
     from pinballctl.runtime.rules.scoped_state import definition, set_definition
     from pinballctl.runtime.game import store

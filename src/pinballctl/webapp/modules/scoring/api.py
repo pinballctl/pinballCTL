@@ -28,7 +28,17 @@ def scoring_config_save():
     config = body.get("config") if isinstance(body, dict) else None
     if not isinstance(config, dict):
         return jsonify({"ok": False, "error": "invalid_config"}), 400
-    saved = save_scoring_config(current_app.instance_path, config)
+    from ..definitions.api import authoring
+    from ..definitions.catalog import validate_changes
+    from pinballctl.runtime.scoring.runtime import _normalize_config
+
+    instance = current_app.instance_path
+    with authoring():
+        try:
+            validate_changes(instance, "scoring", load_scoring_config(instance), _normalize_config(config))
+        except (ValueError, TypeError) as error:
+            return jsonify(ok=False, error=str(error)), 400
+        saved = save_scoring_config(instance, config)
     return jsonify({"ok": True, "config": saved})
 
 

@@ -87,9 +87,11 @@ If the installation was successful, opening the URL in your browser should show 
 
 ### 6. Create and test a safe rule
 
+In [Definitions](definitions.md), choose **Add Definition** and create an event with the code `TEST_TARGET_SEEN` and the title **Test target seen**. Check that no other rule listens for this event.
+
 1. Open **Rules → Add Rule** and name it **Test target** in **Metadata**. Keep it enabled.
 2. In **Triggers**, choose the actual hardware source and event observed in step 5. Leave **Conditions** empty for this first test.
-3. In **Actions**, choose the System event action (**Fire Event** / **Emit Event**), set **Event Type** to **Custom** and enter `TEST_TARGET_SEEN` as its event name. Do not select a pulse, output, coil or existing gameplay event. Check that no other rule listens for this new name.
+3. In **Actions**, choose the System event action (**Fire Event** / **Emit Event**), set **Event Type** to **Custom**, select **Test target seen**. Do not select a pulse, output, coil or existing gameplay event.
 4. Review **Summary**, correct validation errors, then **Save**. Check sync status and use **Sync to ESP** when required for deployed behaviour. The custom event action runs on the Pi, so the application and bridge must remain running.
 5. Operate the physical switch once and find both the original input event and `TEST_TARGET_SEEN` in the event log.
 

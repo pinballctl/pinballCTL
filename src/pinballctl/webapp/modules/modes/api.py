@@ -13,12 +13,24 @@ def modes_catalog():
 
     instance = current_app.instance_path
     devices, scenes, cues = _mode_catalog(instance)
+    modes = config.load(instance)
     return jsonify(
-        ok=True, modes=config.load(instance), devices=list(devices.values()),
+        ok=True, modes=modes, devices=list(devices.values()),
+        namedEvents=_named_event_options(instance, modes),
         scenes=[{"id": row["id"], "name": row["title"]} for row in scenes],
         cues=[{"id": row["id"], "name": row["name"], "bus": row["bus"]} for row in cues],
         systemEvents=sorted(_system_event_index(load_registry()) | set(BALL_EVENTS + GAME_EVENTS)),
     )
+
+
+def _named_event_options(instance, modes):
+    from ..definitions.catalog import inventory, load_documents
+
+    documents = load_documents(instance)
+    documents["modes"] = modes
+    entries, _ = inventory(instance, documents)
+    return [{"event": row["code"], "label": row["title"]}
+            for row in entries.values() if row["kind"] == "event"]
 
 
 def _mode_catalog(instance):
@@ -54,13 +66,24 @@ def save_modes():
             devices, scenes, cues = _mode_catalog(instance)
             modes = config.validate(body.get("modes"), devices, {scene["id"] for scene in scenes},
                                     {cue["id"]: cue["bus"] for cue in cues})
+            from ..definitions.catalog import load_documents, references, system_entries, validate_changes
+            documents = load_documents(instance)
+            previous_builtins = system_entries(instance, documents)
+            documents["modes"] = modes
+            removed = previous_builtins.keys() - system_entries(instance, documents).keys()
+            for module, document in documents.items():
+                for ref in references(module, document):
+                    if (ref.kind, ref.code) in removed:
+                        raise ValueError(f"{ref.code} is used by {ref.item}. Remove or replace the reference first.")
+            validate_changes(instance, "modes", config.load(instance), modes)
             watches = runtime.observation_rules(instance, modes=modes)
             authored = rules_api._rules_path()
             if not authored.exists():
                 rules_api._save_rules_list([])
             build_rules_pd_bytes(authored, extra_rules=watches)
+            named_events = _named_event_options(instance, modes)
             config.write(instance, modes)
-        return jsonify(ok=True, modes=modes, syncRequired=True)
+        return jsonify(ok=True, modes=modes, namedEvents=named_events, syncRequired=True)
     except (ValueError, TypeError, KeyError) as exc:
         return jsonify(ok=False, error=str(exc)), 400
 

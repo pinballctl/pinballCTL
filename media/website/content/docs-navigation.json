@@ -60,6 +60,10 @@
             "user-guide/rules"
           ],
           [
+            "Definitions",
+            "user-guide/definitions"
+          ],
+          [
             "Scoring",
             "user-guide/scoring"
           ],
@@ -179,6 +183,10 @@
           [
             "Gameplay Modes",
             "developer-notes/gameplay-modes"
+          ],
+          [
+            "Definitions",
+            "developer-notes/definitions"
           ]
         ]
       },

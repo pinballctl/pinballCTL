@@ -1,10 +1,10 @@
 {% extends "core/templates/base.html" %}
 
 {% block head %}
-  <link rel="stylesheet" href="{{ url_for('media.static', filename='css/media.css') }}?v=20261127-tables">
+  <link rel="stylesheet" href="{{ url_for('media.static', filename='css/media.css') }}?v=system-token-prefixes-1">
   <link rel="stylesheet" href="/api/media/fonts/stylesheet">
   <script defer src="{{ url_for('media.static', filename='js/media_scene_renderer.js') }}?v=20260327a"></script>
-  <script defer src="{{ url_for('media.static', filename='js/media.js') }}?v=20261127-tables"></script>
+  <script defer src="{{ url_for('media.static', filename='js/media.js') }}?v=searchable-pickers-1"></script>
 {% endblock %}
 
 {% block content %}

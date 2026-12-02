@@ -21,7 +21,7 @@ To remove a mode, select the trash icon on its row and confirm the removal.
 
 ### Choose how it starts
 
-Open **Start** and select **Add Trigger** to add another event. Choose a mapped input and event, a system event, or enter a named event. Set the count for each trigger.
+Open **Start** and select **Add Trigger** to add another event. Choose a **Mapped input**, **Game event**, or **Named event**, then pick the event and set its count. **Named event** lists mode results and events available in [Definitions](definitions.md). Add new custom events in [Definitions](definitions.md), then select them in the searchable event dropdown. The same choices are available for steps.
 
 | Match | Behaviour |
 | --- | --- |
@@ -49,7 +49,7 @@ Other availability options cover the immediately previous step, any earlier step
 Create a second mode, open **Start**, and select the first mode under **Requires completed modes**. All selected prerequisites must be complete for the current player.
 
 - To let the player choose when to start, pick a mapped shot as the start trigger.
-- To start immediately, copy the first mode’s event code from **Advanced event details** in **Completion**, then enter it as a **Named event** in the second mode.
+- To start immediately, choose **Named event** and select the first mode’s completion by name, for example **Drop Target Chase completed**.
 
 A player can finish the first mission on one ball and start the second later. Other players have their own mission progress. A new game clears completions. A normal drain ends the active attempt. A saved ball preserves it within the same turn. Game end or recovery clears the active attempt and its cues.
 

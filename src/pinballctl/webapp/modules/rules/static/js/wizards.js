@@ -18,7 +18,6 @@
     if (cls) n.className = cls;
     return n;
   }
-  const CREATE_NEW = '__wizard_create_new__';
   // Local SVGs cover every allowed icon; no optional icon-font glyphs are needed.
   const ICONS = {
     'wand-magic-sparkles': [['path', {d:'m3 17 11-11 4 4L7 21zM14 2v4m-2-2h4M3 7v4m-2-2h4M20 17v4m-2-2h4'}]],
@@ -99,7 +98,7 @@
     await refresh(); showStep();
   }
   async function refresh() {
-    const data = await api('/preview', {id: current.id, answers, partial: true});
+    const data = await api('/preview', {id: current.id, answers, partial: true, useDefinitions: true});
     answers = data.answers; steps = data.steps; saved.set(current.id, answers);
   }
   function readFields() {
@@ -119,10 +118,18 @@
     const label = el('label', stateField ? f.label.replace(/^Existing /i,'') : f.label, 'form-label'); label.htmlFor = 'wizard-field-' + f.id;
     if(f.icon)label.prepend(icon(f.icon));
     let input;
-    if (['boolean','radio','select','multi-select','input','switch','output','coil','sound','lighting','media','flag','counter'].includes(f.type)) {
+    if (f.type === "event") {
+      input = window.pinballDefinitions.select("event", answers[f.id] ?? "", "", "Choose event…", () => {});
+      for (const choice of choices.event || []) {
+        if (!Array.from(input.options).some(option => option.value === choice.id)) {
+          input.add(new Option(choice.name || window.pinballDefinitions.choiceLabel("event", choice.id), choice.id));
+        }
+      }
+    } else if (['boolean','radio','select','multi-select','input','switch','output','coil','sound','lighting','media','flag','counter'].includes(f.type)) {
       input = el('select', undefined, 'form-select');
       if (f.type === 'multi-select') input.multiple = true;
-      else { const blank = el('option',stateField ? 'Create new' : 'Choose…'); blank.value=stateField ? CREATE_NEW : ''; input.append(blank); }
+      else input.add(new Option('Choose…', ''));
+      if (stateField) input.dataset.definitionKind = f.type;
       const options = f.type === 'boolean' ? [{value:true,label:'Yes'},{value:false,label:'No'}] :
         ['select','radio','multi-select'].includes(f.type) ? f.options : (choices[f.type] || []).map(x=>({value:x.id,label:x.name || x.title || x.friendly || x.id}));
       for (const o of options) {
@@ -148,7 +155,7 @@
       }).catch(e => { message.textContent=e.message; message.className='alert alert-warning'; });
     };
     wrapper.append(label,input);
-    const helpText=[f.help, stateField ? `Create new starts ${f.type === 'counter' ? 'at 0' : 'as false'} and is saved when you create the rules. Choose an existing item to reuse it.` : ''].filter(Boolean).join(' ');
+    const helpText = [f.help, stateField ? 'Add missing items in Definitions.' : ''].filter(Boolean).join(' ');
     if (helpText) { const help=el('div',helpText,'form-text');help.id=input.id+'-help';input.setAttribute('aria-describedby',help.id);wrapper.append(help); }
     return wrapper;
   }
@@ -171,7 +178,7 @@
     },'btn btn-success'));
   }
   async function review() {
-    preview=await api('/preview',{id:current.id,answers});content.replaceChildren();footer.replaceChildren();heading('Review generated rules');
+    preview=await api('/preview',{id:current.id,answers,useDefinitions:true});content.replaceChildren();footer.replaceChildren();heading('Review generated rules');
     for(const warning of preview.warnings)content.append(el('p',warning,'alert alert-warning'));
     content.append(el('p',`${preview.rules.length} independent rules. Optional sound/lighting actions appear only when selected.`));
     const summary=el('dl');

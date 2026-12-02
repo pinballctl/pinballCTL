@@ -32,7 +32,10 @@ def audio_config_save():
     cfg = body.get("config") if isinstance(body, dict) else None
     if not isinstance(cfg, dict):
         return jsonify({"ok": False, "error": "invalid_config"}), 400
-    saved = save_audio_config(current_app.instance_path, cfg)
+    from ..definitions.api import authoring
+
+    with authoring():
+        saved = save_audio_config(current_app.instance_path, cfg)
     return jsonify({"ok": True, "config": saved})
 
 

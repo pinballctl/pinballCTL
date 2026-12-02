@@ -1,0 +1,50 @@
+#definition-search {
+  flex: 1 1 9rem;
+  max-width: 19rem;
+  min-width: 0;
+}
+
+#definition-type-filter {
+  width: min(11rem, 46vw);
+}
+
+#definition-status:empty {
+  display: none;
+}
+
+#definitions-workspace td code,
+#definition-usage-code {
+  overflow-wrap: anywhere;
+}
+
+.definition-references:not(:empty) {
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  overflow: hidden;
+}
+
+.definition-references li + li {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.definition-reference-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem .875rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.definition-reference-link:hover,
+.definition-reference-link:focus-visible {
+  color: var(--bs-emphasis-color);
+  background: var(--bs-tertiary-bg);
+}
+
+.definition-reference-link:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}

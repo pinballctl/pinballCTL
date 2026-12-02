@@ -57,6 +57,8 @@
       .replaceAll("\"", "&quot;");
   }
 
+  const definitionReference = new URLSearchParams(location.search).get("definitionItem");
+
   function wireTabPersistence() {
     const tabButtons = Array.from(root.querySelectorAll('[data-bs-toggle="tab"][data-bs-target^="#audio-pane-"]'));
     if (!tabButtons.length) return;
@@ -92,8 +94,8 @@
 
     let last = "";
     try { last = localStorage.getItem(AUDIO_TAB_KEY) || ""; } catch (_) { last = ""; }
-    if (!last) return;
-    const btn = root.querySelector(`[data-bs-toggle="tab"][data-bs-target="${last}"]`);
+    const target = definitionReference ? "#audio-pane-events" : last;
+    const btn = tabButtons.find(button => button.dataset.bsTarget === target);
     if (!btn) return;
     if (window.bootstrap && window.bootstrap.Tab) {
       window.bootstrap.Tab.getOrCreateInstance(btn).show();
@@ -895,6 +897,8 @@
     applyCuePlaybackState();
   }
 
+  window.pinballDefinitions.load().then(renderMaps).catch(() => {});
+
   function renderMaps() {
     const cfgMaps = Array.isArray(state.config?.mappings) ? state.config.mappings : [];
     const maps = cfgMaps.length ? cfgMaps : (Array.isArray(state.rulesUsageMaps) ? state.rulesUsageMaps : []);
@@ -904,8 +908,8 @@
     }
     elMaps.innerHTML = maps
       .map(
-        (m) => `<tr data-map-id="${m.id}">
-          <td><code>${escHtml(m.eventName || "")}</code></td>
+        (m) => `<tr data-map-id="${escHtml(m.id)}"${m.id === definitionReference ? ' class="table-active" tabindex="-1"' : ""}>
+          <td>${escHtml(window.pinballDefinitions.label("event", m.eventName) === m.eventName ? "" : window.pinballDefinitions.label("event", m.eventName) || "")} <code>${escHtml(m.eventName || "")}</code></td>
           <td><span class="badge text-bg-secondary">${escHtml(m.matchMode || "exact")}</span></td>
           <td>${escHtml(m.eventSource || "any")}</td>
           <td><span class="badge text-bg-info">${escHtml(m.action || "play")}</span></td>
@@ -1684,7 +1688,9 @@
 
   setDirty(false);
 
-  loadAll(false).catch((err) => {
+  loadAll(false).then(() => {
+    if (definitionReference) elMaps.querySelector(".table-active")?.focus();
+  }).catch((err) => {
     console.error(err);
     alert(`Audio module failed to load: ${err.message}`);
   });

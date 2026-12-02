@@ -13,3 +13,11 @@ MODULE_META = {
 }
 
 from . import views, api  # noqa
+
+
+def definition_entries(instance, documents):
+    from ..definitions.catalog import builtin
+
+    yield builtin("event", "SCORE_CHANGED", "Scoring", "A player's score has changed.", prefix="SCORE")
+    yield builtin("event", "SCORE_COMBO_HIT", "Scoring", "A configured scoring combo is completed.", prefix="SCORE")
+    yield builtin("event", "SCORE_MULTIPLIER_CHANGED", "Scoring", "The current scoring multiplier changes.", prefix="SCORE")

@@ -31,31 +31,19 @@ def rules_lock():
 def choices():
     devices, _ = build_hardware_devices(rules_api._load_mapping_rows())
     inputs = [dict(d, name=d['friendly']) for d in devices if d['deviceClass'] in ('button', 'switch')]
-    from pinballctl.runtime.rules.evaluation import state_transaction
-    with state_transaction(current_app.instance_path) as runtime:
-        state = {kind: dict(runtime[kind]) for kind in ('flags', 'counters')}
-        labels = runtime.get('stateLabels', {})
-        definitions = runtime.get('definitions', {})
     result = {'input': inputs, 'switch': [d for d in inputs if d['deviceClass'] == 'switch'],
               'output': [], 'coil': [], 'sound': [c for c in rules_api._audio_cue_ids() if c.get('enabled', True)],
               'lighting': rules_api._lighting_scene_ids(), 'media': rules_api._media_scene_ids()}
     for kind in ('lighting', 'media', 'sound'):
         result[kind] = [dict(item, name=item.get('name') or item.get('title') or item.get('friendly') or item['id']) for item in result[kind]]
-    for kind in ('flag', 'counter'):
-        names = set(state[kind + 's']) | set(definitions.get(kind, {}))
-        friendly = dict(labels.get(kind, {}))
-        for rule in rules_api._load_rules_list():
-            for action in rule.get('actions', []):
-                if action.get('type') in (('set_flag',) if kind == 'flag' else ('set_counter', 'inc_counter')):
-                    target = action.get('target', '')
-                    names.add(target)
-                    if target.startswith('W') and len(target) == 31 and str(rule.get('id', '')).startswith('wizard-'):
-                        friendly.setdefault(target, rule.get('name') or target)
+    from ...definitions.catalog import inventory
+    entries, _ = inventory(current_app.instance_path)
+    for kind in ("flag", "counter", "event"):
         result[kind] = sorted([
-            {'id': n, 'name': friendly.get(n) or n,
-             'scope': definitions.get(kind, {}).get(n, {}).get('scope', 'global')}
-            for n in names if n
-        ], key=lambda item: item['name'].casefold())
+            {"id": row["code"], "name": row["title"], "token": row.get("token"),
+             "scope": row["config"].get("scope", "global")}
+            for row in entries.values() if row["kind"] == kind
+        ], key=lambda row: row["name"].casefold())
     return result
 
 
@@ -123,6 +111,7 @@ def wizard_preview():
         body = request.get_json(silent=True) or {}
         d = definition(body.get('id'))
         options = choices()
+        options['useDefinitions'] = body.get('useDefinitions') is True
         if body.get('partial') is True:
             answers, steps = resolve_answers(d, body.get('answers', {}), options, partial=True)
             return jsonify(ok=True, answers=answers, steps=steps)
@@ -135,7 +124,7 @@ def wizard_preview():
         require(not {r['id'] for r in generated} & {r.get('id') for r in existing}, 'This preview was already created')
         payload = {'id': d['id'], 'definition': fingerprint(d), 'answers': answers,
                    'namespace': namespace, 'revision': fingerprint(existing), 'rules': fingerprint(generated),
-                   'stateScopes': state_scopes(options, answers)}
+                   'stateScopes': state_scopes(options, answers), 'useDefinitions': options['useDefinitions']}
         token = signer().dumps(payload)
         return jsonify(ok=True, rules=generated, answers=answers, namespace=namespace, token=token,
                        stateCreations=state_creations(d, answers, options, namespace),
@@ -150,7 +139,8 @@ def wizard_create():
         require((request.content_length or 0) <= 131072, 'Request too large')
         body = request.get_json(silent=True) or {}
         payload = signer().loads(body.get('token', ''), max_age=1800)
-        with rules_lock():
+        from ...definitions.api import authoring
+        with authoring():
             d = definition(payload['id'])
             require(fingerprint(d) == payload['definition'], 'Definition changed; preview again')
             bridge = rules_api.read_bridge_state()
@@ -158,6 +148,7 @@ def wizard_create():
             current = rules_api._load_rules_list()
             require(fingerprint(current) == payload['revision'], 'Rules changed; preview again')
             options = choices()
+            options['useDefinitions'] = payload.get('useDefinitions', False)
             require(state_scopes(options, payload['answers']) == payload.get('stateScopes', {}), 'State scope changed; preview again')
             generated, _, _ = generate(d, payload['answers'], options, payload['namespace'])
             generated = rules_api._normalize_rules(generated)

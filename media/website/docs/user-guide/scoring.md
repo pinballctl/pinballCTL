@@ -42,7 +42,7 @@ Choose the **Settings** sliders icon at the end of a row in **Base Points**, **S
 
 [screenshot-feature-scoring.webp]
 
-Choose **Hardware** to use a mapped input and its event, **Event** to enter a named event, or **Mode completion** to select a mission by name. Enter the points to award per match and add notes if needed. You can also open the award from **Configure points in Scoring** on the mode’s **Completion** tab.
+Choose **Hardware** to use a mapped input and its event, **Event** to select a named event from [Definitions](definitions.md), or **Mode completion** to select a mission by name. Enter the points to award per match and add notes if needed. You can also open the award from **Configure points in Scoring** on the mode’s **Completion** tab.
 
 ### Scoring Rules Tab
 
@@ -50,7 +50,7 @@ Choose **Hardware** to use a mapped input and its event, **Event** to enter a na
 
 Choose a source and trigger, then set the minimum number of hits. **Min Window ms** sets how quickly the hits must arrive. Enter 0 to count hits without a time window, or 5000 to require them within five seconds.
 
-Set the base points, points per hit, bonus cap and cooloff. For example, start at 20 points with at least one hit, add 10 points per hit and decay the hit count by one at each 1500 ms cooloff interval. You can also emit a named event when an award matches.
+Set the base points, points per hit, bonus cap and cooloff. For example, start at 20 points with at least one hit, add 10 points per hit and decay the hit count by one at each 1500 ms cooloff interval. You can also select a named event to emit when an award matches.
 
 ### Combos Tab
 

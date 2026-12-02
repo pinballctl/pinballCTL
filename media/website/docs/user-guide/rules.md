@@ -25,9 +25,8 @@ Start with one mapped input whose actual name/source you have observed in Logs. 
 
 ## State and timers
 
-Open **Rules → State & Timers** while the game is idle. Add a **Counter**, **Flag** or **Timer**, give it a name and choose its scope. Select the same name in your triggers, conditions or actions. Existing flags and counters use **Global** until you change them. Changing scope clears the previous value for that name.
+Open [Definitions](definitions.md) while the game is idle. Add a **Counter**, **Flag** or **Timer**, give it a name and choose its scope. Select the same name in your triggers, conditions or actions. Existing flags and counters use **Global** until you change them. Changing scope clears the previous value for that name.
 
-<img src="./media/screenshot-rules-state-timers.webp" alt="Rules State and Timers drawer showing a shared counter and a per-player countdown">
 
 | Scope | Lifetime | Example |
 | --- | --- | --- |
@@ -102,7 +101,7 @@ Give the rule a clear **Name**, use **Rule is active** to enable or disable it, 
 
 <img src="./media/screenshot-feature-rules-tab-triggers.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-triggers","wait_for":"#rules-pane-triggers.show.active"}]}' alt="Triggers tab for the shared jackpot collection rule" style="width: 100%;height: auto;">
 
-Use **Add Trigger Group** to create a group, then **Add Trigger** to put an item in it. Set **Match within group** to **ALL** or **ANY**, and use **Between trigger groups** to combine the groups. **Window ms** sets the time allowed for an **ALL** group to collect its matches. Use the group’s remove button to delete it.
+Use **Add Trigger Group** to create a group, then **Add Trigger** to put an item in it. Set **Match within group** to **All** or **Any**, and use **Between trigger groups** to combine the groups. **Window ms** sets the time allowed for an **All** group to collect its matches. Use the group’s remove button to delete it.
 
 Choose **Hardware**, **System** or **Custom** as the trigger type. For **Hardware**, select the device first, then choose an event from those available for that device. For example, buttons can report `PRESSED`, `RELEASED`, `CLICKED`, `DOUBLE_CLICKED`, `HELD` and `REPEAT_WHILE_HELD`. Switches and optos can report `OPENED`, `CLOSED`, `CHANGED`, `ACTIVE_FOR_MS` and `INACTIVE_FOR_MS`.
 
@@ -110,17 +109,19 @@ Tilt and motion options can include `TILT_NUDGE`, `TILT_WARNING`, `TILT_TRIGGERE
 
 Some hardware events expose timing fields such as `windowMs`, `minMs` or `repeatMs`. Open the **Hardware Event Key** from the help button to check what each event means.
 
-For a **System** trigger, choose a category such as **Game**, **Credits**, **Modes**, **System**, **Bridge / Connectivity** or **Faults / Safety**, then select its event. For a **Custom** trigger, enter the event name. The editor normalises it to uppercase with underscores, as in `START_GAME_REQUESTED`.
+For a **System** trigger, choose a category such as **Game**, **Credits**, **Modes**, **System**, **Bridge / Connectivity** or **Faults / Safety**, then select its event. For a **Custom** trigger, choose a named event. Type in the dropdown to filter the list. Add missing events in [Definitions](definitions.md).
 
 ### Conditions tab
 
-<img src="./media/screenshot-feature-rules-tab-conditions.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-conditions","wait_for":"#rules-pane-conditions.show.active"}]}' alt="Conditions tab showing a counter comparison in words" style="width: 100%;height: auto;">
+<img src="./media/screenshot-feature-rules-tab-conditions.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-conditions","wait_for":"#rules-pane-conditions.show.active"},{"action":"click","selector":"#rules-pane-conditions .definition-picker-button","wait_for":".definition-picker-menu:popover-open"}]}' alt="Conditions tab with the flag dropdown open and its filter ready" style="width: 100%;height: auto;">
 
-Conditions are optional checks that run after a trigger matches. Use **Add Condition Group** and **Add Condition** to organise them. Select **ALL** or **ANY** within each group and between groups. The group’s remove button deletes the group and its conditions.
+Conditions are optional checks that run after a trigger matches. Use **Add Condition Group** and **Add Condition** to organise them. Select **All** or **Any** within each group and between groups. The group’s remove button deletes the group and its conditions.
 
-For **Flag**, select a known flag or choose **Custom…** and enter a key. Choose **True** or **False** for the equality check. For **Counter**, select a preset or discovered counter, or enter a custom name of up to 32 uppercase letters, digits or underscores. Choose a numeric value and an operator such as **Equals**, **Does not equal** or **Is greater than or equal to**. Known counters appear below the selector.
+For **Flag**, choose a definition and compare to **True** or **False**. For **Counter**, choose a definition and compare its value using an operator such as **Equals** or **Is greater than or equal to**. Open the dropdown and type to find a title such as **Enabled**. Add missing flags and counters in [Definitions](definitions.md).
 
-For **Time Since Event**, choose a **System**, **Hardware** or **Custom** event and compare the elapsed time in milliseconds using **Is greater than**, **Is greater than or equal to**, **Is less than** or **Is less than or equal to**. For **Device State**, select a device and a state offered for its hardware type, such as open or closed for a switch.
+For **Time since event**, choose a **System**, **Hardware** or **Custom** event and compare the elapsed time in milliseconds using **Is greater than**, **Is greater than or equal to**, **Is less than** or **Is less than or equal to**. For **Device state**, select a device and a state offered for its hardware type, such as open or closed for a switch.
+
+For **Game Management** and **Ball Management**, choose a state field such as **Free play**, **Ball number** or **Occupancy confidence**, then choose an operator and value.
 
 ### Actions tab
 
@@ -128,7 +129,7 @@ For **Time Since Event**, choose a **System**, **Hardware** or **Custom** event 
 
 Use **Add Action** to add a response, then choose its action type and complete the fields it shows. Each action has its own **Remove** button.
 
-For **Emit Event**, choose **System** to select a category and event, or **Custom** to enter an event name. **Set Flag** writes a true or false value. **Set Counter** writes a value to a preset, discovered or custom counter, and **Increment Counter** changes it by the specified delta.
+For **Emit Event**, choose **System** to select a category and event, or **Custom** to select a named event. **Set Flag** writes a true or false value. **Set Counter** writes a value to a preset, discovered or custom counter, and **Increment Counter** changes it by the specified delta.
 
 **Pulse** takes an output and a duration in milliseconds. **Set Output** takes an output and a value of **HIGH**, **LOW** or **PULSE**. Enter a duration when using **PULSE**. Keep output power off during initial rule checks.
 
@@ -136,7 +137,7 @@ With **Apply Lighting Scene**, select the scene and choose **Play immediately** 
 
 ### Summary tab
 
-<img src="./media/screenshot-feature-rules-tab-summary.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-summary","wait_for":"#rules-pane-summary.show.active"}]}' alt="Summary tab showing a counter comparison in a sentence" style="width: 100%;height: auto;">
+<img src="./media/screenshot-feature-rules-tab-summary.webp" data-source='{"url":"/login","dark_mode":true,"settle_ms":420,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"},{"action":"click","selector":"[data-menu-toggle]","wait_for":"body.flood-open"},{"action":"click","selector":"[data-nav-link][data-module-name=\"rules\"]","wait_for":"#rules-list .rules-rule-toggle"},{"action":"click","selector":"#rules-list .rules-rule-toggle","wait_for":"#rules-editor:not(.d-none)"},{"action":"click","selector":"#rules-tab-summary","wait_for":"#rules-pane-summary.show.active"}]}' alt="Summary tab showing game and flag comparisons in words" style="width: 100%;height: auto;">
 
 Use **Summary** to read the selected rule’s triggers, conditions and actions before saving and syncing.
 
@@ -237,7 +238,7 @@ After enabling, saving and syncing, operate the input one hit at a time with out
 
 ### Counters and flags
 
-When a template asks for a counter or flag, choose an existing one to keep its value and scope, or select **Create new**. The preview shows the proposed name and initial value. Creating the rules adds the new counter at zero or flag at false with **Global** scope. Adjust the scope in **State & Timers** if needed. A counter changes when a rule updates it, and a flag changes when a rule or event sets it.
+When a template asks for a counter or flag, select an existing definition. Add a missing flag or counter and set its scope in [Definitions](definitions.md) before running the wizard. A counter changes when a rule updates it, and a flag changes when a rule or event sets it.
 
 ### Custom definitions
 

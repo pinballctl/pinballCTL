@@ -11,6 +11,7 @@ Start with the route definition and its request validation in the corresponding 
 ## Configuration Modules
 
 - `rules`: catalog, rules CRUD/save, hardware sources, sync + sync status.
+- `definitions`: `GET /api/definitions/` for the shared catalog and saved usage. Custom definitions use `PUT` and `DELETE` on `/api/definitions/<kind>/<code>`. `POST /api/definitions/replace` previews references or applies a confirmed revision.
 - `hardware`: discovered pins and drivers, mapping save and sync, live coil diagnostics at `GET /api/hardware/coil-safety`.
 - `lighting`: state/config save, compile, preview, sync + sync status, fixtures layout.
 - `game`: `/api/game/status`, `/api/game/config`, `/api/game/command`; authoritative game/credit/player snapshots and idempotent typed requests.

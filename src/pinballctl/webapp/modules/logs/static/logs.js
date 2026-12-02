@@ -282,7 +282,9 @@
 
       const text = document.createElement("span");
       text.className = "logs-line-text";
-      text.textContent = line;
+      const code = state.target === "events" && parsed?.obj?.name;
+      const label = code && window.pinballDefinitions.label("event", code);
+      text.textContent = label && label !== code ? `${label} · ${line}` : line;
       row.appendChild(text);
 
       if (parsed) row.classList.add("logs-line-json");
@@ -604,4 +606,5 @@
 
 
 
+  window.pinballDefinitions.load().then(render).catch(() => {});
 })();

@@ -245,6 +245,7 @@ def create_app() -> Flask:
 
     # Module auto-discovery
     registry = []
+    providers = app.extensions.setdefault("definition_providers", [])
     modules_dir = app_root / "modules"
     pkg_prefix = __name__  # 'pinballctl.webapp'
 
@@ -270,6 +271,10 @@ def create_app() -> Flask:
 
                 if hasattr(mod, "api_bp"):
                     app.register_blueprint(mod.api_bp, url_prefix=f"/api/{pkg}")
+
+                provider = getattr(mod, "definition_entries", None)
+                if provider is not None:
+                    providers.append(provider)
 
                 meta = getattr(
                     mod, "MODULE_META",

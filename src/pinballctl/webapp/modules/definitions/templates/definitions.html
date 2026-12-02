@@ -1,0 +1,90 @@
+{% extends "core/templates/base.html" %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('definitions.static', filename='definitions.css', v='definition-links-1') }}">
+  <script defer src="{{ url_for('definitions.static', filename='definitions.js', v='searchable-pickers-1') }}"></script>
+{% endblock %}
+
+{% block content %}
+<section id="definitions-workspace" aria-labelledby="definitions-heading">
+  <div class="module-page-header mb-3">
+    <h1 id="definitions-heading" class="module-page-title h3 m-0">Definitions</h1>
+    <button class="btn btn-success" id="definition-create" type="button" aria-haspopup="dialog">
+      <i class="fa fa-plus" aria-hidden="true"></i> Add Definition
+    </button>
+  </div>
+
+  <ul class="nav nav-tabs module-tabs mb-3" role="tablist" aria-label="Definition source">
+    {% for id, label in [('custom', 'Custom'), ('system', 'System')] %}
+    <li class="nav-item" role="presentation">
+      <button class="nav-link{% if loop.first %} active{% endif %}" id="definition-tab-{{ id }}"
+        data-bs-toggle="tab" data-bs-target="#definition-pane-{{ id }}" type="button" role="tab"
+        aria-controls="definition-pane-{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="d-flex gap-3 flex-wrap align-items-center mb-3">
+    <label class="visually-hidden" for="definition-search">Search definitions</label>
+    <input id="definition-search" type="search" class="form-control" placeholder="Search definitions">
+    <label class="visually-hidden" for="definition-type-filter">Filter by type</label>
+    <select id="definition-type-filter" class="form-select">
+      <option value="">All types</option>
+    </select>
+  </div>
+  <p id="definition-status" class="text-secondary" role="status"></p>
+  <div class="tab-content">
+    {% for id in ['custom', 'system'] %}
+    <div class="tab-pane{% if loop.first %} active show{% endif %}" id="definition-pane-{{ id }}"
+      role="tabpanel" aria-labelledby="definition-tab-{{ id }}" tabindex="0">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr>
+            <th scope="col">Definition</th>
+            <th scope="col">Token</th>
+            <th scope="col">Type</th>
+            <th scope="col" class="text-end"><span class="visually-hidden">Actions</span></th>
+          </tr></thead>
+          <tbody id="definition-list-{{ id }}"></tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="definition-usage" aria-labelledby="definition-usage-heading">
+  <div class="offcanvas-header">
+    <h2 class="h5 mb-0" id="definition-usage-heading">Where used</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close where used"></button>
+  </div>
+  <div class="offcanvas-body">
+    <h3 id="definition-usage-title" class="h6 mb-1"></h3>
+    <code id="definition-usage-code"></code>
+    <p id="definition-usage-description" class="text-secondary small mt-2 mb-2"></p>
+    <p id="definition-usage-meta" class="text-secondary small mb-3"></p>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <h3 class="h6 mb-0">Saved references</h3>
+      <button type="button" id="definition-usage-replace" class="btn btn-sm btn-outline-secondary" hidden>
+        <i class="fa fa-rotate me-1" aria-hidden="true"></i>Replace references
+      </button>
+    </div>
+    <ul id="definition-usage-list" class="definition-references list-unstyled mb-0"></ul>
+    <p id="definition-usage-empty" class="text-secondary mb-0" hidden>No saved references</p>
+    <p id="definition-usage-error" class="text-danger small mt-2 mb-0" role="alert"></p>
+  </div>
+</div>
+
+<dialog id="definition-replace" class="rounded border p-4 shadow bg-body text-body" style="width:min(36rem,95vw)">
+  <h2 class="h5">Replace references</h2>
+  <p data-source></p>
+  <label class="w-100 mb-2">Replacement<select class="form-select"></select></label>
+  <ol data-preview></ol>
+  <p class="text-danger" role="alert"></p>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-outline-secondary" data-cancel>Cancel</button>
+    <button type="button" class="btn btn-outline-primary" data-check>Preview</button>
+    <button type="button" class="btn btn-primary" data-apply disabled>Apply replacement</button>
+  </div>
+</dialog>
+{% endblock %}

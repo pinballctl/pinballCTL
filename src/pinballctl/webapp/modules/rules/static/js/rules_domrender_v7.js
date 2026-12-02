@@ -40,7 +40,6 @@
 
   const state = {
     rules: [],
-    definitions: {},
     registry: {},
     tagPalette: [],
     lightingScenes: [],
@@ -64,7 +63,6 @@
   let syncModal = null;
   let bypassUnloadOnce = false;
 
-  const COUNTER_RE = /^[A-Z0-9_]{1,32}$/;
   const PLANNED_ACTIONS = new Set(["led_pattern", "delay"]);
   const COMPARISON_LABELS = new Map([
     ["==", "Equals"],
@@ -534,14 +532,6 @@
     return normalizeEventName(priorEvent || `${base}_${fnKey}`);
   }
 
-  function normalizeCounterName(raw) {
-    return (raw || "")
-      .toUpperCase()
-      .replace(/[\s-]+/g, "_")
-      .replace(/[^A-Z0-9_]+/g, "_")
-      .replace(/^_+|_+$/g, "");
-  }
-
   function actionToEditorShape(action) {
     if (!action || typeof action !== "object") return action;
     if (action.type === "set_lighting_pixels") {
@@ -701,36 +691,7 @@
     };
   }
 
-  function isValidCounterName(name) {
-    return COUNTER_RE.test(name || "");
-  }
-
-  function namedStateOptions(kind) {
-    return Object.entries(state.definitions[kind] || {}).map(([value, config]) => ({
-      value, label: `${value} (${{global: "Global", game: "Per game", player: "Per player"}[config.scope]})`,
-    })).sort((a, b) => a.value.localeCompare(b.value));
-  }
-
-  function knownCounters() {
-    const out = new Set();
-    (state.rules || []).forEach((rule) => {
-      (rule.conditions || []).forEach((c) => {
-        if (c?.type === "counter" && c.key && isValidCounterName(c.key)) out.add(c.key);
-      });
-      (rule.actions || []).forEach((a) => {
-        if ((a?.type === "set_counter" || a?.type === "inc_counter") && a.target && isValidCounterName(a.target)) out.add(a.target);
-      });
-      const cgroups = rule.conditionGroups?.groups || [];
-      cgroups.forEach((g) => (g.items || []).forEach((c) => {
-        if (c?.type === "counter" && c.key && isValidCounterName(c.key)) out.add(c.key);
-      }));
-      (rule.actions || []).forEach((a) => {
-        if ((a?.type === "set_counter" || a?.type === "inc_counter") && a.target && isValidCounterName(a.target)) out.add(a.target);
-      });
-    });
-    return Array.from(out).sort((a, b) => a.localeCompare(b));
-  }
-
+  const definitionPicker = window.pinballDefinitions;
   function actionTypeOptions(includePlanned) {
     const actions = actionTypes();
     return Object.entries(actions).filter(([key, meta]) => {
@@ -874,19 +835,7 @@
     if (source === "system.events") {
       const categoryBind = String(field?.categoryBind || "params.source");
       const category = String(readActionBind(act, categoryBind) || "").trim();
-      return systemEvents(category).map((ev) => ({ value: ev, label: ev }));
-    }
-    if (source === "rules.timers") return namedStateOptions("timer");
-    if (source === "conditions.flags") {
-      const flags = conditionTypes()?.flag?.flags || [];
-      return [...flags.map(value => ({value, label: value})), ...namedStateOptions("flag")];
-    }
-    if (source === "conditions.counters") {
-      const counters = new Set((conditionTypes()?.counter?.counters || []).map((c) => String(c)));
-      knownCounters().forEach((c) => counters.add(String(c)));
-      const scoped = new Map(namedStateOptions("counter").map(option => [option.value, option.label]));
-      scoped.forEach((_, value) => counters.add(value));
-      return Array.from(counters).sort((a, b) => a.localeCompare(b)).map((c) => ({ value: c, label: scoped.get(c) || c }));
+      return systemEvents(category).map((ev) => ({ value: ev, label: definitionPicker.choiceLabel("event", ev) }));
     }
     const base = Array.isArray(field?.options) ? field.options : [];
     return base.map((opt) => {
@@ -990,11 +939,21 @@
       const labelText = String(field?.label || bind);
       if (kind !== "checkbox") col.appendChild(el("label", "form-label", labelText));
       const current = readActionBind(act, bind);
-      if (kind === "select") {
+      const definitionKind = {"conditions.flags": "flag", "conditions.counters": "counter", "rules.timers": "timer"}[field.source];
+      if (definitionKind) {
+        const select = definitionPicker.select(definitionKind, current || "", "", labelText, value => {
+          writeActionBind(act, bind, value);
+          markDirtyFromUserEdit();
+          renderTable();
+        });
+        select.dataset.actionBind = bind;
+        col.appendChild(select);
+      } else if (kind === "select") {
         const options = actionFieldOptions(field, act);
         const includeBlank = String(field?.placeholder || "").trim();
         const select = buildSelect(options, String(current ?? ""), includeBlank || null);
         select.dataset.actionBind = bind;
+        if (field.source === "system.events") select.dataset.definitionKind = "event";
         if (field?.valueType) select.dataset.valueType = String(field.valueType);
         select.addEventListener("input", (e) => {
           const next = coerceActionFieldValue(field, e.target.value);
@@ -1016,6 +975,14 @@
           }
           renderTable();
         });
+        col.appendChild(select);
+      } else if (kind === "event_name") {
+        const select = definitionPicker.select("event", current || "", "emit", labelText, value => {
+          writeActionBind(act, bind, value);
+          markDirtyFromUserEdit();
+          renderTable();
+        });
+        select.dataset.actionBind = bind;
         col.appendChild(select);
       } else if (kind === "color") {
         const input = el("input", "form-control form-control-sm");
@@ -1236,7 +1203,7 @@
           return `${label} ${t.fn || ""}`.trim();
         }
         if (t.type === "system") return t.event || "System Event";
-        if (t.type === "custom") return t.event || "Custom Event";
+        if (t.type === "custom") return definitionPicker.choiceLabel("event", t.event) || "Custom Event";
         if (t.type === "timer") return t.params?.timer ? `${t.params.timer} expired` : "Timer expired";
         return t.event || "Trigger";
       }).join(g.logic === "ANY" ? " OR " : " AND ");
@@ -1244,20 +1211,37 @@
     }).join(joiner);
   }
 
+  function conditionLabel(condition) {
+    if (!condition) return "Condition";
+    const {type, key, op, value} = condition;
+    const comparison = comparisonLabel(op || "==").toLowerCase();
+    if (type === "flag") return `${definitionPicker.choiceLabel("flag", key) || "Flag"} ${value ? "is true" : "is false"}`;
+    if (type === "counter") return `${definitionPicker.choiceLabel("counter", key) || "Counter"} ${comparison} ${value ?? ""}`.trim();
+    if (type === "timer") return `${definitionPicker.choiceLabel("timer", key) || "Timer"} remaining ${comparison} ${value ?? ""}ms`;
+    if (type === "time_since_event") {
+      const event = definitionPicker.choiceLabel("event", key) || "event";
+      return `Time since ${event} ${comparisonLabel(op || ">=").toLowerCase()} ${value ?? ""}ms`;
+    }
+    if (type === "game" || type === "ball") {
+      const field = key === "status" ? "Game status" : definitionPicker.friendlyLabel(key);
+      const valueKind = type === "game" && key === "status" ? "game_status"
+        : type === "ball" && ["confidence", "occupancyConfidence"].includes(key) ? "ball_confidence" : "";
+      const displayed = valueKind ? definitionPicker.choiceLabel(valueKind, value) : value;
+      return field ? `${field} ${comparison} ${displayed ?? ""}`.trim() : "Condition";
+    }
+    if (type === "device_state") {
+      const device = hardwareById(key)?.friendly || key || "Device";
+      return `${device} ${definitionPicker.friendlyLabel(value)}`.trim();
+    }
+    return definitionPicker.friendlyLabel(key) || "Condition";
+  }
+
   function conditionSummary(rule) {
     const groups = rule.conditionGroups?.groups || [];
     if (!groups.length) return "(no conditions)";
     const joiner = (rule.conditionGroups?.logic === "ANY") ? " OR " : " AND ";
     return groups.map((g) => {
-      const inner = (g.items || []).map((c) => {
-        if (!c) return "Condition";
-        if (c.type === "flag") return `${c.key || "Flag"} ${c.value ? "is true" : "is false"}`;
-        if (c.type === "counter") return `${c.key || "Counter"} ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}`.trim();
-        if (c.type === "timer") return `${c.key || "Timer"} remaining ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}ms`;
-        if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${comparisonLabel(c.op || ">=").toLowerCase()} ${c.value ?? ""}ms`;
-        if (c.type === "device_state") return `${c.key || "Device"} ${c.value || ""}`.trim();
-        return c.key || "Condition";
-      }).join(g.logic === "ANY" ? " OR " : " AND ");
+      const inner = (g.items || []).map(conditionLabel).join(g.logic === "ANY" ? " OR " : " AND ");
       return `(${inner || "..."})`;
     }).join(joiner);
   }
@@ -1312,7 +1296,7 @@
         return `${label} → ${cueName} (${playMode})`;
       }
       if (a.type === "inc_counter") {
-        const target = String(a.target || "").trim() || "counter";
+        const target = definitionPicker.choiceLabel("counter", a.target) || "counter";
         const deltaRaw = String(a.params?.delta ?? "").trim();
         const deltaNum = Number(deltaRaw);
         if (deltaRaw && Number.isFinite(deltaNum) && deltaNum < 0) {
@@ -1320,7 +1304,11 @@
         }
         return `${label} → ${target} (${deltaRaw || "1"})`;
       }
-      if (a.type === "emit_event") return `${label} ${a.target || ""}`.trim();
+      if (a.type === "emit_event") return `${label} ${definitionPicker.choiceLabel("event", a.target)}`.trim();
+      if (a.type === "set_flag" || a.type === "set_counter" || String(a.type || "").endsWith("_timer")) {
+        const target = definitionPicker.choiceLabel(a.type.split("_").at(-1), a.target);
+        return target ? `${label} → ${target}` : label;
+      }
       if (a.type === "set_lcd_text") {
         const target = String(a.target || a.params?.device || a.params?.lcdId || "").trim();
         const lcd = hardwareById(target);
@@ -1731,20 +1719,6 @@
     return row;
   }
 
-  function updateInlineError(parent, message) {
-    if (!parent) return;
-    let node = parent.querySelector(".rules-inline-error");
-    if (message) {
-      if (!node) {
-        node = el("div", "text-danger small mt-1 rules-inline-error");
-        parent.appendChild(node);
-      }
-      node.textContent = message;
-    } else if (node) {
-      node.remove();
-    }
-  }
-
   function updateTabBadges(errors) {
     ["triggers", "actions"].forEach((key) => {
       const badge = document.querySelector(`[data-rules-tab-badge="${key}"]`);
@@ -1761,7 +1735,7 @@
     wrap.appendChild(title);
 
     const trigLine = el("div", "rules-summary-section", "");
-    const trigLogic = (rule.triggerGroups?.logic === "ANY") ? "OR" : "ALL";
+    const trigLogic = (rule.triggerGroups?.logic === "ANY") ? "Any" : "All";
     const trigLabel = el("span", "rules-summary-label", "Triggers");
     const trigBadge = el("span", "badge rounded-pill bg-primary-subtle text-primary-emphasis ms-2", trigLogic);
     trigLine.appendChild(trigLabel);
@@ -1781,13 +1755,13 @@
             return `${label} ${t.fn || ""}`.trim();
           }
           if (t.type === "system") return t.event || "System Event";
-          if (t.type === "custom") return t.event || "Custom Event";
+          if (t.type === "custom") return definitionPicker.choiceLabel("event", t.event) || "Custom Event";
         if (t.type === "timer") return t.params?.timer ? `${t.params.timer} expired` : "Timer expired";
           return t.event || "Trigger";
         }).join(g.logic === "ANY" ? " OR " : " AND ");
         const line = el("div", "", "");
         const gBadge = el("span", "badge bg-secondary-subtle text-secondary-emphasis me-2", `Group ${idx + 1}`);
-        const gMeta = el("span", "text-secondary", `${g.logic || "ALL"} within, window ${g.windowMs ?? 750}ms`);
+        const gMeta = el("span", "text-secondary", `${g.logic === "ANY" ? "Any" : "All"} within, window ${g.windowMs ?? 750}ms`);
         const gText = el("div", "rules-summary-item", inner || "—");
         line.appendChild(gBadge);
         line.appendChild(gMeta);
@@ -1798,7 +1772,7 @@
     wrap.appendChild(trigList);
 
     const condLine = el("div", "rules-summary-section", "");
-    const condLogic = (rule.conditionGroups?.logic === "ANY") ? "OR" : "ALL";
+    const condLogic = (rule.conditionGroups?.logic === "ANY") ? "Any" : "All";
     const condLabel = el("span", "rules-summary-label", "Conditions");
     const condBadge = el("span", "badge rounded-pill bg-primary-subtle text-primary-emphasis ms-2", condLogic);
     condLine.appendChild(condLabel);
@@ -1810,18 +1784,10 @@
       condList.textContent = "— None";
     } else {
       cgroups.forEach((g, idx) => {
-        const inner = (g.items || []).map((c) => {
-          if (!c) return "Condition";
-          if (c.type === "flag") return `${c.key || "Flag"} ${c.value ? "is true" : "is false"}`;
-          if (c.type === "counter") return `${c.key || "Counter"} ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}`.trim();
-          if (c.type === "timer") return `${c.key || "Timer"} remaining ${comparisonLabel(c.op || "==").toLowerCase()} ${c.value ?? ""}ms`;
-          if (c.type === "time_since_event") return `Time since ${c.key || "event"} ${comparisonLabel(c.op || ">=").toLowerCase()} ${c.value ?? ""}ms`;
-          if (c.type === "device_state") return `${c.key || "Device"} ${c.value || ""}`.trim();
-          return c.key || "Condition";
-        }).join(g.logic === "ANY" ? " OR " : " AND ");
+        const inner = (g.items || []).map(conditionLabel).join(g.logic === "ANY" ? " OR " : " AND ");
         const line = el("div", "", "");
         const gBadge = el("span", "badge bg-secondary-subtle text-secondary-emphasis me-2", `Group ${idx + 1}`);
-        const gMeta = el("span", "text-secondary", `${g.logic || "ALL"} within`);
+        const gMeta = el("span", "text-secondary", `${g.logic === "ANY" ? "Any" : "All"} within`);
         const gText = el("div", "rules-summary-item", inner || "—");
         line.appendChild(gBadge);
         line.appendChild(gMeta);
@@ -1894,7 +1860,7 @@
       const titleWrap = el("div", "d-flex align-items-center gap-2");
       titleWrap.appendChild(el("span", "small text-secondary text-nowrap", "Match within group"));
       const logicSel = buildSelect(
-        [{ value: "ALL", label: "ALL" }, { value: "ANY", label: "ANY" }],
+        [{ value: "ALL", label: "All" }, { value: "ANY", label: "Any" }],
         group.logic || "ALL"
       );
       logicSel.addEventListener("change", (e) => { group.logic = e.target.value; markDirty(); renderTable(); });
@@ -2000,7 +1966,7 @@
           const device = hardwareById(tg.source || "");
           const events = hardwareEventsForClass(device?.deviceClass || "");
           const eventSel = buildSelect(
-            events.map((ev) => ({ value: ev.key, label: ev.label || ev.key })),
+            events.map((ev) => ({ value: ev.key, label: ev.label || definitionPicker.friendlyLabel(ev.key) })),
             tg.fn || "",
             "Select event…"
           );
@@ -2041,7 +2007,8 @@
         } else if (["game", "ball"].includes(tg.type)) {
           const events = state.registry.triggers[tg.type]?.events || [];
           const label = el("label", "form-label", "Manager result event");
-          const select = buildSelect(events.map(value => ({ value, label:value })), tg.event || "", "Select event…");
+          const select = buildSelect(events.map(value => ({ value, label: definitionPicker.choiceLabel("event", value) })), tg.event || "", "Select event…");
+          select.dataset.definitionKind = "event";
           select.addEventListener("change", e => { tg.event=e.target.value; tg.source=""; markDirty(); renderTable(); });
           card.append(label,select,el("p","small text-secondary mt-2","Read-only result from the authoritative manager."));
         } else if (tg.type === "system") {
@@ -2065,10 +2032,11 @@
           const evCol = el("div", "col-12 col-lg-8");
           evCol.appendChild(el("label", "form-label", "Event"));
           const evSel = buildSelect(
-            systemEvents(tg.source || "").map((ev) => ({ value: ev, label: ev })),
+            systemEvents(tg.source || "").map((ev) => ({ value: ev, label: definitionPicker.choiceLabel("event", ev) })),
             tg.event || "",
             "Select event…"
           );
+          evSel.dataset.definitionKind = "event";
           evSel.addEventListener("change", (e) => {
             tg.event = e.target.value;
             markDirty();
@@ -2082,11 +2050,8 @@
           const row = el("div", "row g-2 mb-2");
           const evCol = el("div", "col-12");
           evCol.appendChild(el("label", "form-label", "Event name"));
-          const evInput = el("input", "form-control form-control-sm");
-          evInput.placeholder = "START_GAME_REQUESTED";
-          evInput.value = tg.event || "";
-          evInput.addEventListener("input", (e) => {
-            tg.event = normalizeEventName(e.target.value);
+          const evInput = definitionPicker.select("event", tg.event || "", "rule-trigger", "Select event…", value => {
+            tg.event = value;
             markDirty();
           });
           evCol.appendChild(evInput);
@@ -2095,7 +2060,7 @@
         }
 
         if (tg.type === "timer") {
-          const select = buildSelect(namedStateOptions("timer"), tg.params?.timer || "", "Select timer…");
+          const select = definitionPicker.select("timer", tg.params?.timer || "", "", "Select timer…", () => {});
           select.setAttribute("aria-label", "Expired timer");
           select.addEventListener("change", () => {
             tg.params = {timer: select.value};
@@ -2147,7 +2112,7 @@
     const groupLogicRow = el("div", "mt-3");
     groupLogicRow.appendChild(el("label", "form-label", "Between trigger groups"));
     const groupLogicSel = buildSelect(
-      [{ value: "ALL", label: "ALL" }, { value: "ANY", label: "ANY" }],
+      [{ value: "ALL", label: "All" }, { value: "ANY", label: "Any" }],
       rule.triggerGroups?.logic || "ALL"
     );
     groupLogicSel.addEventListener("change", (e) => {
@@ -2179,7 +2144,7 @@
       const titleWrap = el("div", "d-flex align-items-center gap-2");
       titleWrap.appendChild(el("span", "small text-secondary text-nowrap", "Match within group"));
       const logicSel = buildSelect(
-        [{ value: "ALL", label: "ALL" }, { value: "ANY", label: "ANY" }],
+        [{ value: "ALL", label: "All" }, { value: "ANY", label: "Any" }],
         group.logic || "ALL"
       );
       logicSel.addEventListener("change", (e) => { group.logic = e.target.value; markDirty(); renderTable(); });
@@ -2203,9 +2168,9 @@
         const card = el("div", "border rounded p-2 mb-2 rules-nested-item-card rules-condition-item-card");
         const row1 = el("div", "row g-2 mb-2 align-items-end");
         const typeCol = el("div", "col-6");
-        typeCol.appendChild(el("label", "form-label", "Condition Type"));
+        typeCol.appendChild(el("label", "form-label", "Condition type"));
         const typeSel = buildSelect(
-          Object.entries(conditionTypes()).map(([key, meta]) => ({ value: key, label: meta.label || key })),
+          Object.entries(conditionTypes()).map(([key, meta]) => ({ value: key, label: meta.label || definitionPicker.friendlyLabel(key) })),
           cond.type || "",
           "Select type…"
         );
@@ -2241,24 +2206,12 @@
           const row = el("div", "row g-2");
           const keyCol = el("div", "col-12 col-lg-5");
           keyCol.appendChild(el("label", "form-label", "Flag"));
-          const flags = [...(meta.flags || []).map(f => ({ value: f, label: f })), ...namedStateOptions("flag")];
-          flags.push({ value: "__custom__", label: "Custom…" });
-          const keySel = buildSelect(flags, cond.key || "", "Select flag…");
-          keySel.addEventListener("change", (e) => {
-            cond.key = e.target.value === "__custom__" ? "" : e.target.value;
-            cond.params = cond.params || {};
-            cond.params.customKey = e.target.value === "__custom__";
+          const keySel = definitionPicker.select("flag", cond.key || "", "", "Select flag…", value => {
+            cond.key = value;
+            if (cond.params) delete cond.params.customKey;
             markDirty();
-            renderEditor();
           });
           keyCol.appendChild(keySel);
-          if (cond.params?.customKey) {
-            const customInput = el("input", "form-control form-control-sm mt-2");
-            customInput.placeholder = "CUSTOM_FLAG";
-            customInput.value = cond.key || "";
-            customInput.addEventListener("input", (e) => { cond.key = normalizeEventName(e.target.value); markDirty(); });
-            keyCol.appendChild(customInput);
-          }
 
           const opCol = el("div", "col-6 col-lg-3");
           opCol.appendChild(el("label", "form-label", "Operator"));
@@ -2277,13 +2230,31 @@
           row.appendChild(valCol);
           card.appendChild(row);
         } else if (["game", "ball"].includes(cond.type)) {
-          const fields=conditionTypes()[cond.type]?.fields || {};
-          const select=buildSelect(Object.keys(fields).map(value=>({value,label:value})),cond.key || "","Select manager state…");
-          select.addEventListener("change",e=>{cond.key=e.target.value;cond.value=fields[cond.key]==="boolean"?false:fields[cond.key]==="integer"?0:"";markDirty();renderEditor();});
+          const fields = conditionTypes()[cond.type]?.fields || {};
+          const select = buildSelect(
+            Object.keys(fields).map(value => ({ value, label: definitionPicker.friendlyLabel(value) })),
+            cond.key || "",
+            "Select manager state…"
+          );
+          select.setAttribute("aria-label", "Manager state");
+          select.addEventListener("change", (e) => {
+            cond.key = e.target.value;
+            cond.value = fields[cond.key] === "boolean" ? false : fields[cond.key] === "integer" ? 0 : "";
+            markDirty();
+            renderEditor();
+          });
           const operator = buildComparisonSelect(["==", "!=", ">", ">=", "<", "<="], cond.op || "==");
           operator.onchange = () => { cond.op = operator.value; markDirty(); };
-          const value=fields[cond.key]==="boolean"?buildSelect([{value:"true",label:"True"},{value:"false",label:"False"}],String(cond.value??false)):el("input","form-control mt-2");
-          if(fields[cond.key]!=="boolean"){value.type=fields[cond.key]==="integer"?"number":"text";value.value=String(cond.value??"");value.placeholder="Value";}
+          const valueKind = cond.type === "game" && cond.key === "status" ? "game_status"
+            : cond.type === "ball" && ["confidence", "occupancyConfidence"].includes(cond.key) ? "ball_confidence" : "";
+          const value = valueKind ? definitionPicker.select(valueKind, cond.value || "", "system", "Select value…", () => {})
+            : fields[cond.key] === "boolean" ? buildSelect([{value:"true",label:"True"},{value:"false",label:"False"}], String(cond.value ?? false))
+            : el("input", "form-control mt-2");
+          if (!valueKind && fields[cond.key] !== "boolean") {
+            value.type = fields[cond.key] === "integer" ? "number" : "text";
+            value.value = String(cond.value ?? "");
+            value.placeholder = "Value";
+          }
           value.onchange=()=>{cond.value=fields[cond.key]==="integer"?Number(value.value):fields[cond.key]==="boolean"?value.value==="true":value.value;markDirty();};
           card.append(select,operator,value,el("p","small text-secondary mt-2","Manager-owned, read-only state. Unknown observations never satisfy a comparison."));
         } else if (cond.type === "counter") {
@@ -2291,40 +2262,12 @@
           const row = el("div", "row g-2");
           const keyCol = el("div", "col-12");
           keyCol.appendChild(el("label", "form-label", "Counter"));
-          const counters = [...(meta.counters || []).map(c => ({ value: c, label: c })), ...namedStateOptions("counter")];
-          counters.push({ value: "__custom__", label: "Custom…" });
-        const known = knownCounters();
-        known.forEach((c) => { if (!counters.find(o => o.value === c)) counters.push({ value: c, label: c }); });
-        const keySel = buildSelect(counters, cond.key || "", "Select counter…");
-        keySel.addEventListener("change", (e) => {
-          cond.key = e.target.value === "__custom__" ? "" : e.target.value;
-          cond.params = cond.params || {};
-          cond.params.customKey = e.target.value === "__custom__";
-          markDirty();
-          renderEditor();
-        });
-        keyCol.appendChild(keySel);
-        if (cond.params?.customKey) {
-          const customInput = el("input", "form-control form-control-sm mt-2");
-          customInput.placeholder = "CUSTOM_COUNTER";
-          customInput.value = cond.key || "";
-          customInput.addEventListener("input", (e) => {
-            cond.key = normalizeCounterName(e.target.value);
-            const valid = !cond.key || isValidCounterName(cond.key);
-            customInput.classList.toggle("is-invalid", !valid);
-            updateInlineError(keyCol, valid ? "" : "Counter name must be A-Z, 0-9, underscore (1-32).");
+          const keySel = definitionPicker.select("counter", cond.key || "", "", "Select counter…", value => {
+            cond.key = value;
+            if (cond.params) delete cond.params.customKey;
             markDirty();
           });
-          keyCol.appendChild(customInput);
-          if (cond.key && !isValidCounterName(cond.key)) {
-            customInput.classList.add("is-invalid");
-            updateInlineError(keyCol, "Counter name must be A-Z, 0-9, underscore (1-32).");
-          }
-        }
-        if (known.length) {
-          const hint = el("div", "text-secondary small mt-1", `Known counters: ${known.join(", ")}`);
-          keyCol.appendChild(hint);
-        }
+          keyCol.appendChild(keySel);
 
           const opCol = el("div", "col-12 col-sm-6");
           opCol.appendChild(el("label", "form-label", "Operator"));
@@ -2345,7 +2288,7 @@
           row.appendChild(valCol);
           card.appendChild(row);
         } else if (cond.type === "timer") {
-          const select = buildSelect(namedStateOptions("timer"), cond.key || "", "Select timer…");
+          const select = definitionPicker.select("timer", cond.key || "", "", "Select timer…", () => {});
           select.setAttribute("aria-label", "Timer");
           select.addEventListener("change", () => { cond.key = select.value; markDirty(); });
           const operator = buildComparisonSelect(conditionTypes().timer.operators, cond.op || "==");
@@ -2400,7 +2343,7 @@
             const device = hardwareById(cond.params?.source || "");
             const events = hardwareEventsForClass(device?.deviceClass || "");
             const eventSel = buildSelect(
-              events.map(ev => ({ value: ev.key, label: ev.label || ev.key })),
+              events.map(ev => ({ value: ev.key, label: ev.label || definitionPicker.friendlyLabel(ev.key) })),
               cond.params?.fn || "",
               "Event…"
             );
@@ -2415,10 +2358,10 @@
             wrap.appendChild(eventSel);
             eventCol.appendChild(wrap);
           } else if ((cond.params?.eventType || "system") === "custom") {
-            const input = el("input", "form-control form-control-sm");
-            input.placeholder = "CUSTOM_EVENT";
-            input.value = cond.key || "";
-            input.addEventListener("input", (e) => { cond.key = normalizeEventName(e.target.value); markDirty(); });
+            const input = definitionPicker.select("event", cond.key || "", "", "Select event…", value => {
+              cond.key = value;
+              markDirty();
+            });
             eventCol.appendChild(input);
           } else {
             const cats = systemCategories();
@@ -2436,10 +2379,11 @@
               renderEditor();
             });
             const evSel = buildSelect(
-              systemEvents(cond.params?.source || "").map(ev => ({ value: ev, label: ev })),
+              systemEvents(cond.params?.source || "").map(ev => ({ value: ev, label: definitionPicker.choiceLabel("event", ev) })),
               cond.key || "",
               "Event…"
             );
+            evSel.dataset.definitionKind = "event";
             evSel.addEventListener("change", (e) => { cond.key = e.target.value; markDirty(); });
             wrap.appendChild(catSel);
             wrap.appendChild(evSel);
@@ -2487,7 +2431,7 @@
           stateCol.appendChild(el("label", "form-label", "State"));
           const device = hardwareById(cond.key || "");
           const states = meta.states?.[device?.deviceClass || ""] || [];
-          const stateSel = buildSelect(states.map(s => ({ value: s, label: s })), cond.value || "", "Select state…");
+          const stateSel = buildSelect(states.map(value => ({ value, label: definitionPicker.friendlyLabel(value) })), cond.value || "", "Select state…");
           stateSel.addEventListener("change", (e) => { cond.value = e.target.value; markDirty(); });
           stateCol.appendChild(stateSel);
 
@@ -2535,7 +2479,7 @@
     const groupLogicRow = el("div", "mt-3");
     groupLogicRow.appendChild(el("label", "form-label", "Between condition groups"));
     const groupLogicSel = buildSelect(
-      [{ value: "ALL", label: "ALL" }, { value: "ANY", label: "ANY" }],
+      [{ value: "ALL", label: "All" }, { value: "ANY", label: "Any" }],
       rule.conditionGroups?.logic || "ALL"
     );
     groupLogicSel.addEventListener("change", (e) => {
@@ -2808,13 +2752,8 @@
   }
 
   async function fetchDefinitions() {
-    const response = await fetch("/api/rules/state-definitions", {cache: "no-store"});
-    if (response.ok) state.definitions = (await response.json()).definitions || {};
+    await definitionPicker.load().catch(() => {});
   }
-  document.addEventListener("rules-definitions-updated", async () => {
-    await fetchDefinitions();
-    renderEditor();
-  });
 
   async function fetchRules() {
     await fetchDefinitions();
@@ -2849,21 +2788,9 @@
       // Commit any in-flight editor values (especially select/color controls)
       // before shape transforms and payload serialization.
       commitExpandedActionInputs();
-      const invalid = (state.rules || []).some((rule) => {
-        normalizeRule(rule);
-        if (!(rule.name || "").trim()) return true;
-        const counters = [];
-        (rule.conditions || []).forEach((c) => { if (c?.type === "counter" && c.key) counters.push(c.key); });
-        (rule.conditionGroups?.groups || []).forEach((g) => (g.items || []).forEach((c) => {
-          if (c?.type === "counter" && c.key) counters.push(c.key);
-        }));
-        (rule.actions || []).forEach((a) => {
-          if ((a?.type === "set_counter" || a?.type === "inc_counter") && a.target) counters.push(a.target);
-        });
-        return counters.some((c) => !isValidCounterName(c));
-      });
+      const invalid = (state.rules || []).some(rule => !(rule.name || "").trim());
       if (invalid) {
-        alert("Fix invalid counter names before saving.");
+        alert("Give each rule a name before saving.");
         state.saving = false;
         if (saveBtn) saveBtn.disabled = !state.dirty;
         return false;
@@ -3100,7 +3027,7 @@
       });
     }, true);
     document.addEventListener("submit", (e) => {
-      if (!state.dirty || e.target.id === "rules-state-form") return;
+      if (!state.dirty || e.target.closest("dialog[data-definition-dialog]")) return;
       e.preventDefault();
       e.stopPropagation();
       confirmLeaveWithUnsaved().then((ok) => {
@@ -3140,11 +3067,15 @@
     (state.rules || []).forEach(normalizeRule);
     loadExpandedRuleId();
     loadEditorTabKey();
+    const reference = new URLSearchParams(location.search);
+    const selected = reference.get("definitionItem");
+    const section = reference.get("definitionSection");
+    if (selected) state.expandedId = selected;
     sanitizeExpandedRuleId();
     renderTagOptions();
     renderTable();
     renderEditor();
-    switchEditorTab(state.activeEditorTab);
+    switchEditorTab(selected && section ? section : state.activeEditorTab);
     initControls();
     await loadSyncStatus();
     updateSavedSnapshot();

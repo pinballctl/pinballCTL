@@ -116,7 +116,7 @@ If a launch reports `godot_daemon_unavailable`, run `pinballctl godot start` on 
 
 <img src="./media/screenshot-media-launch-panel.webp" data-source='{"url":"/login","next_url":"/media/","dark_mode":true,"settle_ms":1100,"click":[{"action":"type","selector":"input[name=\"username\"]"},{"action":"type","selector":"input[name=\"password\"]"},{"action":"click","selector":"button[type=\"submit\"]","wait_for":"[data-menu-toggle]"}],"next_click":[{"action":"click","selector":"#media-tab-runtime"},{"action":"click","selector":"#media-launch-button","wait_for":"#media-launch-settings.show"}]}' alt="Media launch settings panel" style="width: 100%;height: auto;">
 
-To update text in a running scene, enter the token name without braces, such as `score` for `{{SCORE}}`. Enter the new value and choose **Update Token**.
+To update text in a running scene, choose a token such as **Score** for `{{SCORE}}`. Enter the new value and choose **Update Token**.
 
 ### Typical Workflows
 

@@ -1,3 +1,4 @@
+{% set definitions_available = config.get('MODULE_REGISTRY', []) | selectattr('name', 'equalto', 'definitions') | list %}
 <!doctype html>
 <html lang="en" data-theme="dark" data-bs-theme="dark">
   <head>
@@ -9,6 +10,10 @@
     <link rel="shortcut icon" href="{{ url_for('core.static', filename='img/favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('core.static', filename='img/apple-touch-icon.png') }}">
 
+    {% if definitions_available %}
+    <link rel="stylesheet" href="{{ url_for('definitions.static', filename='picker.css', v='searchable-pickers-1') }}">
+    <script defer src="{{ url_for('definitions.static', filename='picker.js', v='searchable-pickers-1') }}"></script>
+    {% endif %}
     {% block head %}{% endblock %}
 
     <link rel="stylesheet" href="{{ url_for('core.static', filename='vendor/bootstrap-5.3.8/css/bootstrap.min.css') }}">

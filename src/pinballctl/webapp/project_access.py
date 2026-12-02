@@ -46,7 +46,9 @@ def install(app):
     def project_barrier():
         if request.path.startswith(("/api/backups", "/backups", "/assets/")) or str(request.endpoint).endswith(".static"):
             return
-        manager = access(app.instance_path)
+        # Reference replacement publishes configuration across multiple modules.
+        exclusive = request.endpoint == "definitions_api.replace_references"
+        manager = access(app.instance_path, exclusive=exclusive)
         try:
             manager.__enter__()
         except RuntimeError as exc:

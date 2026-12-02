@@ -11,7 +11,8 @@ function load(fetch) {
   const context = {
     document: { getElementById: () => root, querySelector: () => null,
       addEventListener() {}, visibilityState: 'visible' },
-    window: { localStorage: { getItem() {} }, location: { origin: 'http://localhost' }, addEventListener() {} },
+    window: { localStorage: { getItem() {} }, location: { origin: 'http://localhost' }, addEventListener() {},
+      pinballDefinitions: { load: async () => {}, label: (_kind, code) => code } },
     URL, URLSearchParams, AbortController, AbortSignal, fetch,
     setTimeout(fn) { timers.set(++id, fn); return id; },
     clearTimeout(id) { timers.delete(id); },

@@ -47,7 +47,17 @@ def media_config_save():
     cfg = body.get("config") if isinstance(body, dict) else None
     if not isinstance(cfg, dict):
         return jsonify({"ok": False, "error": "invalid_config"}), 400
-    saved = save_media_config(current_app.instance_path, cfg)
+    from ..definitions.api import authoring
+    from ..definitions.catalog import validate_changes
+    from pinballctl.runtime.media.runtime import normalize_media_config
+
+    instance = current_app.instance_path
+    with authoring():
+        try:
+            validate_changes(instance, "media", load_media_config(instance), normalize_media_config(cfg))
+        except (ValueError, TypeError) as error:
+            return jsonify(ok=False, error=str(error)), 400
+        saved = save_media_config(instance, cfg)
     return jsonify({"ok": True, "config": saved})
 
 

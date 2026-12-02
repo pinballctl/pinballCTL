@@ -1165,7 +1165,7 @@
     button.querySelector("span").textContent = fonts ? "Upload Font" : "Upload Asset";
   }
 
-  function wireTabs() {
+  function wireTabs(referenceScene = "") {
     const tabButtons = Array.from(root.querySelectorAll('[data-bs-toggle="tab"][data-bs-target^="#media-pane-"]'));
     tabButtons.forEach((btn) => {
       btn.addEventListener("shown.bs.tab", (e) => {
@@ -1189,8 +1189,9 @@
     syncUploadButton(root.querySelector(".media-tabs .nav-link.active")?.getAttribute("data-bs-target"));
     let last = "";
     try { last = localStorage.getItem(MEDIA_TAB_KEY) || ""; } catch (_) { last = ""; }
-    if (!last) return;
-    const btn = root.querySelector(`[data-bs-toggle="tab"][data-bs-target="${last}"]`);
+    const target = referenceScene ? "#media-pane-scenes" : last;
+    if (!target) return;
+    const btn = tabButtons.find(button => button.dataset.bsTarget === target);
     if (btn && typeof bootstrap !== "undefined" && bootstrap.Tab) {
       bootstrap.Tab.getOrCreateInstance(btn).show();
     }
@@ -1765,13 +1766,7 @@
   }
 
   function renderVariableOptions(selectedKey) {
-    const key = String(selectedKey || "").trim();
-    const map = collectVariableOptionsMap(key ? [key] : []);
-
-    const options = Array.from(map.entries())
-      .sort((a, b) => a[1].localeCompare(b[1]))
-      .map(([value, label]) => `<option value="${esc(value)}" ${key === value ? "selected" : ""}>${esc(label)}</option>`);
-    return options.join("");
+    return definitions.optionsHTML("media_token", String(selectedKey || ""), "", "Choose text token…", state.selectedSceneId);
   }
 
   function renderFontOptions(selectedFont) {
@@ -1979,28 +1974,23 @@
         .map((ev) => {
           const fn = typeof ev === "string" ? ev : String(ev?.key || "");
           const eventName = canonicalGodotTriggerHardwareEvent(device, fn, "");
-          return { value: eventName, label: typeof ev === "string" ? ev : String(ev?.label || ev?.key || eventName) };
+          return { value: eventName, label: ev?.label || definitions.friendlyLabel(fn || eventName) };
         })
         .filter((row) => row.value);
     }
     const category = triggerSystemCategories()[sourceId];
     if (category && Array.isArray(category.events)) {
-      return category.events.map((ev) => ({ value: String(ev || ""), label: String(ev || "") }));
+      return category.events.map((ev) => ({ value: String(ev || ""), label: definitions.choiceLabel("event", String(ev || "")) }));
     }
     return [];
   }
 
   function triggerEventTypeSuggestions(source) {
     const sourceId = String(source || "").trim();
-    if (triggerHardwareById(sourceId)) {
-      return Array.from(GODOT_TRIGGER_HW_GESTURES).map((value) => ({ value, label: value }));
-    }
-    return [
-      { value: "SYSTEM", label: "SYSTEM" },
-      { value: "CUSTOM", label: "CUSTOM" },
-      { value: "PRESSED", label: "PRESSED" },
-      { value: "RELEASED", label: "RELEASED" },
-    ];
+    const values = triggerHardwareById(sourceId)
+      ? Array.from(GODOT_TRIGGER_HW_GESTURES)
+      : ["SYSTEM", "CUSTOM", "PRESSED", "RELEASED"];
+    return values.map(value => ({ value, label: definitions.friendlyLabel(value) }));
   }
 
   function renderOptions(rows, selectedValue = "", placeholder = "") {
@@ -2064,6 +2054,7 @@
     return key;
   }
 
+  const definitions = window.pinballDefinitions;
   function godotInputMappings(layer) {
     return Array.isArray(layer?.godotInputMappings)
       ? layer.godotInputMappings.filter((row) => row && typeof row === "object")
@@ -2075,13 +2066,12 @@
     return `
       <div class="media-editor-group">
         <div class="media-editor-group-title">Input Mapping</div>
-        <small class="form-text d-block mt-1 mb-2">Match incoming cabinet, system, or custom events and inject either a Godot action or a keyboard key into this scene. Event fields are free-form.</small>
+        <small class="form-text d-block mt-1 mb-2">Match incoming cabinet, system, or custom events and inject either a Godot action or a keyboard key into this scene. Choose an event from Definitions.</small>
         ${!isPrimaryGodot ? '<div class="small text-secondary mb-3">Mappings are only dispatched when this Godot layer is set to <strong>Primary</strong>.</div>' : ""}
         <div class="media-editor-stack">
           ${rows.length ? rows.map((row, idx) => {
             const inputKind = String(row?.inputKind || "action").trim().toLowerCase() === "key" ? "key" : "action";
             const inputLabel = inputKind === "key" ? "Key" : "Action";
-            const inputPlaceholder = inputKind === "key" ? "Left, Right, Enter, Space" : "ui_left or custom Godot action";
             const phase = ["tap", "press", "release"].includes(String(row?.phase || "").trim().toLowerCase()) ? String(row.phase).trim().toLowerCase() : "tap";
             const triggerType = inferGodotMapTriggerType(row);
             const sourceValue = String(row?.source || "").trim();
@@ -2152,14 +2142,14 @@
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label">Event</label>
-                    <select class="form-select form-select-sm" data-godot-map-k="eventName" ${sourceValue ? "" : "disabled"}>
+                    <select class="form-select form-select-sm" data-godot-map-k="eventName" data-definition-kind="event" ${sourceValue ? "" : "disabled"}>
                       ${renderOptions(triggerEventNameSuggestions(sourceValue), String(row?.eventName || ""), "Select event…")}
                     </select>
                   </div>
                   ` : `
                   <div class="col-12">
                     <label class="form-label">Custom Event Name</label>
-                    <input class="form-control form-control-sm" data-godot-map-k="eventName" value="${esc(String(row?.eventName || ""))}" placeholder="MODE_STARTED">
+                    <select class="form-select form-select-sm" data-godot-map-k="eventName" data-definition-kind="event">${definitions.optionsHTML("event", row?.eventName || "")}</select>
                   </div>
                   `}
                   <div class="col-sm-4">
@@ -2173,7 +2163,7 @@
                     <label class="form-label">${inputLabel}</label>
                     ${inputKind === "key"
                       ? `<input class="form-control form-control-sm" data-godot-map-k="inputValue" data-godot-key-capture="true" value="${esc(String(row?.inputValue || row?.action || row?.key || ""))}" placeholder="Click here, then press a key" readonly>`
-                      : `<input class="form-control form-control-sm" data-godot-map-k="inputValue" value="${esc(String(row?.inputValue || row?.action || row?.key || ""))}" placeholder="${esc(inputPlaceholder)}">`}
+                      : `<select class="form-select form-select-sm" data-godot-map-k="inputValue" data-definition-kind="godot_action">${definitions.optionsHTML("godot_action", row?.inputValue || row?.action || "", "", "Choose action…", state.selectedSceneId)}</select>`}
                   </div>
                   <div class="col-sm-4">
                     <label class="form-label">Phase</label>
@@ -2296,7 +2286,7 @@
                 })}
                 ${textMode === "fixed"
                   ? `<textarea class="form-control form-control-sm mt-2" rows="3" data-layer-k="text" placeholder="Enter text">${esc(row.text || "")}</textarea>`
-                  : `<select class="form-select form-select-sm" data-layer-k="valueKeyPreset" style="margin-top:0.5rem;">${renderVariableOptions(row.valueKey)}</select>`
+                  : `<select class="form-select form-select-sm" data-layer-k="valueKeyPreset" data-definition-kind="media_token" style="margin-top:0.5rem;">${renderVariableOptions(row.valueKey)}</select>`
                 }
               </div>
             </div>
@@ -3388,8 +3378,8 @@
         <div class="row g-3">
           <div class="col-12">
             <label class="form-label small text-secondary mb-1">Token</label>
-            <input type="text" class="form-control form-control-sm" data-godot-token-key aria-describedby="media-launch-token-help" placeholder="score" value="${esc(panelState.tokenKey || "score")}">
-            <div class="form-text" id="media-launch-token-help">Enter the token name without braces, such as score for {{SCORE}}.</div>
+            <select class="form-select form-select-sm" data-godot-token-key data-definition-kind="media_token" aria-describedby="media-launch-token-help">${definitions.optionsHTML("media_token", panelState.tokenKey || "score", "", "Choose token…", panelState.sceneId)}</select>
+            <div class="form-text" id="media-launch-token-help">Choose the text token to update.</div>
           </div>
           <div class="col-12">
             <label class="form-label small text-secondary mb-1">Value</label>
@@ -3417,6 +3407,7 @@
   }
 
   async function loadAll(refreshDisplays = false) {
+    await definitions.load().catch(() => {});
     const [cfgRes, envRes, stateRes, rulesHardwareRes, eventsRegistryRes] = await Promise.allSettled([
       api("/config"),
       api("/environment"),
@@ -4434,11 +4425,18 @@
     previewResizeObserver.observe(previewStageWrap);
   }
 
-  state.selectedSceneId = readSelectedSceneId() || null;
-  wireTabs();
+  const reference = new URLSearchParams(location.search);
+  const referenceScene = reference.get("definitionItem");
+  const referenceLayer = reference.get("definitionDetail");
+  state.selectedSceneId = referenceScene || readSelectedSceneId() || null;
+  if (referenceLayer) state.selectedLayerId = referenceLayer;
+  wireTabs(referenceScene);
   // Fit the stage on first paint and after its content becomes available.
   schedulePreviewFit();
-  loadAll(false).catch((err) => {
+  loadAll(false).then(() => {
+    if (referenceScene && state.selectedSceneId === referenceScene &&
+        referenceLayer && state.selectedLayerId === referenceLayer) openLayerSettings();
+  }).catch((err) => {
     console.error(err);
     alert(`Media module failed to load: ${err.message}`);
   });

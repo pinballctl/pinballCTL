@@ -19,6 +19,7 @@
   let existingId;
   let opener;
   let fieldNumber = 0;
+  const definitions = window.pinballDefinitions;
 
   function node(tag, text = '', className = '') {
     const element = document.createElement(tag);
@@ -104,9 +105,15 @@
     return control;
   }
 
+  function namedEventFields(trigger) {
+    return [field('Event', definitions.select('event', trigger.event, '', 'Select event…', event => {
+      trigger.event = event;
+    }), 'mode-field-wide')];
+  }
+
   function triggerForm(trigger, render) {
     const row = node('div', '', 'mode-field-grid');
-    row.append(field('Event source', select([['hardware', 'Mapped input'], ['system', 'System event'], ['custom', 'Named event']], trigger.type, type => {
+    row.append(field('Event source', select([['hardware', 'Mapped input'], ['system', 'Game event'], ['custom', 'Named event']], trigger.type, type => {
       Object.assign(trigger, {type, event: '', source: '', fn: ''});
       render();
     })));
@@ -119,16 +126,17 @@
         render();
       }, true)));
       const device = catalog.devices.find(candidate => candidate.id === trigger.source);
-      row.append(field('Event', select([['', 'Select event'], ...Object.keys(device?.events || {}).map(event => [event, event])], trigger.fn,
+      row.append(field('Event', select([['', 'Select event'], ...Object.keys(device?.events || {}).map(event => [event, definitions.friendlyLabel(event)])], trigger.fn,
         event => { trigger.fn = event; }, true)), count);
     } else {
       row.append(count);
       if (trigger.type === 'system') {
-        row.append(field('Event', select([['', 'Select event'], ...catalog.systemEvents.map(event => [event, event])], trigger.event,
-          event => { trigger.event = event; }, true), 'mode-field-wide'));
+        const events = [['', 'Select event'], ...catalog.systemEvents.map(event => [event, definitions.choiceLabel("event", event)])];
+        const input = select(events, trigger.event, event => { trigger.event = event; }, true);
+        input.dataset.definitionKind = 'event';
+        row.append(field('Event', input, 'mode-field-wide'));
       } else {
-        row.append(field('Event name', input(trigger.event, event => { trigger.event = event.trim().toUpperCase(); },
-          {required: true, placeholder: 'COMBO_COMPLETE'}), 'mode-field-wide'));
+        row.append(...namedEventFields(trigger, render));
       }
     }
     return row;
@@ -138,6 +146,7 @@
     const block = node('fieldset', '', 'mode-card border rounded mb-3');
     block.append(node('legend', label, 'visually-hidden'));
     const item = list[index];
+    if (isStep) block.dataset.modeStep = item.id;
     const tools = node('div', '', 'd-flex justify-content-between align-items-center gap-2 mb-3');
     const actions = node('div', '', 'd-flex flex-wrap gap-1');
     const reorder = offset => {
@@ -309,7 +318,7 @@
     return result;
   }
 
-  function open(mode, trigger) {
+  function open(mode, trigger, section = "settings", detail = "") {
     if (!catalog || saveButton.disabled) return;
     opener = trigger;
     existingId = mode?.id;
@@ -324,8 +333,13 @@
     renderStart();
     renderSteps();
     renderCompletion();
-    bootstrap.Tab.getOrCreateInstance(byId('mode-tab-settings')).show();
+    const tab = ['start', 'steps', 'completion'].includes(section) ? section : 'settings';
+    bootstrap.Tab.getOrCreateInstance(byId(`mode-tab-${tab}`)).show();
     body.scrollTop = 0;
+    if (tab === 'steps' && detail) {
+      const step = [...steps.querySelectorAll('[data-mode-step]')].find(row => row.dataset.modeStep === detail);
+      editor.addEventListener('shown.bs.offcanvas', () => step?.scrollIntoView({block: 'nearest'}), {once: true});
+    }
     bootstrap.Offcanvas.getOrCreateInstance(editor).show(trigger);
   }
 
@@ -364,6 +378,8 @@
     try {
       const result = await request('', {previous: catalog.modes, modes});
       catalog.modes = result.modes;
+      catalog.namedEvents = result.namedEvents;
+      await definitions.load(true);
       renderList();
       notice.textContent = (removeButton ? 'Mode removed.' : 'Modes saved.')
         + ' Use Rules → Sync Rules to deploy updated input watches.';
@@ -386,8 +402,11 @@
 
   async function load() {
     try {
-      catalog = await request();
+      [catalog] = await Promise.all([request(), definitions.load()]);
       renderList();
+      const reference = new URLSearchParams(location.search);
+      const mode = catalog.modes.find(item => item.id === reference.get("definitionItem"));
+      if (mode) open(mode, undefined, reference.get("definitionSection"), reference.get("definitionDetail"));
     } catch (failure) {
       notice.textContent = failure.message;
     }

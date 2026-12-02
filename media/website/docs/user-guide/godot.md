@@ -517,7 +517,7 @@ Choose a system category, then select one of its events.
 
 #### Custom
 
-Enter the event name directly.
+Choose the event from the searchable dropdown. To register a new code, use **Add Definition** in [Definitions](definitions.md).
 
 ## Mapping To Actions Or Keys
 

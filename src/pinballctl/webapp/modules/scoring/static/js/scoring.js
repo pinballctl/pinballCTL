@@ -169,11 +169,17 @@
     return rows.join("");
   }
 
+  const definitions = window.pinballDefinitions;
+  function eventPicker(field, value, emits = false) {
+    const label = emits ? "Emit event" : "Event name";
+    return `<select class="form-select form-select-sm" ${field} data-definition-kind="event" aria-label="${label}">${definitions.optionsHTML("event", value || "", emits ? "emit" : "")}</select>`;
+  }
+
   function eventTypeOptions(current) {
     const rows = ['<option value="">Select event…</option>'];
     BUTTON_EVENT_OPTIONS.forEach((v) => {
       const selected = v === String(current || "").toUpperCase() ? " selected" : "";
-      rows.push(`<option value="${v}"${selected}>${v}</option>`);
+      rows.push(`<option value="${v}"${selected}>${definitions.friendlyLabel(v)}</option>`);
     });
     return rows.join("");
   }
@@ -235,7 +241,7 @@
       const name = modeName(row.eventName);
       if (name) return `${name} completed`;
     }
-    if (mode === "event" && row.eventName) return row.eventName;
+    if (mode === "event" && row.eventName) return definitions.label("event", row.eventName);
     return "Base points";
   }
 
@@ -255,9 +261,9 @@
         ? `<select class="form-select form-select-sm" data-field="eventName" aria-label="Mode">${modeAwardOptions(row.eventName)}</select>`
         : row.mode === "hardware"
         ? `<select class="form-select form-select-sm" data-field="eventType" aria-label="Trigger">${eventTypeOptions(row.eventType)}</select>`
-        : `<input class="form-control form-control-sm" data-field="eventName" value="${esc(row.eventName || "")}" aria-label="Event name" placeholder="MODE_STARTED">`;
+        : eventPicker('data-field="eventName"', row.eventName);
       const source = sourceMode === "mode" ? "Mode completion" : row.mode === "hardware" ? sourceDisplayName(row.source) : "Any source (event)";
-      const trigger = sourceMode === "mode" ? modeName(row.eventName) : row.mode === "hardware" ? row.eventType || "CLICKED" : row.eventName;
+      const trigger = sourceMode === "mode" ? modeName(row.eventName) : row.mode === "hardware" ? row.eventType || "CLICKED" : definitions.label("event", row.eventName);
       return `
         <tr data-base-idx="${idx}" class="${state.expandedBaseId === row.id ? "is-expanded" : ""}">
           <td class="fw-semibold">${esc(source)}</td>
@@ -294,9 +300,9 @@
         : anySourceDisabledSelect();
       const triggerControl = row.mode === "hardware"
         ? `<select class="form-select form-select-sm" data-field="eventType">${eventTypeOptions(row.eventType)}</select>`
-        : `<input class="form-control form-control-sm" data-field="eventName" value="${esc(row.eventName || "")}" placeholder="MODE_STARTED">`;
+        : eventPicker('data-field="eventName"', row.eventName);
       const sourceSummary = row.mode === "event"
-        ? `Event: ${row.eventName || "(unset)"}`
+        ? `Event: ${definitions.label("event", row.eventName) || "(unset)"}`
         : `Button: ${sourceDisplayName(row.source)}${row.eventType ? ` • ${row.eventType}` : ""}`;
       const scoringSummary = `${Number(row.basePoints || 0)} + ${Number(row.pointsPerHit || 0)}/hit`;
       const gateSummary = `min ${Number(row.minHits || 1)}${Number(row.minHitsWithinMs || 0) > 0 ? ` in ${Number(row.minHitsWithinMs || 0)}ms` : ""}`;
@@ -349,7 +355,7 @@
               </div>
               <div class="col-6 col-md-4">
                 <label class="form-label">Emit Event</label>
-                <input class="form-control form-control-sm" data-field="emitEvent" value="${esc(row.emitEvent || "")}" placeholder="EVENT">
+                ${eventPicker('data-field="emitEvent"', row.emitEvent, true)}
               </div>
             </div>
           </div>
@@ -366,7 +372,7 @@
       : anySourceDisabledSelect();
     const triggerControl = step.mode === "hardware"
       ? `<select class="form-select form-select-sm" data-step-field="eventType">${eventTypeOptions(step.eventType)}</select>`
-      : `<input class="form-control form-control-sm" data-step-field="eventName" value="${esc(step.eventName || "")}" placeholder="BONUS_READY">`;
+      : eventPicker('data-step-field="eventName"', step.eventName);
     return `
       <div class="scoring-step-row" data-step-idx="${sidx}">
         <div class="scoring-source-inline">
@@ -401,7 +407,7 @@
               <div class="col-6 col-md-2"><label class="form-label">Mult ms</label><input class="form-control form-control-sm" data-field="multiplierDurationMs" type="number" min="0" value="${Number(combo.multiplierDurationMs || 0)}"></div>
             </div>
             <div class="row g-2 mb-2">
-              <div class="col-12 col-md-4"><label class="form-label">Emit custom event</label><input class="form-control form-control-sm" data-field="emitEvent" value="${esc(combo.emitEvent || "")}" placeholder="BONUS_EVENT"></div>
+              <div class="col-12 col-md-4"><label class="form-label">Emit custom event</label>${eventPicker('data-field="emitEvent"', combo.emitEvent, true)}</div>
             </div>
             <div data-steps-wrap>${combo.steps.map((step, sidx) => comboStepRow(step, idx, sidx)).join("")}</div>
             <button type="button" class="btn btn-sm btn-outline-secondary" data-step-add="${idx}"><i class="fa fa-plus" aria-hidden="true"></i><span>Add Step</span></button>
@@ -640,6 +646,33 @@
     editBase(row);
   }
 
+  function openDefinitionReference() {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get("definitionItem");
+    if (!requested) return false;
+    const section = params.get("definitionSection");
+    const groups = [
+      ["basePoints", "base", "tab-base-btn"],
+      ["scoreRules", "rule", "tab-rules-btn"],
+      ["combos", "combo", "tab-combos-btn"],
+    ];
+    for (const [group, kind, tab] of groups) {
+      if (section && section !== group) continue;
+      const index = state.config[group].findIndex(row => row.id === requested);
+      if (index < 0) continue;
+      const tabButton = document.getElementById(tab);
+      const open = () => document.querySelector(`[data-${kind}-toggle="${index}"]`)?.click();
+      if (tabButton.classList.contains("active")) {
+        open();
+      } else {
+        tabButton.addEventListener("shown.bs.tab", open, {once: true});
+        bootstrap.Tab.getOrCreateInstance(tabButton).show();
+      }
+      return true;
+    }
+    return false;
+  }
+
   function openModeCompletionAward() {
     const url = new URL(window.location.href);
     const mode = state.modeCompletions.find(option => option.id === url.searchParams.get("mode")
@@ -766,7 +799,7 @@
   }
 
   async function boot() {
-    const [cfgResp, srcResp] = await Promise.all([fetch(API.config), fetch(API.sources)]);
+    const [cfgResp, srcResp] = await Promise.all([fetch(API.config), fetch(API.sources), definitions.load()]);
     const cfgJson = await cfgResp.json();
     const srcJson = await srcResp.json();
 
@@ -795,8 +828,10 @@
     saveBtn?.addEventListener("click", save);
     wireTabPersistence();
     setDirty(false);
-    restoreActiveTab();
-    openModeCompletionAward();
+    if (!openDefinitionReference()) {
+      restoreActiveTab();
+      openModeCompletionAward();
+    }
   }
 
   boot();

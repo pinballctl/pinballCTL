@@ -83,7 +83,7 @@ If the report identifies broken dependencies, include the referenced components 
 
 | Component | Complete snapshot content |
 | --- | --- |
-| Rules | Rules files, compiled artifacts and persistent SQLite flags/counters; volatile logs and authoring locks excluded |
+| Rules | Rules files, compiled artifacts, custom definition titles and descriptions, and persistent states and timers; volatile logs and authoring locks excluded |
 | Game Management | Game configuration, durable logical state/credits and trusted replay guards |
 | Ball Management | Device/sensor configuration and observation snapshot (invalidated on restore) |
 | Scoring | Scoring configuration except Combos, per-player score documents, leaderboard entries and display settings, and game history |

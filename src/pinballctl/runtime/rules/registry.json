@@ -12,7 +12,7 @@
             },
             {
               "key": "DOUBLE_CLICKED",
-              "label": "Double Clicked",
+              "label": "Double clicked",
               "params": [
                 "windowMs"
               ]
@@ -34,7 +34,7 @@
             },
             {
               "key": "REPEAT_WHILE_HELD",
-              "label": "Repeat While Held",
+              "label": "Repeat while held",
               "params": [
                 "repeatMs"
               ]
@@ -54,7 +54,7 @@
             },
             {
               "key": "CHANGED",
-              "label": "Changed State"
+              "label": "Changed state"
             },
             {
               "key": "ACTIVE_FOR_MS",
@@ -77,11 +77,11 @@
           "events": [
             {
               "key": "TILT_NUDGE",
-              "label": "Nudge Detected"
+              "label": "Nudge detected"
             },
             {
               "key": "TILT_LIFTED",
-              "label": "Table Lifted"
+              "label": "Table lifted"
             }
           ]
         },
@@ -90,11 +90,11 @@
           "events": [
             {
               "key": "NFC_SCANNED",
-              "label": "Tag Scanned"
+              "label": "Tag scanned"
             },
             {
               "key": "NFC_MATCHED",
-              "label": "Known Tag Scanned",
+              "label": "Known tag scanned",
               "params": [
                 "tagIds"
               ]
@@ -188,7 +188,7 @@
       "counters": []
     },
     "time_since_event": {
-      "label": "Time Since Event",
+      "label": "Time since event",
       "operators": [
         ">",
         ">=",
@@ -201,7 +201,7 @@
       ]
     },
     "device_state": {
-      "label": "Device State",
+      "label": "Device state",
       "operators": [
         "=="
       ],

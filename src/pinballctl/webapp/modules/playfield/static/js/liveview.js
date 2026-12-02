@@ -802,7 +802,7 @@
       const items = events
         .map((ev) => String(ev || "").trim())
         .filter((ev) => !!ev)
-        .map((ev) => `<option value="${esc(ev)}"${state.selectedSystemEvent === ev ? " selected" : ""}>${esc(ev)}</option>`)
+        .map((ev) => `<option value="${esc(ev)}"${state.selectedSystemEvent === ev ? " selected" : ""}>${esc(window.pinballDefinitions.choiceLabel("event", ev))}</option>`)
         .join("");
       if (!items) return "";
       return `<optgroup label="${esc(label)}">${items}</optgroup>`;
@@ -844,7 +844,7 @@
         <div class="card-body${panelClass}" data-liveview-panel="system-events">
           <div class="small text-secondary mb-1">Trigger rules-defined system events manually for testing.</div>
           <div class="d-flex align-items-center gap-2 liveview-system-event-row">
-            <select class="form-select form-select-sm" id="liveview-system-event-select">${options}</select>
+            <select class="form-select form-select-sm" id="liveview-system-event-select" data-definition-kind="event" aria-label="System event">${options}</select>
             <button type="button" class="btn btn-outline-primary btn-sm text-nowrap" id="liveview-system-event-fire"><i class="fa fa-bolt" aria-hidden="true"></i><span>Trigger</span></button>
           </div>
           <div class="liveview-system-events-status small mt-1 ${statusClass}" id="liveview-system-event-status">${esc(state.lastSystemEventStatus || "")}</div>
@@ -2462,6 +2462,7 @@
 
   async function loadSystemEvents(signal) {
     try {
+      await window.pinballDefinitions.load().catch(() => {});
       const r = await fetch("/api/events/registry", { credentials: "same-origin", signal });
       if (!r.ok) {
         state.systemEventCategories = {};

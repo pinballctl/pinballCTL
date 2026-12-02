@@ -251,6 +251,27 @@ class WizardSelectorTests(unittest.TestCase):
             option=next(x for x in options[kind] if x['id']==new['key'])
             self.assertEqual(option['name'],new['name']);self.assertNotEqual(option['name'],option['id'])
 
+    def test_definition_picker_requires_existing_wizard_state(self):
+        from pinballctl.runtime.rules.evaluation import state_transaction
+
+        with state_transaction(self.tmp.name) as state:
+            state['flags']['READY'] = True
+        request = {'id': 'pinballctl.flag-monitor', 'useDefinitions': True}
+        path = '/api/rules/wizards/preview'
+
+        partial = self.client.post(path, json={**request, 'answers': {}, 'partial': True})
+        self.assertEqual(partial.status_code, 200)
+        self.assertNotIn('flag', partial.json['answers'])
+
+        inline = self.client.post(path, json={**request, 'answers': {'flag': engine.CREATE_NEW}})
+        self.assertEqual(inline.status_code, 400)
+        self.assertIn('choose an existing definition', inline.json['error'])
+
+        existing = self.client.post(path, json={**request, 'answers': {'flag': 'READY'}})
+        self.assertEqual(existing.status_code, 200, existing.json)
+        self.assertEqual(existing.json['stateCreations'], [])
+        self.assertEqual(existing.json['rules'][0]['conditions'][0]['key'], 'READY')
+
     def test_existing_counter_reused_without_reset(self):
         from pinballctl.runtime.rules.evaluation import state_transaction,snapshot
         with state_transaction(self.tmp.name) as state:state['counters']['HITS']=17
