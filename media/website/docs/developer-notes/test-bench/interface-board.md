@@ -62,20 +62,20 @@ Grounding U1 pin 1 enables its first buffer channel. The ESP firmware enforces o
 
 ### Input connections
 
-| Input / resistor | ESP harness pad | Button contact pad | Panel function |
+| Input / resistor | Controller harness pad | Button contact pad | Panel function |
 | --- | --- | --- | --- |
 | BTN01 / R1 | B7 | B8 | Start |
 | BTN02 / R2 | D7 | D8 | Fire |
-| BTN03 / R3 | F7 | F8 | Lock |
-| BTN04 / R4 | H7 | H8 | Ramp |
-| BTN05 / R5 | J7 | J8 | Orbit |
+| BTN03 / R3 | F7 | F8 | Lock via expander GPA0, planned |
+| BTN04 / R4 | H7 | H8 | Ramp via expander GPA1, planned |
+| BTN05 / R5 | J7 | J8 | Orbit via expander GPA2, planned |
 | BTN06 / R6 | L7 | L8 | Target |
 | BTN07 / R7 | N7 | N8 | Bump 1 manual trigger |
 | BTN08 / R8 | P7 | P8 | Bump 2 manual trigger |
 | BTN09 / R9 | R7 | R8 | Left flipper input |
 | BTN10 / R10 | T7 | T8 | Right flipper input |
 
-Bumper sensors and manual Bump buttons are separate inputs. Pad labels identify harness connections, not GPIO numbers. GPIO assignments must match the firmware manifest and the board's boot/memory restrictions.
+The [expander plan](wiring.md#planned-i2c-button-expander) changes the controller end of F7, H7 and J7. The pull-ups and copper-side links stay in place. Bumper sensors and manual Bump buttons are separate inputs. Pad labels identify harness connections, not GPIO numbers. GPIO assignments must match the firmware manifest and the board's boot/memory restrictions.
 
 ### Copper-side links
 

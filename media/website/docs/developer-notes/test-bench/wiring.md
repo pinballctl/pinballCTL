@@ -8,16 +8,16 @@ The wiring diagrams cover the external DC supply, controller, console and sensor
 
 [![Single illustrated wiring diagram with the power inlet on the left, separate fused rails, and individual wires running to the illustrated component terminals.](./media/test-bench-wiring-complete.webp)](./media/test-bench-wiring-complete.webp)
 
-Open the image at full size to trace the wiring. Start at the AUCARAUTO adapter in the upper left and follow the Anderson inlet, fuses and converters to the seven distribution rails. Each take-off line represents one conductor. Filled dots join wires. Crossings with gaps remain separate. The two perfboard insets show the fitted parts and internal solder-side connections.
+Open the image at full size to trace the wiring. Start at the 12 V PSU in the upper left and follow the panel disconnect, fuses and converters to the seven distribution rails. Each take-off line represents one conductor. Filled dots join wires. Crossings with gaps remain separate. The two perfboard insets show the fitted parts and internal solder-side connections.
 
-ESP terminal labels show the [GPIO plan for the Freenove Lite board](#esp32-s3-gpio-assignments). The distribution rails show electrical nodes. Verify the physical splitter and terminal layout. Optional pull-ups and the proposed magnet, launcher and servo connections use dashed lines. The actuator branches stay open until the parts, protection and controls are verified.
+ESP terminal labels show the [GPIO plan for the Freenove Lite board](#esp32-s3-gpio-assignments). The distribution rails show electrical nodes. Verify the physical splitter and terminal layout. Dashed lines show optional pull-ups and the proposed expander and actuator connections. The actuator branches stay open until the parts, protection and controls are verified.
 
 ## ESP32-S3 GPIO assignments
 
-Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. The drawing is a wiring plan. Set the same pins in Pinball CTL’s Hardware mapping before testing. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
+Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. Use the direct GPIO rows for the Hardware mapping. The new expander and reserved actuator controls are a proposed wiring plan. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
 
-| Input or bus | GPIO | Connection |
-| --- | ---: | --- |
+| Function | Controller terminal | Connection |
+| --- | --- | --- |
 | Trough T1 | 4 | Receiver OUT |
 | Trough T2 | 5 | Receiver OUT |
 | Trough T3 | 6 | Receiver OUT |
@@ -26,13 +26,13 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 | Bump 1 sensor | 9 | Receiver OUT |
 | Bump 2 sensor | 10 | Receiver OUT |
 | Drain | 11 | Receiver OUT |
-| I²C SDA | 12 | N15 on the interface board and SDA on the PCA9685 |
-| I²C SCL | 13 | O15 on the interface board and SCL on the PCA9685 |
+| I²C SDA | 12 | N15 on the interface board, PCA9685 SDA and proposed expander SDA |
+| I²C SCL | 13 | O15 on the interface board, PCA9685 SCL and proposed expander SCL |
 | Start · BTN01 | 14 | B7 on the interface board |
 | Fire · BTN02 | 15 | D7 |
-| Lock · BTN03 | 16 | F7 |
-| Ramp · BTN04 | 17 | H7 |
-| Orbit · BTN05 | 1 | J7 |
+| Lock · BTN03 | Expander GPA0 | F7 |
+| Ramp · BTN04 | Expander GPA1 | H7 |
+| Orbit · BTN05 | Expander GPA2 | J7 |
 | Target · BTN06 | 38 | L7 |
 | Bump 1 manual trigger · BTN07 | 39 | N7 |
 | Bump 2 manual trigger · BTN08 | 40 | P7 |
@@ -41,10 +41,21 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 | Addressable LED data | 18 | A11 to the 74AHCT125 buffer |
 | Left yellow lamp trigger | 21 | K9 to the F5305S via K10 |
 | Right yellow lamp trigger | 47 | K16 to the F5305S via L16 |
+| Trap magnet trigger | 16 · reserved | Driver trigger input, pending OFF-state and protection checks |
+| Launcher trigger | 17 · reserved | Driver trigger input, pending driver and protection selection |
+| Route servo PWM | 1 · reserved | Servo signal interface, pending supply and signal-level selection |
 
 - GPIO39–GPIO42 use the Lite board’s external JTAG pins as button inputs. Leave external GPIO JTAG unused with this map. Keep GPIO19/20 for native USB and GPIO43/44 for the serial/programming interface.
 - The map excludes GPIO0/3/45/46 for boot strapping, GPIO26–37 for the memory bus or unavailable headers, GPIO2 for the onboard indicator and GPIO48 for the onboard RGB LED. GPIO18 is on the buffered pixel input because Espressif documents a power-up glitch on that pin. Confirm that the lamp drivers remain OFF through power-up and reset before testing with 12 V applied. [Espressif ESP32-S3 hardware design guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
-- The 23 assignments use the available pins under those constraints. The magnet, launcher and route servo have no assigned GPIOs. The PCA9685 shares the two 3.3 V I²C lines electrically. The current firmware has no PCA9685 driver, so its status-lamp outputs still need software support.
+- The PCA9685 shares the 3.3 V I²C bus electrically. Its status-lamp outputs still need firmware support.
+
+### Planned I²C button expander
+
+Move **Lock, Ramp and Orbit** to GPA0–GPA2 of a **3.3 V MCP23017 breakout** at 7-bit address `0x20`. The reference breakout marks those input pins `A0`–`A2`. Its address selections are marked separately as `D0`–`D2`. Leave the address jumpers open for `0x20`. Connect VIN to ESP 3V3, GND to common ground, SDA to GPIO12 and SCL to GPIO13 on the 3.3 V side of the LCD level shifter. Confirm the combined pull-ups and that the bus addresses are distinct. The plan uses polled inputs, so the interrupt outputs remain open. [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) · [Reference breakout pinout](https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts)
+
+Keep the perfboard pull-ups and contact return. Move only the three controller-side wires from ESP GPIO16, GPIO17 and GPIO1 to the expander. The eight break-beams, Fire and both flipper buttons stay on direct inputs. Current firmware has no MCP23017 input driver. Until it supports polling and debounce for these channels, the three buttons can stay on their original pins and the reserved actuator outputs stay disconnected.
+
+The three reserved GPIOs are **logic signals**. GPIO16 and GPIO17 require verified actuator drivers and inactive boot/reset behaviour. GPIO1 is reserved for the servo signal interface. Verify logic levels and provide a separately regulated servo supply with common signal ground. The actuator branches remain open pending firmware integration and hardware checks.
 
 ## Illustrated wiring diagrams
 
@@ -54,7 +65,7 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 
 Follow the input from the **AUCARAUTO adapter** through the **Anderson disconnect**, **main fuse** and **four-way branch fuse block**. Each row shows one branch. The 5 V converter has separate fuses for lighting and logic. GND labels refer to the common DC return. Open circles mark terminals and filled dots mark junctions.
 
-The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The Prototype 2 launcher and route servo still need electrical parts, supplies and control assignments.
+The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The Prototype 2 launcher and route servo have reserved control GPIOs. Their electrical parts and supplies are pending.
 
 <span id="power-and-host-connections"></span>
 <span id="single-power-inlet"></span>
@@ -108,7 +119,7 @@ LED0–LED9 are proposed channel assignments in physical lamp order. Match them 
 
 The selected JZK F5305S is an optocoupled MOSFET switch. The labelled product drawing identifies **DC+ / DC−** as the supply pair and **OUT+ / OUT−** as the load pair. Verify the trigger-side polarity, 3.3 V operation and power-up OFF state on the fitted module. [Labelled F5305S terminal reference](https://m.media-amazon.com/images/I/61LcQgEhVPL._AC_SL1111_.jpg)
 
-A third F5305S is proposed for the trap. Its diagram shows both magnet leads and the intended suppression connection across the load. The branch remains open until the suppression device and orientation, measured load and duty, fuse, controller output and startup OFF behaviour are verified. The launcher and route servo still need their electrical parts and control assignments.
+A third F5305S is proposed for the trap. Its diagram shows both magnet leads and the intended suppression connection across the load. The branch remains open until the suppression device and orientation, measured load and duty, fuse, controller output and startup OFF behaviour are verified. The launcher and route servo have reserved GPIOs. Selection of their drivers, supplies and protection remains open.
 
 ## Lighting and electrical connections
 

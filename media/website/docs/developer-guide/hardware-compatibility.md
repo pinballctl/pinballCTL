@@ -32,7 +32,7 @@ This reference lists the hosts, controller boards and peripherals used or evalua
 
 | Component | Status | Notes |
 | --- | --- | --- |
-| MCP23017 I2C expanders | ✅ Supported | Used in current hardware stack |
+| MCP23017 I2C expanders | Planned | Current Hardware UI examples are mock data. Firmware input support is pending. |
 | Basic switches/buttons | ✅ Supported | Via mapped input flow |
 | Solenoids/coils | ✅ Supported | Requires a suitable power driver. The ESP firmware enforces configured output limits. |
 | RGB strips (configured in mapping) | ✅ Supported | Supported in current lighting flow |

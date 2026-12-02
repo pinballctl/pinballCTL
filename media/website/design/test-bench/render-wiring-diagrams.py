@@ -318,10 +318,10 @@ def signal_sheet():
     device(1208, y, "8 break-beam pairs", "TX and RX both get 5V_LOGIC + GND", "One OUT wire per receiver")
 
     y = rows[1]
-    lane(y, "10 × IN", end=1110)
-    bridge(y, "10 contact pull-ups", "ESP inputs B7…T7  →  switch pads B8…T8")
+    lane(y, "7 × IN", end=1110)
+    bridge(y, "10 contact pull-ups", "Seven direct inputs · three via expander")
     s.text(790, y+45, "NO contact · common return A8", 16, bold=True)
-    s.text(790, y+87, "Button ring leads form a separate circuit.", 15, color=MUTED)
+    s.text(790, y+87, "Three inputs use the planned expander.", 15, color=MUTED)
     s.box((1110, y+37, 1163, y+91), "#c1cdd0", "#6e8991", 20, 2)
     s.box((1120, y+47, 1153, y+81), "#4f82b6", "#335c83", 15, 2)
     s.terminal(1110, y+67, TEAL)
@@ -463,6 +463,8 @@ def power_connections():
 
 
 SENSORS = ("T1", "T2", "T3", "Ready", "Onfield", "Bump 1", "Bump 2", "Drain")
+EXPANDER_BUTTONS = {3: "GPA0", 4: "GPA1", 5: "GPA2"}
+ACTUATOR_GPIOS = {"Trap trigger": 16, "Launcher trigger": 17, "Servo PWM": 1}
 BUTTONS = ("Start", "Fire", "Lock", "Ramp", "Orbit", "Target", "Bump 1", "Bump 2",
            "Left flipper", "Right flipper")
 
@@ -479,11 +481,18 @@ def sensor_connections():
 
 
 def button_connections():
-    groups = []
+    groups = [("Planned I²C input expander", "3.3 V breakout at 0x20. Firmware input support is pending.", [
+        ("ESP GPIO12 · SDA", "Expander SDA", PLAN),
+        ("ESP GPIO13 · SCL", "Expander SCL", PLAN),
+        ("ESP 3V3", "Expander VIN", PLAN),
+        ("ESP GND", "Expander GND", PLAN),
+    ])]
     for index, (name, pad) in enumerate(zip(BUTTONS, "BDFHJLNPRT"), 1):
         previous_return = "Interface board A8 · GND" if index == 1 else f"BTN{index-1:02} · COM"
+        channel = EXPANDER_BUTTONS.get(index)
+        source = f"Expander {channel}" if channel else f"ESP BTN{index:02} input"
         groups.append((f"BTN{index:02} · {name}", "P06 · two switch contacts and two ring terminals", [
-            (f"ESP BTN{index:02} input", f"Interface board {pad}7", TEAL),
+            (source, f"Interface board {pad}7", PLAN if channel else TEAL),
             (f"Interface board {pad}8", f"BTN{index:02} · NO", TEAL),
             (previous_return, f"BTN{index:02} · COM", BLACK),
             ("12 V panel supply node", f"BTN{index:02} · ring +", RED),
@@ -562,7 +571,7 @@ def switched_connections():
         ("Trap magnet · proposed P16", "All connections are planned. Leave the fuse way open.", [
             ("Fuse way 4 · load", "Magnet P16 DC+", PLAN),
             ("Common DC return", "Magnet P16 DC−", PLAN),
-            ("ESP output / OFF network TBD", "Magnet P16 trigger signal", PLAN),
+            (f"ESP GPIO{ACTUATOR_GPIOS['Trap trigger']} · reserved", "Magnet driver trigger input", PLAN),
             ("Common DC return", "Magnet P16 trigger return", PLAN),
             ("Magnet P16 OUT+", "KK-P20/15 load lead A", PLAN),
             ("Magnet P16 OUT−", "KK-P20/15 load lead B", PLAN),
@@ -570,6 +579,8 @@ def switched_connections():
             ("Suppression terminal B", "KK-P20/15 load lead B", PLAN),
         ]),
         ("Launcher and route servo", "Leave these endpoints open until the actuator designs are selected.", [
+            (f"ESP GPIO{ACTUATOR_GPIOS['Launcher trigger']} · reserved", "Launcher driver trigger · TBD", PLAN),
+            (f"ESP GPIO{ACTUATOR_GPIOS['Servo PWM']} · reserved", "Servo interface PWM input · TBD", PLAN),
             ("Launcher coil terminal 1", "Launcher driver load · TBD", PLAN),
             ("Launcher coil terminal 2", "Launcher driver return · TBD", PLAN),
             ("Route servo supply lead", "Regulated supply · TBD", PLAN),

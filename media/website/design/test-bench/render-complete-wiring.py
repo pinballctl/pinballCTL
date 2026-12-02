@@ -15,15 +15,17 @@ CABLE, LOGIC_3V3 = source["CABLE"], source["LOGIC_3V3"]
 
 # FNK0099 Lite on the FNK0091 breakout. These are GPIO numbers, not header positions.
 SENSOR_GPIOS = dict(zip(source["SENSORS"], range(4, 12), strict=True))
-BUTTON_GPIOS = (14, 15, 16, 17, 1, 38, 39, 40, 41, 42)
+BUTTON_GPIOS = {1: 14, 2: 15, 6: 38, 7: 39, 8: 40, 9: 41, 10: 42}
+EXPANDER_BUTTONS = source["EXPANDER_BUTTONS"]
 ESP_GPIOS = {
     **{f"IN · {name}": pin for name, pin in SENSOR_GPIOS.items()},
-    **{f"BTN{index:02}": pin for index, pin in enumerate(BUTTON_GPIOS, 1)},
+    **{f"BTN{index:02}": pin for index, pin in BUTTON_GPIOS.items()},
     "SDA": 12,
     "SCL": 13,
     "LED DATA": 18,
     "OUT · left lamp": 21,
     "OUT · right lamp": 47,
+    **source["ACTUATOR_GPIOS"],
 }
 
 s = Sheet("Pinball CTL test bench · Complete wiring",
@@ -143,11 +145,12 @@ def render():
             s.text(x+w/2, y+30, subtitle, 13, anchor="mt", color="#e3eeef" if dark else MUTED)
         if icon:
             icon(x, y, w, h)
+    dark_parts = {name for name, _, fill, *_ in components if fill == "#354a54"}
     for (part, name), (x, y, color, anchor, step) in terminals.items():
         s.terminal(x, y, color)
         pin = ESP_GPIOS.get(name) if part == esp else None
         label = f"GPIO{pin} · {name}" if pin is not None else name
-        s.text(x+step, y, label, 14, anchor=anchor)
+        s.text(x+step, y, label, 14, anchor=anchor, color="#e3eeef" if part in dark_parts else INK)
     s.text(53, 548, "Distribution rails · left to right", 22, bold=True)
     legends = (
         ("12 V panel positive", RED), ("12 V panel return", BLACK),
@@ -165,6 +168,9 @@ def render():
     s.text(53, 819, "Check the splitter layout and capacity on the carrier.", 15, color=MUTED)
     s.text(53, 856, "Dashed sensor pull-ups apply only where an external 3.3 V pull-up is needed.", 14, color=MUTED)
     s.text(53, 880, "Verify each receiver output before connecting it to the ESP.", 14, color=MUTED)
+    s.text(53, 952, "Planned button expander", 21, bold=True)
+    s.text(53, 981, "Lock, Ramp and Orbit use GPA0–GPA2 once firmware supports the expander.", 15, color=MUTED)
+    s.text(53, 1006, "GPIO16, GPIO17 and GPIO1 are then available for the three actuator controls.", 15, color=MUTED)
     s.text(53, 1350, "Interface board · internal connections", 23, bold=True)
     for file, y in (("bench-interface-layout-v1.png", 1390), ("bench-interface-solder-v1.png", 1955)):
         inset = Image.open(source["MEDIA"] / file).convert("RGB")
@@ -193,45 +199,45 @@ def source_icon(x, y, w, h):
 
 
 band("Power entry, protection and conversion", "12 V DC enters at the left. The factory mains lead and car socket stay intact.", 142, 46)
-p24 = "Pi power board"
-pi = "Raspberry Pi 5"
-esp = "ESP32-S3 breakout"
+p24 = "Host power board"
+pi = "Host computer"
+esp = "Microcontroller"
 iface = "Interface perfboard"
-pca = "PCA9685"
+pca = "PWM lamp controller"
 power_parts = (
-    ("AUCARAUTO", (46, 239, 172, 94), [], [("Car socket", 304, CABLE)], "#354a54", "External 12 V adapter", source_icon),
+    ("12 V PSU", (46, 239, 172, 94), [], [("Car socket", 304, CABLE)], "#354a54", "External AC–DC adapter", source_icon),
     ("Car plug lead", (247, 239, 175, 122), [("Plug", 304, CABLE)],
      pins(("+", "−"), 304, (RED, BLACK), 24), "#fff9ee", "Selection pending", None),
-    ("Cable Anderson", (465, 239, 155, 122), pins(("+", "−"), 304, (RED, BLACK), 24),
+    ("Cable disconnect", (465, 239, 155, 122), pins(("+", "−"), 304, (RED, BLACK), 24),
      pins(("Mate +", "Mate −"), 304, (RED, BLACK), 24), "#e0e9ed", "", None),
-    ("Panel Anderson", (655, 239, 155, 122), pins(("Mate +", "Mate −"), 304, (RED, BLACK), 24),
+    ("Panel disconnect", (655, 239, 155, 122), pins(("Mate +", "Mate −"), 304, (RED, BLACK), 24),
      pins(("+", "−"), 304, (RED, BLACK), 24), "#e0e9ed", "", None),
     ("Main fuse", (868, 239, 140, 92), [("Source", 304, RED)], [("Load", 304, RED)], "#f9ecdb", "Positive lead", None),
     ("12 V fuse block", (1088, 220, 203, 229), [("Feed", 304, RED)],
      pins(("Way 1", "Way 2", "Way 3", "Way 4 open"), 276, (RED, RED, RED, PLAN), 44), "#e0e9ed", "Three fitted branches", None),
     (p24, (1395, 205, 166, 117), pins(("VIN V", "VIN G"), 271, (RED, BLACK)),
-     [("USB-C out", 272, CABLE)], BOARD, "P24 · input pads", None),
+     [("USB-C out", 272, CABLE)], BOARD, "12 V input pads", None),
     (pi, (1644, 205, 195, 117), [("USB-C in", 272, CABLE)],
      pins(("USB-A", "Fan header"), 260, (CABLE, CABLE), 27), BOARD, "Host", chip_icon),
-    ("Pi active cooler", (1960, 202, 166, 91), [("Fan plug", 287, CABLE)], [], "#e0e9ed", "Factory lead", None),
+    ("Host cooler", (1960, 202, 166, 91), [("Fan plug", 287, CABLE)], [], "#e0e9ed", "Factory lead", None),
     ("12 → 5 V", (1405, 338, 166, 122), pins(("IN+", "IN−"), 391, (RED, BLACK)),
-     pins(("OUT+", "OUT−"), 386, (GOLD, BLACK)), BOARD, "P15 converter", chip_icon),
+     pins(("OUT+", "OUT−"), 386, (GOLD, BLACK)), BOARD, "5 V DC converter", chip_icon),
     ("LED fuse", (1980, 340, 160, 56), [("Source", 366, GOLD)], [("Load", 366, GOLD)], "#f9ecdb", "", None),
     ("Logic fuse", (1980, 412, 160, 56), [("Source", 438, GOLD)], [("Load", 438, GOLD)], "#f9ecdb", "", None),
 )
 for name, box, left, right, fill, subtitle, icon in power_parts:
     component(name, box, left, right, fill=fill, subtitle=subtitle, icon=icon)
-connect(("AUCARAUTO", "Car socket"), ("Car plug lead", "Plug"), CABLE)
+connect(("12 V PSU", "Car socket"), ("Car plug lead", "Plug"), CABLE)
 for symbol, color in (("+", RED), ("−", BLACK)):
-    connect(("Car plug lead", symbol), ("Cable Anderson", symbol), color)
-    connect(("Cable Anderson", "Mate "+symbol), ("Panel Anderson", "Mate "+symbol), color)
-connect(("Panel Anderson", "+"), ("Main fuse", "Source"), RED)
+    connect(("Car plug lead", symbol), ("Cable disconnect", symbol), color)
+    connect(("Cable disconnect", "Mate "+symbol), ("Panel disconnect", "Mate "+symbol), color)
+connect(("Panel disconnect", "+"), ("Main fuse", "Source"), RED)
 connect(("Main fuse", "Load"), ("12 V fuse block", "Feed"), RED)
 connect(("12 V fuse block", "Way 1"), (p24, "VIN V"), RED, gutter=1357)
 connect(("12 V fuse block", "Way 2"), ("12 → 5 V", "IN+"), RED, gutter=1344)
 connect((p24, "USB-C out"), (pi, "USB-C in"), CABLE)
-connect((pi, "Fan header"), ("Pi active cooler", "Fan plug"), CABLE)
-line([point("Panel Anderson", "−"), (837, 328), (837, 480), (1860, 480)], BLACK)
+connect((pi, "Fan header"), ("Host cooler", "Fan plug"), CABLE)
+line([point("Panel disconnect", "−"), (837, 328), (837, 480), (1860, 480)], BLACK)
 line([(1860, 480), (1380, 480), (1380, 289), point(p24, "VIN G")], BLACK)
 line([(1380, 409), point("12 → 5 V", "IN−")], BLACK)
 rail_taps.add((1380, 409, BLACK))
@@ -253,16 +259,17 @@ button_rows = [(name, 1410+index*75, pad) for index, (name, pad)
                in enumerate(zip(source["BUTTONS"], "BDFHJLNPRT", strict=True))]
 esp_right = [("Serial USB-C", 548, CABLE)]
 esp_right += [(f"IN · {name}", y+83, TEAL) for name, y in sensor_rows]
-esp_right += [(f"BTN{index:02}", y+24, TEAL) for index, (_, y, _) in enumerate(button_rows, 1)]
+esp_right += [(f"BTN{index:02}", y+24, TEAL) for index, (_, y, _) in enumerate(button_rows, 1)
+              if index in BUTTON_GPIOS]
 esp_right += [
     ("3V3", 2228, LOGIC_3V3), ("GND", 2246, BLACK),
     ("SDA", 2264, VIOLET), ("SCL", 2282, VIOLET),
     ("LED DATA", 2364, TEAL),
     ("OUT · left lamp", 2471, BLUE), ("OUT · right lamp", 2495, BLUE),
-    ("Trap trigger · TBD", 2775, PLAN),
+    ("Trap trigger", 2775, PLAN), ("Launcher trigger", 2795, PLAN), ("Servo PWM", 2815, PLAN),
 ]
 component(esp, (885, 488, 235, 2343), right=esp_right,
-          subtitle="FNK0099 Lite · FNK0091 breakout")
+          subtitle="ESP32-S3 · GPIO terminal numbers")
 connect((pi, "USB-A"), (esp, "Serial USB-C"), CABLE, gutter=1886)
 
 band("Break-beam sensors", "Each TX has two wires. Each RX has two supply wires and a separate input wire.", 529)
@@ -285,7 +292,8 @@ for name, y in sensor_rows:
 
 last_pullup = sensor_rows[-1][1]+90
 line([(1684, 589), (1684, last_pullup)], PLAN, planned=True)
-line([(1183, 2228), (1183, 589), (1684, 589)], PLAN, planned=True)
+line([(1155, 2228), (1155, 589), (1684, 589)], PLAN, planned=True)
+rail_taps.add((1155, 2228, LOGIC_3V3))
 
 band("Illuminated buttons", "NO and COM are the switch contacts. The LED ring has its own 12 V and return terminals.", 1340)
 
@@ -297,20 +305,35 @@ iface_left += [
     ("K9 · Lamp L in", 2471, BLUE), ("K16 · Lamp R in", 2495, BLUE),
 ]
 iface_right += [
-    ("A8 · COM return", 1404, BLACK), ("M9 · 5V_LOGIC", 2210, GOLD),
+    ("A8 · COM return", 1420, BLACK), ("M9 · 5V_LOGIC", 2210, GOLD),
     ("N9 · SDA high", 2276, VIOLET), ("O9 · SCL high", 2294, VIOLET),
     ("P9 · LCD VCC", 2312, GOLD), ("Q9 · LCD GND", 2330, BLACK),
     ("X13 · Buffered data", 2409, TEAL), ("X12 · Data GND", 2427, BLACK),
     ("V7 · Reservoir +", 2457, GOLD), ("X7 · Reservoir −", 2476, BLACK),
     ("K10 · Lamp L out", 2506, BLUE), ("L16 · Lamp R out", 2532, BLUE),
 ]
-component(iface, (1259, 1380, 281, 1173), iface_left, iface_right,
-          subtitle="Pad IDs match the separate copper drawing")
+component(iface, (1450, 1380, 210, 1173), iface_left, iface_right)
+expander = "I²C input expander"
+expander_pins = [(channel, button_rows[index-1][1]+24, TEAL)
+                 for index, channel in EXPANDER_BUTTONS.items()]
+component(expander, (1163, 1518, 249, 247),
+          pins(("SDA", "SCL", "VIN · 3.3 V", "GND"), 1608, (VIOLET, VIOLET, LOGIC_3V3, BLACK)),
+          expander_pins, fill="#fbefda", outline="#bb9a57", subtitle="0x20 · firmware support pending")
+for esp_pin, port, color, gutter in (
+    ("SDA", "SDA", VIOLET, 1125), ("SCL", "SCL", VIOLET, 1132),
+    ("3V3", "VIN · 3.3 V", LOGIC_3V3, 1139), ("GND", "GND", BLACK, 1146),
+):
+    junction = (gutter, point(esp, esp_pin)[1])
+    target = point(expander, port)
+    line([junction, (gutter, target[1]), target], color, planned=True)
+    rail_taps.add((*junction, color))
 for index, (name, y, pad) in enumerate(button_rows, 1):
     btn = f"BTN{index:02} · {name}"
     component(btn, (2140, y, 270, 75), pins(("NO", "Ring +", "Ring −"), y+24, (TEAL, RED, BLACK)),
               [("COM", y+24, BLACK)], fill="#e4edf4", outline="#829cae", icon=dial_icon)
-    connect((esp, f"BTN{index:02}"), (iface, f"{pad}7"), TEAL)
+    channel = EXPANDER_BUTTONS.get(index)
+    origin = (expander, channel) if channel else (esp, f"BTN{index:02}")
+    connect(origin, (iface, f"{pad}7"), TEAL, planned=channel is not None)
     connect((iface, f"{pad}8"), (btn, "NO"), TEAL)
     tap("panel+", (btn, "Ring +"))
     tap("panel−", (btn, "Ring −"))
@@ -337,7 +360,7 @@ tap("logic+", (iface, "M9 · 5V_LOGIC"))
 tap("pixel+", (iface, "V7 · Reservoir +"))
 tap("pixel−", (iface, "X7 · Reservoir −"))
 
-lcd = "LCD1602 display"
+lcd = "16×2 LCD"
 component(lcd, (2140, 2241, 316, 102), pins(("SDA", "SCL", "VCC", "GND"), 2276,
           (VIOLET, VIOLET, GOLD, BLACK)), fill="#d7e5ec", icon=lambda x, y, w, h:
           s.box((x+108, y+32, x+w-22, y+h-11), "#426c9c", "#315c7f", 5))
@@ -371,12 +394,12 @@ rail_taps.update(((1835, 2463, BLACK), (*first_pixel_ground, BLACK)))
 for rail, pin in (("pixel+", "+5 V"), ("pixel+", "Far feed +5 V"), ("pixel−", "Far feed GND")):
     tap(rail, (strips[0], pin))
 
-band("Fixed-colour status lamps", "Each lamp has its own 5V_LOGIC feed and one proposed PCA9685 open-drain return, LED0–LED9.", 2570)
+band("Fixed-colour status lamps", "Each lamp has its own 5V_LOGIC feed and one proposed PWM lamp controller open-drain return, LED0–LED9.", 2570)
 lamp_rows = [(i, 2696+i*48) for i in range(10)]
 component(pca, (1268, 2598, 269, 573),
           pins(("SDA", "SCL", "VCC · 3V3", "GND"), 2640, (VIOLET, VIOLET, LOGIC_3V3, BLACK)),
           [(f"LED{index}", y+29, VIOLET) for index, y in lamp_rows],
-          subtitle="P26 · verify current and open-drain mode", icon=chip_icon)
+          subtitle="Verify current and open-drain mode", icon=chip_icon)
 for esp_pin, port, color, gutter in (
     ("SDA", "SDA", VIOLET, 1152), ("SCL", "SCL", VIOLET, 1165),
     ("3V3", "VCC · 3V3", LOGIC_3V3, 1183), ("GND", "GND", BLACK, 1198),
@@ -392,13 +415,13 @@ for index, y in lamp_rows:
     tap("logic+", (lamp, "+"))
     connect((pca, f"LED{index}"), (lamp, "−"), VIOLET)
 
-band("F5305S modules and switched loads", "Match DC ± and OUT ± markings to the fitted board. Verify the trigger terminals and boot OFF behaviour.", 3200)
-for side, top, pad, gutter in (("Left", 3280, "K10 · Lamp L out", 1582),
-                               ("Right", 3455, "L16 · Lamp R out", 1621)):
-    driver, lamp = f"{side} F5305S", f"{side} yellow lamp"
+band("MOSFET drivers and switched loads", "Match DC ± and OUT ± markings to the fitted board. Verify the trigger terminals and boot OFF behaviour.", 3200)
+for side, top, pad, gutter in (("Left", 3280, "K10 · Lamp L out", 1674),
+                               ("Right", 3455, "L16 · Lamp R out", 1687)):
+    driver, lamp = f"{side} MOSFET driver", f"{side} yellow lamp"
     component(driver, (2155, top, 232, 121),
               pins(("Trigger", "Trig return", "DC+", "DC−"), top+43, (BLUE, BLACK, RED, BLACK)),
-              pins(("OUT+", "OUT−"), top+62, (LOAD, LOAD)), subtitle="JZK P16", icon=chip_icon)
+              pins(("OUT+", "OUT−"), top+62, (LOAD, LOAD)), subtitle="Optocoupled switch", icon=chip_icon)
     component(lamp, (2521, top+18, 232, 88), pins(("Load lead 1", "Load lead 2"), top+62, (LOAD, LOAD)),
               fill="#f7eac4", outline="#bb974a")
     connect((iface, pad), (driver, "Trigger"), BLUE, gutter=gutter)
@@ -408,7 +431,7 @@ for side, top, pad, gutter in (("Left", 3280, "K10 · Lamp L out", 1582),
     connect((driver, "OUT−"), (lamp, "Load lead 2"), LOAD)
 
 top = 3630
-driver, magnet = "Trap F5305S · proposed", "KK-P20/15 magnet"
+driver, magnet = "Trap MOSFET driver", "Holding magnet"
 component(driver, (2155, top, 232, 121), pins(("Trigger", "Trig return", "DC+", "DC−"), top+43, (PLAN,)*4),
           pins(("OUT+", "OUT−"), top+62, (PLAN, PLAN)), fill="#fbefda", outline="#bb9a57", icon=chip_icon)
 component(magnet, (2521, top+18, 232, 88), pins(("Lead A", "Lead B"), top+62, (PLAN, PLAN)),
@@ -418,7 +441,7 @@ component(suppression, (2787, top+24, 163, 82), pins(("A", "B"), top+62, (PLAN, 
           fill="#fbefda", outline="#bb9a57")
 line([point("12 V fuse block", "Way 4 open"), (1331, 408), (1331, 526), (1665, 526),
       (1665, top+79), point(driver, "DC+")], PLAN, planned=True)
-trigger_origin = point(esp, "Trap trigger · TBD")
+trigger_origin = point(esp, "Trap trigger")
 trigger_dest = point(driver, "Trigger")
 line([trigger_origin, (1222, trigger_origin[1]), (1222, 3183), (1640, 3183),
       (1640, trigger_dest[1]), trigger_dest], PLAN, planned=True)
@@ -436,14 +459,21 @@ for label, lead, pin, branch_x, bend_y, approach_x in (
 s.text(1920, 3770, "Trap branch stays open until driver suitability, measured load, fuse, suppression and duty are verified.",
        15, color=PLAN)
 
-band("Launcher and route servo · open", "Device terminals shown by function. Electrical parts, protection and control assignments are pending.", 3820)
-for name, target, y, labels in (
-    ("Launcher coil", "Launcher driver", 3895, ("Lead 1", "Lead 2")),
-    ("Route servo", "Servo supply / control", 3970, ("Supply", "GND", "Signal")),
+band("Launcher and route servo · open", "Device terminals shown by function. Control GPIOs reserved. Electrical parts and protection are pending.", 3820)
+for name, target, y, labels, control, port, first_x, bend_y, last_x in (
+    ("Launcher coil", "Launcher driver", 3895, ("Lead 1", "Lead 2"),
+     "Launcher trigger", "Trigger in", 1214, 3190, 1631),
+    ("Route servo", "Servo supply / interface", 3970, ("Supply", "GND", "Signal"),
+     "Servo PWM", "PWM in", 1206, 3198, 1617),
 ):
     terminals_at = pins(labels, y+31, (PLAN,)*len(labels), 15)
     component(name, (2521, y-5, 238, 70), terminals_at, fill="#fbefda", outline="#bb9a57")
-    component(target, (2168, y-5, 233, 70), right=terminals_at, fill="#fbefda", outline="#bb9a57")
+    component(target, (2168, y-5, 233, 70), left=[(port, y+31, PLAN)], right=terminals_at,
+              fill="#fbefda", outline="#bb9a57")
+    start = point(esp, control)
+    end = point(target, port)
+    line([start, (first_x, start[1]), (first_x, bend_y), (last_x, bend_y),
+          (last_x, end[1]), end], PLAN, planned=True)
     for label in labels:
         connect((target, label), (name, label), PLAN, planned=True)
 

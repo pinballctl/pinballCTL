@@ -72,6 +72,7 @@ These items are listed by product name. The Need checklist above uses direct Ama
 | Part | Product | Pack | Use |
 | --- | --- | --- | --- |
 | P29 | <img class="part-thumbnail" src="./media/test-bench-parts/p29-sentorise.jpg" alt="SENTORISE quick disconnects with cap and panel bracket" width="84" height="84" loading="lazy"> [SENTORISE 50 A Anderson-style quick-disconnect kit](https://www.sentorise.com/products/anderson-quick-connector) | 1 kit with cover and bracket, advertised 6–12 AWG | Matched supply and panel halves for the 12 V inlet. Match each contact to its conductor. |
+| P33 | 3.3 V [MCP23017 I²C input expander breakout](https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts), planned | 1 | Moves three buttons onto the shared 3.3 V bus at `0x20`. See the [expander plan](wiring.md#planned-i2c-button-expander) for pinout and firmware requirements. |
 | P32 | 12 V car-socket plug pigtail, selection pending | 1 | Removable lead between the AUCARAUTO socket and the SENTORISE connector. Verify the continuous current rating, polarity and conductor-to-contact fit. |
 | P31 | FanWeiLingSu 50 A Anderson-style quick connectors | 1 pack of eight connectors with 6 AWG terminals | Spares. Verify keying, contact fit and polarity before mixing with the SENTORISE kit. The supplied terminals are for 6 AWG. |
 | F10 | HonQian black nylon screw-mount cable-tie set | 1 set, 600 pieces including ties, mounts and screws | Restrain the loom on the carrier and console. |
