@@ -56,7 +56,7 @@ Bumper stations sense passage. Yellow lamps show MOSFET output activity; the ben
 
 ![Assembly with the ball course, LCD, blue input buttons, yellow output lamps and perimeter lighting.](./media/bench-course-front-right-v7.png)
 
-The render shows the overall arrangement. The **dimensioned plan below shows component placement**. See the [illustrated wiring diagrams](test-bench/wiring.md#illustrated-wiring-diagrams) for electrical connections and the planned trap magnet branch.
+The render shows the overall arrangement. The **dimensioned plan below shows component placement**. See the [complete wiring diagram](test-bench/wiring.md#complete-wiring-diagram) for electrical connections and the planned trap magnet branch.
 
 ![Dimensioned course and component-bay plan.](./media/bench-course-layout.png)
 

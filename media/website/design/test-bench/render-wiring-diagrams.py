@@ -24,9 +24,10 @@ def pixels(values):
 
 
 class Sheet:
-    def __init__(self, title, subtitle, height):
+    def __init__(self, title, subtitle, height, *, width=WIDTH):
         self.height = height
-        self.image = Image.new("RGB", pixels((WIDTH, height)), PAPER)
+        self.width = width
+        self.image = Image.new("RGB", pixels((width, height)), PAPER)
         self.draw = ImageDraw.Draw(self.image)
         self.fonts = {}
         self.text(44, 31, title, 45, bold=True)
@@ -102,9 +103,9 @@ class Sheet:
 
     def footer(self, entries, detail):
         y = self.height-70
-        self.box((44, y, WIDTH-44, self.height-20), "#e5eeeb", "#d1dfdc", 8)
+        self.box((44, y, self.width-44, self.height-20), "#e5eeeb", "#d1dfdc", 8)
         x = 64
-        spacing = min(192, (WIDTH-128)//len(entries))
+        spacing = min(192, (self.width-128)//len(entries))
         for name, color in entries:
             if color == PLAN:
                 self.dashed(x, x+25, y+16)

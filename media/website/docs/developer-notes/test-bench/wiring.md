@@ -2,6 +2,14 @@
 
 <span id="overhead-wiring-loom"></span>
 
+## Complete wiring diagram
+
+[![Single illustrated wiring diagram with the power inlet on the left, separate fused rails, and individual wires running to the illustrated component terminals.](./media/test-bench-wiring-complete.webp)](./media/test-bench-wiring-complete.webp)
+
+Open the image at full size to trace the wiring. Start at the AUCARAUTO adapter in the upper left and follow the Anderson inlet, fuses and converters to the seven distribution rails. Each take-off line represents one conductor. Filled dots join wires. Crossings with gaps remain separate. The two perfboard insets show the fitted parts and internal solder-side connections.
+
+ESP terminal labels identify functions until GPIO numbers are assigned in the firmware manifest. The distribution rails show electrical nodes; the physical splitter and terminal layout still needs verifying. Optional pull-ups and the proposed magnet, launcher and servo connections use dashed lines. The actuator branches stay open until the parts, protection and controls are verified.
+
 ## Illustrated wiring diagrams
 
 ### Power and distribution
