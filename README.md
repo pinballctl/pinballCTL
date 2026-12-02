@@ -1,48 +1,29 @@
 # Pinball CTL
 
-A browser-based control platform for homebrew pinball machines. Author hardware,
-rules, scoring, lighting and media on a Raspberry Pi; an ESP32-S3 handles supported
-real-time I/O and enforces output safety limits over framed USB serial.
+Pinball CTL helps you build and run your own homebrew pinball machine. A
+Raspberry Pi runs the game software, while an ESP32-S3 reads switches, controls
+supported outputs and enforces configured coil safety limits. Use your browser
+to configure hardware, create game rules and scoring, and add lighting, sound
+and backglass displays.
 
 - [Website](https://www.pinballctl.com/)
-- [Getting started](https://www.pinballctl.com/docs/user-guide/getting-started/)
-- [Releases and changelog](https://github.com/pinballctl/pinballctl/releases)
-- [Developer Guide](media/website/docs/developer-guide/index.md)
-- [Test Bench](media/website/docs/developer-notes/test-bench.md)
+- [Documentation](https://www.pinballctl.com/docs/)
+- [Releases](https://github.com/pinballctl/pinballctl/releases)
 
 ## Quick start
 
-Use Python 3.11 or later and a virtual environment. For a development checkout:
+For a cabinet or test bench, use a Raspberry Pi 5 with 64-bit Raspberry Pi OS.
+Install a tagged release or run from a source checkout for development, then
+open the web interface from a browser on the same network. You can get the
+software running before connecting an ESP32-S3. For your first hardware test,
+start with one switch and keep coil power disconnected.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/pinballctl all start
-```
-
-Open `http://localhost:8888` (or the Pi's hostname). Follow the getting-started guide
-for machine setup, default credentials and your first input. Keep coils and other
-high-current loads disconnected during initial setup; software checks cannot
-validate electrical wiring.
-
-## Repository
-
-| Directory | Contents |
-| --- | --- |
-| `src/pinballctl/webapp/` | Flask application and admin UI |
-| `src/pinballctl/runtime/` | USB bridge, rules, game, lighting and other machine services |
-| `src/firmware/` | ESP32-S3 firmware |
-| `src/pinballctl/runtime/godot/`, `media/backglass/` | Godot display host and sample projects |
-| `media/website/` | GitHub Pages source, all website guides and build tools |
-| `tests/`, `utils/` | Tests and project utilities |
-
-Website guides are authored in `media/website/docs/`, with documentation images in
-`media/website/assets/docs/`. Current test-bench engineering sources live in
-`media/website/design/test-bench/`. Website builds use temporary directories under `build/`.
-The Pages workflow uploads `build/site/`, removes it and deploys pushes to `main`.
-See [Website](media/website/docs/developer-notes/website-and-search.md#build-output) for previewing,
-editing and deployment. Runtime data in `src/instance/` and local backups are not
-source files.
+For development and previewing gameplay, you can run Pinball CTL directly on
+macOS. On Windows, you can use a browser to connect to a Pi or try running the
+app locally in WSL 2 with Ubuntu. A Linux virtual machine is another
+experimental option, and Docker requires a custom setup. See the
+[Getting Started guide](https://www.pinballctl.com/docs/user-guide/getting-started/)
+for prerequisites, installation commands and your first input test.
 
 ## Licence
 
