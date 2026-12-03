@@ -71,7 +71,7 @@ The three reserved GPIOs are **logic signals**. GPIO16 and GPIO17 require verifi
 
 Follow the input from the **AUCARAUTO adapter** through the **Anderson disconnect**, **main fuse** and **four-way branch fuse block**. Each row shows one branch. The 5 V converter has separate fuses for lighting and logic. GND labels refer to the common DC return. Open circles mark terminals and filled dots mark junctions.
 
-The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The Prototype 2 launcher and route servo have reserved control GPIOs. Their electrical parts and supplies are pending.
+The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed switch is a third JZK F5305S module. Keep the branch open until its electrical suitability, fuse, inductive suppression, control and duty limit are verified. The Prototype 3 launcher and route servo have reserved control GPIOs. Their electrical parts and supplies are pending.
 
 <span id="power-and-host-connections"></span>
 <span id="single-power-inlet"></span>

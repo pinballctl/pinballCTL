@@ -356,7 +356,7 @@ label(709, 1238, "6 key lights", 15, bold=True, anchor="mt")
 label(956, 1121, "10 fixed-colour status lamps", 24, bold=True)
 label(957, 1150, "5 V common feed · individual PCA9685 open-drain returns", 15, fill=secondary)
 
-label(852, 1298, "Prototype 2 launcher and route servo · wiring pending selection", 14,
+label(852, 1298, "Planned launcher and route servo · wiring pending selection", 14,
       bold=True, anchor="mm", fill=pending)
 rounded((45, 1318, 1715, 1381), 10, fill="#e0daca")
 for ix, (color, name) in enumerate(((red, "12 V"), (ground, "Ground / USB power"), (orange, "Fused 5 V"),
