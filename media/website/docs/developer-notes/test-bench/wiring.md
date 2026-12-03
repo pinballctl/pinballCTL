@@ -85,7 +85,10 @@ The Pi power board takes protected 12 V at its VIN pads and powers the Pi throug
 
 ### Main 12 V fuse
 
-For the initial bench with the actuator branches disconnected, use the **red 10 A standard ATO/ATC blade fuse** and one capped holder from the [P18 kit](shopping-list.md#main-fuse-kit). Fit the holder in the positive 12 V DC feed before the four-way fuse block, near the power inlet as shown, and keep the unfused wiring short and protected. Each outgoing branch retains its own fuse.
+For the initial bench with the actuator branches disconnected, use a **red 10 A standard ATO/ATC blade fuse** from the [P18 kit](shopping-list.md#power-and-interfaces). Place it in the positive 12 V DC feed near the power inlet and keep the unfused wiring short and protected. Each outgoing branch retains its own fuse.
+
+- **Main fuse in the four-way box:** with power disconnected, wires disconnected and fuses removed, check with a meter that the slots are electrically independent. Feed 12 V positive to one terminal of slot 1. Connect the opposite terminal of slot 1 to the three branch inputs through an insulated distribution connector rated for the combined load. Fit the 10 A fuse in slot 1 and use slots 2–4 for the Pi converter, 5 V converter and 12 V indicators. This uses all four slots.
+- **Separate main holder:** use a capped holder from the kit upstream of the four-way box, as shown in the diagrams. This leaves one slot available for the planned magnet branch.
 
 The estimated sustained load is **about 6.5 A at 12 V**. Allow 25.75 W for the Pi supply at its 5.15 V / 5 A output rating, 30.3 W for 101 pixels at 60 mA per pixel, and 5 W for other 5 V electronics. At an assumed 85% efficiency for each converter, those loads draw about 6 A from the 12 V supply. The remaining 0.5 A is an allowance for direct 12 V indicators. [52Pi power board specification](https://wiki.52pi.com/index.php?title=EP-0225) · [Adafruit pixel current estimate](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/)
 
