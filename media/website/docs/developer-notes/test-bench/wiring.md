@@ -83,6 +83,14 @@ The plan shows the external PSU’s 12 V DC lead going directly to the cable hal
 
 The Pi power board takes protected 12 V at its VIN pads and powers the Pi through USB-C. A data-capable USB cable from the Pi or development host connects to the ESP serial/programming port and powers the ESP. Keep the Pi supply, fused lighting and logic feeds, and USB VBUS separate.
 
+### Main 12 V fuse
+
+For the initial bench with the actuator branches disconnected, use the **red 10 A standard ATO/ATC blade fuse** and one capped holder from the [P18 kit](shopping-list.md#main-fuse-kit). Fit the holder in the positive 12 V DC feed before the four-way fuse block, near the power inlet as shown, and keep the unfused wiring short and protected. Each outgoing branch retains its own fuse.
+
+The estimated sustained load is **about 6.5 A at 12 V**. Allow 25.75 W for the Pi supply at its 5.15 V / 5 A output rating, 30.3 W for 101 pixels at 60 mA per pixel, and 5 W for other 5 V electronics. At an assumed 85% efficiency for each converter, those loads draw about 6 A from the 12 V supply. The remaining 0.5 A is an allowance for direct 12 V indicators. [52Pi power board specification](https://wiki.52pi.com/index.php?title=EP-0225) · [Adafruit pixel current estimate](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/)
+
+Before powering the bench, verify that the fuse holder, the fitted fuse’s DC rating and the shared feed wiring and terminals are suitable for this circuit. Match the terminals to the actual lead size. The listed 16–22 AWG spades do not fit the kit’s advertised 12 AWG leads. During bring-up, measure inrush and sustained current under the heaviest planned load and check them against the fuse’s time-current curve and temperature derating. Recheck the sizing before connecting the magnet, powered launcher or route servo. [Littelfuse fuse selection guide](https://lv.mouser.com/pdfDocs/Littelfuse_Fuseology_Selection_Guidepdf-4.pdf)
+
 ### Signals and loads
 
 [![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
