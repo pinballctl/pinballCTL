@@ -63,6 +63,12 @@ Grounding U1 pin 1 enables its first buffer channel. The ESP firmware enforces o
 | Right lamp control | **K16** from ESP; **L16** to driver | Second P16 control input, with the same active-high and ground-return requirements. |
 | Button return | **A8 = GND** | Daisy-chain of the ten switch-return contacts. The blue LED rings have separate 12 V supply/return wiring. |
 
+### Status lamp controller
+
+The separate PCA9685 module shares the ESP32-S3’s 3.3 V I²C bus with the LCD level shifter. The proposed wiring gives each of the ten fixed-colour status lamps a fused 5 V feed and its own switched return. See the [panel status indicator requirements](wiring.md#panel-status-indicators) before connecting the lamps.
+
+[![Proposed wiring for the PCA9685 lamp controller, showing the ESP32-S3 I²C and power connections, ten switched lamp returns, and the common fused 5 V feed.](./media/test-bench-wiring-lamp-controller.webp)](./media/test-bench-wiring-lamp-controller.webp)
+
 ### Input connections
 
 | Input / resistor | Controller harness pad | Button contact pad | Panel function |
