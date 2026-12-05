@@ -6,6 +6,8 @@ The bench provides physical inputs and visible outputs for testing Ball Manageme
 
 ![Prototype 4 render showing the open pine electronics box with an inward-facing RGB strip beside the removable MDF course, with the LCD at the upper left and the buttons and yellow flipper indicators along the front.](./media/test-bench-prototype-4.webp)
 
+<p><img src="./media/test-bench-prototype-4-electronics.webp" alt="Overhead render of the Prototype 4 electronics layout inside the open wooden box." style="width: min(320px, 65%);"></p>
+
 In the first dry fit, the ball could stop along the wooden guides. Raising the back helped, but the ball still stalled. Steeper guides needed more room than the original two-sided channels allowed. Removing the upper walls where they were unnecessary made room to angle the remaining guides more steeply. The ball rolled through the revised course in an initial gravity test.
 
 The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test. The [Heschen HS-1564B solenoid (P34)](test-bench/shopping-list.md#launcher) is listed as a trial part.
