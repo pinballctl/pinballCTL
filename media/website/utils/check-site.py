@@ -190,7 +190,7 @@ def main():
     assert test_bench['links'] == [
         ['Design ideas', 'developer-notes/test-bench'],
         ['Wiring', 'developer-notes/test-bench/wiring'],
-        ['Interface board', 'developer-notes/test-bench/interface-board'],
+        ['Interface Boards', 'developer-notes/test-bench/interface-board'],
         ['Components', 'developer-notes/test-bench/shopping-list'],
         ['Inventory', 'developer-notes/test-bench/inventory'],
     ]

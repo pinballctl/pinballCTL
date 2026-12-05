@@ -1,138 +1,62 @@
-# Interface board
+# Interface Boards
 
-The bench wiring design uses a custom perfboard between the ESP32-S3 and the console peripherals. It gives the ten button inputs defined idle levels, holds the lamp-driver controls low while the ESP pins are undriven, buffers 3.3 V LED data for the 5 V pixels and shifts the LCD's I²C signals between 3.3 V and 5 V. The eight optical sensors connect separately to the ESP. The perfboard is specific to this bench wiring and the drawings are assembly references for the proposed layout.
+Prototype 4 splits the original combined perfboard into small circuits you can build and test one at a time. Start with the button inputs, then add the RGB strip, display and launcher as needed.
 
-## Single soldered interface board
+<span id="single-soldered-interface-board"></span>
+<span id="board-layout-and-fitted-parts"></span>
+<span id="input-connections"></span>
+<span id="pull-up-pull-down"></span>
+<span id="wiring-diagram-and-harness"></span>
+<span id="copper-side-links"></span>
+<span id="mounting"></span>
 
-A **70 × 50 mm isolated-pad perfboard** carries the button pull-ups, lamp-control pull-downs, LED buffer, LCD level shifter and reservoir capacitors. Sensors connect separately to the ESP under the [sensor wiring requirements](wiring.md#direct-sensor-connections).
+## Five-channel pull-up / pull-down board
 
-![Photorealistic render of the proposed interface board and wiring harness, with both solder joints visible on each upright resistor.](./media/bench-interface-realistic-v1.png)
+One **11 × 8 hole** section of **2.54 mm isolated-pad perfboard** gives you five independent signal channels. Each channel has a controller connection and a device connection. They are joined together, with one resistor branching off to set the signal's idle state. Make two copies for the ten buttons. Use another copy if you want the two flipper-indicator triggers on their own board.
 
-The render shows the harness at the board. Teal leads are the controller
-button inputs on row 7. Amber leads go to the button contacts on row 8. The
-heavier red and black pair connects to the reservoir capacitor leads underneath
-the board. Match connections by the [pad tables](#wiring-diagram-and-harness).
-The bends and free ends illustrate routing. Physical fit and electrical
-operation still require bench verification.
+[![Five-channel perfboard layout with the component side above and the mirrored solder side below. Channel 1 shows a pull-up and channel 5 shows a pull-down.](./media/test-bench-pull-board-5-channel.svg)](./media/test-bench-pull-board-5-channel.svg)
 
-![Enlarged side views identify the separate lead holes for R11, R12, R13 and R14.](./media/bench-interface-resistor-pads-v1.png)
-
-Each upright resistor has a lead beneath the body and an insulated return lead
-entering the next isolated pad in the same column.
-
-The drawings and tables show wiring on a **24 × 16 isolated-pad grid at 2.54 mm pitch**. The perfboard must accommodate this grid and the corner fixings.
-
-### Board layout and fitted parts
-
-![Dimensioned component-side layout.](./media/bench-interface-layout-v1.png)
-
-Grid labels are **A–X** and **1–16**. A1 is nominally **5.79 mm from the left and 5.95 mm from the top**; fixing holes sit outside the usable pad grid.
-
-U1's notch points left; **pin 1 is C14**. R1–R10 lie flat; R11–R14 stand upright with insulated return leads. U2 uses two six-pin headers soldered at both ends. I²C pull-ups must match the module's existing pull-ups and the 3.3 V/5 V sides.
-
-| Fitted item | Quantity / lead positions | Parts and mounting |
+| Use | Resistor | Select one rail per channel |
 | --- | --- | --- |
-| Isolated-pad perfboard | 1 × **70 × 50 mm**, nominal 1.6 mm thick | [P21 kit](shopping-list.md#controllers-and-connections). Each pad is electrically isolated; connected stripboard is unsuitable. |
-| R1–R10, **4.7 kΩ** | 10; columns **B D F H J L N P R T**, each from row **2 to 6** | P21; 10.16 mm lead span, with a body allowance of 6.3 × 2.5 mm. |
-| R11 / R12, **10 kΩ** | **K11–K12 / K14–K15** | P21; left/right lamp controls. Pull-downs require verified active-high P16 inputs. |
-| R13, **10 kΩ** | **A12–A13** | P21; holds LED input low when ESP pin is undriven. |
-| R14, **330 Ω** | **V12–V13** | P21; series LED-data resistor close to the first pixel. |
-| U1, **74AHCT125 DIP14** | Pins **1–7 = C14–I14**; **14–8 = C11–I11** | [P19 buffer](shopping-list.md#power-and-interfaces); 2.54 mm lead pitch, 7.62 mm row spacing. Soldered directly to the board. |
-| U2, **bidirectional I²C module** | HV row **N10–S10**; LV row **N14–S14** | [P20 level shifter](shopping-list.md#power-and-interfaces); PCB 15 × 13 mm in this orientation. This layout requires **10.16 mm header-row spacing**; the module must match the footprint. |
-| C1, **100 nF ceramic** | **C9–D9**; non-polarised | P21; short links to U1 VCC/GND, close to pin 14. |
-| C2 / C3, **470 µF / 16 V each** | C2 **+V2, −X2**; C3 **+V7, −X7** | P21; **940 µF in parallel**. Maximum envelope per capacitor: **Ø10 × 16 mm above the component face**. The stripe marks negative. |
-| Board mounting and harness | Four **10 mm** nylon spacers; insulated leads, ties, heat-shrink and solder | F01, F05/F06, F08, F10 and F14. |
+| Button input | 4.7 kΩ | Jumper row 3 to **row 1 (3.3 V)**. Released reads HIGH. The normally-open switch joins the signal to GND when pressed, so pressed reads LOW. |
+| Active-high lamp trigger | 10 kΩ | Jumper row 3 to **row 2 (GND)**. The driver trigger stays LOW while the ESP output is undriven. |
 
-### Wiring diagram and harness
+1. Connect **K1** to ESP **3V3** and **K2** to common **GND**. Join the marked pads on each rail with insulated wire.
+2. In each used column (**B, D, F, H, J**), fit the resistor from **row 3 to row 6**. Add the matching rail jumper underneath. The pull-up jumper passes over row 2 without touching it.
+3. Link **rows 6, 7 and 8** within that column. Connect **row 7** to the controller and **row 8** to the switch's **NO** contact or the driver's trigger input. Button **COM** contacts and lamp driver control returns go to common GND. Leave unused channels open.
+4. With power off and the controller disconnected, meter one channel before wiring the rest. Check continuity from row 7 to row 8 and the fitted resistance from row 7 to its selected rail, with the switch released or driver disconnected.
 
-![Electrical schematic for buttons, lamp controls, LED data and LCD level shifting.](./media/bench-interface-wiring-v1.png)
+Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channels. The two black flipper buttons go to **GPIO41 and GPIO42** as inputs. The two yellow lamp triggers come from **GPIO21 and GPIO47** as outputs. Confirm the driver modules are active-high and stay off through startup and reset before applying lamp power.
 
-**5V_LED** supplies the buffer and reservoir capacitors; **5V_LOGIC** supplies the LCD and level-shifter high side. These fused feeds and **ESP USB VBUS** remain separate. Ground is common; **3V3** comes from the USB-powered ESP.
+## RGB strip interface
 
-Grounding U1 pin 1 enables its first buffer channel. The ESP firmware enforces output protection.
+This board does one job. It gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. Use one channel of a **74AHCT125** ([TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)).
 
-| Connection | Board pad(s) | Other end |
-| --- | --- | --- |
-| ESP supply reference | **P15 = 3V3**, **Q15 = GND** | ESP 3.3 V and GND terminals; no external feed into ESP 5 V. |
-| Logic supply | **M9 = 5V_LOGIC** | Fused logic branch; LCD supply leaves at P9. |
-| Lighting supply / reservoir spur | **V7 (+), X7 (−)** capacitor-lead joints | Short, retained 18 AWG feed from the lighting distribution near the first pixel, joined directly to the capacitor leads. Full conductor cross-section is maintained. |
-| LED data | **A11** input; **X13** output and **X12** companion GND | ESP LED output → A11; X13/X12 → first pixel DIN/GND. X10/X11 are lighting-rail test pads, not a high-current output connector. |
-| LCD low side | **N15 = SDA**, **O15 = SCL** | ESP I²C pins at an initial 100 kHz; address and driver match the display. |
-| LCD high side | **N9 = SDA**, **O9 = SCL**, **P9 = 5V_LOGIC**, **Q9 = GND** | LCD's matching labelled pins. |
-| Left lamp control | **K9** from ESP; **K10** to driver | P16's verified active-high control input, with its control return connected to common GND as required by the module. |
-| Right lamp control | **K16** from ESP; **L16** to driver | Second P16 control input, with the same active-high and ground-return requirements. |
-| Button return | **A8 = GND** | Daisy-chain of the ten switch-return contacts. The blue LED rings have separate 12 V supply/return wiring. |
-
-### Status lamp controller
-
-The separate PCA9685 module shares the ESP32-S3’s 3.3 V I²C bus with the LCD level shifter. The proposed wiring gives each of the ten fixed-colour status lamps a fused 5 V feed and its own switched return. See the [panel status indicator requirements](wiring.md#panel-status-indicators) before connecting the lamps.
-
-[![Proposed wiring for the PCA9685 lamp controller, showing the ESP32-S3 I²C and power connections, ten switched lamp returns, and the common fused 5 V feed.](./media/test-bench-wiring-lamp-controller.webp)](./media/test-bench-wiring-lamp-controller.webp)
-
-### Input connections
-
-| Input / resistor | Controller harness pad | Button contact pad | Panel function |
-| --- | --- | --- | --- |
-| BTN01 / R1 | B7 | B8 | Start |
-| BTN02 / R2 | D7 | D8 | Fire |
-| BTN03 / R3 | F7 | F8 | Lock via expander GPA0, planned |
-| BTN04 / R4 | H7 | H8 | Ramp via expander GPA1, planned |
-| BTN05 / R5 | J7 | J8 | Orbit via expander GPA2, planned |
-| BTN06 / R6 | L7 | L8 | Target |
-| BTN07 / R7 | N7 | N8 | Bump 1 manual trigger |
-| BTN08 / R8 | P7 | P8 | Bump 2 manual trigger |
-| BTN09 / R9 | R7 | R8 | Left flipper input |
-| BTN10 / R10 | T7 | T8 | Right flipper input |
-
-The [expander plan](wiring.md#planned-i2c-button-expander) changes the controller end of F7, H7 and J7. The pull-ups and copper-side links stay in place. Bumper sensors and manual Bump buttons are separate inputs. Pad labels identify harness connections, not GPIO numbers. GPIO assignments must match the firmware manifest and the board's boot/memory restrictions.
-
-### Copper-side links
-
-![Mirrored solder-side connection map.](./media/bench-interface-solder-v1.png)
-
-The copper-side drawing mirrors the component side: **X is on the left, A on the right**. Insulated links join only the listed pads; crossings and intermediate pads are not junctions.
-
-<!-- interface-net-table:start -->
-| Net | Connected pads |
+| Connect | To |
 | --- | --- |
-| 3V3 | B2, D2, F2, H2, J2, L2, N2, P2, R2, T2, P14, P15 |
-| GND | D9, C14, G14, I14, E11, H11, K12, K15, A13, X2, X7, X11, X12, Q10, Q9, Q14, Q15, A8 |
-| 5V_LED | V2, V7, X10, C9, C11, D11, F14, G11 |
-| 5V_LOGIC | M9, P9, P10 |
-| LED_IN | A11, A12, D14 |
-| LED_BUFFER | E14, V12 |
-| LED_DIN | V13, X13 |
-| LAMP_L | K9, K10, K11 |
-| LAMP_R | K14, K16, L16 |
-| SDA_3V3 | N14, N15 |
-| SCL_3V3 | O14, O15 |
-| SDA_5V | N9, N10 |
-| SCL_5V | O9, O10 |
-| BTN01 | B6, B7, B8 |
-| BTN02 | D6, D7, D8 |
-| BTN03 | F6, F7, F8 |
-| BTN04 | H6, H7, H8 |
-| BTN05 | J6, J7, J8 |
-| BTN06 | L6, L7, L8 |
-| BTN07 | N6, N7, N8 |
-| BTN08 | P6, P7, P8 |
-| BTN09 | R6, R7, R8 |
-| BTN10 | T6, T7, T8 |
-| No connection | H14, I11, F11, R10, S10, R14, S14 |
-<!-- interface-net-table:end -->
+| ESP GPIO18 | Buffer pin **2 (1A)**, with **10 kΩ** from this pin to GND to hold data low when undriven |
+| Buffer pin **3 (1Y)** | First pixel **DIN**, through **330 Ω** near the pixel, with a ground wire alongside data |
+| Fused **5V_LED** and common GND | Buffer pins **14 (VCC)** and **7 (GND)**, with **100 nF** across those pins close to the chip |
+| Enable and spare channels | Pin **1** to GND. Pins **4, 10, 13** to 5V_LED to disable spare channels, pins **5, 9, 12** to GND, and spare outputs **6, 8, 11** left open |
 
-U2's N10–S10 row is **HV1, HV2, HV, GND, HV3, HV4**; N14–S14 is **LV1, LV2, LV, GND, LV3, LV4**. The fitted module must match these labels and spacing.
+Feed strip power from the fused lighting distribution. Connect the two **470 µF / 16 V** capacitors in parallel across 5V_LED and GND near the first pixel, with both negative stripes toward GND. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-Unused U1 outputs **6, 8, 11** remain disconnected; inputs **5, 9, 12** go to GND; enables **4, 10, 13** go to 5V_LED. See the [buffer datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf).
+## LCD interface
 
-<span id="mounting-assembly-and-checks"></span>
+The LCD can connect straight to the ESP **if its I²C interface is specified for 3.3 V logic and SDA and SCL idle at 3.3 V**. Check both lines with the display powered and its signal wires disconnected from the ESP. A working display only confirms communication. The idle voltage tells you whether the pull-ups are safe for the ESP.
 
-### Mounting
+For a **5 V LCD with SDA/SCL pulled up to 5 V**, use a small **bidirectional I²C level-shifter module**. Connect its low side to ESP **3V3**, **GPIO12 (SDA)** and **GPIO13 (SCL)**, and its high side to the LCD's **5 V**, **SDA** and **SCL**. Both sides share GND. This can be a ready-made breakout by itself. The MCP23017 and PCA9685 stay on the 3.3 V bus. [Freenove LCD1602 reference](https://docs.freenove.com/projects/fnk0020/en/latest/fnk0020/codes/processing-lang/I2C-LCD1602.html) · [Espressif GPIO voltage tolerance](https://docs.espressif.com/projects/esp-faq/en/latest/esp-faq-en-master.pdf#page=268)
 
-Components face downward in the **80 × 50 mm bay at x=273, y=260**. The board occupies **x=278–348, y=260–310**. With 10 mm spacers, a 1.6 mm board and 16 mm components, the lowest part is **z=61.4**, inside the **z=60–89** allowance. Copper-side links stay below 3 mm high and clear of corner fixings.
+## Launcher coil driver and flyback protection
 
-Cable restraints sit beside the board. Main LED current stays in the external WAGO/18 AWG distribution; the capacitor spur has restrained joints. The data resistor sits close to the first pixel, with a target lead length of **about 100 mm** and a ground companion ([LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)).
+A DC solenoid produces a voltage spike when the driver switches it off. A **flyback diode** across the coil gives that current somewhere to go and protects the driver. If the chosen driver already provides a suitable clamp, check its instructions before adding a separate part.
 
-The short LED data lead disconnects before the panel lifts. Its strip connector carries only data/GND; the +5 V contact remains unused and insulated.
+For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil. Connect its **striped end (cathode)** to the coil's **fused DC positive** and its **unstriped end (anode)** to the coil's **switched return**. The ESP drives the driver input, and the fused supply and driver carry the coil current. A plain diode slows the solenoid's release. If the launcher needs a faster return, evaluate a clamp matched to the coil and driver. [TI solenoid driver guide](https://www.ti.com/lit/an/slvae59a/slvae59a.pdf)
 
-The control circuits require isolated supply rails, button contacts that connect inputs only to ground, and ESP inputs limited to **0–3.3 V**. Lamp pull-downs require verified active-high driver inputs and an OFF state during boot/reset; they do not protect a driver with an unplugged signal lead. Connection changes require power to be disconnected.
+The launcher branch is **planned**. Select the driver, fuse and suppression parts after checking the larger coil's voltage, current and pulse duty. Keep the coil disconnected until those ratings and off-state behaviour are verified. The yellow indicator lamps use their existing lamp drivers.
+
+<span id="status-lamp-controller"></span>
+
+## Previous combined design
+
+The [original schematic](./media/bench-interface-wiring-v1.png) and [solder-side drawing](./media/bench-interface-solder-v1.png) document the earlier single-board layout. The [status lamp controller](wiring.md#panel-status-indicators) is a separate module.

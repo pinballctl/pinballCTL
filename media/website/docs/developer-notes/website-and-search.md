@@ -116,7 +116,7 @@ on a later crawl.
 The Technical Guide overview describes the system architecture and links to each runtime.
 The menu groups the runtime reference under **Runtimes** and checkout,
 release and website workflows under **Development**. **Test Bench** has its own
-top-level menu for Design ideas, Wiring, Interface board and Components.
+top-level menu for Design ideas, Wiring, Interface Boards and Components.
 **Hardware Compatibility** is a standalone reference in the Technical Guide. Its
 pages use `/docs/technical-guide/` URLs, with redirects from `/docs/developer-guide/`.
 Use the [Test Bench Components](test-bench/shopping-list.md) page for the

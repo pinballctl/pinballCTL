@@ -1,6 +1,6 @@
 # Wiring
 
-The wiring diagrams cover the external DC supply, controller, console and sensors. Use the [Interface board](interface-board.md) pad tables for the connections on the perfboard. Dashed branches show proposed or optional connections.
+The wiring diagrams cover the external DC supply, controller, console and sensors. Use [Interface Boards](interface-board.md) for the modular build. The overview drawings show the earlier combined perfboard and retain its original pad labels. Dashed branches show proposed or optional connections.
 
 <span id="overhead-wiring-loom"></span>
 
@@ -26,23 +26,23 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 | Bump 1 sensor | 9 | Receiver OUT |
 | Bump 2 sensor | 10 | Receiver OUT |
 | Drain | 11 | Receiver OUT |
-| I²C SDA | 12 | N15 on the interface board, PCA9685 SDA and proposed expander SDA |
-| I²C SCL | 13 | O15 on the interface board, PCA9685 SCL and proposed expander SCL |
-| Start · BTN01 | 14 | B7 on the interface board |
-| Fire · BTN02 | 15 | D7 |
-| Lock · BTN03 | Expander GPA0 | F7 |
-| Ramp · BTN04 | Expander GPA1 | H7 |
-| Orbit · BTN05 | Expander GPA2 | J7 |
-| Target · BTN06 | 38 | L7 |
-| Bump 1 manual trigger · BTN07 | 39 | N7 |
-| Bump 2 manual trigger · BTN08 | 40 | P7 |
-| Left flipper button · BTN09 | 41 | R7 |
-| Right flipper button · BTN10 | 42 | T7 |
-| Addressable LED data | 18 | A11 to the 74AHCT125 buffer |
-| Left yellow lamp trigger | 21 | K9 to the F5305S via K10 |
-| Right yellow lamp trigger | 47 | K16 to the F5305S via L16 |
+| I²C SDA | 12 | 3.3 V I²C bus SDA for LCD interface, PCA9685 and proposed expander |
+| I²C SCL | 13 | 3.3 V I²C bus SCL for LCD interface, PCA9685 and proposed expander |
+| Start · BTN01 | 14 | Pull-up channel |
+| Fire · BTN02 | 15 | Pull-up channel |
+| Lock · BTN03 | Expander GPA0 | Pull-up channel |
+| Ramp · BTN04 | Expander GPA1 | Pull-up channel |
+| Orbit · BTN05 | Expander GPA2 | Pull-up channel |
+| Target · BTN06 | 38 | Pull-up channel |
+| Bump 1 manual trigger · BTN07 | 39 | Pull-up channel |
+| Bump 2 manual trigger · BTN08 | 40 | Pull-up channel |
+| Left flipper button · BTN09 | 41 | Pull-up channel |
+| Right flipper button · BTN10 | 42 | Pull-up channel |
+| Addressable LED data | 18 | 74AHCT125 input on the RGB strip interface |
+| Left yellow lamp trigger | 21 | Left F5305S trigger with 10 kΩ pull-down |
+| Right yellow lamp trigger | 47 | Right F5305S trigger with 10 kΩ pull-down |
 | Trap magnet trigger | 16 · reserved | Driver trigger input, pending OFF-state and protection checks |
-| Launcher trigger | 17 · reserved | Driver trigger input, pending driver and protection selection |
+| Launcher trigger | 17 · reserved | [Driver trigger input](interface-board.md#launcher-coil-driver-and-flyback-protection), pending driver and protection selection |
 | Route servo PWM | 1 · reserved | Servo signal interface, pending supply and signal-level selection |
 
 - GPIO39–GPIO42 use the Lite board’s external JTAG pins as button inputs. Leave external GPIO JTAG unused with this map. Keep GPIO19/20 for native USB and GPIO43/44 for the serial/programming interface.
@@ -98,7 +98,7 @@ Before powering the bench, verify that the fuse holder, the fitted fuse’s DC r
 
 [![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
 
-Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [interface board’s pad tables](interface-board.md#wiring-diagram-and-harness). Use the [GPIO plan](#esp32-s3-gpio-assignments) to configure the matching hardware mapping.
+Open either diagram to zoom. Each row shows the route from the **ESP32-S3 breakout** through any interface or driver to the device. Repeated devices share an illustration, with individual channels called out. Power and return labels refer to the first diagram. For assembly, match terminal markings on the actual parts and use the [modular interface connections](interface-board.md). Use the [GPIO plan](#esp32-s3-gpio-assignments) to configure the matching hardware mapping.
 
 ## Wire-by-wire connections
 
@@ -122,7 +122,7 @@ Verify that the converter returns share the required common DC reference. If the
 
 [![Every external wire for display and interface-board power, both I²C sides, both perimeter power feeds and the two console strip links.](./media/test-bench-wires-lcd-pixels.webp)](./media/test-bench-wires-lcd-pixels.webp)
 
-The [component and copper-side drawings](interface-board.md#board-layout-and-fitted-parts) cover each internal perfboard connection.
+For the modular build, see the [RGB strip interface](interface-board.md#rgb-strip-interface) and [LCD interface](interface-board.md#lcd-interface).
 
 ### Ten fixed-colour status lamps
 
@@ -160,7 +160,7 @@ Each flipper has a blue input button and a separate yellow output lamp.
 
 | Path | Connection |
 | --- | --- |
-| Button | Normally-open contacts → ESP input and ground through the [interface board](interface-board.md#input-connections). |
+| Button | Normally-open contacts → ESP input and ground through the [pull-up board](interface-board.md#pull-up-pull-down). |
 | Yellow lamp | ESP output → MOSFET control input; protected **12 V** → the module's labelled lamp-load terminals. |
 | Blue button ring | Separate, steady **12 V** backlight supply, electrically separate from the switch contacts. |
 
@@ -184,7 +184,7 @@ The perimeter strip runs inside the walls at **z≈110**, with its feed gap on t
 | **74AHCT125** buffer | ESP 3.3 V LED data → 5 V strip data, through **330 Ω**. One channel serves the chained strip. |
 | **Bidirectional I²C level shifter** | ESP SDA/SCL at 3.3 V ↔ LCD SDA/SCL at 5 V. |
 
-The [interface-board drawings](interface-board.md#board-layout-and-fitted-parts) show component pinouts, unused-input connections and decoupling. LCD configuration must match the display's I²C address and driver.
+The [RGB strip interface](interface-board.md#rgb-strip-interface) lists the buffer connections. The [LCD interface](interface-board.md#lcd-interface) explains when to use the level shifter. LCD configuration must match the display's I²C address and driver.
 
 ### Panel status indicators
 

@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="850" viewBox="0 0 840 850" role="img" aria-labelledby="title desc">
+  <title id="title">Five-channel pull-up / pull-down board</title>
+  <desc id="desc">An 11 by 8 hole isolated-pad perfboard shown from both sides. Resistors go from row 3 to 6 on the component side. The solder side has separate 3.3 V and ground rails on rows 1 and 2, plus individual signal links from rows 6 to 8. Example rail jumpers select pull-up on channel 1 and pull-down on channel 5.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #183238 }
+    .title { font-size: 32px; font-weight: 700 }
+    .sub { font-size: 19px }
+    .heading { font-size: 23px; font-weight: 700 }
+    .label { font-size: 18px; font-weight: 600 }
+    .grid { fill: #e5eee4; stroke: #819b87; stroke-width: 2 }
+    .pad { fill: #fcf1ca; stroke: #9b824b; stroke-width: 1.3 }
+    .hole { fill: #324341 }
+    .wire { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+    .up { stroke: #9b561d }
+    .ground { stroke: #475368 }
+    .signal { stroke: #166d65 }
+    .example { stroke-dasharray: 5 5 }
+    .lead { stroke: #40565b; stroke-width: 2.5 }
+    .resistor { fill: #e6bb78; stroke: #755d31; stroke-width: 1.5 }
+  </style>
+  <defs><g id="pad"><circle r="6" class="pad"/><circle r="2" class="hole"/></g></defs>
+  <rect width="840" height="850" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="49" class="title">Five-channel pull-up / pull-down board</text>
+  <text x="28" y="79" class="sub">11 × 8 holes · isolated pads · 2.54 mm pitch</text>
+  <text x="28" y="117" class="heading" text-anchor="start">Component side</text>
+  <rect x="57" y="159" width="568" height="250" rx="12" class="grid"/>
+  <text x="81" y="153" class="label" text-anchor="middle">A</text>
+  <text x="133" y="153" class="label" text-anchor="middle">B</text>
+  <text x="185" y="153" class="label" text-anchor="middle">C</text>
+  <text x="237" y="153" class="label" text-anchor="middle">D</text>
+  <text x="289" y="153" class="label" text-anchor="middle">E</text>
+  <text x="341" y="153" class="label" text-anchor="middle">F</text>
+  <text x="393" y="153" class="label" text-anchor="middle">G</text>
+  <text x="445" y="153" class="label" text-anchor="middle">H</text>
+  <text x="497" y="153" class="label" text-anchor="middle">I</text>
+  <text x="549" y="153" class="label" text-anchor="middle">J</text>
+  <text x="601" y="153" class="label" text-anchor="middle">K</text>
+  <text x="40" y="181" class="label" text-anchor="middle">1</text>
+  <use href="#pad" x="81" y="175"/>
+  <use href="#pad" x="133" y="175"/>
+  <use href="#pad" x="185" y="175"/>
+  <use href="#pad" x="237" y="175"/>
+  <use href="#pad" x="289" y="175"/>
+  <use href="#pad" x="341" y="175"/>
+  <use href="#pad" x="393" y="175"/>
+  <use href="#pad" x="445" y="175"/>
+  <use href="#pad" x="497" y="175"/>
+  <use href="#pad" x="549" y="175"/>
+  <use href="#pad" x="601" y="175"/>
+  <text x="40" y="212" class="label" text-anchor="middle">2</text>
+  <use href="#pad" x="81" y="206"/>
+  <use href="#pad" x="133" y="206"/>
+  <use href="#pad" x="185" y="206"/>
+  <use href="#pad" x="237" y="206"/>
+  <use href="#pad" x="289" y="206"/>
+  <use href="#pad" x="341" y="206"/>
+  <use href="#pad" x="393" y="206"/>
+  <use href="#pad" x="445" y="206"/>
+  <use href="#pad" x="497" y="206"/>
+  <use href="#pad" x="549" y="206"/>
+  <use href="#pad" x="601" y="206"/>
+  <text x="40" y="243" class="label" text-anchor="middle">3</text>
+  <use href="#pad" x="81" y="237"/>
+  <use href="#pad" x="133" y="237"/>
+  <use href="#pad" x="185" y="237"/>
+  <use href="#pad" x="237" y="237"/>
+  <use href="#pad" x="289" y="237"/>
+  <use href="#pad" x="341" y="237"/>
+  <use href="#pad" x="393" y="237"/>
+  <use href="#pad" x="445" y="237"/>
+  <use href="#pad" x="497" y="237"/>
+  <use href="#pad" x="549" y="237"/>
+  <use href="#pad" x="601" y="237"/>
+  <text x="40" y="274" class="label" text-anchor="middle">4</text>
+  <use href="#pad" x="81" y="268"/>
+  <use href="#pad" x="133" y="268"/>
+  <use href="#pad" x="185" y="268"/>
+  <use href="#pad" x="237" y="268"/>
+  <use href="#pad" x="289" y="268"/>
+  <use href="#pad" x="341" y="268"/>
+  <use href="#pad" x="393" y="268"/>
+  <use href="#pad" x="445" y="268"/>
+  <use href="#pad" x="497" y="268"/>
+  <use href="#pad" x="549" y="268"/>
+  <use href="#pad" x="601" y="268"/>
+  <text x="40" y="305" class="label" text-anchor="middle">5</text>
+  <use href="#pad" x="81" y="299"/>
+  <use href="#pad" x="133" y="299"/>
+  <use href="#pad" x="185" y="299"/>
+  <use href="#pad" x="237" y="299"/>
+  <use href="#pad" x="289" y="299"/>
+  <use href="#pad" x="341" y="299"/>
+  <use href="#pad" x="393" y="299"/>
+  <use href="#pad" x="445" y="299"/>
+  <use href="#pad" x="497" y="299"/>
+  <use href="#pad" x="549" y="299"/>
+  <use href="#pad" x="601" y="299"/>
+  <text x="40" y="336" class="label" text-anchor="middle">6</text>
+  <use href="#pad" x="81" y="330"/>
+  <use href="#pad" x="133" y="330"/>
+  <use href="#pad" x="185" y="330"/>
+  <use href="#pad" x="237" y="330"/>
+  <use href="#pad" x="289" y="330"/>
+  <use href="#pad" x="341" y="330"/>
+  <use href="#pad" x="393" y="330"/>
+  <use href="#pad" x="445" y="330"/>
+  <use href="#pad" x="497" y="330"/>
+  <use href="#pad" x="549" y="330"/>
+  <use href="#pad" x="601" y="330"/>
+  <text x="40" y="367" class="label" text-anchor="middle">7</text>
+  <use href="#pad" x="81" y="361"/>
+  <use href="#pad" x="133" y="361"/>
+  <use href="#pad" x="185" y="361"/>
+  <use href="#pad" x="237" y="361"/>
+  <use href="#pad" x="289" y="361"/>
+  <use href="#pad" x="341" y="361"/>
+  <use href="#pad" x="393" y="361"/>
+  <use href="#pad" x="445" y="361"/>
+  <use href="#pad" x="497" y="361"/>
+  <use href="#pad" x="549" y="361"/>
+  <use href="#pad" x="601" y="361"/>
+  <text x="40" y="398" class="label" text-anchor="middle">8</text>
+  <use href="#pad" x="81" y="392"/>
+  <use href="#pad" x="133" y="392"/>
+  <use href="#pad" x="185" y="392"/>
+  <use href="#pad" x="237" y="392"/>
+  <use href="#pad" x="289" y="392"/>
+  <use href="#pad" x="341" y="392"/>
+  <use href="#pad" x="393" y="392"/>
+  <use href="#pad" x="445" y="392"/>
+  <use href="#pad" x="497" y="392"/>
+  <use href="#pad" x="549" y="392"/>
+  <use href="#pad" x="601" y="392"/>
+  <line x1="133" y1="237" x2="133" y2="330" class="lead"/>
+  <rect x="125" y="264" width="16" height="40" rx="4" class="resistor"/>
+  <text x="133" y="434" class="label" text-anchor="middle">CH 1</text>
+  <line x1="237" y1="237" x2="237" y2="330" class="lead"/>
+  <rect x="229" y="264" width="16" height="40" rx="4" class="resistor"/>
+  <text x="237" y="434" class="label" text-anchor="middle">CH 2</text>
+  <line x1="341" y1="237" x2="341" y2="330" class="lead"/>
+  <rect x="333" y="264" width="16" height="40" rx="4" class="resistor"/>
+  <text x="341" y="434" class="label" text-anchor="middle">CH 3</text>
+  <line x1="445" y1="237" x2="445" y2="330" class="lead"/>
+  <rect x="437" y="264" width="16" height="40" rx="4" class="resistor"/>
+  <text x="445" y="434" class="label" text-anchor="middle">CH 4</text>
+  <line x1="549" y1="237" x2="549" y2="330" class="lead"/>
+  <rect x="541" y="264" width="16" height="40" rx="4" class="resistor"/>
+  <text x="549" y="434" class="label" text-anchor="middle">CH 5</text>
+  <text x="648" y="181" class="label" text-anchor="start">K1 → ESP 3V3</text>
+  <text x="648" y="212" class="label" text-anchor="start">K2 → common GND</text>
+  <text x="648" y="243" class="label" text-anchor="start">Resistor start</text>
+  <text x="648" y="336" class="label" text-anchor="start">Resistor end</text>
+  <text x="648" y="367" class="label" text-anchor="start">Controller</text>
+  <text x="648" y="398" class="label" text-anchor="start">Switch or driver</text>
+  <text x="28" y="477" class="heading" text-anchor="start">Solder side · flipped left to right</text>
+  <rect x="57" y="519" width="568" height="250" rx="12" class="grid"/>
+  <text x="81" y="513" class="label" text-anchor="middle">K</text>
+  <text x="133" y="513" class="label" text-anchor="middle">J</text>
+  <text x="185" y="513" class="label" text-anchor="middle">I</text>
+  <text x="237" y="513" class="label" text-anchor="middle">H</text>
+  <text x="289" y="513" class="label" text-anchor="middle">G</text>
+  <text x="341" y="513" class="label" text-anchor="middle">F</text>
+  <text x="393" y="513" class="label" text-anchor="middle">E</text>
+  <text x="445" y="513" class="label" text-anchor="middle">D</text>
+  <text x="497" y="513" class="label" text-anchor="middle">C</text>
+  <text x="549" y="513" class="label" text-anchor="middle">B</text>
+  <text x="601" y="513" class="label" text-anchor="middle">A</text>
+  <text x="40" y="541" class="label" text-anchor="middle">1</text>
+  <use href="#pad" x="81" y="535"/>
+  <use href="#pad" x="133" y="535"/>
+  <use href="#pad" x="185" y="535"/>
+  <use href="#pad" x="237" y="535"/>
+  <use href="#pad" x="289" y="535"/>
+  <use href="#pad" x="341" y="535"/>
+  <use href="#pad" x="393" y="535"/>
+  <use href="#pad" x="445" y="535"/>
+  <use href="#pad" x="497" y="535"/>
+  <use href="#pad" x="549" y="535"/>
+  <use href="#pad" x="601" y="535"/>
+  <text x="40" y="572" class="label" text-anchor="middle">2</text>
+  <use href="#pad" x="81" y="566"/>
+  <use href="#pad" x="133" y="566"/>
+  <use href="#pad" x="185" y="566"/>
+  <use href="#pad" x="237" y="566"/>
+  <use href="#pad" x="289" y="566"/>
+  <use href="#pad" x="341" y="566"/>
+  <use href="#pad" x="393" y="566"/>
+  <use href="#pad" x="445" y="566"/>
+  <use href="#pad" x="497" y="566"/>
+  <use href="#pad" x="549" y="566"/>
+  <use href="#pad" x="601" y="566"/>
+  <text x="40" y="603" class="label" text-anchor="middle">3</text>
+  <use href="#pad" x="81" y="597"/>
+  <use href="#pad" x="133" y="597"/>
+  <use href="#pad" x="185" y="597"/>
+  <use href="#pad" x="237" y="597"/>
+  <use href="#pad" x="289" y="597"/>
+  <use href="#pad" x="341" y="597"/>
+  <use href="#pad" x="393" y="597"/>
+  <use href="#pad" x="445" y="597"/>
+  <use href="#pad" x="497" y="597"/>
+  <use href="#pad" x="549" y="597"/>
+  <use href="#pad" x="601" y="597"/>
+  <text x="40" y="634" class="label" text-anchor="middle">4</text>
+  <use href="#pad" x="81" y="628"/>
+  <use href="#pad" x="133" y="628"/>
+  <use href="#pad" x="185" y="628"/>
+  <use href="#pad" x="237" y="628"/>
+  <use href="#pad" x="289" y="628"/>
+  <use href="#pad" x="341" y="628"/>
+  <use href="#pad" x="393" y="628"/>
+  <use href="#pad" x="445" y="628"/>
+  <use href="#pad" x="497" y="628"/>
+  <use href="#pad" x="549" y="628"/>
+  <use href="#pad" x="601" y="628"/>
+  <text x="40" y="665" class="label" text-anchor="middle">5</text>
+  <use href="#pad" x="81" y="659"/>
+  <use href="#pad" x="133" y="659"/>
+  <use href="#pad" x="185" y="659"/>
+  <use href="#pad" x="237" y="659"/>
+  <use href="#pad" x="289" y="659"/>
+  <use href="#pad" x="341" y="659"/>
+  <use href="#pad" x="393" y="659"/>
+  <use href="#pad" x="445" y="659"/>
+  <use href="#pad" x="497" y="659"/>
+  <use href="#pad" x="549" y="659"/>
+  <use href="#pad" x="601" y="659"/>
+  <text x="40" y="696" class="label" text-anchor="middle">6</text>
+  <use href="#pad" x="81" y="690"/>
+  <use href="#pad" x="133" y="690"/>
+  <use href="#pad" x="185" y="690"/>
+  <use href="#pad" x="237" y="690"/>
+  <use href="#pad" x="289" y="690"/>
+  <use href="#pad" x="341" y="690"/>
+  <use href="#pad" x="393" y="690"/>
+  <use href="#pad" x="445" y="690"/>
+  <use href="#pad" x="497" y="690"/>
+  <use href="#pad" x="549" y="690"/>
+  <use href="#pad" x="601" y="690"/>
+  <text x="40" y="727" class="label" text-anchor="middle">7</text>
+  <use href="#pad" x="81" y="721"/>
+  <use href="#pad" x="133" y="721"/>
+  <use href="#pad" x="185" y="721"/>
+  <use href="#pad" x="237" y="721"/>
+  <use href="#pad" x="289" y="721"/>
+  <use href="#pad" x="341" y="721"/>
+  <use href="#pad" x="393" y="721"/>
+  <use href="#pad" x="445" y="721"/>
+  <use href="#pad" x="497" y="721"/>
+  <use href="#pad" x="549" y="721"/>
+  <use href="#pad" x="601" y="721"/>
+  <text x="40" y="758" class="label" text-anchor="middle">8</text>
+  <use href="#pad" x="81" y="752"/>
+  <use href="#pad" x="133" y="752"/>
+  <use href="#pad" x="185" y="752"/>
+  <use href="#pad" x="237" y="752"/>
+  <use href="#pad" x="289" y="752"/>
+  <use href="#pad" x="341" y="752"/>
+  <use href="#pad" x="393" y="752"/>
+  <use href="#pad" x="445" y="752"/>
+  <use href="#pad" x="497" y="752"/>
+  <use href="#pad" x="549" y="752"/>
+  <use href="#pad" x="601" y="752"/>
+  <path d="M81 525 H549" class="wire up"/>
+  <path d="M549 525 V535" class="wire up"/>
+  <path d="M445 525 V535" class="wire up"/>
+  <path d="M341 525 V535" class="wire up"/>
+  <path d="M237 525 V535" class="wire up"/>
+  <path d="M133 525 V535" class="wire up"/>
+  <path d="M81 525 V535" class="wire up"/>
+  <path d="M81 556 H549" class="wire ground"/>
+  <path d="M549 556 V566" class="wire ground"/>
+  <path d="M445 556 V566" class="wire ground"/>
+  <path d="M341 556 V566" class="wire ground"/>
+  <path d="M237 556 V566" class="wire ground"/>
+  <path d="M133 556 V566" class="wire ground"/>
+  <path d="M81 556 V566" class="wire ground"/>
+  <path d="M549 690 V752" class="wire signal"/>
+  <path d="M445 690 V752" class="wire signal"/>
+  <path d="M341 690 V752" class="wire signal"/>
+  <path d="M237 690 V752" class="wire signal"/>
+  <path d="M133 690 V752" class="wire signal"/>
+  <path d="M549 535 C570 547 570 585 549 597" class="wire up example"/>
+  <path d="M133 566 V597" class="wire ground example"/>
+  <text x="648" y="541" class="label" text-anchor="start">3.3 V rail</text>
+  <text x="648" y="572" class="label" text-anchor="start">Ground rail</text>
+  <text x="648" y="727" class="label" text-anchor="start">Signal links</text>
+  <text x="28" y="804" class="sub" text-anchor="start">Dashed jumpers show CH 1 as pull-up and CH 5 as pull-down.</text>
+  <text x="28" y="830" class="sub" text-anchor="start">Fit only one jumper per used channel. Keep each signal link separate.</text>
+</svg>
