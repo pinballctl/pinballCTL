@@ -8,7 +8,7 @@ The bench provides physical inputs and visible outputs for testing Ball Manageme
 
 In the first dry fit, the ball could stop along the wooden guides. Raising the back helped, but the ball still stalled. Steeper guides needed more room than the original two-sided channels allowed. Removing the upper walls where they were unnecessary made room to angle the remaining guides more steeply. The ball rolled through the revised course in an initial gravity test.
 
-The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test.
+The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test. The [Heschen HS-1564B solenoid (P34)](test-bench/shopping-list.md#launcher) is listed as a trial part.
 
 ## Prototype 3
 
