@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1208" viewBox="0 0 840 1208" role="img" aria-labelledby="title desc">
+  <title id="title">RGB strip interface board</title>
+  <desc id="desc">Component and mirrored solder views of a ten by ten isolated-pad board for a 74AHCT125, with a 10 kΩ input pull-down and 100 nF bypass capacitor. The strip wiring shows the 330 Ω data resistor and two parallel supply capacitors near the first pixel.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #183238 }
+    .title { font-size: 32px; font-weight: 700 }
+    .heading { font-size: 23px; font-weight: 700 }
+    .sub { font-size: 18px }
+    .label { font-size: 18px; font-weight: 600 }
+    .small { font-size: 16px }
+    .pin { font-size: 16px; font-weight: 700 }
+    .chip-label { fill: #fff; font-size: 17px; font-weight: 600 }
+    .grid { fill: #e5eee4; stroke: #819b87; stroke-width: 2 }
+    .wire, .bridge { fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .wire { stroke: currentColor; stroke-width: 3.5 }
+    .bridge { stroke: #e5eee4; stroke-width: 9 }
+    .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1 }
+    .ground { color: #475368 }
+    .power { color: #a3442b }
+    .data-in { color: #285c99 }
+    .data-out { color: #166d65 }
+    .part { fill: #e6bb78; stroke: #755d31; stroke-width: 1.5 }
+    .lead { stroke: #40565b; stroke-width: 3; fill: none }
+    .callout { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 4 3 }
+    .outline { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  </style>
+  <defs><g id="pad"><circle r="5.5" fill="#fcf1ca" stroke="#9b824b" stroke-width="1.2"/><circle r="1.8" fill="#324341"/></g></defs>
+  <rect width="840" height="1208" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="46" class="title">RGB strip interface board</text>
+  <text x="28" y="76" class="sub">10 × 10 holes · isolated pads · 2.54 mm pitch</text>
+  <text x="28" y="112" class="heading" text-anchor="start">Component side</text>
+  <rect x="236" y="141" width="344" height="340" rx="12" class="grid"/>
+  <text x="255" y="134" class="small" text-anchor="middle">A</text>
+  <text x="289" y="134" class="small" text-anchor="middle">B</text>
+  <text x="323" y="134" class="small" text-anchor="middle">C</text>
+  <text x="357" y="134" class="small" text-anchor="middle">D</text>
+  <text x="391" y="134" class="small" text-anchor="middle">E</text>
+  <text x="425" y="134" class="small" text-anchor="middle">F</text>
+  <text x="459" y="134" class="small" text-anchor="middle">G</text>
+  <text x="493" y="134" class="small" text-anchor="middle">H</text>
+  <text x="527" y="134" class="small" text-anchor="middle">I</text>
+  <text x="561" y="134" class="small" text-anchor="middle">J</text>
+  <text x="221" y="163" class="small" text-anchor="end">1</text>
+  <use href="#pad" x="255" y="158"/>
+  <use href="#pad" x="289" y="158"/>
+  <use href="#pad" x="323" y="158"/>
+  <use href="#pad" x="357" y="158"/>
+  <use href="#pad" x="391" y="158"/>
+  <use href="#pad" x="425" y="158"/>
+  <use href="#pad" x="459" y="158"/>
+  <use href="#pad" x="493" y="158"/>
+  <use href="#pad" x="527" y="158"/>
+  <use href="#pad" x="561" y="158"/>
+  <text x="221" y="197" class="small" text-anchor="end">2</text>
+  <use href="#pad" x="255" y="192"/>
+  <use href="#pad" x="289" y="192"/>
+  <use href="#pad" x="323" y="192"/>
+  <use href="#pad" x="357" y="192"/>
+  <use href="#pad" x="391" y="192"/>
+  <use href="#pad" x="425" y="192"/>
+  <use href="#pad" x="459" y="192"/>
+  <use href="#pad" x="493" y="192"/>
+  <use href="#pad" x="527" y="192"/>
+  <use href="#pad" x="561" y="192"/>
+  <text x="221" y="231" class="small" text-anchor="end">3</text>
+  <use href="#pad" x="255" y="226"/>
+  <use href="#pad" x="289" y="226"/>
+  <use href="#pad" x="323" y="226"/>
+  <use href="#pad" x="357" y="226"/>
+  <use href="#pad" x="391" y="226"/>
+  <use href="#pad" x="425" y="226"/>
+  <use href="#pad" x="459" y="226"/>
+  <use href="#pad" x="493" y="226"/>
+  <use href="#pad" x="527" y="226"/>
+  <use href="#pad" x="561" y="226"/>
+  <text x="221" y="265" class="small" text-anchor="end">4</text>
+  <use href="#pad" x="255" y="260"/>
+  <use href="#pad" x="289" y="260"/>
+  <use href="#pad" x="323" y="260"/>
+  <use href="#pad" x="357" y="260"/>
+  <use href="#pad" x="391" y="260"/>
+  <use href="#pad" x="425" y="260"/>
+  <use href="#pad" x="459" y="260"/>
+  <use href="#pad" x="493" y="260"/>
+  <use href="#pad" x="527" y="260"/>
+  <use href="#pad" x="561" y="260"/>
+  <text x="221" y="299" class="small" text-anchor="end">5</text>
+  <use href="#pad" x="255" y="294"/>
+  <use href="#pad" x="289" y="294"/>
+  <use href="#pad" x="323" y="294"/>
+  <use href="#pad" x="357" y="294"/>
+  <use href="#pad" x="391" y="294"/>
+  <use href="#pad" x="425" y="294"/>
+  <use href="#pad" x="459" y="294"/>
+  <use href="#pad" x="493" y="294"/>
+  <use href="#pad" x="527" y="294"/>
+  <use href="#pad" x="561" y="294"/>
+  <text x="221" y="333" class="small" text-anchor="end">6</text>
+  <use href="#pad" x="255" y="328"/>
+  <use href="#pad" x="289" y="328"/>
+  <use href="#pad" x="323" y="328"/>
+  <use href="#pad" x="357" y="328"/>
+  <use href="#pad" x="391" y="328"/>
+  <use href="#pad" x="425" y="328"/>
+  <use href="#pad" x="459" y="328"/>
+  <use href="#pad" x="493" y="328"/>
+  <use href="#pad" x="527" y="328"/>
+  <use href="#pad" x="561" y="328"/>
+  <text x="221" y="367" class="small" text-anchor="end">7</text>
+  <use href="#pad" x="255" y="362"/>
+  <use href="#pad" x="289" y="362"/>
+  <use href="#pad" x="323" y="362"/>
+  <use href="#pad" x="357" y="362"/>
+  <use href="#pad" x="391" y="362"/>
+  <use href="#pad" x="425" y="362"/>
+  <use href="#pad" x="459" y="362"/>
+  <use href="#pad" x="493" y="362"/>
+  <use href="#pad" x="527" y="362"/>
+  <use href="#pad" x="561" y="362"/>
+  <text x="221" y="401" class="small" text-anchor="end">8</text>
+  <use href="#pad" x="255" y="396"/>
+  <use href="#pad" x="289" y="396"/>
+  <use href="#pad" x="323" y="396"/>
+  <use href="#pad" x="357" y="396"/>
+  <use href="#pad" x="391" y="396"/>
+  <use href="#pad" x="425" y="396"/>
+  <use href="#pad" x="459" y="396"/>
+  <use href="#pad" x="493" y="396"/>
+  <use href="#pad" x="527" y="396"/>
+  <use href="#pad" x="561" y="396"/>
+  <text x="221" y="435" class="small" text-anchor="end">9</text>
+  <use href="#pad" x="255" y="430"/>
+  <use href="#pad" x="289" y="430"/>
+  <use href="#pad" x="323" y="430"/>
+  <use href="#pad" x="357" y="430"/>
+  <use href="#pad" x="391" y="430"/>
+  <use href="#pad" x="425" y="430"/>
+  <use href="#pad" x="459" y="430"/>
+  <use href="#pad" x="493" y="430"/>
+  <use href="#pad" x="527" y="430"/>
+  <use href="#pad" x="561" y="430"/>
+  <text x="221" y="469" class="small" text-anchor="end">10</text>
+  <use href="#pad" x="255" y="464"/>
+  <use href="#pad" x="289" y="464"/>
+  <use href="#pad" x="323" y="464"/>
+  <use href="#pad" x="357" y="464"/>
+  <use href="#pad" x="391" y="464"/>
+  <use href="#pad" x="425" y="464"/>
+  <use href="#pad" x="459" y="464"/>
+  <use href="#pad" x="493" y="464"/>
+  <use href="#pad" x="527" y="464"/>
+  <use href="#pad" x="561" y="464"/>
+  <rect x="367" y="212" width="82" height="232" rx="5" fill="#263837"/>
+  <path d="M398.0 212 a10 10 0 0 0 20 0Z" fill="#a9b9ab"/>
+  <circle cx="388" cy="222" r="2.5" fill="#f5f7f3"/>
+  <text transform="translate(414.0 328) rotate(-90)" class="chip-label" text-anchor="middle">74AHCT125</text>
+  <path d="M255 260V396" class="lead"/>
+  <rect x="247" y="298" width="16" height="52" rx="4" class="part"/>
+  <path d="M247 322 L189 322 L171 342" class="callout"/>
+  <text x="165" y="349" class="label" text-anchor="end">10 kΩ · A4–A8</text>
+  <path d="M357 192H384.0 M398.0 192H425" class="lead"/>
+  <rect x="382.0" y="181" width="18" height="22" rx="4" fill="#416f8d"/>
+  <path d="M391.0 181 L391.0 145 L594 145" class="callout"/>
+  <text x="603" y="151" class="label" text-anchor="start">100 nF · D2–F2</text>
+  <path d="M289 192 H244 L235 180 H174" class="wire ground"/>
+  <circle cx="289" cy="192" r="5" class="joint ground"/>
+  <text x="168" y="186" class="small" text-anchor="end">B2 · Common GND</text>
+  <path d="M561 192 L617 192" class="wire power"/>
+  <circle cx="561" cy="192" r="5" class="joint power"/>
+  <text x="625" y="198" class="small" text-anchor="start">J2 · Fused 5V_LED</text>
+  <path d="M323 260 L323 246 L179 246 L163 260" class="wire data-in"/>
+  <circle cx="323" cy="260" r="5" class="joint data-in"/>
+  <text x="157" y="266" class="small" text-anchor="end">C4 · ESP GPIO18</text>
+  <path d="M323 294 H241 L232 282 H174" class="bridge"/>
+  <path d="M323 294 H241 L232 282 H174" class="wire data-out"/>
+  <circle cx="323" cy="294" r="5" class="joint data-out"/>
+  <text x="168" y="288" class="small" text-anchor="end">C5 · Data out</text>
+  <path d="M289 464 H244 L235 452 H174" class="wire ground"/>
+  <circle cx="289" cy="464" r="5" class="joint ground"/>
+  <text x="168" y="458" class="small" text-anchor="end">B10 · Strip GND</text>
+  <path d="M357 226h11" class="lead"/>
+  <text x="376" y="231" class="chip-label" text-anchor="middle">1</text>
+  <path d="M357 260h11" class="lead"/>
+  <text x="376" y="265" class="chip-label" text-anchor="middle">2</text>
+  <path d="M357 294h11" class="lead"/>
+  <text x="376" y="299" class="chip-label" text-anchor="middle">3</text>
+  <path d="M357 328h11" class="lead"/>
+  <text x="376" y="333" class="chip-label" text-anchor="middle">4</text>
+  <path d="M357 362h11" class="lead"/>
+  <text x="376" y="367" class="chip-label" text-anchor="middle">5</text>
+  <path d="M357 396h11" class="lead"/>
+  <text x="376" y="401" class="chip-label" text-anchor="middle">6</text>
+  <path d="M357 430h11" class="lead"/>
+  <text x="376" y="435" class="chip-label" text-anchor="middle">7</text>
+  <path d="M459 430h-11" class="lead"/>
+  <text x="440" y="435" class="chip-label" text-anchor="middle">8</text>
+  <path d="M459 396h-11" class="lead"/>
+  <text x="440" y="401" class="chip-label" text-anchor="middle">9</text>
+  <path d="M459 362h-11" class="lead"/>
+  <text x="440" y="367" class="chip-label" text-anchor="middle">10</text>
+  <path d="M459 328h-11" class="lead"/>
+  <text x="440" y="333" class="chip-label" text-anchor="middle">11</text>
+  <path d="M459 294h-11" class="lead"/>
+  <text x="440" y="299" class="chip-label" text-anchor="middle">12</text>
+  <path d="M459 260h-11" class="lead"/>
+  <text x="440" y="265" class="chip-label" text-anchor="middle">13</text>
+  <path d="M459 226h-11" class="lead"/>
+  <text x="440" y="231" class="chip-label" text-anchor="middle">14</text>
+  <text x="28" y="545" class="heading" text-anchor="start">Solder side · flipped left to right</text>
+  <rect x="236" y="574" width="344" height="340" rx="12" class="grid"/>
+  <text x="255" y="567" class="small" text-anchor="middle">J</text>
+  <text x="289" y="567" class="small" text-anchor="middle">I</text>
+  <text x="323" y="567" class="small" text-anchor="middle">H</text>
+  <text x="357" y="567" class="small" text-anchor="middle">G</text>
+  <text x="391" y="567" class="small" text-anchor="middle">F</text>
+  <text x="425" y="567" class="small" text-anchor="middle">E</text>
+  <text x="459" y="567" class="small" text-anchor="middle">D</text>
+  <text x="493" y="567" class="small" text-anchor="middle">C</text>
+  <text x="527" y="567" class="small" text-anchor="middle">B</text>
+  <text x="561" y="567" class="small" text-anchor="middle">A</text>
+  <text x="221" y="596" class="small" text-anchor="end">1</text>
+  <use href="#pad" x="255" y="591"/>
+  <use href="#pad" x="289" y="591"/>
+  <use href="#pad" x="323" y="591"/>
+  <use href="#pad" x="357" y="591"/>
+  <use href="#pad" x="391" y="591"/>
+  <use href="#pad" x="425" y="591"/>
+  <use href="#pad" x="459" y="591"/>
+  <use href="#pad" x="493" y="591"/>
+  <use href="#pad" x="527" y="591"/>
+  <use href="#pad" x="561" y="591"/>
+  <text x="221" y="630" class="small" text-anchor="end">2</text>
+  <use href="#pad" x="255" y="625"/>
+  <use href="#pad" x="289" y="625"/>
+  <use href="#pad" x="323" y="625"/>
+  <use href="#pad" x="357" y="625"/>
+  <use href="#pad" x="391" y="625"/>
+  <use href="#pad" x="425" y="625"/>
+  <use href="#pad" x="459" y="625"/>
+  <use href="#pad" x="493" y="625"/>
+  <use href="#pad" x="527" y="625"/>
+  <use href="#pad" x="561" y="625"/>
+  <text x="221" y="664" class="small" text-anchor="end">3</text>
+  <use href="#pad" x="255" y="659"/>
+  <use href="#pad" x="289" y="659"/>
+  <use href="#pad" x="323" y="659"/>
+  <use href="#pad" x="357" y="659"/>
+  <use href="#pad" x="391" y="659"/>
+  <use href="#pad" x="425" y="659"/>
+  <use href="#pad" x="459" y="659"/>
+  <use href="#pad" x="493" y="659"/>
+  <use href="#pad" x="527" y="659"/>
+  <use href="#pad" x="561" y="659"/>
+  <text x="221" y="698" class="small" text-anchor="end">4</text>
+  <use href="#pad" x="255" y="693"/>
+  <use href="#pad" x="289" y="693"/>
+  <use href="#pad" x="323" y="693"/>
+  <use href="#pad" x="357" y="693"/>
+  <use href="#pad" x="391" y="693"/>
+  <use href="#pad" x="425" y="693"/>
+  <use href="#pad" x="459" y="693"/>
+  <use href="#pad" x="493" y="693"/>
+  <use href="#pad" x="527" y="693"/>
+  <use href="#pad" x="561" y="693"/>
+  <text x="221" y="732" class="small" text-anchor="end">5</text>
+  <use href="#pad" x="255" y="727"/>
+  <use href="#pad" x="289" y="727"/>
+  <use href="#pad" x="323" y="727"/>
+  <use href="#pad" x="357" y="727"/>
+  <use href="#pad" x="391" y="727"/>
+  <use href="#pad" x="425" y="727"/>
+  <use href="#pad" x="459" y="727"/>
+  <use href="#pad" x="493" y="727"/>
+  <use href="#pad" x="527" y="727"/>
+  <use href="#pad" x="561" y="727"/>
+  <text x="221" y="766" class="small" text-anchor="end">6</text>
+  <use href="#pad" x="255" y="761"/>
+  <use href="#pad" x="289" y="761"/>
+  <use href="#pad" x="323" y="761"/>
+  <use href="#pad" x="357" y="761"/>
+  <use href="#pad" x="391" y="761"/>
+  <use href="#pad" x="425" y="761"/>
+  <use href="#pad" x="459" y="761"/>
+  <use href="#pad" x="493" y="761"/>
+  <use href="#pad" x="527" y="761"/>
+  <use href="#pad" x="561" y="761"/>
+  <text x="221" y="800" class="small" text-anchor="end">7</text>
+  <use href="#pad" x="255" y="795"/>
+  <use href="#pad" x="289" y="795"/>
+  <use href="#pad" x="323" y="795"/>
+  <use href="#pad" x="357" y="795"/>
+  <use href="#pad" x="391" y="795"/>
+  <use href="#pad" x="425" y="795"/>
+  <use href="#pad" x="459" y="795"/>
+  <use href="#pad" x="493" y="795"/>
+  <use href="#pad" x="527" y="795"/>
+  <use href="#pad" x="561" y="795"/>
+  <text x="221" y="834" class="small" text-anchor="end">8</text>
+  <use href="#pad" x="255" y="829"/>
+  <use href="#pad" x="289" y="829"/>
+  <use href="#pad" x="323" y="829"/>
+  <use href="#pad" x="357" y="829"/>
+  <use href="#pad" x="391" y="829"/>
+  <use href="#pad" x="425" y="829"/>
+  <use href="#pad" x="459" y="829"/>
+  <use href="#pad" x="493" y="829"/>
+  <use href="#pad" x="527" y="829"/>
+  <use href="#pad" x="561" y="829"/>
+  <text x="221" y="868" class="small" text-anchor="end">9</text>
+  <use href="#pad" x="255" y="863"/>
+  <use href="#pad" x="289" y="863"/>
+  <use href="#pad" x="323" y="863"/>
+  <use href="#pad" x="357" y="863"/>
+  <use href="#pad" x="391" y="863"/>
+  <use href="#pad" x="425" y="863"/>
+  <use href="#pad" x="459" y="863"/>
+  <use href="#pad" x="493" y="863"/>
+  <use href="#pad" x="527" y="863"/>
+  <use href="#pad" x="561" y="863"/>
+  <text x="221" y="902" class="small" text-anchor="end">10</text>
+  <use href="#pad" x="255" y="897"/>
+  <use href="#pad" x="289" y="897"/>
+  <use href="#pad" x="323" y="897"/>
+  <use href="#pad" x="357" y="897"/>
+  <use href="#pad" x="391" y="897"/>
+  <use href="#pad" x="425" y="897"/>
+  <use href="#pad" x="459" y="897"/>
+  <use href="#pad" x="493" y="897"/>
+  <use href="#pad" x="527" y="897"/>
+  <use href="#pad" x="561" y="897"/>
+  <rect x="367" y="645" width="82" height="232" rx="5" class="outline"/>
+  <path d="M527 625 L527 659 L527 795 L527 829 L527 863 L527 897 L289 897 L289 829 L289 727" class="wire ground"/>
+  <path d="M527 625 L459 625" class="wire ground"/>
+  <path d="M527 659 L459 659" class="wire ground"/>
+  <path d="M527 795 L459 795" class="wire ground"/>
+  <path d="M527 829 L561 829" class="wire ground"/>
+  <path d="M527 863 L459 863" class="wire ground"/>
+  <path d="M289 727 L357 727" class="wire ground"/>
+  <path d="M289 829 L357 829" class="wire ground"/>
+  <path d="M391 625 L357 625 L255 625 L255 693 L255 761 L255 795" class="wire power"/>
+  <path d="M357 625 L357 659" class="wire power"/>
+  <path d="M255 693 L357 693" class="bridge"/>
+  <path d="M255 693 L357 693" class="wire power"/>
+  <path d="M255 761 L262 775 L451 775 L459 761" class="bridge"/>
+  <path d="M255 761 L262 775 L451 775 L459 761" class="wire power"/>
+  <path d="M255 795 L357 795" class="bridge"/>
+  <path d="M255 795 L357 795" class="wire power"/>
+  <path d="M561 693 L493 693 L459 693" class="bridge"/>
+  <path d="M561 693 L493 693 L459 693" class="wire data-in"/>
+  <path d="M493 727 L459 727" class="wire data-out"/>
+  <circle cx="561" cy="829" r="5" class="joint ground"/>
+  <circle cx="527" cy="897" r="5" class="joint ground"/>
+  <circle cx="527" cy="625" r="5" class="joint ground"/>
+  <circle cx="527" cy="659" r="5" class="joint ground"/>
+  <circle cx="527" cy="795" r="5" class="joint ground"/>
+  <circle cx="527" cy="829" r="5" class="joint ground"/>
+  <circle cx="527" cy="863" r="5" class="joint ground"/>
+  <circle cx="459" cy="625" r="5" class="joint ground"/>
+  <circle cx="459" cy="659" r="5" class="joint ground"/>
+  <circle cx="459" cy="795" r="5" class="joint ground"/>
+  <circle cx="459" cy="863" r="5" class="joint ground"/>
+  <circle cx="357" cy="727" r="5" class="joint ground"/>
+  <circle cx="357" cy="829" r="5" class="joint ground"/>
+  <circle cx="289" cy="897" r="5" class="joint ground"/>
+  <circle cx="289" cy="727" r="5" class="joint ground"/>
+  <circle cx="289" cy="829" r="5" class="joint ground"/>
+  <circle cx="459" cy="761" r="5" class="joint power"/>
+  <circle cx="391" cy="625" r="5" class="joint power"/>
+  <circle cx="357" cy="625" r="5" class="joint power"/>
+  <circle cx="357" cy="659" r="5" class="joint power"/>
+  <circle cx="357" cy="693" r="5" class="joint power"/>
+  <circle cx="357" cy="795" r="5" class="joint power"/>
+  <circle cx="255" cy="625" r="5" class="joint power"/>
+  <circle cx="255" cy="693" r="5" class="joint power"/>
+  <circle cx="255" cy="761" r="5" class="joint power"/>
+  <circle cx="255" cy="795" r="5" class="joint power"/>
+  <circle cx="561" cy="693" r="5" class="joint data-in"/>
+  <circle cx="493" cy="693" r="5" class="joint data-in"/>
+  <circle cx="459" cy="693" r="5" class="joint data-in"/>
+  <circle cx="493" cy="727" r="5" class="joint data-out"/>
+  <circle cx="459" cy="727" r="5" class="joint data-out"/>
+  <circle cx="459" cy="829" r="7" fill="none" stroke="#51645e" stroke-width="1.4"/>
+  <circle cx="357" cy="863" r="7" fill="none" stroke="#51645e" stroke-width="1.4"/>
+  <circle cx="357" cy="761" r="7" fill="none" stroke="#51645e" stroke-width="1.4"/>
+  <path d="M255 625 H244 L235 613 H174" class="wire power"/>
+  <text x="168" y="619" class="small" text-anchor="end">J2 · 5V_LED</text>
+  <path d="M527 625 L600 625 L600 645 L625 645" class="wire ground"/>
+  <text x="633" y="651" class="small" text-anchor="start">B2 · GND</text>
+  <text x="28" y="945" class="sub" text-anchor="start">Filled dots mark solder joints. Use insulated jumpers at crossings.</text>
+  <text x="28" y="970" class="sub" text-anchor="start">Leave pins 6, 8 and 11 open.</text>
+  <text x="440" y="664" class="pin" text-anchor="middle">1</text>
+  <text x="440" y="698" class="pin" text-anchor="middle">2</text>
+  <text x="440" y="732" class="pin" text-anchor="middle">3</text>
+  <text x="440" y="766" class="pin" text-anchor="middle">4</text>
+  <text x="440" y="800" class="pin" text-anchor="middle">5</text>
+  <text x="440" y="834" class="pin" text-anchor="middle">6</text>
+  <text x="440" y="868" class="pin" text-anchor="middle">7</text>
+  <text x="376" y="868" class="pin" text-anchor="middle">8</text>
+  <text x="376" y="834" class="pin" text-anchor="middle">9</text>
+  <text x="376" y="800" class="pin" text-anchor="middle">10</text>
+  <text x="376" y="766" class="pin" text-anchor="middle">11</text>
+  <text x="376" y="732" class="pin" text-anchor="middle">12</text>
+  <text x="376" y="698" class="pin" text-anchor="middle">13</text>
+  <text x="376" y="664" class="pin" text-anchor="middle">14</text>
+  <text x="28" y="1019" class="heading" text-anchor="start">At the first pixel</text>
+  <path d="M191 1061 L699 1061" class="wire data-out"/>
+  <circle cx="699" cy="1061" r="5" class="joint data-out"/>
+  <text x="28" y="1067" class="label" text-anchor="start">C5 · Data out</text>
+  <text x="718" y="1067" class="label" text-anchor="start">DIN</text>
+  <path d="M191 1108 L699 1108" class="wire power"/>
+  <circle cx="699" cy="1108" r="5" class="joint power"/>
+  <text x="28" y="1114" class="label" text-anchor="start">Fused 5V_LED</text>
+  <text x="718" y="1114" class="label" text-anchor="start">+5 V</text>
+  <path d="M191 1154 L699 1154" class="wire ground"/>
+  <circle cx="699" cy="1154" r="5" class="joint ground"/>
+  <text x="28" y="1160" class="label" text-anchor="start">Common GND</text>
+  <text x="718" y="1160" class="label" text-anchor="start">GND</text>
+  <rect x="553" y="1051" width="66" height="20" rx="4" class="part"/>
+  <text x="586" y="1044" class="small" text-anchor="middle">330 Ω</text>
+  <path d="M364 1108V1124 M353 1124h22 M353 1136h22 M364 1136v18" class="lead"/>
+  <circle cx="364" cy="1108" r="5" class="joint power"/>
+  <circle cx="364" cy="1154" r="5" class="joint ground"/>
+  <text x="382" y="1125" class="small" text-anchor="start">+</text>
+  <path d="M454 1108V1124 M443 1124h22 M443 1136h22 M454 1136v18" class="lead"/>
+  <circle cx="454" cy="1108" r="5" class="joint power"/>
+  <circle cx="454" cy="1154" r="5" class="joint ground"/>
+  <text x="472" y="1125" class="small" text-anchor="start">+</text>
+  <text x="409" y="1181" class="small" text-anchor="middle">2 × 470 µF / 16 V</text>
+  <path d="M600 1183 L600 1154" class="wire ground"/>
+  <circle cx="600" cy="1154" r="5" class="joint ground"/>
+  <text x="608" y="1190" class="small" text-anchor="start">B10 · Strip GND</text>
+</svg>

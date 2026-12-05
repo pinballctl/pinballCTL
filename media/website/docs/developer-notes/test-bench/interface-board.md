@@ -32,6 +32,10 @@ Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channel
 
 This board does one job. It gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. Use one channel of a **74AHCT125** ([TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)).
 
+[![RGB strip interface on 10 × 10 isolated-pad perfboard. The component and solder views show the buffer, pull-down, bypass capacitor and wire pads. The first-pixel view shows the series resistor and supply capacitors.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+
+Fit the DIP chip with its notch toward row 2. Solder the insulated links underneath, following the mirrored view. The 330 Ω resistor and the two larger capacitors fit near the first pixel.
+
 | Connect | To |
 | --- | --- |
 | ESP GPIO18 | Buffer pin **2 (1A)**, with **10 kΩ** from this pin to GND to hold data low when undriven |
