@@ -2,6 +2,14 @@
 
 The bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The original box was built to test individual components. The later designs add a ball course, with a shared controller and console plan. See [Wiring](test-bench/wiring.md) for electrical connections and [Components](test-bench/shopping-list.md) for the parts list.
 
+## Prototype 4
+
+![Prototype 4 render showing the open pine box and its electronics beside the removable MDF course with steeper wooden guides.](./media/test-bench-prototype-4.webp)
+
+In the first dry fit, the ball could stop along the wooden guides. Raising the back helped, but the ball still stalled. Steeper guides needed more room than the original two-sided channels allowed. Removing the upper walls where they were unnecessary made room to angle the remaining guides more steeply. The ball rolled through the revised course in an initial gravity test.
+
+The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test.
+
 ## Prototype 3
 
 The third prototype separates the removable MDF course from the electronics. The deeper box leaves more space for wiring beneath the insert. The render shows the original concept with a **10 mm locating rim** beneath the inward-facing LED strip.
