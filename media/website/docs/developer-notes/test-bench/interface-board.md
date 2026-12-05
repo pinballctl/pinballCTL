@@ -53,9 +53,11 @@ For a **5 V LCD with SDA/SCL pulled up to 5 V**, use a small **bidirectional I²
 
 ## Launcher coil driver and flyback protection
 
+[![Wiring for a DC coil and low-side driver. The diode bridges the coil terminals, stripe toward fused DC positive. The other coil terminal connects to the driver's switched output. The ESP connects to the trigger input and shares ground with the driver and coil supply.](./media/test-bench-launcher-coil.svg)](./media/test-bench-launcher-coil.svg)
+
 A DC solenoid produces a voltage spike when the driver switches it off. A **flyback diode** across the coil gives that current somewhere to go and protects the driver. If the chosen driver already provides a suitable clamp, check its instructions before adding a separate part.
 
-For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil. Connect its **striped end (cathode)** to the coil's **fused DC positive** and its **unstriped end (anode)** to the coil's **switched return**. The ESP drives the driver input, and the fused supply and driver carry the coil current. A plain diode slows the solenoid's release. If the launcher needs a faster return, evaluate a clamp matched to the coil and driver. [TI solenoid driver guide](https://www.ti.com/lit/an/slvae59a/slvae59a.pdf)
+For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil. Connect its **striped end (cathode)** to the coil's **fused DC positive** and its **unstriped end (anode)** to the coil's **switched return**. The reserved **GPIO17** signal goes to the driver’s trigger input. The ESP and driver share ground with the supply negative in this layout. Match these connections to the chosen driver’s terminals. A plain diode slows the solenoid's release. If the launcher needs a faster return, evaluate a clamp matched to the coil and driver. [TI solenoid driver guide](https://www.ti.com/lit/an/slvae59a/slvae59a.pdf)
 
 The launcher branch is **planned**. Select the driver, fuse and suppression parts after checking the larger coil's voltage, current and pulse duty. Keep the coil disconnected until those ratings and off-state behaviour are verified. The yellow indicator lamps use their existing lamp drivers.
 

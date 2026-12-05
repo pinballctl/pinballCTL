@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" role="img" aria-labelledby="title desc">
+  <title id="title">Launcher coil and flyback diode</title>
+  <desc id="desc">The fused DC positive supply goes to one coil terminal and the striped end of the flyback diode. The other coil terminal and the unstriped end of the diode join the low-side driver's switched output. The ESP sends the planned GPIO17 trigger to the driver input. The ESP and driver share common ground with the DC supply negative.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #183238 }
+    .title { font-size: 32px; font-weight: 700 }
+    .label { font-size: 18px; font-weight: 600 }
+    .sub { font-size: 18px }
+    .small { font-size: 16px }
+    .wire { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+    .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.5 }
+    .callout { fill: none; stroke: #51645e; stroke-width: 1.5 }
+    .power { color: #a3442b }
+    .switched { color: #166d65 }
+    .signal { color: #285c99 }
+    .ground { color: #475368 }
+    .box { fill: #e5eee4; stroke: #819b87; stroke-width: 1.8 }
+  </style>
+
+  <rect width="840" height="600" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="48" class="title">Launcher coil and flyback diode</text>
+  <text x="28" y="79" class="sub">DC solenoid with a low-side MOSFET driver · proposed wiring</text>
+
+  <text x="28" y="126" class="label">Coil supply +</text>
+  <path d="M29 144 H590 V220 M360 144 V210" class="wire power"/>
+  <rect x="173" y="132" width="62" height="24" rx="4" fill="#e6bb78" stroke="#755d31" stroke-width="1.5"/>
+  <text x="204" y="123" class="small" text-anchor="middle">Fuse</text>
+  <circle cx="360" cy="144" r="6" class="joint power"/>
+  <text x="371" y="176" class="small">Fused positive</text>
+
+  <path d="M360 210 C388 210 388 227 360 227 C388 227 388 244 360 244 C388 244 388 261 360 261 C388 261 388 278 360 278" fill="none" stroke="#183238" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="342" y="249" class="label" text-anchor="end">DC solenoid</text>
+
+  <path d="M360 278 V396 M360 333 H590 V272" class="wire switched"/>
+  <circle cx="360" cy="333" r="6" class="joint switched"/>
+  <text x="375" y="364" class="small">Switched return</text>
+
+  <rect x="575" y="220" width="30" height="52" rx="5" fill="#263837"/>
+  <rect x="575" y="226" width="30" height="7" fill="#dce6db"/>
+  <path d="M606 230 H628 M606 262 H628" class="callout"/>
+  <text x="640" y="208" class="label">Flyback diode</text>
+  <text x="640" y="235" class="small">Striped end (+ side)</text>
+  <text x="640" y="267" class="small">Unstriped end</text>
+  <text x="640" y="293" class="small">Fit near the coil</text>
+
+  <rect x="28" y="396" width="176" height="103" rx="10" class="box"/>
+  <text x="46" y="425" class="label">ESP32-S3</text>
+  <text x="187" y="455" class="small" text-anchor="end">GPIO17 (planned)</text>
+  <text x="116" y="486" class="small" text-anchor="middle">GND</text>
+
+  <rect x="296" y="396" width="259" height="116" rx="10" class="box"/>
+  <text x="315" y="421" class="small">Switched output</text>
+  <text x="315" y="455" class="small">Trigger input</text>
+  <text x="315" y="483" class="label">Low-side MOSFET driver</text>
+  <text x="360" y="504" class="small" text-anchor="middle">GND</text>
+  <path d="M204 449 H296" class="wire signal"/>
+  <circle cx="204" cy="449" r="5" class="joint signal"/>
+  <circle cx="296" cy="449" r="5" class="joint signal"/>
+  <circle cx="360" cy="396" r="5" class="joint switched"/>
+
+  <path d="M116 499 V550 H557 M360 512 V550" class="wire ground"/>
+  <circle cx="116" cy="499" r="5" class="joint ground"/>
+  <circle cx="360" cy="512" r="5" class="joint ground"/>
+  <circle cx="360" cy="550" r="6" class="joint ground"/>
+  <circle cx="557" cy="550" r="5" class="joint ground"/>
+  <text x="572" y="556" class="label">Coil supply − / common GND</text>
+</svg>
