@@ -1,6 +1,6 @@
 # Design ideas
 
-The bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The original box was built to test individual components. The later designs add a ball course, with a shared controller and console plan. See [Wiring](test-bench/wiring.md) for electrical connections and [Components](test-bench/shopping-list.md) for the parts list.
+The bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The original box was built to test individual components. The later designs add a ball course, with a shared controller and console plan. See [Wiring](test-bench/wiring.md) for electrical connections, [Components](test-bench/shopping-list.md) for the shopping list and [Inventory](test-bench/inventory.md) for parts on hand.
 
 ## Prototype 4
 

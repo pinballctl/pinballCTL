@@ -1,6 +1,6 @@
 # Components
 
-This list covers the enclosure, electronics, wiring supplies and proposed actuator parts for the bench. Product rows identify the exact variants and distinguish buy quantities from the quantities fitted.
+This list covers the enclosure, electronics, wiring supplies and proposed actuator parts for the bench. Product rows identify the exact variants and distinguish buy quantities from the quantities fitted. See [Inventory](inventory.md) for parts on hand.
 
 <span id="amazoncouk-shopping-list"></span>
 <noscript>Enable JavaScript to use the Need checklist.</noscript>

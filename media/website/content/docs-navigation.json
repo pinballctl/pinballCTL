@@ -228,6 +228,10 @@
       [
         "Components",
         "developer-notes/test-bench/shopping-list"
+      ],
+      [
+        "Inventory",
+        "developer-notes/test-bench/inventory"
       ]
     ]
   }
