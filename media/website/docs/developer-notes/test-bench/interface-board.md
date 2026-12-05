@@ -32,9 +32,13 @@ Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channel
 
 This board does one job. It gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. Use one channel of a **74AHCT125** ([TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)).
 
-[![RGB strip interface on 10 × 10 isolated-pad perfboard. The component and solder views show the buffer, pull-down, bypass capacitor and wire pads. The first-pixel view shows the series resistor and supply capacitors.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+[![RGB strip hookup with labelled +5 V, GND and DATA at the IN and OUT connections, and the wiring to the first pixel.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
 
-Fit the DIP chip with its notch toward row 2. Solder the insulated links underneath, following the mirrored view. The 330 Ω resistor and the two larger capacitors fit near the first pixel.
+At **IN**, connect fused **+5 V**, **GND (−)** from the supply and ESP, and **DATA** from ESP GPIO18. At **OUT**, connect the strip's **+5 V**, **GND (−)** and **DIN**. Run strip power and ground through external splices. Take a small +5 V lead from the positive splice to **J2** and a small ground lead from the ground splice to **B2**. Put the **330 Ω** resistor in the OUT data wire near the first pixel.
+
+[![RGB strip interface on 10 × 10 isolated-pad perfboard. The component view shows the buffer, R1 and the bypass capacitor. The mirrored solder view identifies the jumper wires and both separate resistor joints.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+
+Fit the chip with its notch toward row 2. Fit **R1 (10 kΩ)** between **A4 and A8** on top and solder its two leads underneath. **Leave a gap between A4 and A8 on the solder side.** A4 joins the blue data-input wire, and A8 joins ground. The nearby vertical ground wire runs along **column B**. Use insulated wire for the links underneath.
 
 | Connect | To |
 | --- | --- |
@@ -58,6 +62,12 @@ For a **5 V LCD with SDA/SCL pulled up to 5 V**, use a small **bidirectional I²
 A DC solenoid produces a voltage spike when the driver switches it off. A **flyback diode** across the coil gives that current somewhere to go and protects the driver. If the chosen driver already provides a suitable clamp, check its instructions before adding a separate part.
 
 For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil. Connect its **striped end (cathode)** to the coil's **fused DC positive** and its **unstriped end (anode)** to the coil's **switched return**. The reserved **GPIO17** signal goes to the driver’s trigger input. The ESP and driver share ground with the supply negative in this layout. Match these connections to the chosen driver’s terminals. A plain diode slows the solenoid's release. If the launcher needs a faster return, evaluate a clamp matched to the coil and driver. [TI solenoid driver guide](https://www.ti.com/lit/an/slvae59a/slvae59a.pdf)
+
+### Wired-board view
+
+[![Physical wiring example with a low-side driver board, a DC launcher coil and a small two-terminal diode board near the coil. The upper terminal joins fused positive, one coil lead and the striped diode lead. The lower terminal joins the driver's switched output, the other coil lead and the unstriped diode lead.](./media/test-bench-launcher-wired-boards.svg)](./media/test-bench-launcher-wired-boards.svg)
+
+The two terminal groups on the diode board are separate. Each group joins one coil lead, one harness wire and one diode lead. Use terminals rated for the coil current and match the driver wiring to its actual terminal labels.
 
 The launcher branch is **planned**. Select the driver, fuse and suppression parts after checking the larger coil's voltage, current and pulse duty. Keep the coil disconnected until those ratings and off-state behaviour are verified. The yellow indicator lamps use their existing lamp drivers.
 

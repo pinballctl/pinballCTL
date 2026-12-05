@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="610" viewBox="0 0 840 610" role="img" aria-labelledby="title desc">
+  <title id="title">Launcher coil · wired boards</title>
+  <desc id="desc">Overhead wiring layout. Fused positive joins one coil lead and the diode’s striped lead at the upper terminal. The driver’s switched output joins the other coil lead and the diode’s unstriped lead at the lower terminal. ESP GPIO17 goes to the driver trigger. Supply negative, driver ground and ESP ground connect at the ground rail.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #183238 }
+    .title { font-size: 32px; font-weight: 700 }
+    .heading { font-size: 21px; font-weight: 700 }
+    .label { font-size: 18px; font-weight: 600 }
+    .sub { font-size: 18px }
+    .small { font-size: 16px }
+    .silver { fill: #cbd1c8; stroke: #66796f; stroke-width: 1.5 }
+    .board { fill: #dbe9d9; stroke: #819b87; stroke-width: 2 }
+    .terminal { fill: #d4e2be; stroke: #567051; stroke-width: 1.4 }
+    .wire, .lead { fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .wire { stroke-width: 5; stroke: currentColor }
+    .lead { stroke-width: 3; stroke: #4d5b56 }
+    .callout { fill: none; stroke: #51645e; stroke-width: 1.5 }
+    .power { color: #a3442b }
+    .switched { color: #166d65 }
+    .signal { color: #285c99 }
+    .ground { color: #475368 }
+    .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.5 }
+  </style>
+  <defs>
+    <g id="screw">
+      <circle r="6" fill="#e4e6d8" stroke="#66796f" stroke-width="1.2"/>
+      <path d="M-3 2L3-2" stroke="#66796f" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="mount">
+      <circle r="5.2" fill="#f5f7f3" stroke="#819b87" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <rect width="840" height="610" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="47" class="title">Launcher coil · wired boards</text>
+  <text x="28" y="77" class="sub">Example placement for a DC solenoid and low-side driver</text>
+
+  <text x="443" y="126" class="heading">Diode board</text>
+  <rect x="422" y="143" width="160" height="166" rx="11" class="board"/>
+  <use href="#mount" x="435" y="157"/>
+  <use href="#mount" x="569" y="157"/>
+  <use href="#mount" x="435" y="295"/>
+  <use href="#mount" x="569" y="295"/>
+
+  <text x="648" y="126" class="heading">Launcher coil</text>
+  <rect x="641" y="159" width="120" height="134" rx="9" class="silver"/>
+  <rect x="658" y="176" width="85" height="100" rx="5" fill="#3d4944"/>
+  <path d="M674 184V268 M688 184V268 M702 184V268 M716 184V268 M730 184V268" stroke="#65776b" stroke-width="2"/>
+  <rect x="757" y="216" width="44" height="20" rx="3" class="silver"/>
+  <rect x="635" y="181" width="18" height="18" rx="3" class="terminal"/>
+  <rect x="635" y="257" width="18" height="18" rx="3" class="terminal"/>
+
+  <path d="M30 190 H438 M566 190 H642" class="wire power"/>
+  <rect x="169" y="177" width="75" height="26" rx="7" fill="#e6bb78" stroke="#755d31" stroke-width="1.5"/>
+  <text x="206" y="196" class="small" text-anchor="middle">Fuse</text>
+  <text x="30" y="172" class="label">Coil supply +</text>
+
+  <path d="M566 266 H642 M438 266 H415 Q398 266 398 283 V382" class="wire switched"/>
+  <text x="380" y="333" class="small" text-anchor="end">Coil return to driver</text>
+
+  <rect x="438" y="177" width="128" height="26" rx="5" class="terminal"/>
+  <path d="M449 190 H555" stroke="#a3442b" stroke-width="2"/>
+  <use href="#screw" x="449" y="190"/>
+  <use href="#screw" x="502" y="190"/>
+  <use href="#screw" x="555" y="190"/>
+  <rect x="438" y="253" width="128" height="26" rx="5" class="terminal"/>
+  <path d="M449 266 H555" stroke="#166d65" stroke-width="2"/>
+  <use href="#screw" x="449" y="266"/>
+  <use href="#screw" x="502" y="266"/>
+  <use href="#screw" x="555" y="266"/>
+
+  <path d="M502 196 V260" class="lead"/>
+  <rect x="492" y="210" width="20" height="36" rx="5" fill="#263837"/>
+  <path d="M493 216 H511" stroke="#e2e9df" stroke-width="5"/>
+  <path d="M490 216 H461 L443 229" class="callout"/>
+  <text x="430" y="234" class="small" text-anchor="end">Diode stripe toward +</text>
+  <text x="502" y="336" class="small" text-anchor="middle">Fit near coil</text>
+
+  <rect x="220" y="374" width="301" height="124" rx="12" class="board"/>
+  <use href="#mount" x="234" y="389"/>
+  <use href="#mount" x="507" y="389"/>
+  <use href="#mount" x="234" y="484"/>
+  <use href="#mount" x="507" y="484"/>
+  <text x="258" y="429" class="heading">Low-side MOSFET driver</text>
+  <text x="398" y="410" class="small" text-anchor="middle">Switched output</text>
+  <text x="245" y="468" class="small">Trigger input</text>
+  <text x="398" y="472" class="small" text-anchor="middle">GND</text>
+
+  <path d="M31 462 H220" class="wire signal"/>
+  <text x="30" y="444" class="label">ESP GPIO17 (planned)</text>
+  <rect x="213" y="451" width="22" height="22" rx="4" class="terminal"/>
+  <use href="#screw" x="224" y="462"/>
+  <rect x="387" y="370" width="22" height="22" rx="4" class="terminal"/>
+  <use href="#screw" x="398" y="381"/>
+
+  <path d="M398 490 V555 H29 M205 529 V555" class="wire ground"/>
+  <text x="205" y="521" class="small" text-anchor="middle">ESP GND</text>
+  <text x="29" y="582" class="label">Coil supply −</text>
+  <text x="412" y="561" class="label">Common ground</text>
+  <circle cx="205" cy="555" r="5" class="joint ground"/>
+  <rect x="387" y="480" width="22" height="22" rx="4" class="terminal"/>
+  <use href="#screw" x="398" y="491"/>
+</svg>
