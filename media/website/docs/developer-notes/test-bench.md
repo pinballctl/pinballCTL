@@ -4,7 +4,7 @@ The bench provides physical inputs and visible outputs for testing Ball Manageme
 
 ## Prototype 4
 
-![Prototype 4 render showing the open pine electronics box beside the removable MDF course with wooden guides and eight pairs of facing sensors.](./media/test-bench-prototype-4.webp)
+![Prototype 4 render showing the open pine electronics box beside the removable MDF course with wooden guides, sensors, an LCD, buttons and yellow flipper indicators.](./media/test-bench-prototype-4.webp)
 
 In the first dry fit, the ball could stop along the wooden guides. Raising the back helped, but the ball still stalled. Steeper guides needed more room than the original two-sided channels allowed. Removing the upper walls where they were unnecessary made room to angle the remaining guides more steeply. The ball rolled through the revised course in an initial gravity test.
 
