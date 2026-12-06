@@ -79,7 +79,7 @@ Use **18 AWG** at the connector crimps and **22 AWG** for the small insulated ju
 | **C2** · 470 µF / 16 V | **C13 (+)** to **C15 (−)** |
 | **C3** · 470 µF / 16 V | **I13 (+)** to **I15 (−)** |
 
-Dry-fit C2 and C3. Fit R2 first and leave enough room under C3 for its lead at H14. Sleeve the exposed lead where it passes beside C3 and use an insulating spacer to support the capacitor if needed. The chip uses one buffer channel. The spare channels are disabled and their outputs **6, 8 and 11** stay open.
+Dry-fit C2 and C3. Fit R2 first, sleeve its lead at H14 and leave clearance for it under C3. Support C3 with an insulating spacer if needed. The chip uses one buffer channel. The spare channels are disabled and their outputs **6, 8 and 11** stay open.
 
 | Top-side jumper | Hole pairs |
 | --- | --- |
@@ -144,8 +144,8 @@ The planned launcher is the **12 V, 3 A Heschen HS-1564B** variant. For that coi
 
 | Protection | Starting requirement for the trial coil |
 | --- | --- |
-| **Hardware** | Put an independent pulse cutoff between **GPIO17** and the driver. Require a fresh rising edge, switch off immediately when the command drops, and force off by **30 ms** even if the command stays high. Use a **25 ms nominal** timeout and verify its worst case. Require at least **1 s off** before rearming. The output must stay off through boot, reset and loss of control power. |
-| **Firmware** | Leave **Coil operation** on **Disabled** during setup. Once the hardware checks pass, use **Pulse only**, **10 ms normal pulse**, **20 ms hard limit** and **1,000 ms cooldown** as the initial settings. Set **PIN Safe** to the driver’s verified off level. Keep ESP arming and the heartbeat watchdog active. |
+| **Hardware** | Put an independent pulse cutoff between **GPIO17** and the driver. Use an active-high 3.3 V command with a **10 kΩ pull-down** at the cutoff input. Require a fresh rising edge, switch off when the command drops and force off by **30 ms** if it stays high. Start with a **25 ms nominal** timeout and at least **1 s off** before rearming. Verify the driver stays off through boot, reset and loss of control power. |
+| **Firmware** | Leave **Coil operation** on **Disabled** during setup. Once the hardware checks pass, use **Pulse only**, **10 ms normal pulse**, **20 ms hard limit** and **1,000 ms cooldown**. Set **PIN Safe** to **LOW** for the active-high cutoff input. Keep ESP arming and the heartbeat watchdog active. |
 
 Verify pulse width, cutoff with the trigger held high, the off interval and reset behaviour on a test load with the coil disconnected. Confirm fuse, driver and supply ratings with the other bench loads running. Enable the real coil only after those checks and confirmation of the coil’s allowable pulse length and duty cycle. Use shorter limits if the fitted coil requires them. [Firmware coil safety](../../technical-notes/esp32-s3-firmware.md#coil-safety)
 
