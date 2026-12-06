@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1510" viewBox="0 0 900 1510" role="img" aria-labelledby="title desc">
-  <title id="title">RGB strip buffer stripboard</title>
-  <desc id="desc">The component side shows C1 at H1 and H2, and the two 470 microfarad capacitors C2 and C3 fitted at the bottom. Fused 5 volts enters A13, ground enters A15 and ESP data enters A4. On the right, the three-pin socket takes 5 volts from K13, ground from K15, and data from K12 through the fitted 330 ohm resistor. The B5 to B10 jumper brings pin 3 to the resistor. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. See the accompanying connection table for the wire links.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2212" viewBox="0 0 900 2212" role="img" aria-labelledby="title desc">
+  <title id="title">RGB strip buffer · three-pin IN and OUT</title>
+  <desc id="desc">The board has matching adjacent three-pin IN and OUT headers. The component drawing shows all parts and wires. The second component drawing shows every jumper, including the only +5 V feed from F13 to K3. The mirrored solder drawing shows eight track cuts, two insulated data links and the six connector joints. The two lower copper rows use full-current wire links.</desc>
   <style>
-    svg { width: 100%; height: auto; max-width: 900px }
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
     .heading { font-size: 23px; font-weight: 700 }
@@ -19,8 +18,10 @@
     .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.4 }
     .callout { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 4 3 }
     .resistor { fill: #e6bb78; stroke: #755d31; stroke-width: 1.4 }
+    .capacitor-stripe { fill: none; stroke: #d9e1df; stroke-width: 7; stroke-linecap: round }
     .cut { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round }
 
+    svg { width: 100%; height: auto; max-width: 900px }
     .red { color: #ad332b }
     .black { color: #242a2e }
     .blue { color: #285c99 }
@@ -30,8 +31,8 @@
     .grey { color: #566f6c }
   </style>
   <defs><g id="hole"><circle r="5" fill="#fcf3d9" stroke="#8a7655" stroke-width="1.15"/><circle r="1.7" fill="#33413b"/></g></defs>
-  <rect width="900" height="1510" rx="18" fill="#f5f7f3"/>
-  <text x="28" y="47" class="title" text-anchor="start">RGB strip buffer stripboard</text>
+  <rect width="900" height="2212" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="47" class="title" text-anchor="start">RGB strip buffer · three-pin IN and OUT</text>
   <text x="28" y="78" class="sub" text-anchor="start">11 × 16 holes · 2.54 mm pitch · horizontal copper strips</text>
   <text x="28" y="113" class="heading" text-anchor="start">Component side</text>
   <rect x="264" y="152" width="372" height="540" rx="5" class="grid"/>
@@ -272,351 +273,815 @@
   <path d="M348 269L348 507" class="lead"/>
   <rect x="340.0" y="367.0" width="16" height="42" rx="5" class="resistor"/>
   <path d="M342.0 378.0h12 m-12 7h12 m-12 9h12" fill="none" stroke="#745b45" stroke-width="2"/>
-  <path d="M518 167L518 201" class="lead"/>
-  <rect x="509.0" y="173.0" width="18" height="22" rx="5" fill="#416f8d"/>
-  <path d="M280 575L241 575H224" class="wire red"/>
-  <text x="28" y="581" class="small" text-anchor="start">+5 V IN · A13</text>
-  <circle cx="280" cy="575" r="5.2" class="joint red"/>
-  <path d="M280 643L241 643H224" class="wire black"/>
-  <text x="28" y="649" class="small" text-anchor="start">GND IN · A15</text>
-  <circle cx="280" cy="643" r="5.2" class="joint black"/>
-  <path d="M280 269L241 267H224" class="wire blue"/>
-  <text x="28" y="273" class="small" text-anchor="start">DATA IN · A4</text>
-  <circle cx="280" cy="269" r="5.2" class="joint blue"/>
-  <text x="682" y="545" class="label" text-anchor="start">OUT · 3-pin socket</text>
-  <rect x="682" y="553" width="182" height="112" rx="5" class="grid"/>
-  <path d="M620 575H651L677 574H694" class="wire red"/>
-  <path d="M620 643H652L676 636H694" class="wire black"/>
-  <path d="M620 541H635L664 605H694" fill="none" stroke="#f5f7f3" stroke-width="10"/>
-  <path d="M620 541H635L664 605H694" class="wire teal"/>
-  <circle cx="694" cy="574" r="5.2" class="joint red"/>
-  <text x="710" y="580" class="small" text-anchor="start">+5 V · K13</text>
-  <circle cx="694" cy="605" r="5.2" class="joint teal"/>
-  <text x="710" y="611" class="small" text-anchor="start">DATA · K12</text>
-  <circle cx="694" cy="636" r="5.2" class="joint black"/>
-  <text x="710" y="642" class="small" text-anchor="start">GND · K15</text>
-  <circle cx="620" cy="541" r="5.2" class="joint teal"/>
-  <circle cx="620" cy="575" r="5.2" class="joint red"/>
-  <circle cx="620" cy="643" r="5.2" class="joint black"/>
-  <text x="682" y="690" class="small" text-anchor="start">Match the strip plug.</text>
+  <path d="M518 235L518 269" class="lead"/>
+  <rect x="509.0" y="241.0" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M527 251H648V216H675" class="callout"/>
+  <text x="686" y="221" class="small" text-anchor="start">C1 · 100 nF · H3–H4</text>
+  <path d="M339 388H267L252 376H224" class="callout"/>
+  <text x="28" y="381" class="small" text-anchor="start">R1 · 10 kΩ · C4–C11</text>
+  <path d="M382 575V598 M382 620V643" class="lead"/>
+  <rect x="373" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M376 616H388" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M373 609H365V700" class="callout"/>
+  <text x="365" y="722" class="small" text-anchor="middle">C2 · 470 µF / 16 V</text>
+  <text x="393" y="566" class="small" text-anchor="start">D13 +</text>
+  <text x="393" y="662" class="small" text-anchor="start">D15 −</text>
+  <path d="M518 575V598 M518 620V643" class="lead"/>
+  <rect x="509" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M512 616H524" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M509 609H501V700" class="callout"/>
+  <text x="501" y="722" class="small" text-anchor="middle">C3 · 470 µF / 16 V</text>
+  <text x="529" y="566" class="small" text-anchor="start">H13 +</text>
+  <text x="529" y="662" class="small" text-anchor="start">H15 −</text>
   <path d="M450 473L552 541" class="lead"/>
-  <rect x="477.0" y="499.0" width="48" height="16" rx="5" class="resistor" transform="rotate(34 501.0 507.0)"/>
-  <path d="M522.0 509.0H676" class="callout"/>
-  <text x="690" y="515.0" class="small" text-anchor="start">330 Ω · F10–I12</text>
-  <path d="M314 303 C302 342 302 434 314 473" class="wire teal"/>
+  <rect x="476" y="499" width="50" height="16" rx="4" class="resistor" transform="rotate(34 501 507)"/>
+  <path d="M523 507H647V469H675" class="callout"/>
+  <text x="688" y="475" class="small" text-anchor="start">R2 · 330 Ω · F10–I12</text>
+  <path d="M314 303C303 342 303 435 314 473" class="wire teal"/>
   <circle cx="314" cy="303" r="5.2" class="joint teal"/>
   <circle cx="314" cy="473" r="5.2" class="joint teal"/>
-  <path d="M308 457H269L256 445H225" class="callout"/>
-  <text x="28" y="450" class="small" text-anchor="start">DATA jumper · B5–B10</text>
-  <path d="M528 184H648V143H676" class="callout"/>
-  <text x="690" y="149" class="small" text-anchor="start">C1 · 100 nF · H1–H2</text>
-  <path d="M339 388H267L255 377H226" class="callout"/>
-  <text x="28" y="383" class="small" text-anchor="start">10 kΩ · C4–C11</text>
-  <path d="M348 575V598 M348 620V643" class="lead"/>
-  <rect x="339" y="598" width="18" height="22" rx="4" fill="#416f8d"/>
-  <path d="M342 616H354" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
-  <path d="M339 609H331V700" class="callout"/>
-  <text x="331" y="722" class="small" text-anchor="middle">C2 · 470 µF / 16 V</text>
-  <circle cx="348" cy="575" r="5.2" class="joint red"/>
-  <circle cx="348" cy="643" r="5.2" class="joint black"/>
-  <text x="359" y="566" class="small">C13 +</text>
-  <text x="359" y="662" class="small">C15 −</text>
-  <path d="M552 575V598 M552 620V643" class="lead"/>
-  <rect x="543" y="598" width="18" height="22" rx="4" fill="#416f8d"/>
-  <path d="M546 616H558" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
-  <path d="M543 609H535V700" class="callout"/>
-  <text x="535" y="722" class="small" text-anchor="middle">C3 · 470 µF / 16 V</text>
-  <circle cx="552" cy="575" r="5.2" class="joint red"/>
-  <circle cx="552" cy="643" r="5.2" class="joint black"/>
-  <text x="563" y="566" class="small">I13 +</text>
-  <text x="563" y="662" class="small">I15 −</text>
-  <text x="28" y="751" class="sub">Point both capacitor stripes toward row 15.</text>
-  <text x="28" y="774" class="sub" text-anchor="start">Fit the insulated wire links using the table below. Mount this board near the first LED.</text>
-  <text x="28" y="797" class="heading" text-anchor="start">Solder side · flipped left to right</text>
-  <rect x="264" y="836" width="372" height="540" rx="5" class="grid"/>
-  <text x="280" y="829" class="small" text-anchor="middle">K</text>
-  <text x="314" y="829" class="small" text-anchor="middle">J</text>
-  <text x="348" y="829" class="small" text-anchor="middle">I</text>
-  <text x="382" y="829" class="small" text-anchor="middle">H</text>
-  <text x="416" y="829" class="small" text-anchor="middle">G</text>
-  <text x="450" y="829" class="small" text-anchor="middle">F</text>
-  <text x="484" y="829" class="small" text-anchor="middle">E</text>
-  <text x="518" y="829" class="small" text-anchor="middle">D</text>
-  <text x="552" y="829" class="small" text-anchor="middle">C</text>
-  <text x="586" y="829" class="small" text-anchor="middle">B</text>
-  <text x="620" y="829" class="small" text-anchor="middle">A</text>
-  <text x="251" y="856" class="small" text-anchor="end">1</text>
-  <rect x="269" y="843" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="851"/>
-  <use href="#hole" x="314" y="851"/>
-  <use href="#hole" x="348" y="851"/>
-  <use href="#hole" x="382" y="851"/>
-  <use href="#hole" x="416" y="851"/>
-  <use href="#hole" x="450" y="851"/>
-  <use href="#hole" x="484" y="851"/>
-  <use href="#hole" x="518" y="851"/>
-  <use href="#hole" x="552" y="851"/>
-  <use href="#hole" x="586" y="851"/>
-  <use href="#hole" x="620" y="851"/>
-  <text x="251" y="890" class="small" text-anchor="end">2</text>
-  <rect x="269" y="877" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="885"/>
-  <use href="#hole" x="314" y="885"/>
-  <use href="#hole" x="348" y="885"/>
-  <use href="#hole" x="382" y="885"/>
-  <use href="#hole" x="416" y="885"/>
-  <use href="#hole" x="450" y="885"/>
-  <use href="#hole" x="484" y="885"/>
-  <use href="#hole" x="518" y="885"/>
-  <use href="#hole" x="552" y="885"/>
-  <use href="#hole" x="586" y="885"/>
-  <use href="#hole" x="620" y="885"/>
-  <text x="251" y="924" class="small" text-anchor="end">3</text>
-  <rect x="269" y="911" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="911" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="919"/>
-  <use href="#hole" x="314" y="919"/>
-  <use href="#hole" x="348" y="919"/>
-  <use href="#hole" x="382" y="919"/>
-  <use href="#hole" x="416" y="919"/>
-  <use href="#hole" x="450" y="919"/>
-  <path d="M478 913l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="919"/>
-  <use href="#hole" x="552" y="919"/>
-  <use href="#hole" x="586" y="919"/>
-  <use href="#hole" x="620" y="919"/>
-  <text x="251" y="958" class="small" text-anchor="end">4</text>
-  <rect x="269" y="945" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="945" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="953"/>
-  <use href="#hole" x="314" y="953"/>
-  <use href="#hole" x="348" y="953"/>
-  <use href="#hole" x="382" y="953"/>
-  <use href="#hole" x="416" y="953"/>
-  <use href="#hole" x="450" y="953"/>
-  <path d="M478 947l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="953"/>
-  <use href="#hole" x="552" y="953"/>
-  <use href="#hole" x="586" y="953"/>
-  <use href="#hole" x="620" y="953"/>
-  <text x="251" y="992" class="small" text-anchor="end">5</text>
-  <rect x="269" y="979" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="979" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="987"/>
-  <use href="#hole" x="314" y="987"/>
-  <use href="#hole" x="348" y="987"/>
-  <use href="#hole" x="382" y="987"/>
-  <use href="#hole" x="416" y="987"/>
-  <use href="#hole" x="450" y="987"/>
-  <path d="M478 981l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="987"/>
-  <use href="#hole" x="552" y="987"/>
-  <use href="#hole" x="586" y="987"/>
-  <use href="#hole" x="620" y="987"/>
-  <text x="251" y="1026" class="small" text-anchor="end">6</text>
-  <rect x="269" y="1013" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="1013" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1021"/>
-  <use href="#hole" x="314" y="1021"/>
-  <use href="#hole" x="348" y="1021"/>
-  <use href="#hole" x="382" y="1021"/>
-  <use href="#hole" x="416" y="1021"/>
-  <use href="#hole" x="450" y="1021"/>
-  <path d="M478 1015l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="1021"/>
-  <use href="#hole" x="552" y="1021"/>
-  <use href="#hole" x="586" y="1021"/>
-  <use href="#hole" x="620" y="1021"/>
-  <text x="251" y="1060" class="small" text-anchor="end">7</text>
-  <rect x="269" y="1047" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="1047" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1055"/>
-  <use href="#hole" x="314" y="1055"/>
-  <use href="#hole" x="348" y="1055"/>
-  <use href="#hole" x="382" y="1055"/>
-  <use href="#hole" x="416" y="1055"/>
-  <use href="#hole" x="450" y="1055"/>
-  <path d="M478 1049l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="1055"/>
-  <use href="#hole" x="552" y="1055"/>
-  <use href="#hole" x="586" y="1055"/>
-  <use href="#hole" x="620" y="1055"/>
-  <text x="251" y="1094" class="small" text-anchor="end">8</text>
-  <rect x="269" y="1081" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="1081" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1089"/>
-  <use href="#hole" x="314" y="1089"/>
-  <use href="#hole" x="348" y="1089"/>
-  <use href="#hole" x="382" y="1089"/>
-  <use href="#hole" x="416" y="1089"/>
-  <use href="#hole" x="450" y="1089"/>
-  <path d="M478 1083l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="1089"/>
-  <use href="#hole" x="552" y="1089"/>
-  <use href="#hole" x="586" y="1089"/>
-  <use href="#hole" x="620" y="1089"/>
-  <text x="251" y="1128" class="small" text-anchor="end">9</text>
-  <rect x="269" y="1115" width="205" height="16" rx="5" class="copper"/>
-  <rect x="494" y="1115" width="137" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1123"/>
-  <use href="#hole" x="314" y="1123"/>
-  <use href="#hole" x="348" y="1123"/>
-  <use href="#hole" x="382" y="1123"/>
-  <use href="#hole" x="416" y="1123"/>
-  <use href="#hole" x="450" y="1123"/>
-  <path d="M478 1117l12 12 m0-12l-12 12" class="cut"/>
-  <use href="#hole" x="518" y="1123"/>
-  <use href="#hole" x="552" y="1123"/>
-  <use href="#hole" x="586" y="1123"/>
-  <use href="#hole" x="620" y="1123"/>
-  <text x="251" y="1162" class="small" text-anchor="end">10</text>
-  <rect x="269" y="1149" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1157"/>
-  <use href="#hole" x="314" y="1157"/>
-  <use href="#hole" x="348" y="1157"/>
-  <use href="#hole" x="382" y="1157"/>
-  <use href="#hole" x="416" y="1157"/>
-  <use href="#hole" x="450" y="1157"/>
-  <use href="#hole" x="484" y="1157"/>
-  <use href="#hole" x="518" y="1157"/>
-  <use href="#hole" x="552" y="1157"/>
-  <use href="#hole" x="586" y="1157"/>
-  <use href="#hole" x="620" y="1157"/>
-  <text x="251" y="1196" class="small" text-anchor="end">11</text>
-  <rect x="269" y="1183" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1191"/>
-  <use href="#hole" x="314" y="1191"/>
-  <use href="#hole" x="348" y="1191"/>
-  <use href="#hole" x="382" y="1191"/>
-  <use href="#hole" x="416" y="1191"/>
-  <use href="#hole" x="450" y="1191"/>
-  <use href="#hole" x="484" y="1191"/>
-  <use href="#hole" x="518" y="1191"/>
-  <use href="#hole" x="552" y="1191"/>
-  <use href="#hole" x="586" y="1191"/>
-  <use href="#hole" x="620" y="1191"/>
-  <text x="251" y="1230" class="small" text-anchor="end">12</text>
-  <rect x="269" y="1217" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1225"/>
-  <use href="#hole" x="314" y="1225"/>
-  <use href="#hole" x="348" y="1225"/>
-  <use href="#hole" x="382" y="1225"/>
-  <use href="#hole" x="416" y="1225"/>
-  <use href="#hole" x="450" y="1225"/>
-  <use href="#hole" x="484" y="1225"/>
-  <use href="#hole" x="518" y="1225"/>
-  <use href="#hole" x="552" y="1225"/>
-  <use href="#hole" x="586" y="1225"/>
-  <use href="#hole" x="620" y="1225"/>
-  <text x="251" y="1264" class="small" text-anchor="end">13</text>
-  <rect x="269" y="1251" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1259"/>
-  <use href="#hole" x="314" y="1259"/>
-  <use href="#hole" x="348" y="1259"/>
-  <use href="#hole" x="382" y="1259"/>
-  <use href="#hole" x="416" y="1259"/>
-  <use href="#hole" x="450" y="1259"/>
-  <use href="#hole" x="484" y="1259"/>
-  <use href="#hole" x="518" y="1259"/>
-  <use href="#hole" x="552" y="1259"/>
-  <use href="#hole" x="586" y="1259"/>
-  <use href="#hole" x="620" y="1259"/>
-  <text x="251" y="1298" class="small" text-anchor="end">14</text>
-  <rect x="269" y="1285" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1293"/>
-  <use href="#hole" x="314" y="1293"/>
-  <use href="#hole" x="348" y="1293"/>
-  <use href="#hole" x="382" y="1293"/>
-  <use href="#hole" x="416" y="1293"/>
-  <use href="#hole" x="450" y="1293"/>
-  <use href="#hole" x="484" y="1293"/>
-  <use href="#hole" x="518" y="1293"/>
-  <use href="#hole" x="552" y="1293"/>
-  <use href="#hole" x="586" y="1293"/>
-  <use href="#hole" x="620" y="1293"/>
-  <text x="251" y="1332" class="small" text-anchor="end">15</text>
-  <rect x="269" y="1319" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1327"/>
-  <use href="#hole" x="314" y="1327"/>
-  <use href="#hole" x="348" y="1327"/>
-  <use href="#hole" x="382" y="1327"/>
-  <use href="#hole" x="416" y="1327"/>
-  <use href="#hole" x="450" y="1327"/>
-  <use href="#hole" x="484" y="1327"/>
-  <use href="#hole" x="518" y="1327"/>
-  <use href="#hole" x="552" y="1327"/>
-  <use href="#hole" x="586" y="1327"/>
-  <use href="#hole" x="620" y="1327"/>
-  <text x="251" y="1366" class="small" text-anchor="end">16</text>
-  <rect x="269" y="1353" width="362" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="280" y="1361"/>
-  <use href="#hole" x="314" y="1361"/>
-  <use href="#hole" x="348" y="1361"/>
-  <use href="#hole" x="382" y="1361"/>
-  <use href="#hole" x="416" y="1361"/>
-  <use href="#hole" x="450" y="1361"/>
-  <use href="#hole" x="484" y="1361"/>
-  <use href="#hole" x="518" y="1361"/>
-  <use href="#hole" x="552" y="1361"/>
-  <use href="#hole" x="586" y="1361"/>
-  <use href="#hole" x="620" y="1361"/>
-  <circle cx="518" cy="919" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="953" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="987" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="1021" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="1055" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="1089" r="5.2" class="joint grey"/>
-  <circle cx="518" cy="1123" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="1123" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="1089" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="1055" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="1021" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="987" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="953" r="5.2" class="joint grey"/>
-  <circle cx="416" cy="919" r="5.2" class="joint grey"/>
-  <circle cx="586" cy="851" r="5.2" class="joint red"/>
-  <circle cx="586" cy="1021" r="5.2" class="joint red"/>
-  <circle cx="280" cy="851" r="5.2" class="joint red"/>
-  <circle cx="280" cy="919" r="5.2" class="joint red"/>
-  <circle cx="314" cy="919" r="5.2" class="joint red"/>
-  <circle cx="314" cy="953" r="5.2" class="joint red"/>
-  <circle cx="280" cy="953" r="5.2" class="joint red"/>
-  <circle cx="280" cy="1055" r="5.2" class="joint red"/>
-  <circle cx="484" cy="1259" r="5.2" class="joint red"/>
-  <circle cx="620" cy="851" r="5.2" class="joint red"/>
-  <circle cx="552" cy="885" r="5.2" class="joint black"/>
-  <circle cx="620" cy="919" r="5.2" class="joint black"/>
-  <circle cx="586" cy="885" r="5.2" class="joint black"/>
-  <circle cx="586" cy="1055" r="5.2" class="joint black"/>
-  <circle cx="620" cy="1055" r="5.2" class="joint black"/>
-  <circle cx="620" cy="1123" r="5.2" class="joint black"/>
-  <circle cx="586" cy="1123" r="5.2" class="joint black"/>
-  <circle cx="586" cy="1191" r="5.2" class="joint black"/>
-  <circle cx="348" cy="885" r="5.2" class="joint black"/>
-  <circle cx="348" cy="987" r="5.2" class="joint black"/>
-  <circle cx="314" cy="987" r="5.2" class="joint black"/>
-  <circle cx="314" cy="1089" r="5.2" class="joint black"/>
-  <circle cx="484" cy="1327" r="5.2" class="joint black"/>
-  <circle cx="620" cy="885" r="5.2" class="joint black"/>
-  <circle cx="586" cy="987" r="5.2" class="joint teal"/>
-  <circle cx="586" cy="1157" r="5.2" class="joint teal"/>
-  <circle cx="450" cy="1157" r="5.2" class="joint teal"/>
-  <circle cx="348" cy="1225" r="5.2" class="joint teal"/>
-  <circle cx="620" cy="1259" r="5.2" class="joint red"/>
-  <circle cx="620" cy="1327" r="5.2" class="joint black"/>
-  <circle cx="620" cy="953" r="5.2" class="joint blue"/>
-  <circle cx="280" cy="1259" r="5.2" class="joint red"/>
-  <circle cx="280" cy="1327" r="5.2" class="joint black"/>
-  <circle cx="280" cy="1225" r="5.2" class="joint teal"/>
-  <circle cx="552" cy="1259" r="5.2" class="joint red"/>
-  <circle cx="348" cy="1259" r="5.2" class="joint red"/>
-  <circle cx="552" cy="1327" r="5.2" class="joint black"/>
-  <circle cx="348" cy="1327" r="5.2" class="joint black"/>
-  <circle cx="552" cy="953" r="5.2" class="joint blue"/>
-  <circle cx="552" cy="1191" r="5.2" class="joint black"/>
-  <circle cx="382" cy="851" r="5.2" class="joint red"/>
-  <circle cx="382" cy="885" r="5.2" class="joint black"/>
-  <text x="28" y="1413" class="sub" text-anchor="start">Black X = cut the copper. Cut E3 through E9 before fitting the chip.</text>
-  <text x="28" y="1442" class="sub" text-anchor="start">Solder rated wire links across rows 13 and 15. Attach IN and OUT to the links.</text>
-  <text x="28" y="1471" class="sub" text-anchor="start">Use wire links, input wires and output wires rated for the full strip current.</text>
+  <path d="M311 455H264" class="callout"/>
+  <text x="28" y="451" class="small" text-anchor="start">DATA jumper · B5–B10</text>
+  <rect x="267" y="562" width="26" height="94" rx="5" fill="#40565b"/>
+  <text x="229" y="546" class="label" text-anchor="end">IN · keyed 3-pin</text>
+  <path d="M266 575H221" class="callout"/>
+  <circle cx="280" cy="575" r="5.2" class="joint red"/>
+  <text x="229" y="581" class="small" text-anchor="end">+5 V · A13</text>
+  <path d="M266 609H221" class="callout"/>
+  <circle cx="280" cy="609" r="5.2" class="joint blue"/>
+  <text x="229" y="615" class="small" text-anchor="end">ESP DATA · A14</text>
+  <path d="M266 643H221" class="callout"/>
+  <circle cx="280" cy="643" r="5.2" class="joint black"/>
+  <text x="229" y="649" class="small" text-anchor="end">GND · A15</text>
+  <rect x="607" y="562" width="26" height="94" rx="5" fill="#40565b"/>
+  <text x="678" y="546" class="label" text-anchor="start">OUT · keyed 3-pin</text>
+  <path d="M634 575H686" class="callout"/>
+  <circle cx="620" cy="575" r="5.2" class="joint red"/>
+  <text x="678" y="581" class="small" text-anchor="start">+5 V · K13</text>
+  <path d="M634 609H686" class="callout"/>
+  <circle cx="620" cy="609" r="5.2" class="joint teal"/>
+  <text x="678" y="615" class="small" text-anchor="start">Strip DIN · K14</text>
+  <path d="M634 643H686" class="callout"/>
+  <circle cx="620" cy="643" r="5.2" class="joint black"/>
+  <text x="678" y="649" class="small" text-anchor="start">GND · K15</text>
+  <circle cx="280" cy="269" r="5.2" class="joint blue"/>
+  <path d="M273 269H225" class="callout"/>
+  <text x="28" y="275" class="small" text-anchor="start">A4 · from A14 underneath</text>
+  <circle cx="382" cy="575" r="5.2" class="joint red"/>
+  <circle cx="518" cy="575" r="5.2" class="joint red"/>
+  <circle cx="382" cy="643" r="5.2" class="joint black"/>
+  <circle cx="518" cy="643" r="5.2" class="joint black"/>
+  <text x="28" y="753" class="sub" text-anchor="start">Face both capacitor stripes toward row 15. Fit the insulated jumpers as drawn below.</text>
+  <text x="28" y="803" class="heading" text-anchor="start">Top-side jumper wires</text>
+  <text x="28" y="830" class="sub" text-anchor="start">The line shows the wire. Solder only where it ends at a filled dot.</text>
+  <text x="104" y="869" class="label" text-anchor="start">Red · +5 V</text>
+  <rect x="91" y="901" width="266" height="386" rx="5" class="grid"/>
+  <text x="104" y="894" class="small" text-anchor="middle">A</text>
+  <text x="128" y="894" class="small" text-anchor="middle">B</text>
+  <text x="152" y="894" class="small" text-anchor="middle">C</text>
+  <text x="176" y="894" class="small" text-anchor="middle">D</text>
+  <text x="200" y="894" class="small" text-anchor="middle">E</text>
+  <text x="224" y="894" class="small" text-anchor="middle">F</text>
+  <text x="248" y="894" class="small" text-anchor="middle">G</text>
+  <text x="272" y="894" class="small" text-anchor="middle">H</text>
+  <text x="296" y="894" class="small" text-anchor="middle">I</text>
+  <text x="320" y="894" class="small" text-anchor="middle">J</text>
+  <text x="344" y="894" class="small" text-anchor="middle">K</text>
+  <text x="86" y="919" class="small" text-anchor="end">1</text>
+  <use href="#hole" x="104" y="914"/>
+  <use href="#hole" x="128" y="914"/>
+  <use href="#hole" x="152" y="914"/>
+  <use href="#hole" x="176" y="914"/>
+  <use href="#hole" x="200" y="914"/>
+  <use href="#hole" x="224" y="914"/>
+  <use href="#hole" x="248" y="914"/>
+  <use href="#hole" x="272" y="914"/>
+  <use href="#hole" x="296" y="914"/>
+  <use href="#hole" x="320" y="914"/>
+  <use href="#hole" x="344" y="914"/>
+  <text x="86" y="943" class="small" text-anchor="end">2</text>
+  <use href="#hole" x="104" y="938"/>
+  <use href="#hole" x="128" y="938"/>
+  <use href="#hole" x="152" y="938"/>
+  <use href="#hole" x="176" y="938"/>
+  <use href="#hole" x="200" y="938"/>
+  <use href="#hole" x="224" y="938"/>
+  <use href="#hole" x="248" y="938"/>
+  <use href="#hole" x="272" y="938"/>
+  <use href="#hole" x="296" y="938"/>
+  <use href="#hole" x="320" y="938"/>
+  <use href="#hole" x="344" y="938"/>
+  <text x="86" y="967" class="small" text-anchor="end">3</text>
+  <use href="#hole" x="104" y="962"/>
+  <use href="#hole" x="128" y="962"/>
+  <use href="#hole" x="152" y="962"/>
+  <use href="#hole" x="176" y="962"/>
+  <use href="#hole" x="200" y="962"/>
+  <use href="#hole" x="224" y="962"/>
+  <use href="#hole" x="248" y="962"/>
+  <use href="#hole" x="272" y="962"/>
+  <use href="#hole" x="296" y="962"/>
+  <use href="#hole" x="320" y="962"/>
+  <use href="#hole" x="344" y="962"/>
+  <text x="86" y="991" class="small" text-anchor="end">4</text>
+  <use href="#hole" x="104" y="986"/>
+  <use href="#hole" x="128" y="986"/>
+  <use href="#hole" x="152" y="986"/>
+  <use href="#hole" x="176" y="986"/>
+  <use href="#hole" x="200" y="986"/>
+  <use href="#hole" x="224" y="986"/>
+  <use href="#hole" x="248" y="986"/>
+  <use href="#hole" x="272" y="986"/>
+  <use href="#hole" x="296" y="986"/>
+  <use href="#hole" x="320" y="986"/>
+  <use href="#hole" x="344" y="986"/>
+  <text x="86" y="1015" class="small" text-anchor="end">5</text>
+  <use href="#hole" x="104" y="1010"/>
+  <use href="#hole" x="128" y="1010"/>
+  <use href="#hole" x="152" y="1010"/>
+  <use href="#hole" x="176" y="1010"/>
+  <use href="#hole" x="200" y="1010"/>
+  <use href="#hole" x="224" y="1010"/>
+  <use href="#hole" x="248" y="1010"/>
+  <use href="#hole" x="272" y="1010"/>
+  <use href="#hole" x="296" y="1010"/>
+  <use href="#hole" x="320" y="1010"/>
+  <use href="#hole" x="344" y="1010"/>
+  <text x="86" y="1039" class="small" text-anchor="end">6</text>
+  <use href="#hole" x="104" y="1034"/>
+  <use href="#hole" x="128" y="1034"/>
+  <use href="#hole" x="152" y="1034"/>
+  <use href="#hole" x="176" y="1034"/>
+  <use href="#hole" x="200" y="1034"/>
+  <use href="#hole" x="224" y="1034"/>
+  <use href="#hole" x="248" y="1034"/>
+  <use href="#hole" x="272" y="1034"/>
+  <use href="#hole" x="296" y="1034"/>
+  <use href="#hole" x="320" y="1034"/>
+  <use href="#hole" x="344" y="1034"/>
+  <text x="86" y="1063" class="small" text-anchor="end">7</text>
+  <use href="#hole" x="104" y="1058"/>
+  <use href="#hole" x="128" y="1058"/>
+  <use href="#hole" x="152" y="1058"/>
+  <use href="#hole" x="176" y="1058"/>
+  <use href="#hole" x="200" y="1058"/>
+  <use href="#hole" x="224" y="1058"/>
+  <use href="#hole" x="248" y="1058"/>
+  <use href="#hole" x="272" y="1058"/>
+  <use href="#hole" x="296" y="1058"/>
+  <use href="#hole" x="320" y="1058"/>
+  <use href="#hole" x="344" y="1058"/>
+  <text x="86" y="1087" class="small" text-anchor="end">8</text>
+  <use href="#hole" x="104" y="1082"/>
+  <use href="#hole" x="128" y="1082"/>
+  <use href="#hole" x="152" y="1082"/>
+  <use href="#hole" x="176" y="1082"/>
+  <use href="#hole" x="200" y="1082"/>
+  <use href="#hole" x="224" y="1082"/>
+  <use href="#hole" x="248" y="1082"/>
+  <use href="#hole" x="272" y="1082"/>
+  <use href="#hole" x="296" y="1082"/>
+  <use href="#hole" x="320" y="1082"/>
+  <use href="#hole" x="344" y="1082"/>
+  <text x="86" y="1111" class="small" text-anchor="end">9</text>
+  <use href="#hole" x="104" y="1106"/>
+  <use href="#hole" x="128" y="1106"/>
+  <use href="#hole" x="152" y="1106"/>
+  <use href="#hole" x="176" y="1106"/>
+  <use href="#hole" x="200" y="1106"/>
+  <use href="#hole" x="224" y="1106"/>
+  <use href="#hole" x="248" y="1106"/>
+  <use href="#hole" x="272" y="1106"/>
+  <use href="#hole" x="296" y="1106"/>
+  <use href="#hole" x="320" y="1106"/>
+  <use href="#hole" x="344" y="1106"/>
+  <text x="86" y="1135" class="small" text-anchor="end">10</text>
+  <use href="#hole" x="104" y="1130"/>
+  <use href="#hole" x="128" y="1130"/>
+  <use href="#hole" x="152" y="1130"/>
+  <use href="#hole" x="176" y="1130"/>
+  <use href="#hole" x="200" y="1130"/>
+  <use href="#hole" x="224" y="1130"/>
+  <use href="#hole" x="248" y="1130"/>
+  <use href="#hole" x="272" y="1130"/>
+  <use href="#hole" x="296" y="1130"/>
+  <use href="#hole" x="320" y="1130"/>
+  <use href="#hole" x="344" y="1130"/>
+  <text x="86" y="1159" class="small" text-anchor="end">11</text>
+  <use href="#hole" x="104" y="1154"/>
+  <use href="#hole" x="128" y="1154"/>
+  <use href="#hole" x="152" y="1154"/>
+  <use href="#hole" x="176" y="1154"/>
+  <use href="#hole" x="200" y="1154"/>
+  <use href="#hole" x="224" y="1154"/>
+  <use href="#hole" x="248" y="1154"/>
+  <use href="#hole" x="272" y="1154"/>
+  <use href="#hole" x="296" y="1154"/>
+  <use href="#hole" x="320" y="1154"/>
+  <use href="#hole" x="344" y="1154"/>
+  <text x="86" y="1183" class="small" text-anchor="end">12</text>
+  <use href="#hole" x="104" y="1178"/>
+  <use href="#hole" x="128" y="1178"/>
+  <use href="#hole" x="152" y="1178"/>
+  <use href="#hole" x="176" y="1178"/>
+  <use href="#hole" x="200" y="1178"/>
+  <use href="#hole" x="224" y="1178"/>
+  <use href="#hole" x="248" y="1178"/>
+  <use href="#hole" x="272" y="1178"/>
+  <use href="#hole" x="296" y="1178"/>
+  <use href="#hole" x="320" y="1178"/>
+  <use href="#hole" x="344" y="1178"/>
+  <text x="86" y="1207" class="small" text-anchor="end">13</text>
+  <use href="#hole" x="104" y="1202"/>
+  <use href="#hole" x="128" y="1202"/>
+  <use href="#hole" x="152" y="1202"/>
+  <use href="#hole" x="176" y="1202"/>
+  <use href="#hole" x="200" y="1202"/>
+  <use href="#hole" x="224" y="1202"/>
+  <use href="#hole" x="248" y="1202"/>
+  <use href="#hole" x="272" y="1202"/>
+  <use href="#hole" x="296" y="1202"/>
+  <use href="#hole" x="320" y="1202"/>
+  <use href="#hole" x="344" y="1202"/>
+  <text x="86" y="1231" class="small" text-anchor="end">14</text>
+  <use href="#hole" x="104" y="1226"/>
+  <use href="#hole" x="128" y="1226"/>
+  <use href="#hole" x="152" y="1226"/>
+  <use href="#hole" x="176" y="1226"/>
+  <use href="#hole" x="200" y="1226"/>
+  <use href="#hole" x="224" y="1226"/>
+  <use href="#hole" x="248" y="1226"/>
+  <use href="#hole" x="272" y="1226"/>
+  <use href="#hole" x="296" y="1226"/>
+  <use href="#hole" x="320" y="1226"/>
+  <use href="#hole" x="344" y="1226"/>
+  <text x="86" y="1255" class="small" text-anchor="end">15</text>
+  <use href="#hole" x="104" y="1250"/>
+  <use href="#hole" x="128" y="1250"/>
+  <use href="#hole" x="152" y="1250"/>
+  <use href="#hole" x="176" y="1250"/>
+  <use href="#hole" x="200" y="1250"/>
+  <use href="#hole" x="224" y="1250"/>
+  <use href="#hole" x="248" y="1250"/>
+  <use href="#hole" x="272" y="1250"/>
+  <use href="#hole" x="296" y="1250"/>
+  <use href="#hole" x="320" y="1250"/>
+  <use href="#hole" x="344" y="1250"/>
+  <text x="86" y="1279" class="small" text-anchor="end">16</text>
+  <use href="#hole" x="104" y="1274"/>
+  <use href="#hole" x="128" y="1274"/>
+  <use href="#hole" x="152" y="1274"/>
+  <use href="#hole" x="176" y="1274"/>
+  <use href="#hole" x="200" y="1274"/>
+  <use href="#hole" x="224" y="1274"/>
+  <use href="#hole" x="248" y="1274"/>
+  <use href="#hole" x="272" y="1274"/>
+  <use href="#hole" x="296" y="1274"/>
+  <use href="#hole" x="320" y="1274"/>
+  <use href="#hole" x="344" y="1274"/>
+  <path d="M224 1202L224 1192H353V971L344 962" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M224 1202L224 1192H353V971L344 962" class="wire red"/>
+  <circle cx="224" cy="1202" r="5.2" class="joint red"/>
+  <circle cx="344" cy="962" r="5.2" class="joint red"/>
+  <text x="104" y="1315" class="small" text-anchor="start">F13–K3 feeds chip pin 14.</text>
+  <text x="540" y="869" class="label" text-anchor="start">Black · GND</text>
+  <rect x="527" y="901" width="266" height="386" rx="5" class="grid"/>
+  <text x="540" y="894" class="small" text-anchor="middle">A</text>
+  <text x="564" y="894" class="small" text-anchor="middle">B</text>
+  <text x="588" y="894" class="small" text-anchor="middle">C</text>
+  <text x="612" y="894" class="small" text-anchor="middle">D</text>
+  <text x="636" y="894" class="small" text-anchor="middle">E</text>
+  <text x="660" y="894" class="small" text-anchor="middle">F</text>
+  <text x="684" y="894" class="small" text-anchor="middle">G</text>
+  <text x="708" y="894" class="small" text-anchor="middle">H</text>
+  <text x="732" y="894" class="small" text-anchor="middle">I</text>
+  <text x="756" y="894" class="small" text-anchor="middle">J</text>
+  <text x="780" y="894" class="small" text-anchor="middle">K</text>
+  <text x="522" y="919" class="small" text-anchor="end">1</text>
+  <use href="#hole" x="540" y="914"/>
+  <use href="#hole" x="564" y="914"/>
+  <use href="#hole" x="588" y="914"/>
+  <use href="#hole" x="612" y="914"/>
+  <use href="#hole" x="636" y="914"/>
+  <use href="#hole" x="660" y="914"/>
+  <use href="#hole" x="684" y="914"/>
+  <use href="#hole" x="708" y="914"/>
+  <use href="#hole" x="732" y="914"/>
+  <use href="#hole" x="756" y="914"/>
+  <use href="#hole" x="780" y="914"/>
+  <text x="522" y="943" class="small" text-anchor="end">2</text>
+  <use href="#hole" x="540" y="938"/>
+  <use href="#hole" x="564" y="938"/>
+  <use href="#hole" x="588" y="938"/>
+  <use href="#hole" x="612" y="938"/>
+  <use href="#hole" x="636" y="938"/>
+  <use href="#hole" x="660" y="938"/>
+  <use href="#hole" x="684" y="938"/>
+  <use href="#hole" x="708" y="938"/>
+  <use href="#hole" x="732" y="938"/>
+  <use href="#hole" x="756" y="938"/>
+  <use href="#hole" x="780" y="938"/>
+  <text x="522" y="967" class="small" text-anchor="end">3</text>
+  <use href="#hole" x="540" y="962"/>
+  <use href="#hole" x="564" y="962"/>
+  <use href="#hole" x="588" y="962"/>
+  <use href="#hole" x="612" y="962"/>
+  <use href="#hole" x="636" y="962"/>
+  <use href="#hole" x="660" y="962"/>
+  <use href="#hole" x="684" y="962"/>
+  <use href="#hole" x="708" y="962"/>
+  <use href="#hole" x="732" y="962"/>
+  <use href="#hole" x="756" y="962"/>
+  <use href="#hole" x="780" y="962"/>
+  <text x="522" y="991" class="small" text-anchor="end">4</text>
+  <use href="#hole" x="540" y="986"/>
+  <use href="#hole" x="564" y="986"/>
+  <use href="#hole" x="588" y="986"/>
+  <use href="#hole" x="612" y="986"/>
+  <use href="#hole" x="636" y="986"/>
+  <use href="#hole" x="660" y="986"/>
+  <use href="#hole" x="684" y="986"/>
+  <use href="#hole" x="708" y="986"/>
+  <use href="#hole" x="732" y="986"/>
+  <use href="#hole" x="756" y="986"/>
+  <use href="#hole" x="780" y="986"/>
+  <text x="522" y="1015" class="small" text-anchor="end">5</text>
+  <use href="#hole" x="540" y="1010"/>
+  <use href="#hole" x="564" y="1010"/>
+  <use href="#hole" x="588" y="1010"/>
+  <use href="#hole" x="612" y="1010"/>
+  <use href="#hole" x="636" y="1010"/>
+  <use href="#hole" x="660" y="1010"/>
+  <use href="#hole" x="684" y="1010"/>
+  <use href="#hole" x="708" y="1010"/>
+  <use href="#hole" x="732" y="1010"/>
+  <use href="#hole" x="756" y="1010"/>
+  <use href="#hole" x="780" y="1010"/>
+  <text x="522" y="1039" class="small" text-anchor="end">6</text>
+  <use href="#hole" x="540" y="1034"/>
+  <use href="#hole" x="564" y="1034"/>
+  <use href="#hole" x="588" y="1034"/>
+  <use href="#hole" x="612" y="1034"/>
+  <use href="#hole" x="636" y="1034"/>
+  <use href="#hole" x="660" y="1034"/>
+  <use href="#hole" x="684" y="1034"/>
+  <use href="#hole" x="708" y="1034"/>
+  <use href="#hole" x="732" y="1034"/>
+  <use href="#hole" x="756" y="1034"/>
+  <use href="#hole" x="780" y="1034"/>
+  <text x="522" y="1063" class="small" text-anchor="end">7</text>
+  <use href="#hole" x="540" y="1058"/>
+  <use href="#hole" x="564" y="1058"/>
+  <use href="#hole" x="588" y="1058"/>
+  <use href="#hole" x="612" y="1058"/>
+  <use href="#hole" x="636" y="1058"/>
+  <use href="#hole" x="660" y="1058"/>
+  <use href="#hole" x="684" y="1058"/>
+  <use href="#hole" x="708" y="1058"/>
+  <use href="#hole" x="732" y="1058"/>
+  <use href="#hole" x="756" y="1058"/>
+  <use href="#hole" x="780" y="1058"/>
+  <text x="522" y="1087" class="small" text-anchor="end">8</text>
+  <use href="#hole" x="540" y="1082"/>
+  <use href="#hole" x="564" y="1082"/>
+  <use href="#hole" x="588" y="1082"/>
+  <use href="#hole" x="612" y="1082"/>
+  <use href="#hole" x="636" y="1082"/>
+  <use href="#hole" x="660" y="1082"/>
+  <use href="#hole" x="684" y="1082"/>
+  <use href="#hole" x="708" y="1082"/>
+  <use href="#hole" x="732" y="1082"/>
+  <use href="#hole" x="756" y="1082"/>
+  <use href="#hole" x="780" y="1082"/>
+  <text x="522" y="1111" class="small" text-anchor="end">9</text>
+  <use href="#hole" x="540" y="1106"/>
+  <use href="#hole" x="564" y="1106"/>
+  <use href="#hole" x="588" y="1106"/>
+  <use href="#hole" x="612" y="1106"/>
+  <use href="#hole" x="636" y="1106"/>
+  <use href="#hole" x="660" y="1106"/>
+  <use href="#hole" x="684" y="1106"/>
+  <use href="#hole" x="708" y="1106"/>
+  <use href="#hole" x="732" y="1106"/>
+  <use href="#hole" x="756" y="1106"/>
+  <use href="#hole" x="780" y="1106"/>
+  <text x="522" y="1135" class="small" text-anchor="end">10</text>
+  <use href="#hole" x="540" y="1130"/>
+  <use href="#hole" x="564" y="1130"/>
+  <use href="#hole" x="588" y="1130"/>
+  <use href="#hole" x="612" y="1130"/>
+  <use href="#hole" x="636" y="1130"/>
+  <use href="#hole" x="660" y="1130"/>
+  <use href="#hole" x="684" y="1130"/>
+  <use href="#hole" x="708" y="1130"/>
+  <use href="#hole" x="732" y="1130"/>
+  <use href="#hole" x="756" y="1130"/>
+  <use href="#hole" x="780" y="1130"/>
+  <text x="522" y="1159" class="small" text-anchor="end">11</text>
+  <use href="#hole" x="540" y="1154"/>
+  <use href="#hole" x="564" y="1154"/>
+  <use href="#hole" x="588" y="1154"/>
+  <use href="#hole" x="612" y="1154"/>
+  <use href="#hole" x="636" y="1154"/>
+  <use href="#hole" x="660" y="1154"/>
+  <use href="#hole" x="684" y="1154"/>
+  <use href="#hole" x="708" y="1154"/>
+  <use href="#hole" x="732" y="1154"/>
+  <use href="#hole" x="756" y="1154"/>
+  <use href="#hole" x="780" y="1154"/>
+  <text x="522" y="1183" class="small" text-anchor="end">12</text>
+  <use href="#hole" x="540" y="1178"/>
+  <use href="#hole" x="564" y="1178"/>
+  <use href="#hole" x="588" y="1178"/>
+  <use href="#hole" x="612" y="1178"/>
+  <use href="#hole" x="636" y="1178"/>
+  <use href="#hole" x="660" y="1178"/>
+  <use href="#hole" x="684" y="1178"/>
+  <use href="#hole" x="708" y="1178"/>
+  <use href="#hole" x="732" y="1178"/>
+  <use href="#hole" x="756" y="1178"/>
+  <use href="#hole" x="780" y="1178"/>
+  <text x="522" y="1207" class="small" text-anchor="end">13</text>
+  <use href="#hole" x="540" y="1202"/>
+  <use href="#hole" x="564" y="1202"/>
+  <use href="#hole" x="588" y="1202"/>
+  <use href="#hole" x="612" y="1202"/>
+  <use href="#hole" x="636" y="1202"/>
+  <use href="#hole" x="660" y="1202"/>
+  <use href="#hole" x="684" y="1202"/>
+  <use href="#hole" x="708" y="1202"/>
+  <use href="#hole" x="732" y="1202"/>
+  <use href="#hole" x="756" y="1202"/>
+  <use href="#hole" x="780" y="1202"/>
+  <text x="522" y="1231" class="small" text-anchor="end">14</text>
+  <use href="#hole" x="540" y="1226"/>
+  <use href="#hole" x="564" y="1226"/>
+  <use href="#hole" x="588" y="1226"/>
+  <use href="#hole" x="612" y="1226"/>
+  <use href="#hole" x="636" y="1226"/>
+  <use href="#hole" x="660" y="1226"/>
+  <use href="#hole" x="684" y="1226"/>
+  <use href="#hole" x="708" y="1226"/>
+  <use href="#hole" x="732" y="1226"/>
+  <use href="#hole" x="756" y="1226"/>
+  <use href="#hole" x="780" y="1226"/>
+  <text x="522" y="1255" class="small" text-anchor="end">15</text>
+  <use href="#hole" x="540" y="1250"/>
+  <use href="#hole" x="564" y="1250"/>
+  <use href="#hole" x="588" y="1250"/>
+  <use href="#hole" x="612" y="1250"/>
+  <use href="#hole" x="636" y="1250"/>
+  <use href="#hole" x="660" y="1250"/>
+  <use href="#hole" x="684" y="1250"/>
+  <use href="#hole" x="708" y="1250"/>
+  <use href="#hole" x="732" y="1250"/>
+  <use href="#hole" x="756" y="1250"/>
+  <use href="#hole" x="780" y="1250"/>
+  <text x="522" y="1279" class="small" text-anchor="end">16</text>
+  <use href="#hole" x="540" y="1274"/>
+  <use href="#hole" x="564" y="1274"/>
+  <use href="#hole" x="588" y="1274"/>
+  <use href="#hole" x="612" y="1274"/>
+  <use href="#hole" x="636" y="1274"/>
+  <use href="#hole" x="660" y="1274"/>
+  <use href="#hole" x="684" y="1274"/>
+  <use href="#hole" x="708" y="1274"/>
+  <use href="#hole" x="732" y="1274"/>
+  <use href="#hole" x="756" y="1274"/>
+  <use href="#hole" x="780" y="1274"/>
+  <path d="M564 962L556 970V1026L564 1034" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M564 962L556 970V1026L564 1034" class="wire black"/>
+  <path d="M588 1034L595 1039V1053L588 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M588 1034L595 1039V1053L588 1058" class="wire black"/>
+  <path d="M564 1058L556 1066V1098L564 1106" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M564 1058L556 1066V1098L564 1106" class="wire black"/>
+  <path d="M588 1106L580 1114V1146L564 1154" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M588 1106L580 1114V1146L564 1154" class="wire black"/>
+  <path d="M540 1154V1166H475V1240H653L660 1250" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M540 1154V1166H475V1240H653L660 1250" class="wire black"/>
+  <path d="M732 986L724 991V1005L732 1010" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M732 986L724 991V1005L732 1010" class="wire black"/>
+  <path d="M756 1010L764 1018V1050L756 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M756 1010L764 1018V1050L756 1058" class="wire black"/>
+  <path d="M732 1058L724 1063V1077L732 1082" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M732 1058L724 1063V1077L732 1082" class="wire black"/>
+  <path d="M780 1082L789 1090V1164H619L612 1154" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M780 1082L789 1090V1164H619L612 1154" class="wire black"/>
+  <circle cx="564" cy="962" r="5.2" class="joint black"/>
+  <circle cx="564" cy="1034" r="5.2" class="joint black"/>
+  <circle cx="588" cy="1034" r="5.2" class="joint black"/>
+  <circle cx="588" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="564" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="564" cy="1106" r="5.2" class="joint black"/>
+  <circle cx="588" cy="1106" r="5.2" class="joint black"/>
+  <circle cx="564" cy="1154" r="5.2" class="joint black"/>
+  <circle cx="540" cy="1154" r="5.2" class="joint black"/>
+  <circle cx="660" cy="1250" r="5.2" class="joint black"/>
+  <circle cx="732" cy="986" r="5.2" class="joint black"/>
+  <circle cx="732" cy="1010" r="5.2" class="joint black"/>
+  <circle cx="756" cy="1010" r="5.2" class="joint black"/>
+  <circle cx="756" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="732" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="732" cy="1082" r="5.2" class="joint black"/>
+  <circle cx="780" cy="1082" r="5.2" class="joint black"/>
+  <circle cx="612" cy="1154" r="5.2" class="joint black"/>
+  <text x="540" y="1315" class="small" text-anchor="start">F15 feeds the ground jumpers.</text>
+  <text x="540" y="1341" class="small" text-anchor="start">B5–B10 data jumper is shown above.</text>
+  <text x="28" y="1446" class="heading" text-anchor="start">Solder side · flipped left to right</text>
+  <rect x="264" y="1485" width="372" height="540" rx="5" class="grid"/>
+  <text x="280" y="1478" class="small" text-anchor="middle">K</text>
+  <text x="314" y="1478" class="small" text-anchor="middle">J</text>
+  <text x="348" y="1478" class="small" text-anchor="middle">I</text>
+  <text x="382" y="1478" class="small" text-anchor="middle">H</text>
+  <text x="416" y="1478" class="small" text-anchor="middle">G</text>
+  <text x="450" y="1478" class="small" text-anchor="middle">F</text>
+  <text x="484" y="1478" class="small" text-anchor="middle">E</text>
+  <text x="518" y="1478" class="small" text-anchor="middle">D</text>
+  <text x="552" y="1478" class="small" text-anchor="middle">C</text>
+  <text x="586" y="1478" class="small" text-anchor="middle">B</text>
+  <text x="620" y="1478" class="small" text-anchor="middle">A</text>
+  <text x="251" y="1505" class="small" text-anchor="end">1</text>
+  <rect x="269" y="1492" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1500"/>
+  <use href="#hole" x="314" y="1500"/>
+  <use href="#hole" x="348" y="1500"/>
+  <use href="#hole" x="382" y="1500"/>
+  <use href="#hole" x="416" y="1500"/>
+  <use href="#hole" x="450" y="1500"/>
+  <use href="#hole" x="484" y="1500"/>
+  <use href="#hole" x="518" y="1500"/>
+  <use href="#hole" x="552" y="1500"/>
+  <use href="#hole" x="586" y="1500"/>
+  <use href="#hole" x="620" y="1500"/>
+  <text x="251" y="1539" class="small" text-anchor="end">2</text>
+  <rect x="269" y="1526" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1534"/>
+  <use href="#hole" x="314" y="1534"/>
+  <use href="#hole" x="348" y="1534"/>
+  <use href="#hole" x="382" y="1534"/>
+  <use href="#hole" x="416" y="1534"/>
+  <use href="#hole" x="450" y="1534"/>
+  <use href="#hole" x="484" y="1534"/>
+  <use href="#hole" x="518" y="1534"/>
+  <use href="#hole" x="552" y="1534"/>
+  <use href="#hole" x="586" y="1534"/>
+  <use href="#hole" x="620" y="1534"/>
+  <text x="251" y="1573" class="small" text-anchor="end">3</text>
+  <rect x="269" y="1560" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1560" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1568"/>
+  <use href="#hole" x="314" y="1568"/>
+  <use href="#hole" x="348" y="1568"/>
+  <use href="#hole" x="382" y="1568"/>
+  <use href="#hole" x="416" y="1568"/>
+  <use href="#hole" x="450" y="1568"/>
+  <path d="M478 1562l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1568"/>
+  <use href="#hole" x="552" y="1568"/>
+  <use href="#hole" x="586" y="1568"/>
+  <use href="#hole" x="620" y="1568"/>
+  <text x="251" y="1607" class="small" text-anchor="end">4</text>
+  <rect x="269" y="1594" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1594" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1602"/>
+  <use href="#hole" x="314" y="1602"/>
+  <use href="#hole" x="348" y="1602"/>
+  <use href="#hole" x="382" y="1602"/>
+  <use href="#hole" x="416" y="1602"/>
+  <use href="#hole" x="450" y="1602"/>
+  <path d="M478 1596l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1602"/>
+  <use href="#hole" x="552" y="1602"/>
+  <use href="#hole" x="586" y="1602"/>
+  <use href="#hole" x="620" y="1602"/>
+  <text x="251" y="1641" class="small" text-anchor="end">5</text>
+  <rect x="269" y="1628" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1628" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1636"/>
+  <use href="#hole" x="314" y="1636"/>
+  <use href="#hole" x="348" y="1636"/>
+  <use href="#hole" x="382" y="1636"/>
+  <use href="#hole" x="416" y="1636"/>
+  <use href="#hole" x="450" y="1636"/>
+  <path d="M478 1630l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1636"/>
+  <use href="#hole" x="552" y="1636"/>
+  <use href="#hole" x="586" y="1636"/>
+  <use href="#hole" x="620" y="1636"/>
+  <text x="251" y="1675" class="small" text-anchor="end">6</text>
+  <rect x="269" y="1662" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1662" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1670"/>
+  <use href="#hole" x="314" y="1670"/>
+  <use href="#hole" x="348" y="1670"/>
+  <use href="#hole" x="382" y="1670"/>
+  <use href="#hole" x="416" y="1670"/>
+  <use href="#hole" x="450" y="1670"/>
+  <path d="M478 1664l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1670"/>
+  <use href="#hole" x="552" y="1670"/>
+  <use href="#hole" x="586" y="1670"/>
+  <use href="#hole" x="620" y="1670"/>
+  <text x="251" y="1709" class="small" text-anchor="end">7</text>
+  <rect x="269" y="1696" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1696" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1704"/>
+  <use href="#hole" x="314" y="1704"/>
+  <use href="#hole" x="348" y="1704"/>
+  <use href="#hole" x="382" y="1704"/>
+  <use href="#hole" x="416" y="1704"/>
+  <use href="#hole" x="450" y="1704"/>
+  <path d="M478 1698l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1704"/>
+  <use href="#hole" x="552" y="1704"/>
+  <use href="#hole" x="586" y="1704"/>
+  <use href="#hole" x="620" y="1704"/>
+  <text x="251" y="1743" class="small" text-anchor="end">8</text>
+  <rect x="269" y="1730" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1730" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1738"/>
+  <use href="#hole" x="314" y="1738"/>
+  <use href="#hole" x="348" y="1738"/>
+  <use href="#hole" x="382" y="1738"/>
+  <use href="#hole" x="416" y="1738"/>
+  <use href="#hole" x="450" y="1738"/>
+  <path d="M478 1732l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1738"/>
+  <use href="#hole" x="552" y="1738"/>
+  <use href="#hole" x="586" y="1738"/>
+  <use href="#hole" x="620" y="1738"/>
+  <text x="251" y="1777" class="small" text-anchor="end">9</text>
+  <rect x="269" y="1764" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1764" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1772"/>
+  <use href="#hole" x="314" y="1772"/>
+  <use href="#hole" x="348" y="1772"/>
+  <use href="#hole" x="382" y="1772"/>
+  <use href="#hole" x="416" y="1772"/>
+  <use href="#hole" x="450" y="1772"/>
+  <path d="M478 1766l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1772"/>
+  <use href="#hole" x="552" y="1772"/>
+  <use href="#hole" x="586" y="1772"/>
+  <use href="#hole" x="620" y="1772"/>
+  <text x="251" y="1811" class="small" text-anchor="end">10</text>
+  <rect x="269" y="1798" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1806"/>
+  <use href="#hole" x="314" y="1806"/>
+  <use href="#hole" x="348" y="1806"/>
+  <use href="#hole" x="382" y="1806"/>
+  <use href="#hole" x="416" y="1806"/>
+  <use href="#hole" x="450" y="1806"/>
+  <use href="#hole" x="484" y="1806"/>
+  <use href="#hole" x="518" y="1806"/>
+  <use href="#hole" x="552" y="1806"/>
+  <use href="#hole" x="586" y="1806"/>
+  <use href="#hole" x="620" y="1806"/>
+  <text x="251" y="1845" class="small" text-anchor="end">11</text>
+  <rect x="269" y="1832" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1840"/>
+  <use href="#hole" x="314" y="1840"/>
+  <use href="#hole" x="348" y="1840"/>
+  <use href="#hole" x="382" y="1840"/>
+  <use href="#hole" x="416" y="1840"/>
+  <use href="#hole" x="450" y="1840"/>
+  <use href="#hole" x="484" y="1840"/>
+  <use href="#hole" x="518" y="1840"/>
+  <use href="#hole" x="552" y="1840"/>
+  <use href="#hole" x="586" y="1840"/>
+  <use href="#hole" x="620" y="1840"/>
+  <text x="251" y="1879" class="small" text-anchor="end">12</text>
+  <rect x="269" y="1866" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1874"/>
+  <use href="#hole" x="314" y="1874"/>
+  <use href="#hole" x="348" y="1874"/>
+  <use href="#hole" x="382" y="1874"/>
+  <use href="#hole" x="416" y="1874"/>
+  <use href="#hole" x="450" y="1874"/>
+  <use href="#hole" x="484" y="1874"/>
+  <use href="#hole" x="518" y="1874"/>
+  <use href="#hole" x="552" y="1874"/>
+  <use href="#hole" x="586" y="1874"/>
+  <use href="#hole" x="620" y="1874"/>
+  <text x="251" y="1913" class="small" text-anchor="end">13</text>
+  <rect x="269" y="1900" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1908"/>
+  <use href="#hole" x="314" y="1908"/>
+  <use href="#hole" x="348" y="1908"/>
+  <use href="#hole" x="382" y="1908"/>
+  <use href="#hole" x="416" y="1908"/>
+  <use href="#hole" x="450" y="1908"/>
+  <use href="#hole" x="484" y="1908"/>
+  <use href="#hole" x="518" y="1908"/>
+  <use href="#hole" x="552" y="1908"/>
+  <use href="#hole" x="586" y="1908"/>
+  <use href="#hole" x="620" y="1908"/>
+  <text x="251" y="1947" class="small" text-anchor="end">14</text>
+  <rect x="269" y="1934" width="205" height="16" rx="5" class="copper"/>
+  <rect x="494" y="1934" width="137" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1942"/>
+  <use href="#hole" x="314" y="1942"/>
+  <use href="#hole" x="348" y="1942"/>
+  <use href="#hole" x="382" y="1942"/>
+  <use href="#hole" x="416" y="1942"/>
+  <use href="#hole" x="450" y="1942"/>
+  <path d="M478 1936l12 12 m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="518" y="1942"/>
+  <use href="#hole" x="552" y="1942"/>
+  <use href="#hole" x="586" y="1942"/>
+  <use href="#hole" x="620" y="1942"/>
+  <text x="251" y="1981" class="small" text-anchor="end">15</text>
+  <rect x="269" y="1968" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="1976"/>
+  <use href="#hole" x="314" y="1976"/>
+  <use href="#hole" x="348" y="1976"/>
+  <use href="#hole" x="382" y="1976"/>
+  <use href="#hole" x="416" y="1976"/>
+  <use href="#hole" x="450" y="1976"/>
+  <use href="#hole" x="484" y="1976"/>
+  <use href="#hole" x="518" y="1976"/>
+  <use href="#hole" x="552" y="1976"/>
+  <use href="#hole" x="586" y="1976"/>
+  <use href="#hole" x="620" y="1976"/>
+  <text x="251" y="2015" class="small" text-anchor="end">16</text>
+  <rect x="269" y="2002" width="362" height="16" rx="5" class="copper"/>
+  <use href="#hole" x="280" y="2010"/>
+  <use href="#hole" x="314" y="2010"/>
+  <use href="#hole" x="348" y="2010"/>
+  <use href="#hole" x="382" y="2010"/>
+  <use href="#hole" x="416" y="2010"/>
+  <use href="#hole" x="450" y="2010"/>
+  <use href="#hole" x="484" y="2010"/>
+  <use href="#hole" x="518" y="2010"/>
+  <use href="#hole" x="552" y="2010"/>
+  <use href="#hole" x="586" y="2010"/>
+  <use href="#hole" x="620" y="2010"/>
+  <circle cx="518" cy="1568" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1602" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1636" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1670" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1704" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1738" r="5.2" class="joint grey"/>
+  <circle cx="518" cy="1772" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1772" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1738" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1704" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1670" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1636" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1602" r="5.2" class="joint grey"/>
+  <circle cx="416" cy="1568" r="5.2" class="joint grey"/>
+  <circle cx="620" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="518" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="450" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="382" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1568" r="5.2" class="joint red"/>
+  <circle cx="382" cy="1568" r="5.2" class="joint red"/>
+  <circle cx="620" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="518" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="450" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="382" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="280" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="382" cy="1602" r="5.2" class="joint black"/>
+  <circle cx="552" cy="1840" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1568" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1670" r="5.2" class="joint black"/>
+  <circle cx="552" cy="1670" r="5.2" class="joint black"/>
+  <circle cx="552" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1772" r="5.2" class="joint black"/>
+  <circle cx="552" cy="1772" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1840" r="5.2" class="joint black"/>
+  <circle cx="620" cy="1840" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1602" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1636" r="5.2" class="joint black"/>
+  <circle cx="314" cy="1636" r="5.2" class="joint black"/>
+  <circle cx="314" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1738" r="5.2" class="joint black"/>
+  <circle cx="280" cy="1738" r="5.2" class="joint black"/>
+  <circle cx="518" cy="1840" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1636" r="5.2" class="joint teal"/>
+  <circle cx="586" cy="1806" r="5.2" class="joint teal"/>
+  <circle cx="450" cy="1806" r="5.2" class="joint teal"/>
+  <circle cx="348" cy="1874" r="5.2" class="joint teal"/>
+  <circle cx="552" cy="1602" r="5.2" class="joint blue"/>
+  <circle cx="620" cy="1602" r="5.2" class="joint blue"/>
+  <circle cx="280" cy="1874" r="5.2" class="joint teal"/>
+  <circle cx="314" cy="1942" r="5.2" class="joint teal"/>
+  <circle cx="620" cy="1942" r="5.2" class="joint blue"/>
+  <circle cx="280" cy="1942" r="5.2" class="joint teal"/>
+  <path d="M620 1602L637 1612V1932L620 1942" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M620 1602L637 1612V1932L620 1942" class="wire blue"/>
+  <circle cx="620" cy="1602" r="5.2" class="joint blue"/>
+  <circle cx="620" cy="1942" r="5.2" class="joint blue"/>
+  <path d="M280 1874L264 1883V1930L314 1942" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M280 1874L264 1883V1930L314 1942" class="wire teal"/>
+  <circle cx="280" cy="1874" r="5.2" class="joint teal"/>
+  <circle cx="314" cy="1942" r="5.2" class="joint teal"/>
+  <text x="28" y="2065" class="sub" text-anchor="start">Cut at each black X: E3 through E9, plus E14 between the two DATA contacts.</text>
+  <text x="28" y="2095" class="sub" text-anchor="start">Fit both insulated underside data links: A4–A14 (blue) and K12–J14 (teal).</text>
+  <text x="28" y="2124" class="sub" text-anchor="start">Row 13: rated wire across A13, D13, F13, H13 and K13.</text>
+  <text x="28" y="2153" class="sub" text-anchor="start">Row 15: rated wire across A15, D15, F15, H15 and K15.</text>
+  <text x="28" y="2182" class="sub" text-anchor="start">Join the connector power pins directly to these two rated links.</text>
 </svg>
