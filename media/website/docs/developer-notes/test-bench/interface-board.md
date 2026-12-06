@@ -40,22 +40,24 @@ This board gives the **5 V addressable strip** a 5 V data signal from the ESP's 
 
 | Wire | IN | OUT to the first pixel |
 | --- | --- | --- |
-| Red **+5 V** | Fused 5 V, with a small branch to **A1** | **+5 V** from the external power splice |
-| Black **GND** | Supply negative and ESP GND, with a small branch to **A2** | **GND** from the external ground splice |
+| Red **+5 V** | Fused 5 V, with a small branch to **A13** | **+5 V** from the external power splice |
+| Black **GND** | Supply negative and ESP GND, with a small branch to **A15** | **GND** from the external ground splice |
 | **DATA** | ESP **GPIO18** to **A4** | **K10** through **330 Ω** to **DIN** |
 
-Put the **330 Ω** resistor in the data wire near the first pixel. Fit **C2 and C3**, two **470 µF / 16 V** capacitors, across the strip supply at the first pixel. Connect both striped negative leads to GND. The strip's power and ground run through the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+Put the **330 Ω** resistor in the data wire near the first pixel. Mount the buffer board near the first pixel so its two **470 µF / 16 V** capacitors, **C2 and C3**, sit close to the strip’s power connection. Run the strip’s main power and ground wires directly from the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-[![The two large capacitor cans, C2 and C3, are pictured beside the first LED at the top. Follow their red wires to +5 V and their black wires to GND. Below, the RGB buffer board shows +5 V, GND and data IN on the left, data OUT on the right, and seven track cuts on the mirrored solder side.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+[![RGB buffer stripboard with all three capacitors fitted. C1 sits beside the chip. C2 and C3 sit at the bottom, with their stripes toward row 15. The mirrored solder view shows the seven track cuts and all capacitor joints.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
 
-1. Use **11 × 11 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
-2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. The capacitor holes are 2.54 mm apart.
-3. Fit the insulated links on the component side. The **B5–B10** link takes buffered data to the OUT strip on row 10. Pins **6, 8 and 11** are left open.
+1. Use **11 × 16 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
+2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. C1 has 2.54 mm between its holes.
+3. Fit **C2** from **C13 (+)** to **C15 (−)** and **C3** from **I13 (+)** to **I15 (−)**. Point both stripes toward **row 15**. Check that each capacitor is up to **10 mm in diameter** and fits the **5.08 mm** spacing between its holes.
+4. Underneath, solder a current-rated wire along row 13 at **A13, C13, E13 and I13**. Do the same on row 15 at **A15, C15, E15 and I15**. These two links carry capacitor charging current. Leave those copper strips intact.
+5. Fit the insulated links on the component side. The **B5–B10** link takes buffered data to the OUT strip on row 10. Pins **6, 8 and 11** are left open.
 
 | Wire links | Pairs of holes |
 | --- | --- |
-| **+5 V** | B1–B6, K1–K3, J3–J4, K4–K7 |
-| **GND** | C2–A3, B2–B7, A7–A9, B9–B11, I2–I5, J5–J8 |
+| **+5 V** | E13–A1, B1–B6, K1–K3, J3–J4, K4–K7 |
+| **GND** | E15–A2, C2–A3, B2–B7, A7–A9, B9–B11, I2–I5, J5–J8 |
 | **DATA OUT** | B5–B10 |
 
 ## LCD interface
