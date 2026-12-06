@@ -46,7 +46,7 @@ This board gives the **5 V addressable strip** a 5 V data signal from the ESP's 
 
 Put the **330 Ω** resistor in the data wire near the first pixel. Fit **C2 and C3**, two **470 µF / 16 V** capacitors, across the strip supply at the first pixel. Connect both striped negative leads to GND. The strip's power and ground run through the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-[![RGB buffer stripboard with +5 V, ground and data IN on the left and data OUT on the right. The mirrored solder side shows the seven track cuts, followed by a detail of C2 and C3 at the first pixel.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+[![C2 and C3 are shown together at the top of the drawing, beside the first pixel. Below, the RGB buffer board shows +5 V, GND and data IN on the left, data OUT on the right, and seven track cuts on the mirrored solder side.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
 
 1. Use **11 × 11 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
 2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. The capacitor holes are 2.54 mm apart.
