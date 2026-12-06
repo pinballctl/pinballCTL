@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="406" viewBox="0 0 900 406" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip connections</title>
-  <desc id="desc">A keyed 3-pin input connects three wires to the RGB board: fused 5 V at A13, common ground at A15 and GPIO18 data at A14. The board’s keyed 3-pin output plugs into the LED strip. The output wires are 5 V at K13, data at K14 and ground at K15. All three capacitors and the 330 ohm data resistor are fitted to the board.</desc>
+  <desc id="desc">Two 4.20 mm three-way Mini-Fit Jr. connectors join to the board with short pigtails. Pin 1 is fused 5 V to A13 and from K13 to the strip. Pin 2 is GPIO18 to A14 and from K14 to strip DIN. Pin 3 is common ground to A15 and from K15 to the strip.</desc>
   <style>
     svg { width: 100%; height: auto; max-width: 900px }
     text { font-family: system-ui, sans-serif; fill: #183238 }
@@ -19,8 +19,8 @@
   <text x="28" y="48" class="title">RGB strip connections</text>
   <text x="28" y="80" class="label">Mount the RGB board near the first LED.</text>
 
-  <text x="28" y="133" class="heading">IN · 3-pin header</text>
-  <text x="681" y="133" class="heading">OUT · 3-pin socket</text>
+  <text x="28" y="133" class="heading">IN · Mini-Fit Jr.</text>
+  <text x="681" y="133" class="heading">OUT · Mini-Fit Jr.</text>
   <rect x="20" y="150" width="190" height="137" rx="9" fill="#e5eee4" stroke="#819b87" stroke-width="2"/>
   <rect x="287" y="109" width="330" height="187" rx="12" fill="#e5eee4" stroke="#819b87" stroke-width="2"/>
   <text x="452" y="137" class="heading" text-anchor="middle">RGB buffer board</text>
@@ -29,9 +29,9 @@
   <path d="M194 221H287" class="wire blue"/>
   <path d="M617 221H693" class="wire teal"/>
   <path d="M194 270H287 M617 270H693" class="wire black"/>
-  <text x="28" y="177" class="label">Fused +5 V</text>
-  <text x="28" y="226" class="label">ESP GPIO18</text>
-  <text x="28" y="265" class="label">Common GND</text>
+  <text x="28" y="177" class="label">1 · Fused +5 V</text>
+  <text x="28" y="226" class="label">2 · ESP GPIO18</text>
+  <text x="28" y="265" class="label">3 · Common GND</text>
   <text x="28" y="283" class="small">Supply − and ESP GND</text>
   <rect x="680" y="150" width="192" height="137" rx="9" fill="#e5eee4" stroke="#819b87" stroke-width="2"/>
   <path d="M680 172H693" class="wire red"/>
@@ -40,9 +40,9 @@
   <circle cx="693" cy="172" r="5" class="dot red"/>
   <circle cx="693" cy="221" r="5" class="dot teal"/>
   <circle cx="693" cy="270" r="5" class="dot black"/>
-  <text x="708" y="177" class="label">+5 V</text>
-  <text x="708" y="226" class="label">DATA to DIN</text>
-  <text x="708" y="275" class="label">GND</text>
+  <text x="708" y="177" class="label">1 · +5 V</text>
+  <text x="708" y="226" class="label">2 · DATA to DIN</text>
+  <text x="708" y="275" class="label">3 · GND</text>
 
   <text x="306" y="177" class="label">A13 · +5 V</text>
   <text x="306" y="226" class="label">A14 · DATA</text>
@@ -57,6 +57,6 @@
   <circle cx="617" cy="221" r="5" class="dot teal"/>
   <circle cx="287" cy="270" r="5" class="dot black"/>
   <circle cx="617" cy="270" r="5" class="dot black"/>
-  <text x="28" y="338" class="small">The 330 Ω resistor and all three capacitors are fitted on the board.</text>
-  <text x="28" y="367" class="small">Mark both connectors. Match the OUT socket to the strip plug’s pin order.</text>
+  <text x="28" y="338" class="small">Two 4.20 mm, three-pin connectors on short 18 AWG pigtails.</text>
+  <text x="28" y="367" class="small">The rib marks pin 1. Fit the matching plug to the first LED’s input.</text>
 </svg>

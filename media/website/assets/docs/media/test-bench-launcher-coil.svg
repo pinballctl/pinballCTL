@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" role="img" aria-labelledby="title desc">
   <title id="title">Launcher coil and flyback diode</title>
-  <desc id="desc">The fused DC positive supply goes to one coil terminal and the striped end of the flyback diode. The other coil terminal and the unstriped end of the diode join the low-side driver's switched output. The ESP sends the planned GPIO17 trigger to the driver input. The ESP and driver share common ground with the DC supply negative.</desc>
+  <desc id="desc">Fused 12 V positive goes to one coil terminal and the striped end of the flyback diode. The other coil terminal and the plain end of the diode join the low-side driver's switched output. The planned GPIO17 trigger passes through an independent pulse cutoff to the driver. The ESP, cutoff and driver share common ground with the DC supply negative.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -21,47 +21,57 @@
   <text x="28" y="48" class="title">Launcher coil and flyback diode</text>
   <text x="28" y="79" class="sub">DC solenoid with a low-side MOSFET driver · proposed wiring</text>
 
-  <text x="28" y="126" class="label">Coil supply +</text>
+  <text x="28" y="126" class="label">Coil supply +12 V</text>
   <path d="M29 144 H590 V220 M360 144 V210" class="wire power"/>
-  <rect x="173" y="132" width="62" height="24" rx="4" fill="#e6bb78" stroke="#755d31" stroke-width="1.5"/>
-  <text x="204" y="123" class="small" text-anchor="middle">Fuse</text>
+  <rect x="213" y="132" width="62" height="24" rx="4" fill="#e6bb78" stroke="#755d31" stroke-width="1.5"/>
+  <text x="244" y="123" class="small" text-anchor="middle">5 A fuse</text>
   <circle cx="360" cy="144" r="6" class="joint power"/>
   <text x="371" y="176" class="small">Fused positive</text>
 
   <path d="M360 210 C388 210 388 227 360 227 C388 227 388 244 360 244 C388 244 388 261 360 261 C388 261 388 278 360 278" fill="none" stroke="#183238" stroke-width="3.5" stroke-linecap="round"/>
   <text x="342" y="249" class="label" text-anchor="end">DC solenoid</text>
+  <text x="342" y="274" class="small" text-anchor="end">12 V / 3 A trial coil</text>
 
-  <path d="M360 278 V396 M360 333 H590 V272" class="wire switched"/>
+  <path d="M360 278 V374 H618 V405 M360 333 H590 V272" class="wire switched"/>
   <circle cx="360" cy="333" r="6" class="joint switched"/>
   <text x="375" y="364" class="small">Switched return</text>
 
   <rect x="575" y="220" width="30" height="52" rx="5" fill="#263837"/>
   <rect x="575" y="226" width="30" height="7" fill="#dce6db"/>
   <path d="M606 230 H628 M606 262 H628" class="callout"/>
-  <text x="640" y="208" class="label">Flyback diode</text>
+  <text x="640" y="208" class="label">SB560A flyback diode</text>
   <text x="640" y="235" class="small">Striped end (+ side)</text>
   <text x="640" y="267" class="small">Unstriped end</text>
   <text x="640" y="293" class="small">Fit near the coil</text>
 
-  <rect x="28" y="396" width="176" height="103" rx="10" class="box"/>
-  <text x="46" y="425" class="label">ESP32-S3</text>
-  <text x="187" y="455" class="small" text-anchor="end">GPIO17 (planned)</text>
-  <text x="116" y="486" class="small" text-anchor="middle">GND</text>
+  <rect x="28" y="405" width="152" height="112" rx="10" class="box"/>
+  <text x="46" y="437" class="label">ESP32-S3</text>
+  <text x="46" y="468" class="small">GPIO17</text>
+  <text x="104" y="502" class="small" text-anchor="middle">GND</text>
 
-  <rect x="296" y="396" width="259" height="116" rx="10" class="box"/>
-  <text x="315" y="421" class="small">Switched output</text>
-  <text x="315" y="455" class="small">Trigger input</text>
-  <text x="315" y="483" class="label">Low-side MOSFET driver</text>
-  <text x="360" y="504" class="small" text-anchor="middle">GND</text>
-  <path d="M204 449 H296" class="wire signal"/>
-  <circle cx="204" cy="449" r="5" class="joint signal"/>
-  <circle cx="296" cy="449" r="5" class="joint signal"/>
-  <circle cx="360" cy="396" r="5" class="joint switched"/>
+  <rect x="226" y="405" width="218" height="112" rx="10" class="box"/>
+  <text x="335" y="437" class="label" text-anchor="middle">Hardware pulse cutoff</text>
+  <text x="335" y="468" class="small" text-anchor="middle">30 ms maximum</text>
+  <text x="335" y="502" class="small" text-anchor="middle">GND</text>
 
-  <path d="M116 499 V550 H557 M360 512 V550" class="wire ground"/>
-  <circle cx="116" cy="499" r="5" class="joint ground"/>
-  <circle cx="360" cy="512" r="5" class="joint ground"/>
-  <circle cx="360" cy="550" r="6" class="joint ground"/>
-  <circle cx="557" cy="550" r="5" class="joint ground"/>
-  <text x="572" y="556" class="label">Coil supply − / common GND</text>
+  <rect x="490" y="405" width="256" height="124" rx="10" class="box"/>
+  <text x="618" y="430" class="small" text-anchor="middle">Switched output</text>
+  <text x="506" y="466" class="small">Trigger input</text>
+  <text x="506" y="491" class="label">Low-side MOSFET driver</text>
+  <text x="618" y="515" class="small" text-anchor="middle">GND</text>
+  <path d="M180 461H226 M444 461H490" class="wire signal"/>
+  <circle cx="180" cy="461" r="5" class="joint signal"/>
+  <circle cx="226" cy="461" r="5" class="joint signal"/>
+  <circle cx="444" cy="461" r="5" class="joint signal"/>
+  <circle cx="490" cy="461" r="5" class="joint signal"/>
+  <circle cx="618" cy="405" r="5" class="joint switched"/>
+
+  <path d="M104 517V563H811 M335 517V563 M618 529V563" class="wire ground"/>
+  <circle cx="104" cy="517" r="5" class="joint ground"/>
+  <circle cx="335" cy="517" r="5" class="joint ground"/>
+  <circle cx="335" cy="563" r="6" class="joint ground"/>
+  <circle cx="618" cy="529" r="5" class="joint ground"/>
+  <circle cx="618" cy="563" r="6" class="joint ground"/>
+  <circle cx="811" cy="563" r="5" class="joint ground"/>
+  <text x="811" y="588" class="label" text-anchor="end">Coil supply − / common GND</text>
 </svg>

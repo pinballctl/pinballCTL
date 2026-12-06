@@ -6,6 +6,8 @@ The wiring diagrams cover the external DC supply, controller, console and sensor
 
 ## Complete wiring diagram
 
+**Historical overview** · The two board insets show the retired combined perfboard. Follow [Interface Boards](interface-board.md) for current board assembly.
+
 [![Single illustrated wiring diagram with the power inlet on the left, separate fused rails, and individual wires running to the illustrated component terminals.](./media/test-bench-wiring-complete.webp)](./media/test-bench-wiring-complete.webp)
 
 Open the image at full size to trace the wiring. Start at the 12 V PSU in the upper left and follow the panel disconnect, fuses and converters to the seven distribution rails. Each take-off line represents one conductor. Filled dots join wires. Crossings with gaps remain separate. The two perfboard insets show the fitted parts and internal solder-side connections.
@@ -42,7 +44,7 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 | Left yellow lamp trigger | 21 | Left F5305S trigger with 10 kΩ pull-down |
 | Right yellow lamp trigger | 47 | Right F5305S trigger with 10 kΩ pull-down |
 | Trap magnet trigger | 16 · reserved | Driver trigger input, pending OFF-state and protection checks |
-| Launcher trigger | 17 · reserved | [Driver trigger input](interface-board.md#launcher-coil-driver-and-flyback-protection), pending driver and protection selection |
+| Launcher trigger | 17 · reserved | Independent pulse cutoff, then driver trigger. [Launcher pulse protection](interface-board.md#launcher-pulse-protection). |
 | Route servo PWM | 1 · reserved | Servo signal interface, pending supply and signal-level selection |
 
 - GPIO39–GPIO42 use the Lite board’s external JTAG pins as button inputs. Leave external GPIO JTAG unused with this map. Keep GPIO19/20 for native USB and GPIO43/44 for the serial/programming interface.
@@ -55,7 +57,7 @@ Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB
 
 Move **Lock, Ramp and Orbit** to GPA0–GPA2 of a **3.3 V MCP23017 breakout** at 7-bit address `0x20`. The reference breakout marks those input pins `A0`–`A2`. Its address selections are marked separately as `D0`–`D2`. Leave the address jumpers open for `0x20`. Connect VIN to ESP 3V3, GND to common ground, SDA to GPIO12 and SCL to GPIO13 on the 3.3 V side of the LCD level shifter. Confirm the combined pull-ups and that the bus addresses are distinct. Firmware polls the inputs, so the interrupt outputs remain open. Leave GPA7 and GPB7 disconnected. The firmware holds those two reserved pins low to avoid the input erratum. [MCP23017 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) · [Reference breakout pinout](https://learn.adafruit.com/adafruit-mcp23017-i2c-gpio-expander/pinouts)
 
-Keep the perfboard pull-ups and contact return. Move only the three controller-side wires from ESP GPIO16, GPIO17 and GPIO1 to the expander. The eight break-beams, Fire and both flipper buttons stay on direct inputs. The three actuator outputs stay disconnected during input bring-up.
+Use the [five-channel stripboard](interface-board.md#pull-up-pull-down) for the pull-ups and keep the switch contact return common. Move only the three controller-side wires from ESP GPIO16, GPIO17 and GPIO1 to the expander. The eight break-beams, Fire and both flipper buttons stay on direct inputs. The three actuator outputs stay disconnected during input bring-up.
 
 With the updated Pi app and ESP32 firmware installed, refresh **Hardware**. In the `EXP_I2C0_ADDR20` group set **A0**, **A1** and **A2** to **Button**, leave the driver at **Default**, and set the idle level to **High**. Name them Lock, Ramp and Orbit. Clear their former GPIO button mappings. Save and run **Hardware Sync**, then use **Hardware Test** to check each input. Update any Rules referencing the old GPIO sources and run **Rules Sync**.
 
@@ -90,11 +92,13 @@ For the initial bench with the actuator branches disconnected, use a **red 10 A 
 - **Main fuse in the four-way box:** with power disconnected, wires disconnected and fuses removed, check with a meter that the slots are electrically independent. Feed 12 V positive to one terminal of slot 1. Connect the opposite terminal of slot 1 to the three branch inputs through an insulated distribution connector rated for the combined load. Fit the 10 A fuse in slot 1 and use slots 2–4 for the Pi converter, 5 V converter and 12 V indicators. This uses all four slots.
 - **Separate main holder:** use a capped holder from the kit upstream of the four-way box, as shown in the diagrams. This leaves one slot available for the planned magnet branch.
 
-The estimated sustained load is **about 6.5 A at 12 V**. Allow 25.75 W for the Pi supply at its 5.15 V / 5 A output rating, 30.3 W for 101 pixels at 60 mA per pixel, and 5 W for other 5 V electronics. At an assumed 85% efficiency for each converter, those loads draw about 6 A from the 12 V supply. The remaining 0.5 A is an allowance for direct 12 V indicators. [52Pi power board specification](https://wiki.52pi.com/index.php?title=EP-0225) · [Adafruit pixel current estimate](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/)
+The estimated sustained load is **about 6.5 A at 12 V**. Allow 25.75 W for the Pi supply at its 5.15 V / 5 A output rating, 30.6 W for 102 pixels at 60 mA per pixel, and 5 W for other 5 V electronics. At an assumed 85% efficiency for each converter, those loads draw about 6 A from the 12 V supply. The remaining 0.5 A is an allowance for direct 12 V indicators. [52Pi power board specification](https://wiki.52pi.com/index.php?title=EP-0225) · [Adafruit pixel current estimate](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/)
 
 Before powering the bench, verify that the fuse holder, the fitted fuse’s DC rating and the shared feed wiring and terminals are suitable for this circuit. Match the terminals to the actual lead size. The listed 16–22 AWG spades do not fit the kit’s advertised 12 AWG leads. During bring-up, measure inrush and sustained current under the heaviest planned load and check them against the fuse’s time-current curve and temperature derating. Recheck the sizing before connecting the magnet, powered launcher or route servo. [Littelfuse fuse selection guide](https://lv.mouser.com/pdfDocs/Littelfuse_Fuseology_Selection_Guidepdf-4.pdf)
 
 ### Signals and loads
+
+**Historical overview** · The board pad labels are from the former combined board. Use the [current stripboard pad labels](interface-board.md) when wiring the boards.
 
 [![Illustrated wiring diagram with separate rows for break-beams, illuminated buttons, LCD, addressable LEDs, status lamps and yellow output lamps.](./media/test-bench-wiring-signals.webp)](./media/test-bench-wiring-signals.webp)
 
@@ -116,13 +120,15 @@ Verify that the converter returns share the required common DC reference. If the
 
 ### Ten illuminated buttons
 
+**Historical drawing** · For current switch connections, follow the [five-channel pull-up board](interface-board.md#pull-up-pull-down).
+
 [![Individual switch inputs, interface-board pads, daisy-chained contact returns and separate ring supply and return leads for all ten buttons.](./media/test-bench-wires-buttons.webp)](./media/test-bench-wires-buttons.webp)
 
 ### Display and addressable pixels
 
-[![Every external wire for display and interface-board power, both I²C sides, both perimeter power feeds and the two console strip links.](./media/test-bench-wires-lcd-pixels.webp)](./media/test-bench-wires-lcd-pixels.webp)
+**Historical drawing** · The image shows the combined board and the earlier two-feed LED layout. Use the [RGB strip interface](interface-board.md#rgb-strip-interface) and [LCD interface](interface-board.md#lcd-interface) for assembly.
 
-For the modular build, see the [RGB strip interface](interface-board.md#rgb-strip-interface) and [LCD interface](interface-board.md#lcd-interface).
+[![Every external wire for display and interface-board power, both I²C sides, both perimeter power feeds and the two console strip links.](./media/test-bench-wires-lcd-pixels.webp)](./media/test-bench-wires-lcd-pixels.webp)
 
 ### Ten fixed-colour status lamps
 
@@ -136,7 +142,7 @@ LED0–LED9 are proposed channel assignments in physical lamp order. Match them 
 
 The selected JZK F5305S is an optocoupled MOSFET switch. The labelled product drawing identifies **DC+ / DC−** as the supply pair and **OUT+ / OUT−** as the load pair. Verify the trigger-side polarity, 3.3 V operation and power-up OFF state on the fitted module. [Labelled F5305S terminal reference](https://m.media-amazon.com/images/I/61LcQgEhVPL._AC_SL1111_.jpg)
 
-A third F5305S is proposed for the trap. Its diagram shows both magnet leads and the intended suppression connection across the load. The branch remains open until the suppression device and orientation, measured load and duty, fuse, controller output and startup OFF behaviour are verified. The launcher and route servo have reserved GPIOs. Selection of their drivers, supplies and protection remains open.
+A third F5305S is proposed for the trap. Its diagram shows both magnet leads and the intended suppression connection across the load. The branch remains open until the suppression device and orientation, measured load and duty, fuse, controller output and startup OFF behaviour are verified. The launcher has its own planned fused 12 V branch and pulse cutoff. The route servo has a reserved GPIO and pending supply selection. [Launcher wiring and fuse](interface-board.md#launcher-coil-driver-and-flyback-protection)
 
 ## Lighting and electrical connections
 
@@ -175,9 +181,9 @@ Each yellow lamp has its own MOSFET. The control circuit requires the correct in
 | Console key-light row | 6 | 100 mm |
 | Total | **101** | **1.683 m** |
 
-The 2 m roll leaves 19 spare pixels. The power budget allows **102 pixels** for final fitting.
+The 2 m roll leaves 19 spare pixels. The power budget allows **102 pixels**, or **6.12 A at 5 V** at 60 mA per pixel.
 
-The perimeter strip runs inside the walls at **z≈110**, with its feed gap on the right near **y=285**. Pixels and factory joins sit clear of bends. Retained leads run down the right wall through the console passage. Power enters at the start and roughly opposite side; data chains from the perimeter to the two console rows.
+The perimeter strip runs inside the walls at **z≈110**, with its feed gap on the right near **y=285**. Pixels and factory joins sit clear of bends. The RGB board’s three-pin OUT takes power and data to the first pixel. Data chains from the perimeter to the two console rows. Check the voltage at the far end under load before deciding if the strip needs another power feed.
 
 | Interface | Connection |
 | --- | --- |

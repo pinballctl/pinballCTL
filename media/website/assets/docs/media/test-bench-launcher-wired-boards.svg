@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="884" viewBox="0 0 840 884" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1068" viewBox="0 0 840 1068" role="img" aria-labelledby="title desc">
   <title id="title">Launcher coil flyback stripboard</title>
-  <desc id="desc">Four wires connect to the launcher flyback stripboard. Fused positive enters G2 and leaves A2 for the coil. The switched coil return enters G8 from the driver and leaves A8 for the other coil lead. The diode runs from C2, the striped end, to C8. The solder view shows the two separate copper strips and all six solder joints.</desc>
+  <desc id="desc">Four wires connect to the launcher flyback stripboard. Fused positive enters G2 and leaves A2 for the coil. The switched coil return enters G8 from the driver and leaves A8 for the other coil lead. The diode runs from C2, the striped end, to C8. The solder view shows two copper strips and six joints. The detail shows the two 18 AWG reinforcement wires fitted underneath.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -29,7 +29,7 @@
       <path d="M-2.5 1.5L2.5-1.5" stroke="#637b64" stroke-width="1.2"/>
     </g>
   </defs>
-  <rect width="840" height="884" rx="18" fill="#f5f7f3"/>
+  <rect width="840" height="1068" rx="18" fill="#f5f7f3"/>
   <text x="28" y="47" class="title" text-anchor="start">Launcher coil flyback stripboard</text>
   <text x="28" y="78" class="sub" text-anchor="start">7 × 9 holes · 2.54 mm pitch · horizontal copper strips</text>
   <text x="28" y="115" class="heading" text-anchor="start">Component side</text>
@@ -38,6 +38,7 @@
   <text x="340" y="148" class="small" text-anchor="middle">B</text>
   <text x="380" y="148" class="small" text-anchor="middle">C</text>
   <text x="420" y="148" class="small" text-anchor="middle">D</text>
+  <text x="460" y="148" class="small" text-anchor="middle">E</text>
   <text x="500" y="148" class="small" text-anchor="middle">F</text>
   <text x="540" y="148" class="small" text-anchor="middle">G</text>
   <text x="270" y="175" class="small" text-anchor="end">1</text>
@@ -133,14 +134,16 @@
   <path d="M370 271H390" stroke="#e2e9df" stroke-width="7"/>
   <path d="M392 271H567" class="callout"/>
   <text x="581" y="276" class="label" text-anchor="start">Stripe toward C2</text>
-  <text x="395" y="226" class="small" text-anchor="start">C2</text>
-  <text x="395" y="366" class="small" text-anchor="start">C8</text>
+  <text x="581" y="302" class="small">SB560A for the trial coil</text>
+  <text x="394" y="206" class="small" text-anchor="start">C2</text>
+  <text x="394" y="386" class="small" text-anchor="start">C8</text>
   <text x="28" y="468" class="heading" text-anchor="start">Solder side · flipped left to right</text>
   <rect x="283" y="509" width="274" height="268" rx="12" class="grid"/>
   <text x="300" y="501" class="small" text-anchor="middle">G</text>
   <text x="340" y="501" class="small" text-anchor="middle">F</text>
   <text x="380" y="501" class="small" text-anchor="middle">E</text>
   <text x="420" y="501" class="small" text-anchor="middle">D</text>
+  <text x="460" y="501" class="small" text-anchor="middle">C</text>
   <text x="500" y="501" class="small" text-anchor="middle">B</text>
   <text x="540" y="501" class="small" text-anchor="middle">A</text>
   <text x="270" y="528" class="small" text-anchor="end">1</text>
@@ -233,6 +236,25 @@
   <circle cx="540" cy="733" r="6" class="joint black"/>
   <text x="575" y="739" class="label">Row 8 · black −</text>
   <text x="28" y="807" class="sub">The dots mark the solder joints. Follow the copper strip across each row.</text>
-  <text x="28" y="833" class="sub">Leave both strips intact. Check their current rating before use.</text>
-  <text x="28" y="859" class="sub">Black is the switched coil return. Driver GND is separate.</text>
+  <text x="28" y="833" class="sub">Leave both strips intact. Black is the switched coil return.</text>
+  <text x="28" y="879" class="heading">18 AWG reinforcement links · solder side</text>
+  <text x="28" y="905" class="sub">Solder one wire along each strip at all three marked pads.</text>
+  <text x="28" y="944" class="label">Red +12 V</text>
+  <rect x="289" y="929" width="262" height="18" rx="5" class="copper"/>
+  <path d="M300 938H540" class="wire red"/>
+  <circle cx="300" cy="938" r="6" class="joint red"/>
+  <circle cx="460" cy="938" r="6" class="joint red"/>
+  <circle cx="540" cy="938" r="6" class="joint red"/>
+  <text x="300" y="970" class="small" text-anchor="middle">G2 IN</text>
+  <text x="460" y="970" class="small" text-anchor="middle">C2 stripe</text>
+  <text x="540" y="970" class="small" text-anchor="middle">A2 OUT</text>
+  <text x="28" y="1014" class="label">Black switched return</text>
+  <rect x="289" y="999" width="262" height="18" rx="5" class="copper"/>
+  <path d="M300 1008H540" class="wire black"/>
+  <circle cx="300" cy="1008" r="6" class="joint black"/>
+  <circle cx="460" cy="1008" r="6" class="joint black"/>
+  <circle cx="540" cy="1008" r="6" class="joint black"/>
+  <text x="300" y="1040" class="small" text-anchor="middle">G8 IN</text>
+  <text x="460" y="1040" class="small" text-anchor="middle">C8 plain</text>
+  <text x="540" y="1040" class="small" text-anchor="middle">A8 OUT</text>
 </svg>

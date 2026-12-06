@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2212" viewBox="0 0 900 2212" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2340" viewBox="0 0 900 2340" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip buffer · three-pin IN and OUT</title>
-  <desc id="desc">The board has matching adjacent three-pin IN and OUT headers. The component drawing shows all parts and wires. The second component drawing shows every jumper, including the only +5 V feed from F13 to K3. The mirrored solder drawing shows eight track cuts, two insulated data links and the six connector joints. The two lower copper rows use full-current wire links.</desc>
+  <desc id="desc">The two polarised connectors use short pigtails to the stripboard. Pins 1, 2 and 3 are +5 V, DATA and GND. The first drawing shows the fitted parts and jumpers. The detail drawings show the power and ground jumpers. The solder side shows eight cuts and every solder joint. The two 18 AWG reinforcement links are shown separately.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -14,6 +14,8 @@
     .copper { fill: #e7ae79; stroke: #ab724a; stroke-width: 1 }
     .wire, .lead { fill: none; stroke-linecap: round; stroke-linejoin: round }
     .wire { stroke-width: 4; stroke: currentColor }
+    .housing { fill: #ebe2cf; stroke: #a49b87; stroke-width: 1.5 }
+    .power-link { stroke-width: 5 }
     .lead { stroke: #40565b; stroke-width: 2.6 }
     .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.4 }
     .callout { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 4 3 }
@@ -31,9 +33,9 @@
     .grey { color: #566f6c }
   </style>
   <defs><g id="hole"><circle r="5" fill="#fcf3d9" stroke="#8a7655" stroke-width="1.15"/><circle r="1.7" fill="#33413b"/></g></defs>
-  <rect width="900" height="2212" rx="18" fill="#f5f7f3"/>
+  <rect width="900" height="2340" rx="18" fill="#f5f7f3"/>
   <text x="28" y="47" class="title" text-anchor="start">RGB strip buffer · three-pin IN and OUT</text>
-  <text x="28" y="78" class="sub" text-anchor="start">11 × 16 holes · 2.54 mm pitch · horizontal copper strips</text>
+  <text x="28" y="78" class="sub" text-anchor="start">11 × 16 holes · 2.54 mm stripboard · 4.20 mm Mini-Fit Jr. pigtails</text>
   <text x="28" y="113" class="heading" text-anchor="start">Component side</text>
   <rect x="264" y="152" width="372" height="540" rx="5" class="grid"/>
   <text x="280" y="145" class="small" text-anchor="middle">A</text>
@@ -239,6 +241,34 @@
   <use href="#hole" x="552" y="677"/>
   <use href="#hole" x="586" y="677"/>
   <use href="#hole" x="620" y="677"/>
+  <path d="M314 167 L304 183 V325 L314 337" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 167 L304 183 V325 L314 337" class="wire red"/>
+  <path d="M620 167 L610 181 V221 L620 235" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M620 167 L610 181 V221 L620 235" class="wire red"/>
+  <path d="M586 235 L596 246 V258 L586 269" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M586 235 L596 246 V258 L586 269" class="wire red"/>
+  <path d="M620 269 L610 283 V357 L620 371" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M620 269 L610 283 V357 L620 371" class="wire red"/>
+  <path d="M450 167 L462 180 H501 V451 H429 V558 L416 575" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M450 167 L462 180 H501 V451 H429 V558 L416 575" class="wire red"/>
+  <path d="M280 201 L291 211 V225 L280 235" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280 201 L291 211 V225 L280 235" class="wire black"/>
+  <path d="M314 201 L329 215 V356 L314 371" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 201 L329 215 V356 L314 371" class="wire black"/>
+  <path d="M280 371 L291 383 V427 L280 439" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280 371 L291 383 V427 L280 439" class="wire black"/>
+  <path d="M314 439 L330 453 V495 L314 507" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 439 L330 453 V495 L314 507" class="wire black"/>
+  <path d="M484 201 L497 212 H570 V455 H606 V661 H432 L416 643" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M484 201 L497 212 H570 V455 H606 V661 H432 L416 643" class="wire black"/>
+  <path d="M552 201 L538 214 V290 L552 303" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M552 201 L538 214 V290 L552 303" class="wire black"/>
+  <path d="M586 303 L598 315 V393 L586 405" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M586 303 L598 315 V393 L586 405" class="wire black"/>
+  <path d="M280 269 L268 283 V528 L282 542 H301 V595 L314 609" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280 269 L268 283 V528 L282 542 H301 V595 L314 609" class="wire blue"/>
+  <path d="M314 303 L319 315 V461 L314 473" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 303 L319 315 V461 L314 473" class="wire teal"/>
   <rect x="393" y="221" width="80" height="232" rx="5" fill="#263837"/>
   <path d="M423.0 221a10 10 0 0 0 20 0Z" fill="#acb9ad"/>
   <text transform="translate(439.0 337) rotate(-90)" class="chip-label" text-anchor="middle">74AHCT125</text>
@@ -273,65 +303,98 @@
   <path d="M348 269L348 507" class="lead"/>
   <rect x="340.0" y="367.0" width="16" height="42" rx="5" class="resistor"/>
   <path d="M342.0 378.0h12 m-12 7h12 m-12 9h12" fill="none" stroke="#745b45" stroke-width="2"/>
-  <path d="M518 235L518 269" class="lead"/>
-  <rect x="509.0" y="241.0" width="18" height="22" rx="5" fill="#416f8d"/>
-  <path d="M527 251H648V216H675" class="callout"/>
-  <text x="686" y="221" class="small" text-anchor="start">C1 · 100 nF · H3–H4</text>
-  <path d="M339 388H267L252 376H224" class="callout"/>
+  <path d="M518 167L518 201" class="lead"/>
+  <rect x="509.0" y="173.0" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M527 184 H648 V173 H674" class="callout"/>
+  <text x="686" y="177" class="small" text-anchor="start">C1 · 100 nF / 25 V</text>
+  <text x="686" y="200" class="small" text-anchor="start">H1–H2</text>
+  <path d="M340 388 H249 L239 376 H224" class="callout"/>
   <text x="28" y="381" class="small" text-anchor="start">R1 · 10 kΩ · C4–C11</text>
-  <path d="M382 575V598 M382 620V643" class="lead"/>
-  <rect x="373" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
-  <path d="M376 616H388" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
-  <path d="M373 609H365V700" class="callout"/>
-  <text x="365" y="722" class="small" text-anchor="middle">C2 · 470 µF / 16 V</text>
-  <text x="393" y="566" class="small" text-anchor="start">D13 +</text>
-  <text x="393" y="662" class="small" text-anchor="start">D15 −</text>
-  <path d="M518 575V598 M518 620V643" class="lead"/>
-  <rect x="509" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
-  <path d="M512 616H524" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
-  <path d="M509 609H501V700" class="callout"/>
-  <text x="501" y="722" class="small" text-anchor="middle">C3 · 470 µF / 16 V</text>
-  <text x="529" y="566" class="small" text-anchor="start">H13 +</text>
-  <text x="529" y="662" class="small" text-anchor="start">H15 −</text>
-  <path d="M450 473L552 541" class="lead"/>
-  <rect x="476" y="499" width="50" height="16" rx="4" class="resistor" transform="rotate(34 501 507)"/>
-  <path d="M523 507H647V469H675" class="callout"/>
-  <text x="688" y="475" class="small" text-anchor="start">R2 · 330 Ω · F10–I12</text>
-  <path d="M314 303C303 342 303 435 314 473" class="wire teal"/>
+  <path d="M348 575V598 M348 620V643" class="lead"/>
+  <rect x="339" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M342 616H354" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M339 609H332V700" class="callout"/>
+  <text x="332" y="716" class="label" text-anchor="middle">C2</text>
+  <text x="332" y="738" class="small" text-anchor="middle">470 µF / 16 V</text>
+  <text x="359" y="588" class="small" text-anchor="start">C13 +</text>
+  <text x="359" y="635" class="small" text-anchor="start">C15 −</text>
+  <path d="M552 575V598 M552 620V643" class="lead"/>
+  <rect x="543" y="598" width="18" height="22" rx="5" fill="#416f8d"/>
+  <path d="M546 616H558" stroke="#d9e1df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M543 609H536V700" class="callout"/>
+  <text x="536" y="716" class="label" text-anchor="middle">C3</text>
+  <text x="536" y="738" class="small" text-anchor="middle">470 µF / 16 V</text>
+  <text x="563" y="588" class="small" text-anchor="start">I13 +</text>
+  <text x="563" y="635" class="small" text-anchor="start">I15 −</text>
+  <path d="M450 473 L518 609" class="lead"/>
+  <rect x="462" y="533" width="44" height="16" rx="4" class="resistor" transform="rotate(63.4 484 541)"/>
+  <path d="M493 541 H649 V481 H674" class="callout"/>
+  <text x="686" y="485" class="small" text-anchor="start">R2 · 330 Ω</text>
+  <text x="686" y="508" class="small" text-anchor="start">F10–H14</text>
+  <path d="M267 305 H224 M317 458 H224" class="callout"/>
+  <text x="28" y="310" class="small" text-anchor="start">DATA IN jumper · A4–B14</text>
+  <text x="28" y="463" class="small" text-anchor="start">DATA jumper · B5–B10</text>
+  <rect x="68" y="555" width="151" height="108" rx="5" class="housing"/>
+  <text x="68" y="542" class="label" text-anchor="start">IN · keyed 3-pin</text>
+  <path d="M219 575H280" class="wire red"/>
+  <circle cx="219" cy="575" r="5.2" class="joint red"/>
+  <circle cx="280" cy="575" r="5.2" class="joint red"/>
+  <text x="82" y="580" class="small" text-anchor="start">1  +5 V · A13</text>
+  <path d="M219 609H280" class="wire blue"/>
+  <circle cx="219" cy="609" r="5.2" class="joint blue"/>
+  <circle cx="280" cy="609" r="5.2" class="joint blue"/>
+  <text x="82" y="614" class="small" text-anchor="start">2  ESP DATA · A14</text>
+  <path d="M219 643H280" class="wire black"/>
+  <circle cx="219" cy="643" r="5.2" class="joint black"/>
+  <circle cx="280" cy="643" r="5.2" class="joint black"/>
+  <text x="82" y="648" class="small" text-anchor="start">3  GND · A15</text>
+  <rect x="681" y="555" width="151" height="108" rx="5" class="housing"/>
+  <text x="681" y="542" class="label" text-anchor="start">OUT · keyed 3-pin</text>
+  <path d="M681 575H620" class="wire red"/>
+  <circle cx="681" cy="575" r="5.2" class="joint red"/>
+  <circle cx="620" cy="575" r="5.2" class="joint red"/>
+  <text x="693" y="580" class="small" text-anchor="start">1  +5 V · K13</text>
+  <path d="M681 609H620" class="wire teal"/>
+  <circle cx="681" cy="609" r="5.2" class="joint teal"/>
+  <circle cx="620" cy="609" r="5.2" class="joint teal"/>
+  <text x="693" y="614" class="small" text-anchor="start">2  Strip DIN · K14</text>
+  <path d="M681 643H620" class="wire black"/>
+  <circle cx="681" cy="643" r="5.2" class="joint black"/>
+  <circle cx="620" cy="643" r="5.2" class="joint black"/>
+  <text x="693" y="648" class="small" text-anchor="start">3  GND · K15</text>
+  <circle cx="314" cy="167" r="5.2" class="joint red"/>
+  <circle cx="314" cy="337" r="5.2" class="joint red"/>
+  <circle cx="620" cy="167" r="5.2" class="joint red"/>
+  <circle cx="620" cy="235" r="5.2" class="joint red"/>
+  <circle cx="586" cy="235" r="5.2" class="joint red"/>
+  <circle cx="586" cy="269" r="5.2" class="joint red"/>
+  <circle cx="620" cy="269" r="5.2" class="joint red"/>
+  <circle cx="620" cy="371" r="5.2" class="joint red"/>
+  <circle cx="450" cy="167" r="5.2" class="joint red"/>
+  <circle cx="416" cy="575" r="5.2" class="joint red"/>
+  <circle cx="280" cy="201" r="5.2" class="joint black"/>
+  <circle cx="280" cy="235" r="5.2" class="joint black"/>
+  <circle cx="314" cy="201" r="5.2" class="joint black"/>
+  <circle cx="314" cy="371" r="5.2" class="joint black"/>
+  <circle cx="280" cy="371" r="5.2" class="joint black"/>
+  <circle cx="280" cy="439" r="5.2" class="joint black"/>
+  <circle cx="314" cy="439" r="5.2" class="joint black"/>
+  <circle cx="314" cy="507" r="5.2" class="joint black"/>
+  <circle cx="484" cy="201" r="5.2" class="joint black"/>
+  <circle cx="416" cy="643" r="5.2" class="joint black"/>
+  <circle cx="552" cy="201" r="5.2" class="joint black"/>
+  <circle cx="552" cy="303" r="5.2" class="joint black"/>
+  <circle cx="586" cy="303" r="5.2" class="joint black"/>
+  <circle cx="586" cy="405" r="5.2" class="joint black"/>
+  <circle cx="280" cy="269" r="5.2" class="joint blue"/>
+  <circle cx="314" cy="609" r="5.2" class="joint blue"/>
   <circle cx="314" cy="303" r="5.2" class="joint teal"/>
   <circle cx="314" cy="473" r="5.2" class="joint teal"/>
-  <path d="M311 455H264" class="callout"/>
-  <text x="28" y="451" class="small" text-anchor="start">DATA jumper · B5–B10</text>
-  <rect x="267" y="562" width="26" height="94" rx="5" fill="#40565b"/>
-  <text x="229" y="546" class="label" text-anchor="end">IN · keyed 3-pin</text>
-  <path d="M266 575H221" class="callout"/>
-  <circle cx="280" cy="575" r="5.2" class="joint red"/>
-  <text x="229" y="581" class="small" text-anchor="end">+5 V · A13</text>
-  <path d="M266 609H221" class="callout"/>
-  <circle cx="280" cy="609" r="5.2" class="joint blue"/>
-  <text x="229" y="615" class="small" text-anchor="end">ESP DATA · A14</text>
-  <path d="M266 643H221" class="callout"/>
-  <circle cx="280" cy="643" r="5.2" class="joint black"/>
-  <text x="229" y="649" class="small" text-anchor="end">GND · A15</text>
-  <rect x="607" y="562" width="26" height="94" rx="5" fill="#40565b"/>
-  <text x="678" y="546" class="label" text-anchor="start">OUT · keyed 3-pin</text>
-  <path d="M634 575H686" class="callout"/>
-  <circle cx="620" cy="575" r="5.2" class="joint red"/>
-  <text x="678" y="581" class="small" text-anchor="start">+5 V · K13</text>
-  <path d="M634 609H686" class="callout"/>
-  <circle cx="620" cy="609" r="5.2" class="joint teal"/>
-  <text x="678" y="615" class="small" text-anchor="start">Strip DIN · K14</text>
-  <path d="M634 643H686" class="callout"/>
-  <circle cx="620" cy="643" r="5.2" class="joint black"/>
-  <text x="678" y="649" class="small" text-anchor="start">GND · K15</text>
-  <circle cx="280" cy="269" r="5.2" class="joint blue"/>
-  <path d="M273 269H225" class="callout"/>
-  <text x="28" y="275" class="small" text-anchor="start">A4 · from A14 underneath</text>
-  <circle cx="382" cy="575" r="5.2" class="joint red"/>
-  <circle cx="518" cy="575" r="5.2" class="joint red"/>
-  <circle cx="382" cy="643" r="5.2" class="joint black"/>
-  <circle cx="518" cy="643" r="5.2" class="joint black"/>
-  <text x="28" y="753" class="sub" text-anchor="start">Face both capacitor stripes toward row 15. Fit the insulated jumpers as drawn below.</text>
+  <circle cx="348" cy="575" r="5.2" class="joint red"/>
+  <circle cx="552" cy="575" r="5.2" class="joint red"/>
+  <circle cx="348" cy="643" r="5.2" class="joint black"/>
+  <circle cx="552" cy="643" r="5.2" class="joint black"/>
+  <text x="28" y="764" class="sub" text-anchor="start">Face both capacitor stripes toward row 15. Leave clearance under C3 for the H14 lead.</text>
   <text x="28" y="803" class="heading" text-anchor="start">Top-side jumper wires</text>
   <text x="28" y="830" class="sub" text-anchor="start">The line shows the wire. Solder only where it ends at a filled dot.</text>
   <text x="104" y="869" class="label" text-anchor="start">Red · +5 V</text>
@@ -539,11 +602,27 @@
   <use href="#hole" x="296" y="1274"/>
   <use href="#hole" x="320" y="1274"/>
   <use href="#hole" x="344" y="1274"/>
-  <path d="M224 1202L224 1192H353V971L344 962" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M224 1202L224 1192H353V971L344 962" class="wire red"/>
-  <circle cx="224" cy="1202" r="5.2" class="joint red"/>
+  <path d="M128 914L121 924V1026L128 1034" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M128 914L121 924V1026L128 1034" class="wire red"/>
+  <path d="M344 914L336 922V954L344 962" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M344 914L336 922V954L344 962" class="wire red"/>
+  <path d="M320 962L327 969V979L320 986" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M320 962L327 969V979L320 986" class="wire red"/>
+  <path d="M344 986L336 996V1050L344 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M344 986L336 996V1050L344 1058" class="wire red"/>
+  <path d="M224 914L232 924H260V1116H209V1193L200 1202" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M224 914L232 924H260V1116H209V1193L200 1202" class="wire red"/>
+  <circle cx="128" cy="914" r="5.2" class="joint red"/>
+  <circle cx="128" cy="1034" r="5.2" class="joint red"/>
+  <circle cx="344" cy="914" r="5.2" class="joint red"/>
   <circle cx="344" cy="962" r="5.2" class="joint red"/>
-  <text x="104" y="1315" class="small" text-anchor="start">F13–K3 feeds chip pin 14.</text>
+  <circle cx="320" cy="962" r="5.2" class="joint red"/>
+  <circle cx="320" cy="986" r="5.2" class="joint red"/>
+  <circle cx="344" cy="986" r="5.2" class="joint red"/>
+  <circle cx="344" cy="1058" r="5.2" class="joint red"/>
+  <circle cx="224" cy="914" r="5.2" class="joint red"/>
+  <circle cx="200" cy="1202" r="5.2" class="joint red"/>
+  <text x="104" y="1315" class="small" text-anchor="start">E13 connects +5 V to row 1 via F1.</text>
   <text x="540" y="869" class="label" text-anchor="start">Black · GND</text>
   <rect x="527" y="901" width="266" height="386" rx="5" class="grid"/>
   <text x="540" y="894" class="small" text-anchor="middle">A</text>
@@ -749,44 +828,36 @@
   <use href="#hole" x="732" y="1274"/>
   <use href="#hole" x="756" y="1274"/>
   <use href="#hole" x="780" y="1274"/>
-  <path d="M564 962L556 970V1026L564 1034" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M564 962L556 970V1026L564 1034" class="wire black"/>
-  <path d="M588 1034L595 1039V1053L588 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M588 1034L595 1039V1053L588 1058" class="wire black"/>
-  <path d="M564 1058L556 1066V1098L564 1106" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M564 1058L556 1066V1098L564 1106" class="wire black"/>
-  <path d="M588 1106L580 1114V1146L564 1154" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M588 1106L580 1114V1146L564 1154" class="wire black"/>
-  <path d="M540 1154V1166H475V1240H653L660 1250" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M540 1154V1166H475V1240H653L660 1250" class="wire black"/>
-  <path d="M732 986L724 991V1005L732 1010" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M732 986L724 991V1005L732 1010" class="wire black"/>
-  <path d="M756 1010L764 1018V1050L756 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M756 1010L764 1018V1050L756 1058" class="wire black"/>
-  <path d="M732 1058L724 1063V1077L732 1082" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M732 1058L724 1063V1077L732 1082" class="wire black"/>
-  <path d="M780 1082L789 1090V1164H619L612 1154" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M780 1082L789 1090V1164H619L612 1154" class="wire black"/>
-  <circle cx="564" cy="962" r="5.2" class="joint black"/>
-  <circle cx="564" cy="1034" r="5.2" class="joint black"/>
-  <circle cx="588" cy="1034" r="5.2" class="joint black"/>
-  <circle cx="588" cy="1058" r="5.2" class="joint black"/>
+  <path d="M540 938L548 945V955L540 962" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M540 938L548 945V955L540 962" class="wire black"/>
+  <path d="M564 938L572 947V1049L564 1058" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M564 938L572 947V1049L564 1058" class="wire black"/>
+  <path d="M540 1058L548 1066V1098L540 1106" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M540 1058L548 1066V1098L540 1106" class="wire black"/>
+  <path d="M564 1106L572 1114V1146L564 1154" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M564 1106L572 1114V1146L564 1154" class="wire black"/>
+  <path d="M684 938L694 947H744V1118H770V1260H647L636 1250" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M684 938L694 947H744V1118H770V1260H647L636 1250" class="wire black"/>
+  <path d="M732 938L724 946V1002L732 1010" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M732 938L724 946V1002L732 1010" class="wire black"/>
+  <path d="M756 1010L764 1018V1074L756 1082" fill="none" stroke="#f5f7f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M756 1010L764 1018V1074L756 1082" class="wire black"/>
+  <circle cx="540" cy="938" r="5.2" class="joint black"/>
+  <circle cx="540" cy="962" r="5.2" class="joint black"/>
+  <circle cx="564" cy="938" r="5.2" class="joint black"/>
   <circle cx="564" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="540" cy="1058" r="5.2" class="joint black"/>
+  <circle cx="540" cy="1106" r="5.2" class="joint black"/>
   <circle cx="564" cy="1106" r="5.2" class="joint black"/>
-  <circle cx="588" cy="1106" r="5.2" class="joint black"/>
   <circle cx="564" cy="1154" r="5.2" class="joint black"/>
-  <circle cx="540" cy="1154" r="5.2" class="joint black"/>
-  <circle cx="660" cy="1250" r="5.2" class="joint black"/>
-  <circle cx="732" cy="986" r="5.2" class="joint black"/>
+  <circle cx="684" cy="938" r="5.2" class="joint black"/>
+  <circle cx="636" cy="1250" r="5.2" class="joint black"/>
+  <circle cx="732" cy="938" r="5.2" class="joint black"/>
   <circle cx="732" cy="1010" r="5.2" class="joint black"/>
   <circle cx="756" cy="1010" r="5.2" class="joint black"/>
-  <circle cx="756" cy="1058" r="5.2" class="joint black"/>
-  <circle cx="732" cy="1058" r="5.2" class="joint black"/>
-  <circle cx="732" cy="1082" r="5.2" class="joint black"/>
-  <circle cx="780" cy="1082" r="5.2" class="joint black"/>
-  <circle cx="612" cy="1154" r="5.2" class="joint black"/>
-  <text x="540" y="1315" class="small" text-anchor="start">F15 feeds the ground jumpers.</text>
-  <text x="540" y="1341" class="small" text-anchor="start">B5–B10 data jumper is shown above.</text>
+  <circle cx="756" cy="1082" r="5.2" class="joint black"/>
+  <text x="540" y="1315" class="small" text-anchor="start">E15 connects GND to row 2 via G2.</text>
+  <text x="540" y="1341" class="small" text-anchor="start">Both DATA jumpers are shown on top.</text>
   <text x="28" y="1446" class="heading" text-anchor="start">Solder side · flipped left to right</text>
   <rect x="264" y="1485" width="372" height="540" rx="5" class="grid"/>
   <text x="280" y="1478" class="small" text-anchor="middle">K</text>
@@ -1031,57 +1102,79 @@
   <circle cx="416" cy="1602" r="5.2" class="joint grey"/>
   <circle cx="416" cy="1568" r="5.2" class="joint grey"/>
   <circle cx="620" cy="1908" r="5.2" class="joint red"/>
-  <circle cx="518" cy="1908" r="5.2" class="joint red"/>
-  <circle cx="450" cy="1908" r="5.2" class="joint red"/>
-  <circle cx="382" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="552" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="484" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="348" cy="1908" r="5.2" class="joint red"/>
   <circle cx="280" cy="1908" r="5.2" class="joint red"/>
+  <circle cx="382" cy="1500" r="5.2" class="joint red"/>
+  <circle cx="586" cy="1500" r="5.2" class="joint red"/>
+  <circle cx="586" cy="1670" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1500" r="5.2" class="joint red"/>
   <circle cx="280" cy="1568" r="5.2" class="joint red"/>
-  <circle cx="382" cy="1568" r="5.2" class="joint red"/>
+  <circle cx="314" cy="1568" r="5.2" class="joint red"/>
+  <circle cx="314" cy="1602" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1602" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1704" r="5.2" class="joint red"/>
+  <circle cx="450" cy="1500" r="5.2" class="joint red"/>
   <circle cx="620" cy="1976" r="5.2" class="joint black"/>
-  <circle cx="518" cy="1976" r="5.2" class="joint black"/>
-  <circle cx="450" cy="1976" r="5.2" class="joint black"/>
-  <circle cx="382" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="552" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="484" cy="1976" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1976" r="5.2" class="joint black"/>
   <circle cx="280" cy="1976" r="5.2" class="joint black"/>
-  <circle cx="382" cy="1602" r="5.2" class="joint black"/>
+  <circle cx="382" cy="1534" r="5.2" class="joint black"/>
   <circle cx="552" cy="1840" r="5.2" class="joint black"/>
-  <circle cx="586" cy="1568" r="5.2" class="joint black"/>
-  <circle cx="586" cy="1670" r="5.2" class="joint black"/>
-  <circle cx="552" cy="1670" r="5.2" class="joint black"/>
-  <circle cx="552" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="620" cy="1534" r="5.2" class="joint black"/>
+  <circle cx="620" cy="1568" r="5.2" class="joint black"/>
+  <circle cx="586" cy="1534" r="5.2" class="joint black"/>
   <circle cx="586" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="620" cy="1704" r="5.2" class="joint black"/>
+  <circle cx="620" cy="1772" r="5.2" class="joint black"/>
   <circle cx="586" cy="1772" r="5.2" class="joint black"/>
-  <circle cx="552" cy="1772" r="5.2" class="joint black"/>
   <circle cx="586" cy="1840" r="5.2" class="joint black"/>
-  <circle cx="620" cy="1840" r="5.2" class="joint black"/>
-  <circle cx="348" cy="1602" r="5.2" class="joint black"/>
+  <circle cx="416" cy="1534" r="5.2" class="joint black"/>
+  <circle cx="348" cy="1534" r="5.2" class="joint black"/>
   <circle cx="348" cy="1636" r="5.2" class="joint black"/>
   <circle cx="314" cy="1636" r="5.2" class="joint black"/>
-  <circle cx="314" cy="1704" r="5.2" class="joint black"/>
-  <circle cx="348" cy="1704" r="5.2" class="joint black"/>
-  <circle cx="348" cy="1738" r="5.2" class="joint black"/>
-  <circle cx="280" cy="1738" r="5.2" class="joint black"/>
-  <circle cx="518" cy="1840" r="5.2" class="joint black"/>
+  <circle cx="314" cy="1738" r="5.2" class="joint black"/>
   <circle cx="586" cy="1636" r="5.2" class="joint teal"/>
   <circle cx="586" cy="1806" r="5.2" class="joint teal"/>
   <circle cx="450" cy="1806" r="5.2" class="joint teal"/>
-  <circle cx="348" cy="1874" r="5.2" class="joint teal"/>
+  <circle cx="382" cy="1942" r="5.2" class="joint teal"/>
   <circle cx="552" cy="1602" r="5.2" class="joint blue"/>
   <circle cx="620" cy="1602" r="5.2" class="joint blue"/>
-  <circle cx="280" cy="1874" r="5.2" class="joint teal"/>
-  <circle cx="314" cy="1942" r="5.2" class="joint teal"/>
+  <circle cx="586" cy="1942" r="5.2" class="joint blue"/>
   <circle cx="620" cy="1942" r="5.2" class="joint blue"/>
   <circle cx="280" cy="1942" r="5.2" class="joint teal"/>
-  <path d="M620 1602L637 1612V1932L620 1942" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round"/>
-  <path d="M620 1602L637 1612V1932L620 1942" class="wire blue"/>
-  <circle cx="620" cy="1602" r="5.2" class="joint blue"/>
-  <circle cx="620" cy="1942" r="5.2" class="joint blue"/>
-  <path d="M280 1874L264 1883V1930L314 1942" fill="none" stroke="#f5f7f3" stroke-width="7" stroke-linecap="round"/>
-  <path d="M280 1874L264 1883V1930L314 1942" class="wire teal"/>
-  <circle cx="280" cy="1874" r="5.2" class="joint teal"/>
-  <circle cx="314" cy="1942" r="5.2" class="joint teal"/>
-  <text x="28" y="2065" class="sub" text-anchor="start">Cut at each black X: E3 through E9, plus E14 between the two DATA contacts.</text>
-  <text x="28" y="2095" class="sub" text-anchor="start">Fit both insulated underside data links: A4–A14 (blue) and K12–J14 (teal).</text>
-  <text x="28" y="2124" class="sub" text-anchor="start">Row 13: rated wire across A13, D13, F13, H13 and K13.</text>
-  <text x="28" y="2153" class="sub" text-anchor="start">Row 15: rated wire across A15, D15, F15, H15 and K15.</text>
-  <text x="28" y="2182" class="sub" text-anchor="start">Join the connector power pins directly to these two rated links.</text>
+  <text x="28" y="2065" class="sub" text-anchor="start">Cut the copper at E3 through E9 and E14. Each cut is marked with a black X.</text>
+  <text x="28" y="2095" class="sub" text-anchor="start">All insulated jumpers go on top. Rows 13 and 15 get the links below.</text>
+  <text x="28" y="2151" class="heading" text-anchor="start">18 AWG reinforcement links · solder side</text>
+  <text x="28" y="2178" class="sub" text-anchor="start">Fit one red and one black wire along their copper strips. Solder at the marked pads.</text>
+  <text x="28" y="2227" class="label" text-anchor="start">Red +5 V</text>
+  <rect x="267" y="2211" width="366" height="20" rx="5" class="copper"/>
+  <path d="M280 2221H620" class="wire power-link red"/>
+  <circle cx="280" cy="2221" r="5.2" class="joint red"/>
+  <text x="280" y="2252" class="small" text-anchor="middle">K13</text>
+  <circle cx="348" cy="2221" r="5.2" class="joint red"/>
+  <text x="348" y="2252" class="small" text-anchor="middle">I13</text>
+  <circle cx="484" cy="2221" r="5.2" class="joint red"/>
+  <text x="484" y="2252" class="small" text-anchor="middle">E13</text>
+  <circle cx="552" cy="2221" r="5.2" class="joint red"/>
+  <text x="552" y="2252" class="small" text-anchor="middle">C13</text>
+  <circle cx="620" cy="2221" r="5.2" class="joint red"/>
+  <text x="620" y="2252" class="small" text-anchor="middle">A13</text>
+  <text x="652" y="2227" class="small" text-anchor="start">OUT on left · IN on right</text>
+  <text x="28" y="2290" class="label" text-anchor="start">Black GND</text>
+  <rect x="267" y="2274" width="366" height="20" rx="5" class="copper"/>
+  <path d="M280 2284H620" class="wire power-link black"/>
+  <circle cx="280" cy="2284" r="5.2" class="joint black"/>
+  <text x="280" y="2315" class="small" text-anchor="middle">K15</text>
+  <circle cx="348" cy="2284" r="5.2" class="joint black"/>
+  <text x="348" y="2315" class="small" text-anchor="middle">I15</text>
+  <circle cx="484" cy="2284" r="5.2" class="joint black"/>
+  <text x="484" y="2315" class="small" text-anchor="middle">E15</text>
+  <circle cx="552" cy="2284" r="5.2" class="joint black"/>
+  <text x="552" y="2315" class="small" text-anchor="middle">C15</text>
+  <circle cx="620" cy="2284" r="5.2" class="joint black"/>
+  <text x="620" y="2315" class="small" text-anchor="middle">A15</text>
+  <text x="652" y="2290" class="small" text-anchor="start">OUT on left · IN on right</text>
 </svg>

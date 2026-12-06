@@ -184,7 +184,7 @@
   <path d="M586 446L659 446H676" class="wire teal"/>
   <text x="690" y="452" class="small" text-anchor="start">CH 5 OUT · I9</text>
   <circle cx="586" cy="446" r="5.2" class="joint teal"/>
-  <text x="28" y="482" class="sub" text-anchor="start">Pull-up example shown. Move each resistor’s rail end to row 2 for pull-down.</text>
+  <text x="28" y="482" class="sub" text-anchor="start">Fit 4.7 kΩ to row 1 for pull-up, or 10 kΩ to row 2 for pull-down.</text>
   <text x="28" y="525" class="heading" text-anchor="start">Solder side · flipped left to right</text>
   <rect x="298" y="564" width="304" height="302" rx="5" class="grid"/>
   <text x="314" y="557" class="small" text-anchor="middle">I</text>
