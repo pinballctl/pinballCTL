@@ -6,7 +6,7 @@ The bench provides physical inputs and visible outputs for testing Ball Manageme
 
 ![Prototype 4 render showing the open pine electronics box with an inward-facing RGB strip beside the removable MDF course, with the LCD at the upper left and the buttons and yellow flipper indicators along the front.](./media/test-bench-prototype-4.webp)
 
-<div class="doc-mockup-gallery doc-mockup-gallery--right">
+<div class="doc-mockup-gallery doc-mockup-gallery--left">
   <figure>
     <img src="./media/test-bench-prototype-4-electronics.webp" alt="Overhead render of the Prototype 4 electronics layout inside the open wooden box." loading="lazy">
     <figcaption>Electronics layout</figcaption>
