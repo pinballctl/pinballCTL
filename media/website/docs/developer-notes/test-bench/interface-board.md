@@ -61,21 +61,21 @@ Put the **330 Ω** resistor in the data wire near the first pixel. Fit both **47
 
 The LCD can connect straight to the ESP **if its I²C interface supports 3.3 V logic and SDA and SCL idle at 3.3 V**. Check both lines with the display powered and its signal wires disconnected from the ESP.
 
-If the LCD pulls the lines up to **5 V**, use a **bidirectional I²C level-shifter module**. The stripboard below gives that module labelled wire connections. Use **9 × 7 hole stripboard** and leave the copper strips intact. Fit the module off the board on short wires and match each wire to the pin labels on the module. [Freenove LCD1602 reference](https://docs.freenove.com/projects/fnk0020/en/latest/fnk0020/codes/processing-lang/I2C-LCD1602.html) · [Espressif GPIO voltage tolerance](https://docs.espressif.com/projects/esp-faq/en/latest/esp-faq-en-master.pdf#page=268)
+If the LCD pulls the lines up to **5 V**, use the bidirectional [P20 level-shifter module](shopping-list.md#power-and-interfaces). The module contains the transistors that shift the voltage. Solder its two six-pin headers directly into **9 × 7 stripboard**, with **LV at column C** and **HV at column G**. Check that the two header rows on your module are **10.16 mm apart** before soldering. [Freenove LCD1602 reference](https://docs.freenove.com/projects/fnk0020/en/latest/fnk0020/codes/processing-lang/I2C-LCD1602.html) · [Espressif GPIO voltage tolerance](https://docs.espressif.com/projects/esp-faq/en/latest/esp-faq-en-master.pdf#page=268)
 
-[![LCD level-shifter carrier on stripboard. The component view labels ESP and supply IN and LCD OUT, and the flipped view shows seven intact tracks and the solder joints.](./media/test-bench-lcd-stripboard.svg)](./media/test-bench-lcd-stripboard.svg)
+[![The P20 module soldered into the stripboard on two six-pin headers, with labelled ESP and supply IN and LCD OUT wires. The mirrored solder view shows five black X cuts.](./media/test-bench-lcd-stripboard.svg)](./media/test-bench-lcd-stripboard.svg)
 
-| Wire | IN from ESP or supply | Level-shifter pin and board hole | OUT to LCD |
+1. Cut the copper at **E2, E3, E4, E6 and E7**, marked with black Xs. With power disconnected, check that each cut separates the two halves of its row. Leave **row 5** intact for common GND.
+2. Fit the module in **C2–C7 and G2–G7**, with **LV1 at C2** and **HV1 at G2**. Solder both headers from underneath.
+3. Connect the wires using the table. Leave channels 3 and 4 spare. The MCP23017 and PCA9685 stay on the ESP’s 3.3 V side.
+
+| Wire | IN from ESP or supply | Level-shifter pins | OUT to LCD |
 | --- | --- | --- | --- |
-| ESP **3V3** | **A1** | **LV** at E1 | |
-| ESP **SDA** | **A2** from GPIO12 | **LV1** at E2 | |
-| ESP **SCL** | **A3** from GPIO13 | **LV2** at E3 | |
-| Common **GND** | **A4** | Both **GND** pins at D4 and F4 | **I4** to GND |
-| LCD **SDA** | | **HV1** at E5 | **I5** to SDA |
-| LCD **SCL** | | **HV2** at E6 | **I6** to SCL |
-| Fused logic **5 V** | **A7** | **HV** at E7 | **I7** to VCC |
-
-Use matching pairs **LV1/HV1** for SDA and **LV2/HV2** for SCL. The MCP23017 and PCA9685 stay on the ESP’s 3.3 V side.
+| **SDA** | **A2** from GPIO12 | LV1 at C2, HV1 at G2 | **I2** |
+| **SCL** | **A3** from GPIO13 | LV2 at C3, HV2 at G3 | **I3** |
+| ESP **3V3** | **A4** | LV at C4 | |
+| Fused logic **5 V** | **H4** | HV at G4 | **I4** to VCC |
+| Common **GND** | **A5** | C5 and G5 | **I5** |
 
 ## Launcher coil driver and flyback protection
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="792" viewBox="0 0 900 792" role="img" aria-labelledby="title desc">
-  <title id="title">LCD level-shifter stripboard</title>
-  <desc id="desc">Seven separate rails connect the ESP, bidirectional module and LCD. The input is 3.3 V, SDA, SCL and ground from the ESP, plus a fused 5 V branch. The output is 5 V, ground, SDA and SCL to the display. The module connects with short wires at the middle of the board.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="977" viewBox="0 0 900 977" role="img" aria-labelledby="title desc">
+  <title id="title">LCD level shifter mounted on stripboard</title>
+  <desc id="desc">The P20 bidirectional level-shifter module solders directly into columns C and G of the stripboard. Its LV pins are in column C and HV pins in column G. The component view labels all power, ground and signal wires. On the mirrored solder side, black X marks cuts E2, E3, E4, E6 and E7. Row 5 is intact for shared ground.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -8,258 +8,276 @@
     .label { font-size: 18px; font-weight: 600 }
     .sub { font-size: 18px }
     .small { font-size: 16px }
-    .pin { font-size: 15px; font-weight: 700 }
-    .chip-label { fill: #fff; font-size: 17px; font-weight: 600 }
+    .silk { font-size: 16px; font-weight: 700; fill: #f5f7f3 }
     .grid { fill: #e5eee4; stroke: #819b87; stroke-width: 2 }
     .copper { fill: #e7ae79; stroke: #ab724a; stroke-width: 1 }
-    .wire, .lead { fill: none; stroke-linecap: round; stroke-linejoin: round }
-    .wire { stroke-width: 4; stroke: currentColor }
-    .lead { stroke: #40565b; stroke-width: 2.6 }
-    .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.4 }
-    .callout { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 4 3 }
-    .resistor { fill: #e6bb78; stroke: #755d31; stroke-width: 1.4 }
+    .wire { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; stroke: currentColor }
+    .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.3 }
     .cut { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round }
-
     .red { color: #ad332b }
     .black { color: #242a2e }
     .blue { color: #285c99 }
-    .teal { color: #166d65 }
     .purple { color: #795293 }
-    .amber { color: #8b5819 }
     .grey { color: #566f6c }
   </style>
   <defs><g id="hole"><circle r="5" fill="#fcf3d9" stroke="#8a7655" stroke-width="1.15"/><circle r="1.7" fill="#33413b"/></g></defs>
-  <rect width="900" height="792" rx="18" fill="#f5f7f3"/>
-  <text x="28" y="47" class="title" text-anchor="start">LCD level-shifter stripboard</text>
-  <text x="28" y="78" class="sub" text-anchor="start">9 × 7 holes · 2.54 mm pitch · horizontal copper strips</text>
-  <text x="28" y="120" class="heading" text-anchor="start">Component side</text>
-  <rect x="298" y="159" width="304" height="234" rx="5" class="grid"/>
-  <text x="314" y="152" class="small" text-anchor="middle">A</text>
-  <text x="348" y="152" class="small" text-anchor="middle">B</text>
-  <text x="382" y="152" class="small" text-anchor="middle">C</text>
-  <text x="416" y="152" class="small" text-anchor="middle">D</text>
+  <rect width="900" height="977" rx="18" fill="#f5f7f3"/>
+  <text x="28" y="47" class="title">LCD level shifter on stripboard</text>
+  <text x="28" y="78" class="sub">9 × 7 holes · 2.54 mm pitch · horizontal copper strips</text>
+  <text x="28" y="121" class="heading" text-anchor="start">Component side · P20 fitted</text>
+  <rect x="272" y="162" width="356" height="284" rx="10" class="grid"/>
+  <text x="290" y="152" class="small" text-anchor="middle">A</text>
+  <text x="330" y="152" class="small" text-anchor="middle">B</text>
+  <text x="370" y="152" class="small" text-anchor="middle">C</text>
+  <text x="410" y="152" class="small" text-anchor="middle">D</text>
   <text x="450" y="152" class="small" text-anchor="middle">E</text>
-  <text x="484" y="152" class="small" text-anchor="middle">F</text>
-  <text x="518" y="152" class="small" text-anchor="middle">G</text>
-  <text x="552" y="152" class="small" text-anchor="middle">H</text>
-  <text x="586" y="152" class="small" text-anchor="middle">I</text>
-  <text x="285" y="167" class="small" text-anchor="end">1</text>
-  <use href="#hole" x="314" y="174"/>
-  <use href="#hole" x="348" y="174"/>
-  <use href="#hole" x="382" y="174"/>
-  <use href="#hole" x="416" y="174"/>
-  <use href="#hole" x="450" y="174"/>
-  <use href="#hole" x="484" y="174"/>
-  <use href="#hole" x="518" y="174"/>
-  <use href="#hole" x="552" y="174"/>
-  <use href="#hole" x="586" y="174"/>
-  <text x="285" y="201" class="small" text-anchor="end">2</text>
-  <use href="#hole" x="314" y="208"/>
-  <use href="#hole" x="348" y="208"/>
-  <use href="#hole" x="382" y="208"/>
-  <use href="#hole" x="416" y="208"/>
-  <use href="#hole" x="450" y="208"/>
-  <use href="#hole" x="484" y="208"/>
-  <use href="#hole" x="518" y="208"/>
-  <use href="#hole" x="552" y="208"/>
-  <use href="#hole" x="586" y="208"/>
-  <text x="285" y="235" class="small" text-anchor="end">3</text>
-  <use href="#hole" x="314" y="242"/>
-  <use href="#hole" x="348" y="242"/>
-  <use href="#hole" x="382" y="242"/>
-  <use href="#hole" x="416" y="242"/>
-  <use href="#hole" x="450" y="242"/>
-  <use href="#hole" x="484" y="242"/>
-  <use href="#hole" x="518" y="242"/>
-  <use href="#hole" x="552" y="242"/>
-  <use href="#hole" x="586" y="242"/>
-  <text x="285" y="269" class="small" text-anchor="end">4</text>
-  <use href="#hole" x="314" y="276"/>
-  <use href="#hole" x="348" y="276"/>
-  <use href="#hole" x="382" y="276"/>
-  <use href="#hole" x="416" y="276"/>
-  <use href="#hole" x="450" y="276"/>
-  <use href="#hole" x="484" y="276"/>
-  <use href="#hole" x="518" y="276"/>
-  <use href="#hole" x="552" y="276"/>
-  <use href="#hole" x="586" y="276"/>
-  <text x="285" y="303" class="small" text-anchor="end">5</text>
-  <use href="#hole" x="314" y="310"/>
-  <use href="#hole" x="348" y="310"/>
-  <use href="#hole" x="382" y="310"/>
-  <use href="#hole" x="416" y="310"/>
-  <use href="#hole" x="450" y="310"/>
-  <use href="#hole" x="484" y="310"/>
-  <use href="#hole" x="518" y="310"/>
-  <use href="#hole" x="552" y="310"/>
-  <use href="#hole" x="586" y="310"/>
-  <text x="285" y="337" class="small" text-anchor="end">6</text>
-  <use href="#hole" x="314" y="344"/>
-  <use href="#hole" x="348" y="344"/>
-  <use href="#hole" x="382" y="344"/>
-  <use href="#hole" x="416" y="344"/>
-  <use href="#hole" x="450" y="344"/>
-  <use href="#hole" x="484" y="344"/>
-  <use href="#hole" x="518" y="344"/>
-  <use href="#hole" x="552" y="344"/>
-  <use href="#hole" x="586" y="344"/>
-  <text x="285" y="371" class="small" text-anchor="end">7</text>
-  <use href="#hole" x="314" y="378"/>
-  <use href="#hole" x="348" y="378"/>
-  <use href="#hole" x="382" y="378"/>
-  <use href="#hole" x="416" y="378"/>
-  <use href="#hole" x="450" y="378"/>
-  <use href="#hole" x="484" y="378"/>
-  <use href="#hole" x="518" y="378"/>
-  <use href="#hole" x="552" y="378"/>
-  <use href="#hole" x="586" y="378"/>
-  <path d="M314 174L241 174H224" class="wire red"/>
-  <text x="28" y="180" class="small" text-anchor="start">3V3 IN · A1</text>
-  <circle cx="314" cy="174" r="5.2" class="joint red"/>
-  <circle cx="450" cy="174" r="5.2" class="joint red"/>
-  <text x="453" y="196" class="small" text-anchor="middle">LV · E1</text>
-  <path d="M314 208L241 208H224" class="wire blue"/>
-  <text x="28" y="214" class="small" text-anchor="start">ESP SDA IN · A2</text>
-  <circle cx="314" cy="208" r="5.2" class="joint blue"/>
-  <circle cx="450" cy="208" r="5.2" class="joint blue"/>
-  <text x="453" y="230" class="small" text-anchor="middle">LV1 · E2</text>
-  <path d="M314 242L241 242H224" class="wire purple"/>
-  <text x="28" y="248" class="small" text-anchor="start">ESP SCL IN · A3</text>
-  <circle cx="314" cy="242" r="5.2" class="joint purple"/>
-  <circle cx="450" cy="242" r="5.2" class="joint purple"/>
-  <text x="453" y="264" class="small" text-anchor="middle">LV2 · E3</text>
-  <path d="M314 276L241 276H224" class="wire black"/>
-  <text x="28" y="282" class="small" text-anchor="start">Common GND IN · A4</text>
-  <circle cx="314" cy="276" r="5.2" class="joint black"/>
-  <path d="M586 276L659 276H676" class="wire black"/>
-  <text x="690" y="282" class="small" text-anchor="start">GND OUT · I4</text>
-  <circle cx="586" cy="276" r="5.2" class="joint black"/>
-  <circle cx="416" cy="276" r="5.2" class="joint black"/>
-  <circle cx="484" cy="276" r="5.2" class="joint black"/>
-  <text x="453" y="298" class="small" text-anchor="middle">GND · D4/F4</text>
-  <path d="M586 310L659 310H676" class="wire blue"/>
-  <text x="690" y="316" class="small" text-anchor="start">LCD SDA OUT · I5</text>
-  <circle cx="586" cy="310" r="5.2" class="joint blue"/>
-  <circle cx="450" cy="310" r="5.2" class="joint blue"/>
-  <text x="453" y="332" class="small" text-anchor="middle">HV1 · E5</text>
-  <path d="M586 344L659 344H676" class="wire purple"/>
-  <text x="690" y="350" class="small" text-anchor="start">LCD SCL OUT · I6</text>
-  <circle cx="586" cy="344" r="5.2" class="joint purple"/>
-  <circle cx="450" cy="344" r="5.2" class="joint purple"/>
-  <text x="453" y="366" class="small" text-anchor="middle">HV2 · E6</text>
-  <path d="M314 378L241 378H224" class="wire red"/>
-  <text x="28" y="384" class="small" text-anchor="start">Fused 5 V IN · A7</text>
-  <circle cx="314" cy="378" r="5.2" class="joint red"/>
-  <path d="M586 378L659 378H676" class="wire red"/>
-  <text x="690" y="384" class="small" text-anchor="start">5 V OUT · I7</text>
-  <circle cx="586" cy="378" r="5.2" class="joint red"/>
-  <circle cx="450" cy="378" r="5.2" class="joint red"/>
-  <text x="453" y="400" class="small" text-anchor="middle">HV · E7</text>
-  <text x="28" y="424" class="sub" text-anchor="start">The middle dots go by short wires to the labelled level-shifter module pins.</text>
-  <text x="28" y="461" class="heading" text-anchor="start">Solder side · flipped left to right</text>
-  <rect x="298" y="500" width="304" height="234" rx="5" class="grid"/>
-  <text x="314" y="493" class="small" text-anchor="middle">I</text>
-  <text x="348" y="493" class="small" text-anchor="middle">H</text>
-  <text x="382" y="493" class="small" text-anchor="middle">G</text>
-  <text x="416" y="493" class="small" text-anchor="middle">F</text>
-  <text x="450" y="493" class="small" text-anchor="middle">E</text>
-  <text x="484" y="493" class="small" text-anchor="middle">D</text>
-  <text x="518" y="493" class="small" text-anchor="middle">C</text>
-  <text x="552" y="493" class="small" text-anchor="middle">B</text>
-  <text x="586" y="493" class="small" text-anchor="middle">A</text>
-  <text x="285" y="520" class="small" text-anchor="end">1</text>
-  <rect x="303" y="507" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="515"/>
-  <use href="#hole" x="348" y="515"/>
-  <use href="#hole" x="382" y="515"/>
-  <use href="#hole" x="416" y="515"/>
-  <use href="#hole" x="450" y="515"/>
-  <use href="#hole" x="484" y="515"/>
-  <use href="#hole" x="518" y="515"/>
-  <use href="#hole" x="552" y="515"/>
-  <use href="#hole" x="586" y="515"/>
-  <text x="285" y="554" class="small" text-anchor="end">2</text>
-  <rect x="303" y="541" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="549"/>
-  <use href="#hole" x="348" y="549"/>
-  <use href="#hole" x="382" y="549"/>
-  <use href="#hole" x="416" y="549"/>
-  <use href="#hole" x="450" y="549"/>
-  <use href="#hole" x="484" y="549"/>
-  <use href="#hole" x="518" y="549"/>
-  <use href="#hole" x="552" y="549"/>
-  <use href="#hole" x="586" y="549"/>
-  <text x="285" y="588" class="small" text-anchor="end">3</text>
-  <rect x="303" y="575" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="583"/>
-  <use href="#hole" x="348" y="583"/>
-  <use href="#hole" x="382" y="583"/>
-  <use href="#hole" x="416" y="583"/>
-  <use href="#hole" x="450" y="583"/>
-  <use href="#hole" x="484" y="583"/>
-  <use href="#hole" x="518" y="583"/>
-  <use href="#hole" x="552" y="583"/>
-  <use href="#hole" x="586" y="583"/>
-  <text x="285" y="622" class="small" text-anchor="end">4</text>
-  <rect x="303" y="609" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="617"/>
-  <use href="#hole" x="348" y="617"/>
-  <use href="#hole" x="382" y="617"/>
-  <use href="#hole" x="416" y="617"/>
-  <use href="#hole" x="450" y="617"/>
-  <use href="#hole" x="484" y="617"/>
-  <use href="#hole" x="518" y="617"/>
-  <use href="#hole" x="552" y="617"/>
-  <use href="#hole" x="586" y="617"/>
-  <text x="285" y="656" class="small" text-anchor="end">5</text>
-  <rect x="303" y="643" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="651"/>
-  <use href="#hole" x="348" y="651"/>
-  <use href="#hole" x="382" y="651"/>
-  <use href="#hole" x="416" y="651"/>
-  <use href="#hole" x="450" y="651"/>
-  <use href="#hole" x="484" y="651"/>
-  <use href="#hole" x="518" y="651"/>
-  <use href="#hole" x="552" y="651"/>
-  <use href="#hole" x="586" y="651"/>
-  <text x="285" y="690" class="small" text-anchor="end">6</text>
-  <rect x="303" y="677" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="685"/>
-  <use href="#hole" x="348" y="685"/>
-  <use href="#hole" x="382" y="685"/>
-  <use href="#hole" x="416" y="685"/>
-  <use href="#hole" x="450" y="685"/>
-  <use href="#hole" x="484" y="685"/>
-  <use href="#hole" x="518" y="685"/>
-  <use href="#hole" x="552" y="685"/>
-  <use href="#hole" x="586" y="685"/>
-  <text x="285" y="724" class="small" text-anchor="end">7</text>
-  <rect x="303" y="711" width="294" height="16" rx="5" class="copper"/>
-  <use href="#hole" x="314" y="719"/>
-  <use href="#hole" x="348" y="719"/>
-  <use href="#hole" x="382" y="719"/>
-  <use href="#hole" x="416" y="719"/>
-  <use href="#hole" x="450" y="719"/>
-  <use href="#hole" x="484" y="719"/>
-  <use href="#hole" x="518" y="719"/>
-  <use href="#hole" x="552" y="719"/>
-  <use href="#hole" x="586" y="719"/>
-  <circle cx="450" cy="515" r="5.2" class="joint red"/>
-  <circle cx="586" cy="515" r="5.2" class="joint red"/>
-  <circle cx="450" cy="549" r="5.2" class="joint blue"/>
-  <circle cx="586" cy="549" r="5.2" class="joint blue"/>
-  <circle cx="450" cy="583" r="5.2" class="joint purple"/>
-  <circle cx="586" cy="583" r="5.2" class="joint purple"/>
-  <circle cx="484" cy="617" r="5.2" class="joint black"/>
-  <circle cx="416" cy="617" r="5.2" class="joint black"/>
-  <circle cx="586" cy="617" r="5.2" class="joint black"/>
-  <circle cx="314" cy="617" r="5.2" class="joint black"/>
-  <circle cx="450" cy="651" r="5.2" class="joint blue"/>
-  <circle cx="314" cy="651" r="5.2" class="joint blue"/>
-  <circle cx="450" cy="685" r="5.2" class="joint purple"/>
-  <circle cx="314" cy="685" r="5.2" class="joint purple"/>
-  <circle cx="450" cy="719" r="5.2" class="joint red"/>
-  <circle cx="586" cy="719" r="5.2" class="joint red"/>
-  <circle cx="314" cy="719" r="5.2" class="joint red"/>
-  <text x="28" y="758" class="sub" text-anchor="start">Leave the strips intact. Both module GND wires share row 4.</text>
+  <text x="490" y="152" class="small" text-anchor="middle">F</text>
+  <text x="530" y="152" class="small" text-anchor="middle">G</text>
+  <text x="570" y="152" class="small" text-anchor="middle">H</text>
+  <text x="610" y="152" class="small" text-anchor="middle">I</text>
+  <text x="258" y="170" class="small" text-anchor="end">1</text>
+  <use href="#hole" x="290" y="178"/>
+  <use href="#hole" x="330" y="178"/>
+  <use href="#hole" x="370" y="178"/>
+  <use href="#hole" x="410" y="178"/>
+  <use href="#hole" x="450" y="178"/>
+  <use href="#hole" x="490" y="178"/>
+  <use href="#hole" x="530" y="178"/>
+  <use href="#hole" x="570" y="178"/>
+  <use href="#hole" x="610" y="178"/>
+  <text x="258" y="212" class="small" text-anchor="end">2</text>
+  <use href="#hole" x="290" y="220"/>
+  <use href="#hole" x="330" y="220"/>
+  <use href="#hole" x="370" y="220"/>
+  <use href="#hole" x="410" y="220"/>
+  <use href="#hole" x="450" y="220"/>
+  <use href="#hole" x="490" y="220"/>
+  <use href="#hole" x="530" y="220"/>
+  <use href="#hole" x="570" y="220"/>
+  <use href="#hole" x="610" y="220"/>
+  <text x="258" y="254" class="small" text-anchor="end">3</text>
+  <use href="#hole" x="290" y="262"/>
+  <use href="#hole" x="330" y="262"/>
+  <use href="#hole" x="370" y="262"/>
+  <use href="#hole" x="410" y="262"/>
+  <use href="#hole" x="450" y="262"/>
+  <use href="#hole" x="490" y="262"/>
+  <use href="#hole" x="530" y="262"/>
+  <use href="#hole" x="570" y="262"/>
+  <use href="#hole" x="610" y="262"/>
+  <text x="258" y="296" class="small" text-anchor="end">4</text>
+  <use href="#hole" x="290" y="304"/>
+  <use href="#hole" x="330" y="304"/>
+  <use href="#hole" x="370" y="304"/>
+  <use href="#hole" x="410" y="304"/>
+  <use href="#hole" x="450" y="304"/>
+  <use href="#hole" x="490" y="304"/>
+  <use href="#hole" x="530" y="304"/>
+  <use href="#hole" x="570" y="304"/>
+  <use href="#hole" x="610" y="304"/>
+  <text x="258" y="338" class="small" text-anchor="end">5</text>
+  <use href="#hole" x="290" y="346"/>
+  <use href="#hole" x="330" y="346"/>
+  <use href="#hole" x="370" y="346"/>
+  <use href="#hole" x="410" y="346"/>
+  <use href="#hole" x="450" y="346"/>
+  <use href="#hole" x="490" y="346"/>
+  <use href="#hole" x="530" y="346"/>
+  <use href="#hole" x="570" y="346"/>
+  <use href="#hole" x="610" y="346"/>
+  <text x="258" y="380" class="small" text-anchor="end">6</text>
+  <use href="#hole" x="290" y="388"/>
+  <use href="#hole" x="330" y="388"/>
+  <use href="#hole" x="370" y="388"/>
+  <use href="#hole" x="410" y="388"/>
+  <use href="#hole" x="450" y="388"/>
+  <use href="#hole" x="490" y="388"/>
+  <use href="#hole" x="530" y="388"/>
+  <use href="#hole" x="570" y="388"/>
+  <use href="#hole" x="610" y="388"/>
+  <text x="258" y="422" class="small" text-anchor="end">7</text>
+  <use href="#hole" x="290" y="430"/>
+  <use href="#hole" x="330" y="430"/>
+  <use href="#hole" x="370" y="430"/>
+  <use href="#hole" x="410" y="430"/>
+  <use href="#hole" x="450" y="430"/>
+  <use href="#hole" x="490" y="430"/>
+  <use href="#hole" x="530" y="430"/>
+  <use href="#hole" x="570" y="430"/>
+  <use href="#hole" x="610" y="430"/>
+  <rect x="350" y="202" width="200" height="246" rx="9" fill="#244967" stroke="#183238" stroke-width="2"/>
+  <text x="385" y="226" class="silk" text-anchor="start">LV1</text>
+  <text x="515" y="226" class="silk" text-anchor="end">HV1</text>
+  <rect x="440" y="211" width="20" height="18" rx="2" fill="#162a37"/>
+  <text x="385" y="268" class="silk" text-anchor="start">LV2</text>
+  <text x="515" y="268" class="silk" text-anchor="end">HV2</text>
+  <rect x="440" y="253" width="20" height="18" rx="2" fill="#162a37"/>
+  <text x="385" y="310" class="silk" text-anchor="start">LV</text>
+  <text x="515" y="310" class="silk" text-anchor="end">HV</text>
+  <text x="385" y="352" class="silk" text-anchor="start">GND</text>
+  <text x="515" y="352" class="silk" text-anchor="end">GND</text>
+  <text x="385" y="394" class="silk" text-anchor="start">LV3</text>
+  <text x="515" y="394" class="silk" text-anchor="end">HV3</text>
+  <rect x="440" y="379" width="20" height="18" rx="2" fill="#162a37"/>
+  <text x="385" y="436" class="silk" text-anchor="start">LV4</text>
+  <text x="515" y="436" class="silk" text-anchor="end">HV4</text>
+  <rect x="440" y="421" width="20" height="18" rx="2" fill="#162a37"/>
+  <text x="28" y="475" class="sub" text-anchor="start">Fit both 6-pin headers into the board. Check the 10.16 mm gap between them.</text>
+  <text x="28" y="503" class="sub" text-anchor="start">LV faces column C (ESP). HV faces column G (LCD).</text>
+  <circle cx="370" cy="220" r="5.7" class="joint blue"/>
+  <circle cx="530" cy="220" r="5.7" class="joint blue"/>
+  <circle cx="370" cy="262" r="5.7" class="joint purple"/>
+  <circle cx="530" cy="262" r="5.7" class="joint purple"/>
+  <circle cx="370" cy="304" r="5.7" class="joint red"/>
+  <circle cx="530" cy="304" r="5.7" class="joint red"/>
+  <circle cx="370" cy="346" r="5.7" class="joint black"/>
+  <circle cx="530" cy="346" r="5.7" class="joint black"/>
+  <circle cx="370" cy="388" r="5.7" class="joint grey"/>
+  <circle cx="530" cy="388" r="5.7" class="joint grey"/>
+  <circle cx="370" cy="430" r="5.7" class="joint grey"/>
+  <circle cx="530" cy="430" r="5.7" class="joint grey"/>
+  <path d="M290 220L230 220H212" class="wire blue"/>
+  <text x="28" y="226" class="small" text-anchor="start">ESP SDA IN · A2</text>
+  <circle cx="290" cy="220" r="5.7" class="joint blue"/>
+  <path d="M290 262L230 262H212" class="wire purple"/>
+  <text x="28" y="268" class="small" text-anchor="start">ESP SCL IN · A3</text>
+  <circle cx="290" cy="262" r="5.7" class="joint purple"/>
+  <path d="M290 304L230 304H212" class="wire red"/>
+  <text x="28" y="310" class="small" text-anchor="start">ESP 3V3 IN · A4</text>
+  <circle cx="290" cy="304" r="5.7" class="joint red"/>
+  <path d="M290 346L230 346H212" class="wire black"/>
+  <text x="28" y="352" class="small" text-anchor="start">Common GND IN · A5</text>
+  <circle cx="290" cy="346" r="5.7" class="joint black"/>
+  <path d="M610 220L658 220H676" class="wire blue"/>
+  <text x="690" y="226" class="small" text-anchor="start">LCD SDA OUT · I2</text>
+  <circle cx="610" cy="220" r="5.7" class="joint blue"/>
+  <path d="M610 262L658 262H676" class="wire purple"/>
+  <text x="690" y="268" class="small" text-anchor="start">LCD SCL OUT · I3</text>
+  <circle cx="610" cy="262" r="5.7" class="joint purple"/>
+  <path d="M570 304L658 288H676" class="wire red"/>
+  <text x="690" y="294" class="small" text-anchor="start">Fused 5 V IN · H4</text>
+  <circle cx="570" cy="304" r="5.7" class="joint red"/>
+  <path d="M610 304L658 320H676" class="wire red"/>
+  <text x="690" y="326" class="small" text-anchor="start">LCD 5 V OUT · I4</text>
+  <circle cx="610" cy="304" r="5.7" class="joint red"/>
+  <path d="M610 346L658 346H676" class="wire black"/>
+  <text x="690" y="352" class="small" text-anchor="start">LCD GND OUT · I5</text>
+  <circle cx="610" cy="346" r="5.7" class="joint black"/>
+  <text x="28" y="552" class="heading" text-anchor="start">Solder side · flipped left to right</text>
+  <rect x="272" y="593" width="356" height="284" rx="10" class="grid"/>
+  <text x="290" y="583" class="small" text-anchor="middle">I</text>
+  <text x="330" y="583" class="small" text-anchor="middle">H</text>
+  <text x="370" y="583" class="small" text-anchor="middle">G</text>
+  <text x="410" y="583" class="small" text-anchor="middle">F</text>
+  <text x="450" y="583" class="small" text-anchor="middle">E</text>
+  <text x="490" y="583" class="small" text-anchor="middle">D</text>
+  <text x="530" y="583" class="small" text-anchor="middle">C</text>
+  <text x="570" y="583" class="small" text-anchor="middle">B</text>
+  <text x="610" y="583" class="small" text-anchor="middle">A</text>
+  <text x="258" y="614" class="small" text-anchor="end">1</text>
+  <rect x="278" y="600" width="344" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="609"/>
+  <use href="#hole" x="330" y="609"/>
+  <use href="#hole" x="370" y="609"/>
+  <use href="#hole" x="410" y="609"/>
+  <use href="#hole" x="450" y="609"/>
+  <use href="#hole" x="490" y="609"/>
+  <use href="#hole" x="530" y="609"/>
+  <use href="#hole" x="570" y="609"/>
+  <use href="#hole" x="610" y="609"/>
+  <text x="258" y="656" class="small" text-anchor="end">2</text>
+  <rect x="278" y="642" width="162" height="18" rx="5" class="copper"/>
+  <rect x="460" y="642" width="162" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="651"/>
+  <use href="#hole" x="330" y="651"/>
+  <use href="#hole" x="370" y="651"/>
+  <use href="#hole" x="410" y="651"/>
+  <path d="M444 645l12 12m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="490" y="651"/>
+  <use href="#hole" x="530" y="651"/>
+  <use href="#hole" x="570" y="651"/>
+  <use href="#hole" x="610" y="651"/>
+  <text x="258" y="698" class="small" text-anchor="end">3</text>
+  <rect x="278" y="684" width="162" height="18" rx="5" class="copper"/>
+  <rect x="460" y="684" width="162" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="693"/>
+  <use href="#hole" x="330" y="693"/>
+  <use href="#hole" x="370" y="693"/>
+  <use href="#hole" x="410" y="693"/>
+  <path d="M444 687l12 12m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="490" y="693"/>
+  <use href="#hole" x="530" y="693"/>
+  <use href="#hole" x="570" y="693"/>
+  <use href="#hole" x="610" y="693"/>
+  <text x="258" y="740" class="small" text-anchor="end">4</text>
+  <rect x="278" y="726" width="162" height="18" rx="5" class="copper"/>
+  <rect x="460" y="726" width="162" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="735"/>
+  <use href="#hole" x="330" y="735"/>
+  <use href="#hole" x="370" y="735"/>
+  <use href="#hole" x="410" y="735"/>
+  <path d="M444 729l12 12m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="490" y="735"/>
+  <use href="#hole" x="530" y="735"/>
+  <use href="#hole" x="570" y="735"/>
+  <use href="#hole" x="610" y="735"/>
+  <text x="258" y="782" class="small" text-anchor="end">5</text>
+  <rect x="278" y="768" width="344" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="777"/>
+  <use href="#hole" x="330" y="777"/>
+  <use href="#hole" x="370" y="777"/>
+  <use href="#hole" x="410" y="777"/>
+  <use href="#hole" x="450" y="777"/>
+  <use href="#hole" x="490" y="777"/>
+  <use href="#hole" x="530" y="777"/>
+  <use href="#hole" x="570" y="777"/>
+  <use href="#hole" x="610" y="777"/>
+  <text x="258" y="824" class="small" text-anchor="end">6</text>
+  <rect x="278" y="810" width="162" height="18" rx="5" class="copper"/>
+  <rect x="460" y="810" width="162" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="819"/>
+  <use href="#hole" x="330" y="819"/>
+  <use href="#hole" x="370" y="819"/>
+  <use href="#hole" x="410" y="819"/>
+  <path d="M444 813l12 12m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="490" y="819"/>
+  <use href="#hole" x="530" y="819"/>
+  <use href="#hole" x="570" y="819"/>
+  <use href="#hole" x="610" y="819"/>
+  <text x="258" y="866" class="small" text-anchor="end">7</text>
+  <rect x="278" y="852" width="162" height="18" rx="5" class="copper"/>
+  <rect x="460" y="852" width="162" height="18" rx="5" class="copper"/>
+  <use href="#hole" x="290" y="861"/>
+  <use href="#hole" x="330" y="861"/>
+  <use href="#hole" x="370" y="861"/>
+  <use href="#hole" x="410" y="861"/>
+  <path d="M444 855l12 12m0-12l-12 12" class="cut"/>
+  <use href="#hole" x="490" y="861"/>
+  <use href="#hole" x="530" y="861"/>
+  <use href="#hole" x="570" y="861"/>
+  <use href="#hole" x="610" y="861"/>
+  <circle cx="530" cy="651" r="5.7" class="joint blue"/>
+  <circle cx="370" cy="651" r="5.7" class="joint blue"/>
+  <circle cx="530" cy="693" r="5.7" class="joint purple"/>
+  <circle cx="370" cy="693" r="5.7" class="joint purple"/>
+  <circle cx="530" cy="735" r="5.7" class="joint red"/>
+  <circle cx="370" cy="735" r="5.7" class="joint red"/>
+  <circle cx="530" cy="777" r="5.7" class="joint black"/>
+  <circle cx="370" cy="777" r="5.7" class="joint black"/>
+  <circle cx="530" cy="819" r="5.7" class="joint grey"/>
+  <circle cx="370" cy="819" r="5.7" class="joint grey"/>
+  <circle cx="530" cy="861" r="5.7" class="joint grey"/>
+  <circle cx="370" cy="861" r="5.7" class="joint grey"/>
+  <circle cx="610" cy="651" r="5.7" class="joint blue"/>
+  <circle cx="610" cy="693" r="5.7" class="joint purple"/>
+  <circle cx="610" cy="735" r="5.7" class="joint red"/>
+  <circle cx="610" cy="777" r="5.7" class="joint black"/>
+  <circle cx="290" cy="651" r="5.7" class="joint blue"/>
+  <circle cx="290" cy="693" r="5.7" class="joint purple"/>
+  <circle cx="330" cy="735" r="5.7" class="joint red"/>
+  <circle cx="290" cy="735" r="5.7" class="joint red"/>
+  <circle cx="290" cy="777" r="5.7" class="joint black"/>
+  <text x="28" y="903" class="sub" text-anchor="start">Black X = cut the copper at that hole. Cut E2, E3, E4, E6 and E7.</text>
+  <text x="28" y="931" class="sub" text-anchor="start">Leave row 5 intact. It is the shared GND strip.</text>
+  <text x="28" y="959" class="sub" text-anchor="start">Solder both module headers and the labelled wires at the marked points.</text>
 </svg>
