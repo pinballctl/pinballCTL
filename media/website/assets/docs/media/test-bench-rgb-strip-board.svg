@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1510" viewBox="0 0 900 1510" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip buffer stripboard</title>
-  <desc id="desc">The component side shows C1 at H1 and H2, and the two 470 microfarad capacitors C2 and C3 fitted at the bottom. Fused 5 volts enters A13, ground enters A15 and ESP data enters A4. Buffered data leaves at K10. The B5 to B10 jumper connects pin 3 to the output row. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. See the accompanying connection table for the wire links.</desc>
+  <desc id="desc">The component side shows C1 at H1 and H2, and the two 470 microfarad capacitors C2 and C3 fitted at the bottom. Fused 5 volts enters A13, ground enters A15 and ESP data enters A4. On the right, the three-pin socket takes 5 volts from K13, ground from K15, and data from K12 through the fitted 330 ohm resistor. The B5 to B10 jumper brings pin 3 to the resistor. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. See the accompanying connection table for the wire links.</desc>
   <style>
     svg { width: 100%; height: auto; max-width: 900px }
     text { font-family: system-ui, sans-serif; fill: #183238 }
@@ -284,9 +284,26 @@
   <path d="M280 269L241 267H224" class="wire blue"/>
   <text x="28" y="273" class="small" text-anchor="start">DATA IN · A4</text>
   <circle cx="280" cy="269" r="5.2" class="joint blue"/>
-  <path d="M620 473L659 473H676" class="wire teal"/>
-  <text x="690" y="479" class="small" text-anchor="start">DATA OUT · K10</text>
-  <circle cx="620" cy="473" r="5.2" class="joint teal"/>
+  <text x="682" y="545" class="label" text-anchor="start">OUT · 3-pin socket</text>
+  <rect x="682" y="553" width="182" height="112" rx="5" class="grid"/>
+  <path d="M620 575H651L677 574H694" class="wire red"/>
+  <path d="M620 643H652L676 636H694" class="wire black"/>
+  <path d="M620 541H635L664 605H694" fill="none" stroke="#f5f7f3" stroke-width="10"/>
+  <path d="M620 541H635L664 605H694" class="wire teal"/>
+  <circle cx="694" cy="574" r="5.2" class="joint red"/>
+  <text x="710" y="580" class="small" text-anchor="start">+5 V · K13</text>
+  <circle cx="694" cy="605" r="5.2" class="joint teal"/>
+  <text x="710" y="611" class="small" text-anchor="start">DATA · K12</text>
+  <circle cx="694" cy="636" r="5.2" class="joint black"/>
+  <text x="710" y="642" class="small" text-anchor="start">GND · K15</text>
+  <circle cx="620" cy="541" r="5.2" class="joint teal"/>
+  <circle cx="620" cy="575" r="5.2" class="joint red"/>
+  <circle cx="620" cy="643" r="5.2" class="joint black"/>
+  <text x="682" y="690" class="small" text-anchor="start">Match the strip plug.</text>
+  <path d="M450 473L552 541" class="lead"/>
+  <rect x="477.0" y="499.0" width="48" height="16" rx="5" class="resistor" transform="rotate(34 501.0 507.0)"/>
+  <path d="M522.0 509.0H676" class="callout"/>
+  <text x="690" y="515.0" class="small" text-anchor="start">330 Ω · F10–I12</text>
   <path d="M314 303 C302 342 302 434 314 473" class="wire teal"/>
   <circle cx="314" cy="303" r="5.2" class="joint teal"/>
   <circle cx="314" cy="473" r="5.2" class="joint teal"/>
@@ -582,10 +599,14 @@
   <circle cx="620" cy="885" r="5.2" class="joint black"/>
   <circle cx="586" cy="987" r="5.2" class="joint teal"/>
   <circle cx="586" cy="1157" r="5.2" class="joint teal"/>
+  <circle cx="450" cy="1157" r="5.2" class="joint teal"/>
+  <circle cx="348" cy="1225" r="5.2" class="joint teal"/>
   <circle cx="620" cy="1259" r="5.2" class="joint red"/>
   <circle cx="620" cy="1327" r="5.2" class="joint black"/>
   <circle cx="620" cy="953" r="5.2" class="joint blue"/>
-  <circle cx="280" cy="1157" r="5.2" class="joint teal"/>
+  <circle cx="280" cy="1259" r="5.2" class="joint red"/>
+  <circle cx="280" cy="1327" r="5.2" class="joint black"/>
+  <circle cx="280" cy="1225" r="5.2" class="joint teal"/>
   <circle cx="552" cy="1259" r="5.2" class="joint red"/>
   <circle cx="348" cy="1259" r="5.2" class="joint red"/>
   <circle cx="552" cy="1327" r="5.2" class="joint black"/>
@@ -595,6 +616,6 @@
   <circle cx="382" cy="851" r="5.2" class="joint red"/>
   <circle cx="382" cy="885" r="5.2" class="joint black"/>
   <text x="28" y="1413" class="sub" text-anchor="start">Black X = cut the copper. Cut E3 through E9 before fitting the chip.</text>
-  <text x="28" y="1442" class="sub" text-anchor="start">Solder the rated wire links across the marked joints on rows 13 and 15.</text>
-  <text x="28" y="1471" class="sub" text-anchor="start">Feed the LED strip’s +5 V and GND directly from the external splices.</text>
+  <text x="28" y="1442" class="sub" text-anchor="start">Solder rated wire links across rows 13 and 15. Attach IN and OUT to the links.</text>
+  <text x="28" y="1471" class="sub" text-anchor="start">Use wire links, input wires and output wires rated for the full strip current.</text>
 </svg>

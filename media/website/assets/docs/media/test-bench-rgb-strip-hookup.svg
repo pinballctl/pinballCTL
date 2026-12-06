@@ -1,76 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="406" viewBox="0 0 900 406" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip connections</title>
-  <desc id="desc">The input has fused five volts, common ground, and ESP GPIO18 data. The output has five volts, ground, and strip data. Power and ground run through external splices to the LED strip. Small branches feed board pads A13 and A15. Data enters board pad A4 and leaves K10, then passes through a 330 ohm resistor to the first pixel DIN. The RGB buffer board includes C2 and C3, the two 470 microfarad capacitors, and mounts near the first pixel.</desc>
+  <desc id="desc">Three wires connect to the RGB board input: fused 5 V at A13, common ground at A15 and GPIO18 data at A4. The board’s keyed 3-pin output socket plugs into the LED strip. The output wires are 5 V at K13, data at K12 and ground at K15. All three capacitors and the 330 ohm data resistor are fitted to the board.</desc>
   <style>
+    svg { width: 100%; height: auto; max-width: 900px }
     text { font-family: system-ui, sans-serif; fill: #183238 }
-    .title { font-size: 30px; font-weight: 700 }
-    .head { font-size: 22px; font-weight: 700 }
-    .label { font-size: 17px; font-weight: 600 }
-    .small { font-size: 15px }
-    .box { fill: #e5eee4; stroke: #819b87; stroke-width: 1.7 }
-    .wire, .gap { fill: none; stroke-linecap: round; stroke-linejoin: round }
-    .wire { stroke: currentColor; stroke-width: 4 }
-    .gap { stroke: #f5f7f3; stroke-width: 11 }
+    .title { font-size: 32px; font-weight: 700 }
+    .heading { font-size: 22px; font-weight: 700 }
+    .label { font-size: 18px; font-weight: 600 }
+    .small { font-size: 16px }
+    .wire { fill:none; stroke-width: 4; stroke: currentColor; stroke-linecap: round }
     .dot { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.3 }
-    .power { color: #a3442b }
-    .ground { color: #475368 }
-    .input { color: #285c99 }
-    .output { color: #166d65 }
-    .part { fill: #e6bb78; stroke: #755d31; stroke-width: 1.4 }
+    .red { color: #ad332b }
+    .black { color: #242a2e }
+    .blue { color: #285c99 }
+    .teal { color: #166d65 }
   </style>
-  <rect width="960" height="500" rx="18" fill="#f5f7f3"/>
+  <rect width="900" height="406" rx="18" fill="#f5f7f3"/>
   <text x="28" y="48" class="title">RGB strip connections</text>
-  <text x="28" y="78" class="label">Use external splices for the strip’s +5 V and GND.</text>
+  <text x="28" y="80" class="label">Mount the RGB board near the first LED.</text>
 
-  <rect x="133" y="128" width="87" height="164" rx="9" class="box"/>
-  <text x="176" y="115" class="head" text-anchor="middle">IN</text>
-  <rect x="624" y="128" width="87" height="164" rx="9" class="box"/>
-  <text x="668" y="115" class="head" text-anchor="middle">OUT</text>
-  <text x="872" y="115" class="head" text-anchor="middle">First pixel</text>
+  <text x="28" y="133" class="heading">IN</text>
+  <text x="681" y="133" class="heading">OUT · 3-pin socket</text>
+  <rect x="287" y="109" width="330" height="187" rx="12" fill="#e5eee4" stroke="#819b87" stroke-width="2"/>
+  <text x="452" y="137" class="heading" text-anchor="middle">RGB buffer board</text>
 
-  <text x="28" y="160" class="label">Fused 5 V</text>
-  <text x="28" y="210" class="label">Supply −</text>
-  <text x="28" y="230" class="small">and ESP GND</text>
-  <text x="28" y="274" class="label">ESP GPIO18</text>
+  <path d="M194 172H287 M617 172H693" class="wire red"/>
+  <path d="M194 221H287 M617 270H693" class="wire black"/>
+  <path d="M194 270H287" class="wire blue"/>
+  <path d="M617 221H693" class="wire teal"/>
+  <text x="28" y="177" class="label">Fused +5 V</text>
+  <text x="28" y="219" class="label">Common GND</text>
+  <text x="28" y="240" class="small">Supply − and ESP GND</text>
+  <text x="28" y="275" class="label">ESP GPIO18</text>
+  <rect x="680" y="150" width="192" height="137" rx="9" fill="#e5eee4" stroke="#819b87" stroke-width="2"/>
+  <path d="M680 172H693" class="wire red"/>
+  <path d="M680 221H693" class="wire teal"/>
+  <path d="M680 270H693" class="wire black"/>
+  <circle cx="693" cy="172" r="5" class="dot red"/>
+  <circle cx="693" cy="221" r="5" class="dot teal"/>
+  <circle cx="693" cy="270" r="5" class="dot black"/>
+  <text x="708" y="177" class="label">+5 V</text>
+  <text x="708" y="226" class="label">DATA to DIN</text>
+  <text x="708" y="275" class="label">GND</text>
 
-  <path d="M220 155 H624 M711 155 H900" class="wire power"/>
-  <path d="M220 213 H624 M711 213 H900" class="wire ground"/>
-  <path d="M220 268 H259 Q279 268 279 289 V417 H312" class="wire input"/>
-  <path d="M550 417 H575 V289 Q575 268 596 268 H624 M711 268 H900" class="wire output"/>
+  <text x="306" y="177" class="label">A13 · +5 V</text>
+  <text x="306" y="226" class="label">A15 · GND</text>
+  <text x="306" y="275" class="label">A4 · DATA</text>
+  <text x="598" y="177" class="label" text-anchor="end">K13 · +5 V</text>
+  <text x="598" y="226" class="label" text-anchor="end">K12 · DATA</text>
+  <text x="598" y="275" class="label" text-anchor="end">K15 · GND</text>
 
-  <path d="M376 155 V344" class="gap"/>
-  <path d="M376 155 V344" class="wire power"/>
-  <circle cx="376" cy="155" r="6" class="dot power"/>
-  <path d="M488 213 V344" class="wire ground"/>
-  <circle cx="488" cy="213" r="6" class="dot ground"/>
-  <text x="432" y="140" class="small" text-anchor="middle">External power splices</text>
-
-  <rect x="312" y="344" width="238" height="117" rx="10" class="box"/>
-  <circle cx="376" cy="344" r="6" class="dot power"/>
-  <circle cx="488" cy="344" r="6" class="dot ground"/>
-  <circle cx="312" cy="417" r="6" class="dot input"/>
-  <circle cx="550" cy="417" r="6" class="dot output"/>
-  <text x="376" y="366" class="small" text-anchor="middle">A13 · +5 V</text>
-  <text x="488" y="366" class="small" text-anchor="middle">A15 · GND</text>
-  <text x="431" y="398" class="head" text-anchor="middle">RGB buffer board</text>
-  <text x="328" y="423" class="small">A4 · DATA in</text>
-  <text x="534" y="423" class="small" text-anchor="end">K10 · DATA out</text>
-  <text x="431" y="447" class="small" text-anchor="middle">C1, C2 and C3 fitted here</text>
-
-  <rect x="764" y="258" width="63" height="20" rx="4" class="part"/>
-  <text x="795" y="249" class="small" text-anchor="middle">330 Ω</text>
-  <text x="908" y="161" class="label">+5 V</text>
-  <text x="908" y="219" class="label">GND</text>
-  <text x="908" y="274" class="label">DIN</text>
-  <g class="label" text-anchor="middle">
-    <text x="176" y="161">+5 V</text>
-    <text x="176" y="219">GND (−)</text>
-    <text x="176" y="274">DATA</text>
-    <text x="668" y="161">+5 V</text>
-    <text x="668" y="219">GND (−)</text>
-    <text x="668" y="274">DATA</text>
-  </g>
-  <circle cx="900" cy="155" r="5" class="dot power"/>
-  <circle cx="900" cy="213" r="5" class="dot ground"/>
-  <circle cx="900" cy="268" r="5" class="dot output"/>
+  <circle cx="287" cy="172" r="5" class="dot red"/>
+  <circle cx="617" cy="172" r="5" class="dot red"/>
+  <circle cx="287" cy="221" r="5" class="dot black"/>
+  <circle cx="617" cy="221" r="5" class="dot teal"/>
+  <circle cx="287" cy="270" r="5" class="dot blue"/>
+  <circle cx="617" cy="270" r="5" class="dot black"/>
+  <text x="28" y="338" class="small">The 330 Ω resistor and all three capacitors are fitted on the board.</text>
+  <text x="28" y="367" class="small">Use a keyed socket that matches the strip plug. Check the strip’s pin order before wiring.</text>
 </svg>

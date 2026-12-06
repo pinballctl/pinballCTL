@@ -36,23 +36,23 @@ Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channel
 
 This board gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. It uses one channel of a **74AHCT125**. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)
 
-[![RGB strip hookup with labelled +5 V, GND and DATA at IN and OUT and a connection to the first pixel.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
+[![RGB strip hookup with labelled +5 V, GND and DATA at IN and OUT and a keyed three-pin output socket for the strip.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
 
-| Wire | IN | OUT to the first pixel |
+| Wire | IN | OUT at the three-pin socket |
 | --- | --- | --- |
-| Red **+5 V** | Fused 5 V, with a small branch to **A13** | **+5 V** from the external power splice |
-| Black **GND** | Supply negative and ESP GND, with a small branch to **A15** | **GND** from the external ground splice |
-| **DATA** | ESP **GPIO18** to **A4** | **K10** through **330 Ω** to **DIN** |
+| Red **+5 V** | Fused 5 V, to **A13** | **K13** to **+5 V** |
+| Black **GND** | Supply negative and ESP GND, to **A15** | **K15** to **GND** |
+| **DATA** | ESP **GPIO18** to **A4** | **K12** to **DIN** |
 
-Put the **330 Ω** resistor in the data wire near the first pixel. Mount the buffer board near the first pixel so its two **470 µF / 16 V** capacitors, **C2 and C3**, sit close to the strip’s power connection. Run the strip’s main power and ground wires directly from the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+The buffer, all three capacitors and the **330 Ω** data resistor fit on this board. Mount it near the first pixel. Fit a **keyed three-pin socket** that matches the LED strip plug and mount it at the edge of the board assembly. Wire its **+5 V**, **DATA** and **GND** contacts from **K13**, **K12** and **K15**. Check the strip plug’s pin order and use a connector rated for the strip’s full current. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-[![RGB buffer stripboard with all three capacitors fitted. C1 sits beside the chip. C2 and C3 sit at the bottom, with their stripes toward row 15. The mirrored solder view shows the seven track cuts and all capacitor joints.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+[![RGB buffer stripboard with all three capacitors fitted. C1 sits beside the chip. C2 and C3 sit at the bottom, with their stripes toward row 15. The 330 Ω resistor sits between F10 and I12. Three short wires join the OUT pads to the keyed socket. The mirrored solder view shows the seven track cuts and solder joints.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
 
 1. Use **11 × 16 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
-2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. C1 has 2.54 mm between its holes.
+2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. C1 has 2.54 mm between its holes. Fit the **330 Ω data resistor at F10–I12**.
 3. Fit **C2** from **C13 (+)** to **C15 (−)** and **C3** from **I13 (+)** to **I15 (−)**. Point both stripes toward **row 15**. Check that each capacitor is up to **10 mm in diameter** and fits the **5.08 mm** spacing between its holes.
-4. Underneath, solder a current-rated wire along row 13 at **A13, C13, E13 and I13**. Do the same on row 15 at **A15, C15, E15 and I15**. These two links carry capacitor charging current. Leave those copper strips intact.
-5. Fit the insulated links on the component side. The **B5–B10** link takes buffered data to the OUT strip on row 10. Pins **6, 8 and 11** are left open.
+4. Underneath, solder a current-rated wire along row 13 at **A13, C13, E13, I13 and K13**. Do the same on row 15 at **A15, C15, E15, I15 and K15**. Solder IN and OUT directly to the links at their ends. Size the links, wires and fuse for the full LED strip current. Leave the copper strips intact.
+5. Fit the insulated links on the component side. The **B5–B10** link brings buffered data to row 10, and the **330 Ω** resistor passes it to the OUT strip on row 12. Pins **6, 8 and 11** are left open.
 
 | Wire links | Pairs of holes |
 | --- | --- |
