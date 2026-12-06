@@ -1,6 +1,6 @@
 # Interface Boards
 
-Prototype 4 splits the original combined perfboard into small circuits you can build and test one at a time. Start with the button inputs, then add the RGB strip, display and launcher as needed.
+Prototype 4 uses small **2.54 mm stripboard** circuits you can build and test one at a time. Each drawing shows the wire connections on top and the copper strips underneath. A **black X** marks a hole where the copper must be cut.
 
 <span id="single-soldered-interface-board"></span>
 <span id="board-layout-and-fitted-parts"></span>
@@ -12,48 +12,70 @@ Prototype 4 splits the original combined perfboard into small circuits you can b
 
 ## Five-channel pull-up / pull-down board
 
-One **11 × 8 hole** section of **2.54 mm isolated-pad perfboard** gives you five independent signal channels. Each channel has a controller connection and a device connection. They are joined together, with one resistor branching off to set the signal's idle state. Make two copies for the ten buttons. Use another copy if you want the two flipper-indicator triggers on their own board.
+Use **9 × 9 hole stripboard** with the copper running along the numbered rows. Each channel has one row. The IN wire goes to the controller and the OUT wire goes to the button or driver. Two copies cover all ten buttons. Use another copy for the two lamp triggers if you want them on their own board.
 
-[![Five-channel perfboard layout with the component side above and the mirrored solder side below. Channel 1 shows a pull-up and channel 5 shows a pull-down.](./media/test-bench-pull-board-5-channel.svg)](./media/test-bench-pull-board-5-channel.svg)
+[![Five-channel stripboard with the controller wires labelled IN, device wires labelled OUT, and a flipped solder view with intact copper strips.](./media/test-bench-pull-board-5-channel.svg)](./media/test-bench-pull-board-5-channel.svg)
 
-| Use | Resistor | Select one rail per channel |
-| --- | --- | --- |
-| Button input | 4.7 kΩ | Jumper row 3 to **row 1 (3.3 V)**. Released reads HIGH. The normally-open switch joins the signal to GND when pressed, so pressed reads LOW. |
-| Active-high lamp trigger | 10 kΩ | Jumper row 3 to **row 2 (GND)**. The driver trigger stays LOW while the ESP output is undriven. |
+1. Connect ESP **3V3 IN to A1** and common **GND IN to A2**. Leave the copper strips intact.
+2. For each channel, connect the controller to **column A** and the device to **column I**, in the same row. Connect each button’s **NO** contact or driver trigger to OUT. Connect button **COM** and driver control returns to common GND.
+3. Fit one resistor per channel using the table. For a **button**, use **4.7 kΩ** and connect the rail end to **row 1**. For an **active-high lamp trigger**, use **10 kΩ** and connect the rail end to **row 2**. Keep the resistor leads above the unused holes. Leave unused channels open.
 
-1. Connect **K1** to ESP **3V3** and **K2** to common **GND**. Join the marked pads on each rail with insulated wire.
-2. In each used column (**B, D, F, H, J**), fit the resistor from **row 3 to row 6**. Add the matching rail jumper underneath. The pull-up jumper passes over row 2 without touching it.
-3. Link **rows 6, 7 and 8** within that column. Connect **row 7** to the controller and **row 8** to the switch's **NO** contact or the driver's trigger input. Button **COM** contacts and lamp driver control returns go to common GND. Leave unused channels open.
-4. With power off and the controller disconnected, meter one channel before wiring the rest. Check continuity from row 7 to row 8 and the fitted resistance from row 7 to its selected rail, with the switch released or driver disconnected.
+| Channel | Controller IN | Device OUT | Resistor to row 1 for pull-up | Resistor to row 2 for pull-down |
+| --- | --- | --- | --- | --- |
+| 1 | A5 | I5 | C1–C5 | C2–C5 |
+| 2 | A6 | I6 | D1–D6 | D2–D6 |
+| 3 | A7 | I7 | E1–E7 | E2–E7 |
+| 4 | A8 | I8 | F1–F8 | F2–F8 |
+| 5 | A9 | I9 | G1–G9 | G2–G9 |
 
-Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channels. The two black flipper buttons go to **GPIO41 and GPIO42** as inputs. The two yellow lamp triggers come from **GPIO21 and GPIO47** as outputs. Confirm the driver modules are active-high and stay off through startup and reset before applying lamp power.
+With power off, disconnect the controller and check one channel. IN and OUT should have continuity. Between the signal and its selected rail, the meter should read about **4.7 kΩ** or **10 kΩ**, with the button released or driver disconnected.
+
+Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channels. **GPIO41 and GPIO42** read the black flipper buttons. **GPIO21 and GPIO47** command the yellow lamp drivers. Confirm that the drivers are active-high and stay off through startup and reset before applying lamp power.
 
 ## RGB strip interface
 
-This board does one job. It gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. Use one channel of a **74AHCT125** ([TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)).
+This board gives the **5 V addressable strip** a 5 V data signal from the ESP's 3.3 V output. It uses one channel of a **74AHCT125**. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf)
 
-[![RGB strip hookup with labelled +5 V, GND and DATA at the IN and OUT connections, and the wiring to the first pixel.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
+[![RGB strip hookup with labelled +5 V, GND and DATA at IN and OUT and a connection to the first pixel.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
 
-At **IN**, connect fused **+5 V**, **GND (−)** from the supply and ESP, and **DATA** from ESP GPIO18. At **OUT**, connect the strip's **+5 V**, **GND (−)** and **DIN**. Run strip power and ground through external splices. Take a small +5 V lead from the positive splice to **J2** and a small ground lead from the ground splice to **B2**. Put the **330 Ω** resistor in the OUT data wire near the first pixel.
+| Wire | IN | OUT to the first pixel |
+| --- | --- | --- |
+| Red **+5 V** | Fused 5 V, with a small branch to **J1** | **+5 V** from the external power splice |
+| Black **GND** | Supply negative and ESP GND, with a small branch to **J2** | **GND** from the external ground splice |
+| **DATA** | ESP **GPIO18** to **A4** | **A5** through **330 Ω** to **DIN** |
 
-[![RGB strip interface on 10 × 10 isolated-pad perfboard. The component view shows the buffer, R1 and the bypass capacitor. The mirrored solder view identifies the jumper wires and both separate resistor joints.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+Put the **330 Ω** resistor in the data wire near the first pixel. Fit both **470 µF / 16 V** capacitors across the strip supply there, with both negative stripes toward GND. The strip's power and ground run through the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-Fit the chip with its notch toward row 2. Fit **R1 (10 kΩ)** between **A4 and A8** on top and solder its two leads underneath. **Leave a gap between A4 and A8 on the solder side.** A4 joins the blue data-input wire, and A8 joins ground. The nearby vertical ground wire runs along **column B**. Use insulated wire for the links underneath.
+[![RGB buffer stripboard with labelled wires and parts on top and seven black X track cuts on the mirrored solder side.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
 
-| Connect | To |
+1. Use **11 × 11 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
+2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and the **100 nF capacitor at H1–H2**. The capacitor holes are 2.54 mm apart.
+3. Fit the insulated links on the component side. Each pair below is one short wire. Pins **6, 8 and 11** are left open.
+
+| Wire links | Pairs of holes |
 | --- | --- |
-| ESP GPIO18 | Buffer pin **2 (1A)**, with **10 kΩ** from this pin to GND to hold data low when undriven |
-| Buffer pin **3 (1Y)** | First pixel **DIN**, through **330 Ω** near the pixel, with a ground wire alongside data |
-| Fused **5V_LED** and common GND | Buffer pins **14 (VCC)** and **7 (GND)**, with **100 nF** across those pins close to the chip |
-| Enable and spare channels | Pin **1** to GND. Pins **4, 10, 13** to 5V_LED to disable spare channels, pins **5, 9, 12** to GND, and spare outputs **6, 8, 11** left open |
-
-Feed strip power from the fused lighting distribution. Connect the two **470 µF / 16 V** capacitors in parallel across 5V_LED and GND near the first pixel, with both negative stripes toward GND. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+| **+5 V** | B1–B6, K1–K3, J3–J4, K4–K7 |
+| **GND** | A2–A3, B2–B7, A7–A9, B9–B11, I2–I5, J5–J8 |
 
 ## LCD interface
 
-The LCD can connect straight to the ESP **if its I²C interface is specified for 3.3 V logic and SDA and SCL idle at 3.3 V**. Check both lines with the display powered and its signal wires disconnected from the ESP. A working display only confirms communication. The idle voltage tells you whether the pull-ups are safe for the ESP.
+The LCD can connect straight to the ESP **if its I²C interface supports 3.3 V logic and SDA and SCL idle at 3.3 V**. Check both lines with the display powered and its signal wires disconnected from the ESP.
 
-For a **5 V LCD with SDA/SCL pulled up to 5 V**, use a small **bidirectional I²C level-shifter module**. Connect its low side to ESP **3V3**, **GPIO12 (SDA)** and **GPIO13 (SCL)**, and its high side to the LCD's **5 V**, **SDA** and **SCL**. Both sides share GND. This can be a ready-made breakout by itself. The MCP23017 and PCA9685 stay on the 3.3 V bus. [Freenove LCD1602 reference](https://docs.freenove.com/projects/fnk0020/en/latest/fnk0020/codes/processing-lang/I2C-LCD1602.html) · [Espressif GPIO voltage tolerance](https://docs.espressif.com/projects/esp-faq/en/latest/esp-faq-en-master.pdf#page=268)
+If the LCD pulls the lines up to **5 V**, use a **bidirectional I²C level-shifter module**. The stripboard below gives that module labelled wire connections. Use **9 × 7 hole stripboard** and leave the copper strips intact. Fit the module off the board on short wires and match each wire to the pin labels on the module. [Freenove LCD1602 reference](https://docs.freenove.com/projects/fnk0020/en/latest/fnk0020/codes/processing-lang/I2C-LCD1602.html) · [Espressif GPIO voltage tolerance](https://docs.espressif.com/projects/esp-faq/en/latest/esp-faq-en-master.pdf#page=268)
+
+[![LCD level-shifter carrier on stripboard. The component view labels ESP and supply IN and LCD OUT, and the flipped view shows seven intact tracks and the solder joints.](./media/test-bench-lcd-stripboard.svg)](./media/test-bench-lcd-stripboard.svg)
+
+| Wire | IN from ESP or supply | Level-shifter pin and board hole | OUT to LCD |
+| --- | --- | --- | --- |
+| ESP **3V3** | **A1** | **LV** at E1 | |
+| ESP **SDA** | **A2** from GPIO12 | **LV1** at E2 | |
+| ESP **SCL** | **A3** from GPIO13 | **LV2** at E3 | |
+| Common **GND** | **A4** | Both **GND** pins at D4 and F4 | **I4** to GND |
+| LCD **SDA** | | **HV1** at E5 | **I5** to SDA |
+| LCD **SCL** | | **HV2** at E6 | **I6** to SCL |
+| Fused logic **5 V** | **A7** | **HV** at E7 | **I7** to VCC |
+
+Use matching pairs **LV1/HV1** for SDA and **LV2/HV2** for SCL. The MCP23017 and PCA9685 stay on the ESP’s 3.3 V side.
 
 ## Launcher coil driver and flyback protection
 
