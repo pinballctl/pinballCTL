@@ -40,22 +40,23 @@ This board gives the **5 V addressable strip** a 5 V data signal from the ESP's 
 
 | Wire | IN | OUT to the first pixel |
 | --- | --- | --- |
-| Red **+5 V** | Fused 5 V, with a small branch to **J1** | **+5 V** from the external power splice |
-| Black **GND** | Supply negative and ESP GND, with a small branch to **J2** | **GND** from the external ground splice |
-| **DATA** | ESP **GPIO18** to **A4** | **A5** through **330 Ω** to **DIN** |
+| Red **+5 V** | Fused 5 V, with a small branch to **A1** | **+5 V** from the external power splice |
+| Black **GND** | Supply negative and ESP GND, with a small branch to **A2** | **GND** from the external ground splice |
+| **DATA** | ESP **GPIO18** to **A4** | **K10** through **330 Ω** to **DIN** |
 
-Put the **330 Ω** resistor in the data wire near the first pixel. Fit both **470 µF / 16 V** capacitors across the strip supply there, with both negative stripes toward GND. The strip's power and ground run through the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+Put the **330 Ω** resistor in the data wire near the first pixel. Fit **C2 and C3**, two **470 µF / 16 V** capacitors, across the strip supply at the first pixel. Connect both striped negative leads to GND. The strip's power and ground run through the external splices. [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
 
-[![RGB buffer stripboard with labelled wires and parts on top and seven black X track cuts on the mirrored solder side.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
+[![RGB buffer stripboard with +5 V, ground and data IN on the left and data OUT on the right. The mirrored solder side shows the seven track cuts, followed by a detail of C2 and C3 at the first pixel.](./media/test-bench-rgb-strip-board.svg)](./media/test-bench-rgb-strip-board.svg)
 
 1. Use **11 × 11 hole stripboard**. Cut the copper at **E3, E4, E5, E6, E7, E8 and E9**, each marked with a **black X**. With power off, check that the two halves of each cut row are separate before fitting the chip.
-2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and the **100 nF capacitor at H1–H2**. The capacitor holes are 2.54 mm apart.
-3. Fit the insulated links on the component side. Each pair below is one short wire. Pins **6, 8 and 11** are left open.
+2. Fit the **74AHCT125** in **columns D and G**, notch toward row 2. Fit the **10 kΩ resistor at C4–C11** and **C1, the 100 nF capacitor, at H1–H2**. The capacitor holes are 2.54 mm apart.
+3. Fit the insulated links on the component side. The **B5–B10** link takes buffered data to the OUT strip on row 10. Pins **6, 8 and 11** are left open.
 
 | Wire links | Pairs of holes |
 | --- | --- |
 | **+5 V** | B1–B6, K1–K3, J3–J4, K4–K7 |
-| **GND** | A2–A3, B2–B7, A7–A9, B9–B11, I2–I5, J5–J8 |
+| **GND** | C2–A3, B2–B7, A7–A9, B9–B11, I2–I5, J5–J8 |
+| **DATA OUT** | B5–B10 |
 
 ## LCD interface
 

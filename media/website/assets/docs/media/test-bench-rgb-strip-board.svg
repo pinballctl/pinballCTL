@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1142" viewBox="0 0 900 1142" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1382" viewBox="0 0 900 1382" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip buffer stripboard</title>
-  <desc id="desc">The component side labels wire IN and OUT and shows the 74AHCT125 buffer, resistor and capacitor. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. See the accompanying connection table for the wire links.</desc>
+  <desc id="desc">The component side shows +5 V, GND and data entering on the left and buffered data leaving at K10 on the right. The B5 to B10 jumper connects pin 3 to the output row. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. C1 is the 100 nF capacitor on the stripboard. C2 and C3 are the two 470 µF capacitors wired in parallel by the first pixel. See the accompanying connection table for the wire links.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -29,7 +29,7 @@
     .grey { color: #566f6c }
   </style>
   <defs><g id="hole"><circle r="5" fill="#fcf3d9" stroke="#8a7655" stroke-width="1.15"/><circle r="1.7" fill="#33413b"/></g></defs>
-  <rect width="900" height="1142" rx="18" fill="#f5f7f3"/>
+  <rect width="900" height="1382" rx="18" fill="#f5f7f3"/>
   <text x="28" y="47" class="title" text-anchor="start">RGB strip buffer stripboard</text>
   <text x="28" y="78" class="sub" text-anchor="start">11 × 11 holes · 2.54 mm pitch · horizontal copper strips</text>
   <text x="28" y="113" class="heading" text-anchor="start">Component side</text>
@@ -213,22 +213,27 @@
   <path d="M342.0 378.0h12 m-12 7h12 m-12 9h12" fill="none" stroke="#745b45" stroke-width="2"/>
   <path d="M518 167L518 201" class="lead"/>
   <rect x="509.0" y="173.0" width="18" height="22" rx="5" fill="#416f8d"/>
-  <path d="M586 167L659 166H676" class="wire red"/>
-  <text x="690" y="172" class="small" text-anchor="start">+5 V IN · J1</text>
-  <circle cx="586" cy="167" r="5.2" class="joint red"/>
-  <path d="M586 201L659 203H676" class="wire black"/>
-  <text x="690" y="209" class="small" text-anchor="start">GND IN · J2</text>
-  <circle cx="586" cy="201" r="5.2" class="joint black"/>
+  <path d="M280 167L241 167H224" class="wire red"/>
+  <text x="28" y="173" class="small" text-anchor="start">+5 V IN · A1</text>
+  <circle cx="280" cy="167" r="5.2" class="joint red"/>
+  <path d="M280 201L241 201H224" class="wire black"/>
+  <text x="28" y="207" class="small" text-anchor="start">GND IN · A2</text>
+  <circle cx="280" cy="201" r="5.2" class="joint black"/>
   <path d="M280 269L241 267H224" class="wire blue"/>
   <text x="28" y="273" class="small" text-anchor="start">DATA IN · A4</text>
   <circle cx="280" cy="269" r="5.2" class="joint blue"/>
-  <path d="M280 303L241 306H224" class="wire teal"/>
-  <text x="28" y="312" class="small" text-anchor="start">DATA OUT · A5</text>
-  <circle cx="280" cy="303" r="5.2" class="joint teal"/>
+  <path d="M620 473L659 473H676" class="wire teal"/>
+  <text x="690" y="479" class="small" text-anchor="start">DATA OUT · K10</text>
+  <circle cx="620" cy="473" r="5.2" class="joint teal"/>
+  <path d="M314 303 C302 342 302 434 314 473" class="wire teal"/>
+  <circle cx="314" cy="303" r="5.2" class="joint teal"/>
+  <circle cx="314" cy="473" r="5.2" class="joint teal"/>
+  <path d="M308 457H269L256 445H225" class="callout"/>
+  <text x="28" y="450" class="small" text-anchor="start">DATA jumper · B5–B10</text>
   <path d="M528 184H648V143H676" class="callout"/>
-  <text x="690" y="149" class="small" text-anchor="start">100 nF · H1–H2</text>
-  <path d="M339 388H226" class="callout"/>
-  <text x="28" y="394" class="small" text-anchor="start">10 kΩ · C4–C11</text>
+  <text x="690" y="149" class="small" text-anchor="start">C1 · 100 nF · H1–H2</text>
+  <path d="M339 388H267L255 377H226" class="callout"/>
+  <text x="28" y="383" class="small" text-anchor="start">10 kΩ · C4–C11</text>
   <text x="28" y="550" class="sub" text-anchor="start">Fit the insulated wire links on the component side using the table below.</text>
   <text x="28" y="597" class="heading" text-anchor="start">Solder side · flipped left to right</text>
   <rect x="264" y="636" width="372" height="370" rx="5" class="grid"/>
@@ -415,7 +420,7 @@
   <circle cx="314" cy="753" r="5.2" class="joint red"/>
   <circle cx="280" cy="753" r="5.2" class="joint red"/>
   <circle cx="280" cy="855" r="5.2" class="joint red"/>
-  <circle cx="620" cy="685" r="5.2" class="joint black"/>
+  <circle cx="552" cy="685" r="5.2" class="joint black"/>
   <circle cx="620" cy="719" r="5.2" class="joint black"/>
   <circle cx="586" cy="685" r="5.2" class="joint black"/>
   <circle cx="586" cy="855" r="5.2" class="joint black"/>
@@ -427,10 +432,12 @@
   <circle cx="348" cy="787" r="5.2" class="joint black"/>
   <circle cx="314" cy="787" r="5.2" class="joint black"/>
   <circle cx="314" cy="889" r="5.2" class="joint black"/>
-  <circle cx="314" cy="651" r="5.2" class="joint red"/>
-  <circle cx="314" cy="685" r="5.2" class="joint black"/>
+  <circle cx="586" cy="787" r="5.2" class="joint teal"/>
+  <circle cx="586" cy="957" r="5.2" class="joint teal"/>
+  <circle cx="620" cy="651" r="5.2" class="joint red"/>
+  <circle cx="620" cy="685" r="5.2" class="joint black"/>
   <circle cx="620" cy="753" r="5.2" class="joint blue"/>
-  <circle cx="620" cy="787" r="5.2" class="joint teal"/>
+  <circle cx="280" cy="957" r="5.2" class="joint teal"/>
   <circle cx="552" cy="753" r="5.2" class="joint blue"/>
   <circle cx="552" cy="991" r="5.2" class="joint black"/>
   <circle cx="382" cy="651" r="5.2" class="joint red"/>
@@ -438,4 +445,20 @@
   <text x="28" y="1040" class="sub" text-anchor="start">Black X = cut the copper at that hole. Cut E3 through E9 before fitting the chip.</text>
   <text x="28" y="1071" class="sub" text-anchor="start">Red and black dots are power and ground joints. Blue and teal mark the data wires.</text>
   <text x="28" y="1102" class="sub" text-anchor="start">Use the separate hookup drawing to wire the strip’s +5 V, GND and DIN.</text>
+  <text x="28" y="1152" class="heading">C2 and C3 · at the first pixel</text>
+  <text x="28" y="1181" class="sub">Both capacitors connect to the same +5 V and GND wires.</text>
+  <path d="M180 1217H775" class="wire red"/>
+  <path d="M180 1315H775" class="wire black"/>
+  <text x="28" y="1223" class="label">Strip +5 V</text>
+  <text x="28" y="1321" class="label">Strip GND</text>
+  <path d="M306 1217V1256 M292 1256H320 M292 1273H320 M306 1273V1315 M558 1217V1256 M544 1256H572 M544 1273H572 M558 1273V1315" class="lead"/>
+  <circle cx="306" cy="1217" r="5.2" class="joint red"/>
+  <circle cx="558" cy="1217" r="5.2" class="joint red"/>
+  <circle cx="306" cy="1315" r="5.2" class="joint black"/>
+  <circle cx="558" cy="1315" r="5.2" class="joint black"/>
+  <text x="324" y="1255" class="label">+</text>
+  <text x="576" y="1255" class="label">+</text>
+  <text x="348" y="1279" class="label">C2 · 470 µF / 16 V</text>
+  <text x="600" y="1279" class="label">C3 · 470 µF / 16 V</text>
+  <text x="28" y="1352" class="sub">The striped negative lead of each capacitor goes to GND.</text>
 </svg>

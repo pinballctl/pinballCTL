@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip connections</title>
-  <desc id="desc">The input has fused five volts, common ground, and ESP GPIO18 data. The output has five volts, ground, and strip data. Power and ground run through external splices to the LED strip. Small branches feed board pads J1 and J2. Data enters board pad A4 and leaves A5, then passes through a 330 ohm resistor to the first pixel DIN. Two 470 microfarad capacitors connect across power and ground at the pixel.</desc>
+  <desc id="desc">The input has fused five volts, common ground, and ESP GPIO18 data. The output has five volts, ground, and strip data. Power and ground run through external splices to the LED strip. Small branches feed board pads A1 and A2. Data enters board pad A4 and leaves K10, then passes through a 330 ohm resistor to the first pixel DIN. C2 and C3, the two 470 microfarad capacitors, connect across power and ground at the pixel.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 30px; font-weight: 700 }
@@ -50,11 +50,11 @@
   <circle cx="488" cy="344" r="6" class="dot ground"/>
   <circle cx="312" cy="417" r="6" class="dot input"/>
   <circle cx="550" cy="417" r="6" class="dot output"/>
-  <text x="376" y="366" class="small" text-anchor="middle">J1 · +5 V</text>
-  <text x="488" y="366" class="small" text-anchor="middle">J2 · GND</text>
+  <text x="376" y="366" class="small" text-anchor="middle">A1 · +5 V</text>
+  <text x="488" y="366" class="small" text-anchor="middle">A2 · GND</text>
   <text x="431" y="398" class="head" text-anchor="middle">RGB buffer board</text>
   <text x="328" y="423" class="small">A4 · DATA in</text>
-  <text x="534" y="423" class="small" text-anchor="end">A5 · DATA out</text>
+  <text x="534" y="423" class="small" text-anchor="end">K10 · DATA out</text>
 
   <rect x="764" y="258" width="63" height="20" rx="4" class="part"/>
   <text x="795" y="249" class="small" text-anchor="middle">330 Ω</text>
@@ -68,7 +68,9 @@
   <circle cx="825" cy="213" r="4.5" class="dot ground"/>
   <text x="794" y="176" class="small">+</text>
   <text x="840" y="176" class="small">+</text>
-  <text x="803" y="136" class="small" text-anchor="middle">2 × 470 µF / 16 V</text>
+  <text x="790" y="200" class="small">C2</text>
+  <text x="836" y="200" class="small">C3</text>
+  <text x="803" y="136" class="small" text-anchor="middle">C2 + C3 · 470 µF each</text>
 
   <g class="label" text-anchor="middle">
     <text x="176" y="161">+5 V</text>
