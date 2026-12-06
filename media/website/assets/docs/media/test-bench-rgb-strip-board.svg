@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1382" viewBox="0 0 900 1382" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1422" viewBox="0 0 900 1422" role="img" aria-labelledby="title desc">
   <title id="title">RGB strip buffer stripboard</title>
-  <desc id="desc">The first detail shows C2 and C3, both connected across +5 V and ground beside the first pixel. The component side shows +5 V, GND and data entering on the left and buffered data leaving at K10 on the right. The B5 to B10 jumper connects pin 3 to the output row. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. C1 is the 100 nF capacitor on the stripboard. See the accompanying connection table for the wire links.</desc>
+  <desc id="desc">The first detail shows two physical capacitor cans, C2 and C3, with their striped sides wired to ground beside the first LED on the strip. The component side shows +5 V, GND and data entering on the left and buffered data leaving at K10 on the right. The B5 to B10 jumper connects pin 3 to the output row. The flipped solder side marks seven black X cuts down column E, between the DIP pin rows. The copper colours identify power and ground jumper landings. C1 is the 100 nF capacitor on the stripboard. See the accompanying connection table for the wire links.</desc>
   <style>
+    svg { width: 100%; height: auto; max-width: 900px }
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
     .heading { font-size: 23px; font-weight: 700 }
@@ -29,28 +30,48 @@
     .grey { color: #566f6c }
   </style>
   <defs><g id="hole"><circle r="5" fill="#fcf3d9" stroke="#8a7655" stroke-width="1.15"/><circle r="1.7" fill="#33413b"/></g></defs>
-  <rect width="900" height="1382" rx="18" fill="#f5f7f3"/>
+  <rect width="900" height="1422" rx="18" fill="#f5f7f3"/>
   <text x="28" y="47" class="title" text-anchor="start">RGB strip buffer stripboard</text>
   <text x="28" y="78" class="sub" text-anchor="start">11 × 11 holes · 2.54 mm pitch · horizontal copper strips</text>
-  <g transform="translate(0 -1035)">
-    <text x="28" y="1152" class="heading">C2 and C3 · beside the first pixel</text>
-    <text x="28" y="1181" class="sub">These two capacitors go across the strip’s +5 V and GND wires.</text>
-    <path d="M180 1217H775" class="wire red"/>
-    <path d="M180 1315H775" class="wire black"/>
-    <text x="28" y="1223" class="label">Strip +5 V</text>
-    <text x="28" y="1321" class="label">Strip GND</text>
-    <path d="M306 1217V1256 M292 1256H320 M292 1273H320 M306 1273V1315 M558 1217V1256 M544 1256H572 M544 1273H572 M558 1273V1315" class="lead"/>
-    <circle cx="306" cy="1217" r="5.2" class="joint red"/>
-    <circle cx="558" cy="1217" r="5.2" class="joint red"/>
-    <circle cx="306" cy="1315" r="5.2" class="joint black"/>
-    <circle cx="558" cy="1315" r="5.2" class="joint black"/>
-    <text x="324" y="1255" class="label">+</text>
-    <text x="576" y="1255" class="label">+</text>
-    <text x="348" y="1279" class="label">C2 · 470 µF / 16 V</text>
-    <text x="600" y="1279" class="label">C3 · 470 µF / 16 V</text>
-    <text x="28" y="1352" class="sub">The striped negative lead of each capacitor goes to GND.</text>
-  </g>
-  <g transform="translate(0 235)">
+  <text x="28" y="117" class="heading">C2 and C3 · the two capacitors by the first pixel</text>
+  <text x="28" y="146" class="sub">Fit both cans beside the LED strip. Connect each one to +5 V and GND.</text>
+  <path d="M178 171H732V223" class="wire red"/>
+  <path d="M178 316H773V253" class="wire black"/>
+  <text x="28" y="177" class="label">Strip +5 V</text>
+  <text x="28" y="322" class="label">Strip GND</text>
+  <path d="M264 171V267H313V248" class="wire red"/>
+  <path d="M349 248V316" class="wire black"/>
+  <circle cx="264" cy="171" r="5.2" class="joint red"/>
+  <circle cx="349" cy="316" r="5.2" class="joint black"/>
+  <text x="330" y="196" class="small" text-anchor="middle">470 µF / 16 V</text>
+  <rect x="290" y="208" width="80" height="47" rx="8" fill="#293942"/>
+  <rect x="345" y="209" width="17" height="45" rx="2" fill="#d1d9da"/>
+  <ellipse cx="330" cy="210" rx="36" ry="6" fill="#53646d"/>
+  <text x="320" y="242" class="chip-label" text-anchor="middle">C2</text>
+  <text x="353" y="243" class="label" text-anchor="middle">−</text>
+  <text x="303" y="289" class="small" text-anchor="middle">+</text>
+  <text x="360" y="289" class="small">−</text>
+  <path d="M494 171V267H543V248" class="wire red"/>
+  <path d="M579 248V316" class="wire black"/>
+  <circle cx="494" cy="171" r="5.2" class="joint red"/>
+  <circle cx="579" cy="316" r="5.2" class="joint black"/>
+  <text x="560" y="196" class="small" text-anchor="middle">470 µF / 16 V</text>
+  <rect x="520" y="208" width="80" height="47" rx="8" fill="#293942"/>
+  <rect x="575" y="209" width="17" height="45" rx="2" fill="#d1d9da"/>
+  <ellipse cx="560" cy="210" rx="36" ry="6" fill="#53646d"/>
+  <text x="550" y="242" class="chip-label" text-anchor="middle">C3</text>
+  <text x="583" y="243" class="label" text-anchor="middle">−</text>
+  <text x="533" y="289" class="small" text-anchor="middle">+</text>
+  <text x="590" y="289" class="small">−</text>
+  <rect x="719" y="211" width="75" height="55" rx="5" fill="#dbe9d9" stroke="#819b87" stroke-width="1.5"/>
+  <rect x="739" y="224" width="29" height="29" rx="4" fill="#faf2d6" stroke="#9b824b" stroke-width="1.2"/>
+  <path d="M732 211V223" class="wire red"/>
+  <path d="M773 253V266" class="wire black"/>
+  <circle cx="732" cy="223" r="4.8" class="joint red"/>
+  <circle cx="773" cy="253" r="4.8" class="joint black"/>
+  <text x="805" y="245" class="small">First LED</text>
+  <text x="28" y="351" class="sub">Each capacitor’s striped lead goes to GND. C1 is the small capacitor on the board below.</text>
+  <g transform="translate(0 275)">
     <text x="28" y="113" class="heading" text-anchor="start">Component side</text>
     <rect x="264" y="152" width="372" height="370" rx="5" class="grid"/>
     <text x="280" y="145" class="small" text-anchor="middle">A</text>
