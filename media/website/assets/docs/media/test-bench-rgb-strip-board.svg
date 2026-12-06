@@ -19,7 +19,6 @@
     .joint { fill: currentColor; stroke: #f5f7f3; stroke-width: 1.4 }
     .callout { fill: none; stroke: #51645e; stroke-width: 1.5; stroke-dasharray: 4 3 }
     .resistor { fill: #e6bb78; stroke: #755d31; stroke-width: 1.4 }
-    .capacitor-stripe { fill: none; stroke: #d9e1df; stroke-width: 7; stroke-linecap: round }
     .cut { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round }
 
     .red { color: #ad332b }
@@ -313,23 +312,23 @@
   <text x="690" y="149" class="small" text-anchor="start">C1 · 100 nF · H1–H2</text>
   <path d="M339 388H267L255 377H226" class="callout"/>
   <text x="28" y="383" class="small" text-anchor="start">10 kΩ · C4–C11</text>
-  <circle cx="348" cy="609.0" r="63" fill="#293942" fill-opacity="0.88" stroke="#183238" stroke-width="1.5"/>
-  <path d="M305 651.0Q348 678.0 391 651.0" class="capacitor-stripe"/>
+  <path d="M348 575V592 M348 626V643" class="lead"/>
+  <rect x="291" y="592" width="114" height="34" rx="4" fill="#416f8d"/>
+  <path d="M298 622H398" stroke="#d9e1df" stroke-width="4" stroke-linecap="round"/>
+  <text x="348" y="615" class="chip-label" text-anchor="middle">C2 · 470 µF</text>
   <circle cx="348" cy="575" r="5.2" class="joint red"/>
   <circle cx="348" cy="643" r="5.2" class="joint black"/>
-  <text x="360" y="579" class="chip-label" text-anchor="start">+</text>
-  <text x="360" y="648" class="chip-label" text-anchor="start">−</text>
-  <text x="348" y="615.0" class="chip-label" text-anchor="middle">C2</text>
-  <text x="348" y="634.0" class="chip-label" text-anchor="middle">470 µF / 16 V</text>
-  <circle cx="552" cy="609.0" r="63" fill="#293942" fill-opacity="0.88" stroke="#183238" stroke-width="1.5"/>
-  <path d="M509 651.0Q552 678.0 595 651.0" class="capacitor-stripe"/>
+  <text x="359" y="566" class="small">C13 +</text>
+  <text x="359" y="662" class="small">C15 −</text>
+  <path d="M552 575V592 M552 626V643" class="lead"/>
+  <rect x="495" y="592" width="114" height="34" rx="4" fill="#416f8d"/>
+  <path d="M502 622H602" stroke="#d9e1df" stroke-width="4" stroke-linecap="round"/>
+  <text x="552" y="615" class="chip-label" text-anchor="middle">C3 · 470 µF</text>
   <circle cx="552" cy="575" r="5.2" class="joint red"/>
   <circle cx="552" cy="643" r="5.2" class="joint black"/>
-  <text x="564" y="579" class="chip-label" text-anchor="start">+</text>
-  <text x="564" y="648" class="chip-label" text-anchor="start">−</text>
-  <text x="552" y="615.0" class="chip-label" text-anchor="middle">C3</text>
-  <text x="552" y="634.0" class="chip-label" text-anchor="middle">470 µF / 16 V</text>
-  <text x="28" y="723" class="sub" text-anchor="start">C2 and C3 are both fitted here. Turn both negative stripes toward row 15.</text>
+  <text x="563" y="566" class="small">I13 +</text>
+  <text x="563" y="662" class="small">I15 −</text>
+  <text x="28" y="723" class="sub">C2 and C3 are 470 µF / 16 V each. Point both stripes toward row 15.</text>
   <text x="28" y="752" class="sub" text-anchor="start">Fit the insulated wire links using the table below. Mount this board near the first LED.</text>
   <text x="28" y="797" class="heading" text-anchor="start">Solder side · flipped left to right</text>
   <rect x="264" y="836" width="372" height="540" rx="5" class="grid"/>
