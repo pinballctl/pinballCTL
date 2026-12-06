@@ -65,13 +65,18 @@ For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil
 
 ### Wired-board view
 
-[![Launcher coil flyback board with matching component and mirrored solder views. The stripe goes at C3. The red wire solders to the C3 lead and the switched return wire to I3. The bottom drawing shows both wire splices at the coil.](./media/test-bench-launcher-wired-boards.svg)](./media/test-bench-launcher-wired-boards.svg)
+[![Launcher flyback stripboard. Red IN is fused positive and red OUT goes to coil positive. Black IN comes from the driver's switched output and black OUT goes to coil negative. The component and solder views mark the diode stripe at C2 and the plain end at C8.](./media/test-bench-launcher-wired-boards.svg)](./media/test-bench-launcher-wired-boards.svg)
 
-1. Fit the axial diode across **C3 and I3** on **2.54 mm isolated-pad perfboard**, with its **stripe at C3**. Check that the selected diode fits the 15.24 mm hole spacing.
-2. Flip the board left to right. Solder the **red lead directly to the diode lead at C3**, and solder the **switched-return lead directly to the diode lead at I3**. Keep the two solder joints separate and secure the insulated wires near the board so they cannot pull on the diode leads.
-3. Make two separate splices near the coil. **C3** joins **fused positive** and one coil lead. **I3** joins the **driver’s switched output** and the other coil lead. Use wire and splices rated for the coil current. The driver’s trigger and ground connections are shown in the wiring diagram above.
+| Wire | IN, from the bench | OUT, to the coil |
+| --- | --- | --- |
+| **Red +** | Fused coil supply positive | Coil positive |
+| **Black −** | Driver's **switched output** | Other coil lead |
 
-The perfboard holds the diode and its two wires. The coil’s main power and return use the external splices, and the driver uses the terminals on the selected module.
+1. Use a **7 × 9 piece of 2.54 mm stripboard** with the copper running along the rows. Fit the diode with the **stripe at C2** and the plain end at **C8**. Check that the diode fits the **15.24 mm** lead spacing. Leave the copper intact. Rows 2 and 8 are already separate strips.
+2. Flip the board left to right. Solder the **red pigtail directly to the diode lead at C2** and the **black pigtail directly to the diode lead at C8**. Secure both wires near the board so they cannot pull on the solder joints.
+3. Fit the **two current-rated splices** next to the stripboard. The positive splice joins **red IN, red OUT, and the C2 pigtail**. The return splice joins **black IN, black OUT, and the C8 pigtail**. The coil's main current uses the splices and wire, with the diode connected across them.
+
+The **black − connection is the switched coil return**. The driver's **GND** and the supply negative connect as shown in the schematic above.
 
 The launcher branch is **planned**. Select the driver, fuse and suppression parts after checking the larger coil's voltage, current and pulse duty. Keep the coil disconnected until those ratings and off-state behaviour are verified. The yellow indicator lamps use their existing lamp drivers.
 
