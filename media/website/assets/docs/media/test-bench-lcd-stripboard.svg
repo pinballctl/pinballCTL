@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="977" viewBox="0 0 900 977" role="img" aria-labelledby="title desc">
   <title id="title">LCD level shifter mounted on stripboard</title>
-  <desc id="desc">The P20 bidirectional level-shifter module solders directly into columns C and G of the stripboard. Its LV pins are in column C and HV pins in column G. The component view labels all power, ground and signal wires. On the mirrored solder side, black X marks cuts E2, E3, E4, E6 and E7. Row 5 is intact for shared ground.</desc>
+  <desc id="desc">The P20 bidirectional level-shifter module solders directly into columns C and G of the stripboard. Its LV pins are in column C and HV pins in column G. All IN wires enter column A. Fused 5 V enters at A1 and an insulated component-side jumper connects H1 to H4. The OUT wires leave column I. On the mirrored solder side, black X marks cuts E2, E3, E4, E6 and E7. Row 5 is intact for shared ground.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -154,11 +154,16 @@
   <path d="M610 262L658 262H676" class="wire purple"/>
   <text x="690" y="268" class="small" text-anchor="start">LCD SCL OUT · I3</text>
   <circle cx="610" cy="262" r="5.7" class="joint purple"/>
-  <path d="M570 304L658 288H676" class="wire red"/>
-  <text x="690" y="294" class="small" text-anchor="start">Fused 5 V IN · H4</text>
+  <path d="M290 178H212" class="wire red"/>
+  <text x="28" y="184" class="small">Fused 5 V IN · A1</text>
+  <circle cx="290" cy="178" r="5.7" class="joint red"/>
+  <path d="M570 178 C558 202 558 280 570 304" class="wire red"/>
+  <circle cx="570" cy="178" r="5.7" class="joint red"/>
   <circle cx="570" cy="304" r="5.7" class="joint red"/>
-  <path d="M610 304L658 320H676" class="wire red"/>
-  <text x="690" y="326" class="small" text-anchor="start">LCD 5 V OUT · I4</text>
+  <path d="M575 189H676" fill="none" stroke="#51645e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="690" y="195" class="small">5 V jumper · H1–H4</text>
+  <path d="M610 304H676" class="wire red"/>
+  <text x="690" y="310" class="small">LCD 5 V OUT · I4</text>
   <circle cx="610" cy="304" r="5.7" class="joint red"/>
   <path d="M610 346L658 346H676" class="wire black"/>
   <text x="690" y="352" class="small" text-anchor="start">LCD GND OUT · I5</text>
@@ -260,6 +265,8 @@
   <circle cx="370" cy="651" r="5.7" class="joint blue"/>
   <circle cx="530" cy="693" r="5.7" class="joint purple"/>
   <circle cx="370" cy="693" r="5.7" class="joint purple"/>
+  <circle cx="610" cy="609" r="5.7" class="joint red"/>
+  <circle cx="330" cy="609" r="5.7" class="joint red"/>
   <circle cx="530" cy="735" r="5.7" class="joint red"/>
   <circle cx="370" cy="735" r="5.7" class="joint red"/>
   <circle cx="530" cy="777" r="5.7" class="joint black"/>
