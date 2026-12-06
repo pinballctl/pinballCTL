@@ -65,7 +65,7 @@ For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil
 
 ### Wired-board view
 
-[![Four-wire launcher flyback stripboard. Red IN goes to G2 and red OUT leaves A2. Black IN goes to G8 and black OUT leaves A8. The diode stripe faces C2. The flipped solder view shows both wire links and all six joints.](./media/test-bench-launcher-wired-boards.svg)](./media/test-bench-launcher-wired-boards.svg)
+[![Four-wire launcher flyback stripboard. Red IN goes to G2 and red OUT leaves A2. Black IN goes to G8 and black OUT leaves A8. The diode stripe faces C2. The flipped solder view shows both copper strips and all six joints.](./media/test-bench-launcher-wired-boards.svg)](./media/test-bench-launcher-wired-boards.svg)
 
 | Wire | IN, from the bench | OUT, to the coil |
 | --- | --- | --- |
@@ -73,7 +73,8 @@ For a plain DC solenoid on a low-side MOSFET driver, put the diode near the coil
 | **Black −** | **G8** from the driver's switched output | **A8** to the other coil lead |
 
 1. Use a **7 × 9 piece of 2.54 mm stripboard** with the copper running along the rows. Fit the diode with the **stripe at C2** and the plain end at **C8**. Leave the copper intact. Rows 2 and 8 are already separate.
-2. Turn the board over left to right. Solder one **current-rated wire link** across row 2 and one across row 8. Join the red wires and striped diode lead directly to the row 2 link at **G2, A2 and C2**. Join the black wires and plain diode lead to the row 8 link at **G8, A8 and C8**. The links and joints must carry the measured coil current. Secure the leads so they cannot pull on the solder joints.
+2. Turn the board over left to right. Solder the two red wires and striped diode lead at **G2, A2 and C2**. Solder the two black wires and plain diode lead at **G8, A8 and C8**. Each set of three joints shares its own copper strip.
+3. Check that the strips and solder joints can carry the measured coil current. If the stripboard rating is too low or unknown, use current-rated wire to bridge the three joints on each row.
 
 The **black − wire is the switched coil return**. The driver's **GND** and the supply negative connect as shown in the schematic above.
 

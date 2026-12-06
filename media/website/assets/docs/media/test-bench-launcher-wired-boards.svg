@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="884" viewBox="0 0 840 884" role="img" aria-labelledby="title desc">
   <title id="title">Launcher coil flyback stripboard</title>
-  <desc id="desc">Four wires connect to the launcher flyback stripboard. Fused positive enters G2 and leaves A2 for the coil. The switched coil return enters G8 from the driver and leaves A8 for the other coil lead. The diode runs from C2, the striped end, to C8. The solder view shows two separate wire links and all six joints.</desc>
+  <desc id="desc">Four wires connect to the launcher flyback stripboard. Fused positive enters G2 and leaves A2 for the coil. The switched coil return enters G8 from the driver and leaves A8 for the other coil lead. The diode runs from C2, the striped end, to C8. The solder view shows the two separate copper strips and all six solder joints.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #183238 }
     .title { font-size: 32px; font-weight: 700 }
@@ -224,27 +224,15 @@
   <use href="#hole" x="460" y="763"/>
   <use href="#hole" x="500" y="763"/>
   <use href="#hole" x="540" y="763"/>
-  <text x="28" y="539" class="label" text-anchor="start">Red + IN · G2</text>
-  <text x="28" y="574" class="small" text-anchor="start">Fused supply +</text>
-  <text x="647" y="539" class="label" text-anchor="start">Red + OUT · A2</text>
-  <text x="647" y="574" class="small" text-anchor="start">Coil +</text>
-  <path d="M205 553L300 553" class="wire red"/>
-  <path d="M540 553L635 553" class="wire red"/>
-  <path d="M300 553L540 553" class="wire red"/>
-  <circle cx="540" cy="553" r="6" class="joint red"/>
-  <circle cx="460" cy="553" r="6" class="joint red"/>
   <circle cx="300" cy="553" r="6" class="joint red"/>
-  <text x="28" y="719" class="label" text-anchor="start">Black − IN · G8</text>
-  <text x="28" y="754" class="small" text-anchor="start">Driver switched output</text>
-  <text x="647" y="719" class="label" text-anchor="start">Black − OUT · A8</text>
-  <text x="647" y="754" class="small" text-anchor="start">Coil −</text>
-  <path d="M205 733L300 733" class="wire black"/>
-  <path d="M540 733L635 733" class="wire black"/>
-  <path d="M300 733L540 733" class="wire black"/>
-  <circle cx="540" cy="733" r="6" class="joint black"/>
-  <circle cx="460" cy="733" r="6" class="joint black"/>
+  <circle cx="460" cy="553" r="6" class="joint red"/>
+  <circle cx="540" cy="553" r="6" class="joint red"/>
+  <text x="575" y="559" class="label">Row 2 · red +</text>
   <circle cx="300" cy="733" r="6" class="joint black"/>
-  <text x="28" y="807" class="sub" text-anchor="start">Solder each row link at the two wire ends and the diode lead (C2 or C8).</text>
-  <text x="28" y="833" class="sub" text-anchor="start">Match the wire links and joints to the coil current. Leave the copper intact.</text>
-  <text x="28" y="859" class="sub" text-anchor="start">Black is the switched coil return. Driver GND is separate.</text>
+  <circle cx="460" cy="733" r="6" class="joint black"/>
+  <circle cx="540" cy="733" r="6" class="joint black"/>
+  <text x="575" y="739" class="label">Row 8 · black −</text>
+  <text x="28" y="807" class="sub">The dots mark the solder joints. Follow the copper strip across each row.</text>
+  <text x="28" y="833" class="sub">Leave both strips intact. Check their current rating before use.</text>
+  <text x="28" y="859" class="sub">Black is the switched coil return. Driver GND is separate.</text>
 </svg>
