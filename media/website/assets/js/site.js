@@ -514,15 +514,18 @@
       const items = rows.map(row => {
         const purchase = row.cells[purchaseColumn].textContent.match(/^([PF]\d{2})\s*·\s*(\d+)\b/);
         const id = purchase?.[1], quantity = Number(purchase?.[2]);
-        const product = row.cells[productColumn].querySelector('a[href*="amazon.co.uk/"]');
-        const asin = product?.href.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/)?.[1];
+        const productCell = row.cells[productColumn];
+        const product = productCell.querySelector('[data-part-name], a[href]');
+        const name = (product ?? productCell).textContent.trim();
+        const href = product?.href;
+        const asin = href?.match(/^https:\/\/(?:www\.)?amazon\.co\.uk\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/)?.[1];
         const price = row.cells[totalColumn].textContent.match(/£([\d,]+)\.(\d{2})/);
-        if (!id || !asin || !price || !Number.isSafeInteger(quantity) || quantity < 1) return null;
+        if (!id || !name || !Number.isSafeInteger(quantity) || quantity < 1) return null;
         // A replacement product must not inherit the previous product's selection.
-        return {row, id, key:`${id}:${asin}`, name:product.textContent.trim(),
-          href:product.href, description:product.parentElement.textContent.trim(),
+        return {row, id, key:`${id}:${asin ?? href ?? name}`, name, href,
+          description:href ? productCell.textContent.trim() : name,
           purchase:row.cells[purchaseColumn].textContent.split('·')[1].trim(),
-          pence:Number(price[1].replaceAll(',', '')) * 100 + Number(price[2])};
+          pence:price ? Number(price[1].replaceAll(',', '')) * 100 + Number(price[2]) : null};
       });
       const selectableItems = items.filter(Boolean);
       if (!selectableItems.length) return;
@@ -583,21 +586,23 @@
     });
 
     const currency = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
-    // Amazon's old bulk cart form can return an empty basket. Keep a local
-    // purchase list instead; visitors add each product on its Amazon page.
     function updateShoppingList() {
       if (!shopButton || !shoppingPanel || !shoppingItems) return;
       const selected = allItems.filter(item => item.input.checked);
       const list = document.createDocumentFragment();
       selected.forEach(item => {
-        const entry = document.createElement('li'), link = document.createElement('a');
+        const entry = document.createElement('li');
         const quantity = document.createElement('span');
-        link.href = item.href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = `${item.id}: ${item.description} ↗`;
-        quantity.textContent = `Buy: ${item.purchase}`;
-        entry.append(link, quantity);
+        const product = document.createElement(item.href ? 'a' : 'strong');
+        product.textContent = `${item.id}: ${item.description}`;
+        if (item.href) {
+          product.href = item.href;
+          product.target = '_blank';
+          product.rel = 'noopener noreferrer';
+          product.append(' ↗');
+        }
+        quantity.textContent = `Buy: ${item.purchase}${item.pence === null ? ' · Price not recorded' : ''}`;
+        entry.append(product, quantity);
         list.append(entry);
       });
       shoppingItems.replaceChildren(list);
@@ -614,14 +619,17 @@
       shopButton.textContent = shoppingPanel.hidden ? 'Shop selected items' : 'Hide selected items';
     });
     function updateParts() {
-      let remaining = 0;
+      let remaining = 0, unpriced = 0;
       allItems.forEach(item => {
         const checked = item.input.checked;
         item.row.classList.toggle('part-needed', checked);
-        if (checked) remaining += item.pence;
+        if (!checked) return;
+        if (item.pence === null) unpriced += 1;
+        else remaining += item.pence;
       });
       selectedSubtotals.forEach(element => {
-        element.textContent = currency.format(remaining / 100);
+        const subtotal = currency.format(remaining / 100);
+        element.textContent = unpriced ? `${subtotal} + ${unpriced} unpriced` : subtotal;
       });
       updateShoppingList();
     }
