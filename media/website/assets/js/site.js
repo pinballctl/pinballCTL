@@ -510,9 +510,8 @@
       const productColumn = columns.indexOf('Exact product and variant');
       const totalColumn = columns.indexOf('Line total');
       if ([purchaseColumn, productColumn, totalColumn].some(index => index < 0)) return;
-      if (!rows.length || !rows.some(row => /^[PF]\d{2}\s*·/.test(row.cells[purchaseColumn]?.textContent || ''))) return;
-      const items = rows.map((row, order) => {
-        if (row.cells.length !== columns.length) return null;
+      if (rows.some(row => row.cells.length !== columns.length)) return;
+      const items = rows.map(row => {
         const purchase = row.cells[purchaseColumn].textContent.match(/^([PF]\d{2})\s*·\s*(\d+)\b/);
         const id = purchase?.[1], quantity = Number(purchase?.[2]);
         const product = row.cells[productColumn].querySelector('a[href*="amazon.co.uk/"]');
@@ -520,12 +519,13 @@
         const price = row.cells[totalColumn].textContent.match(/£([\d,]+)\.(\d{2})/);
         if (!id || !asin || !price || !Number.isSafeInteger(quantity) || quantity < 1) return null;
         // A replacement product must not inherit the previous product's selection.
-        return {row, order, id, key:`${id}:${asin}`, name:product.textContent.trim(),
+        return {row, id, key:`${id}:${asin}`, name:product.textContent.trim(),
           href:product.href, description:product.parentElement.textContent.trim(),
           purchase:row.cells[purchaseColumn].textContent.split('·')[1].trim(),
           pence:Number(price[1].replaceAll(',', '')) * 100 + Number(price[2])};
       });
-      if (items.some(item => !item)) return;
+      const selectableItems = items.filter(Boolean);
+      if (!selectableItems.length) return;
       table.classList.add('parts-checklist-table');
       const heading = document.createElement('th');
       heading.scope = 'col';
@@ -545,16 +545,18 @@
       }
       sortButton.addEventListener('click', () => {
         neededFirst = !neededFirst;
-        const ordered = neededFirst
-          ? [...items].sort((a, b) => Number(b.input.checked) - Number(a.input.checked) || a.order - b.order)
-          : items;
-        table.tBodies[0].append(...ordered.map(item => item.row));
+        const selectedRows = new Set(selectableItems.filter(item => item.input.checked).map(item => item.row));
+        const ordered = neededFirst ? [...selectedRows, ...rows.filter(row => !selectedRows.has(row))] : rows;
+        table.tBodies[0].append(...ordered);
         updateSortControl();
       });
       updateSortControl();
       table.tHead.rows[0].prepend(heading);
-      items.forEach(item => {
-        const cell = document.createElement('td'), label = document.createElement('label');
+      rows.forEach((row, index) => {
+        const cell = row.insertCell(0);
+        const item = items[index];
+        if (!item) return;
+        const label = document.createElement('label');
         const input = document.createElement('input'), state = document.createElement('span');
         input.type = 'checkbox';
         input.checked = needed.has(item.key);
@@ -563,7 +565,6 @@
         state.textContent = 'Need';
         label.append(input, state);
         cell.append(label);
-        item.row.prepend(cell);
         item.input = input;
         input.addEventListener('change', () => {
           if (input.checked) needed.add(item.key);
@@ -578,7 +579,7 @@
           input.focus({preventScroll:true});
         });
       });
-      allItems.push(...items);
+      allItems.push(...selectableItems);
     });
 
     const currency = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
