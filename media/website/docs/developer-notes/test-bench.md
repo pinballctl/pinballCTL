@@ -17,6 +17,8 @@ In the first dry fit, the ball could stop along the wooden guides. Raising the b
 
 The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test. The [Heschen HS-1564B solenoid (P34)](test-bench/shopping-list.md#launcher) is listed as a trial part.
 
+<a href="./media/prototype-4-test-bench.FCStd" download>Download the editable Prototype 4 FreeCAD model</a>. The file includes the enclosure, removable floor and playfield as separate groups. The photo-based guide layout uses 12.5 mm square rails, with both straight firing-lane rails parallel to the box edge and 30 mm of clear width between them. This clearance was checked in FreeCAD. The revised corner pieces and lane still need a roll test.
+
 ## Prototype 3
 
 The third prototype separates the removable MDF course from the electronics. The deeper box leaves more space for wiring beneath the insert. The render shows the original concept with a **10 mm locating rim** beneath the inward-facing LED strip.
