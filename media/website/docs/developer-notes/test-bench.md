@@ -19,7 +19,11 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
 
 ### How the ball course works
 
-The straight firing lane runs along the right edge of the playfield. Its two parallel **12.5 mm square rails** leave **30 mm of clear width** for a **27 mm ball**. The angled guides route the ball downslope towards the trough. The FreeCAD model confirms the straight-lane clearance.
+In the planned Prototype 4 course, a solenoid will fire the ball up the straight firing lane along the right edge of the playfield. Two parallel **12.5 mm square rails** leave **30 mm of clear width** for a **27 mm ball**. The FreeCAD model confirms the straight-lane clearance.
+
+From the top of the lane, the ball will roll downhill under gravity, triggering sensors as it passes. A diverter will send the ball along an alternate route, and a ball trap will hold it temporarily before releasing it back onto the course.
+
+The drain will return the ball to the trough, where sensors will count the balls. The full cycle from launch to drain will let the bench test how the app, game logic and Ball Management respond to sensor events and changes in the trough count.
 
 <div hidden>
 <ul>
