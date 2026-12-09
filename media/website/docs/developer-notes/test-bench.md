@@ -23,11 +23,21 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
 
 <a href="./media/prototype-4-test-bench.FCStd" download>Download the editable Prototype 4 FreeCAD model</a>. The model groups the enclosure, removable floor and playfield separately.
 
+The centre angled guide pivots on a nominal 4 mm shaft through the playfield. The FreeCAD model includes a printable cradle with four flush M3 playfield fixings and a separate printable split-clamp crank. The cradle’s coil screw slots are 15 mm apart, with the nearer slot 8 mm from the front of the coil body. A thin steel link connects the crank to the coil’s 2 mm clevis pin and pivots at both ends so the plunger can travel in a straight line. The crank’s 12.93 mm pin spacing converts the nominal 10 mm stroke to 45.5° of swing. The cradle and its drill pattern were moved to match. A positional servo remains an alternative if the diverter needs different travel or holding behaviour.
+
+The link is a 22.8 × 4.8 × 1.6 mm steel strip with rounded ends and Ø2.1 mm holes on 18 mm centres. One end fits into the coil’s 2 mm clevis slot. The model shows separate Ø2 mm rod pins, nominally 8 mm long at the clevis and 11 mm at the crank. Confirm the pin lengths against the actual hardware and retainers before cutting the rod.
+
+The diverter rail has a 6.25 mm radius at both ends. Its pivot sits on the centreline of the fixed rail to its left. FreeCAD checks at 0.25° intervals from −15.5° closed to +30° open found minimum clearances of about 0.68 mm at the centre-left rail and the inner short riser. Before drilling the playfield, confirm the coil’s mounting threads, usable screw depth and clevis position on the physical part. Then check the printed fit and roll a ball through both routes to confirm the working stop positions.
+
 <span id="powered-launch-gate-options"></span>
 
 ### How the ball course works
 
 In the planned Prototype 4 course, a solenoid will fire the ball up the straight firing lane along the right edge of the playfield. Two parallel **12.5 mm square rails** leave **30 mm of clear width** for a **27 mm ball**. The FreeCAD model confirms the straight-lane clearance.
+
+The firing-lane launcher model uses a side-mounted coil in a printable cradle below the playfield. The cradle has four clearance slots for the coil’s M3 screws on a 27.5 × 19.5 mm pattern. A steel striker connects to the coil’s clevis with a nominal Ø4 mm pin. Two printed guides keep its slide upright as the striker moves through a 5 × 27.7 mm slot to push the ball uphill.
+
+FreeCAD clearance checks covered 81 positions over an assumed 20 mm pull stroke. The striker begins about 0.32 mm behind the seated ball and the assembly sits about 2.1 mm above the removable floor at its closest point. Measure the actual stroke, coil mounting offset and floor clearance, then test the slide by hand before cutting or drilling the playfield.
 
 From the top of the lane, the ball will roll downhill under gravity, triggering sensors as it passes. A diverter will send the ball along an alternate route, and a ball trap will hold it temporarily before releasing it back onto the course.
 
