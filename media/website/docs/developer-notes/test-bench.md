@@ -1,6 +1,6 @@
-# Design ideas
+# Overview
 
-The bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The original box was built to test individual components. The later designs add a ball course, with a shared controller and console plan. See [Wiring](test-bench/wiring.md) for electrical connections, [Components](test-bench/shopping-list.md) for the shopping list and [Inventory](test-bench/inventory.md) for parts on hand.
+The test bench provides physical inputs and visible outputs for testing Ball Management, Scoring and event handling. The current Prototype 4 layout pairs a removable MDF playfield with an electronics bay in a wooden enclosure. The console layout includes an LCD, input buttons and yellow flipper output indicators. See [Wiring](test-bench/wiring.md) for electrical connections, [Components](test-bench/shopping-list.md) for the shopping list and [Inventory](test-bench/inventory.md) for parts on hand.
 
 ## Prototype 4
 
@@ -13,90 +13,13 @@ The bench provides physical inputs and visible outputs for testing Ball Manageme
   </figure>
 </div>
 
-In the first dry fit, the ball could stop along the wooden guides. Raising the back helped, but the ball still stalled. Steeper guides needed more room than the original two-sided channels allowed. Removing the upper walls where they were unnecessary made room to angle the remaining guides more steeply. The ball rolled through the revised course in an initial gravity test.
-
-The small launch coil sent the ball only about **10 cm up the right-hand lane**, short of the course entrance. A larger coil is on order for the next launch test. The [Heschen HS-1564B solenoid (P34)](test-bench/shopping-list.md#launcher) is listed as a trial part.
-
-<a href="./media/prototype-4-test-bench.FCStd" download>Download the editable Prototype 4 FreeCAD model</a>. The file includes the enclosure, removable floor and playfield as separate groups. The photo-based guide layout uses 12.5 mm square rails, with both straight firing-lane rails parallel to the box edge and 30 mm of clear width between them. This clearance was checked in FreeCAD. The revised corner pieces and lane still need a roll test.
-
-## Prototype 3
-
-The third prototype separates the removable MDF course from the electronics. The deeper box leaves more space for wiring beneath the insert. The render shows the original concept with a **10 mm locating rim** beneath the inward-facing LED strip.
-
-![Prototype 3 render showing the open wooden box, electronics, LED strip and locating rim beside the lifted-out MDF course.](./media/test-bench-prototype-2.png)
-
-<div class="doc-mockup-gallery">
-  <figure>
-    <img src="./media/test-bench-course-fitted.webp" alt="The pinball course fitted in the open wooden box, with LEDs around the inside rim." loading="lazy">
-    <figcaption>Course fitted inside the box</figcaption>
-  </figure>
-  <figure>
-    <img src="./media/test-bench-course-lifted.webp" alt="The lifted-out course beside the open wooden box, exposing the electronics." loading="lazy">
-    <figcaption>Course lifted out</figcaption>
-  </figure>
-  <figure>
-    <img src="./media/test-bench-course-branded.webp" alt="The fitted course with mint-green rails and a black enclosure bearing the Pinball CTL logo." loading="lazy">
-    <figcaption>Black enclosure and mint-green rails</figcaption>
-  </figure>
-  <figure>
-    <img src="./media/test-bench-course-insert.webp" alt="Removable MDF course with a steel ball in the right-hand lane, ten blue buttons, a row of status lights and two yellow output lamps." loading="lazy">
-    <figcaption>Removable MDF insert and controls</figcaption>
-  </figure>
-</div>
-
-In the proposed powered layout, a solenoid launches the ball up the right-hand lane. A servo at the top turn selects the main route or the trap lane. The trap design places an electromagnet beneath the insert, with its face flush with the MDF. Both routes lead to the lower trough and return the ball to the launch lane.
-
-### Box and course dry fit
-
-The removable insert sits in the box with its front edge **20 mm lower** than the rear. A **6 mm perimeter wall** clears and protects the LED strip mounted inside the box.
-
-The ball guide is marked out in pencil on the insert with **10 mm walls** and **30 mm clear width** between them. A 27 mm ball leaves 3 mm of total clearance in a straight lane at that width. The guide layout is provisional. A roll test will check the bends and the return into the launch lane. The trap still needs a catch-and-release test.
-
-## Prototype 2
-
-Use mapped hardware switches to exercise Ball and Game Management on the bench. With physical inputs available, both dashboards use those switches for launch and drain testing. With the controller unplugged, stale active readings stay visible as unknown in the observation table. Reconnect to check live readings and any remaining freshness warnings.
-
-The bench uses a **400 × 400 × 135 mm wooden box**, three 27 mm balls, a manual release gate, ten input buttons and two yellow output lamps.
+<a href="./media/prototype-4-test-bench.FCStd" download>Download the editable Prototype 4 FreeCAD model</a>. The model groups the enclosure, removable floor and playfield separately.
 
 <span id="powered-launch-gate-options"></span>
 
 ### How the ball course works
 
-1. Three balls queue in the front-left trough, at T1, T2 and T3.
-2. The front ball is transferred by hand to the rear-right shooter pocket. The remaining balls roll forward.
-3. The ball rests against the manual gate and blocks **Ready**. **Fire** is a separate input button.
-4. The gate lifts **30 mm** to release the ball. Gravity takes it past Onfield, Bumper 1, the corner, Bumper 2 and Drain, back to the trough.
-
-Bumper stations sense passage. Yellow lamps show MOSFET output activity; the bench has no powered bumper or trough ejector.
-
-### Layout and illustrations
-
-![Assembly with the ball course, LCD, blue input buttons, yellow output lamps and perimeter lighting.](./media/bench-course-front-right-v7.png)
-
-The render shows the overall arrangement. The **dimensioned plan below shows component placement**. See the [complete wiring diagram](test-bench/wiring.md#complete-wiring-diagram) for electrical connections and the planned trap magnet branch.
-
-![Dimensioned course and component-bay plan.](./media/bench-course-layout.png)
-
-## Prototype 1
-
-The original test box was built to exercise real hardware while developing Pinball CTL. The ESP32-S3 development board, buttons, status lights, RGB strip, LCD and breadboard made it possible to check input states and output behaviour from the application. The accelerometer provided a physical input for tilt testing.
-
-<div class="doc-mockup-gallery">
-  <figure>
-    <img src="./media/test-bench-original-box.webp" alt="Original wooden test box with red and green front buttons, a breadboard and a lit RGB strip." loading="lazy">
-    <figcaption>Original test box with buttons and RGB lighting</figcaption>
-  </figure>
-  <figure>
-    <img src="./media/test-bench-original-controls.webp" alt="Close-up of the ESP32-S3 board, LCD and breadboard on the original test box." loading="lazy">
-    <figcaption>ESP32-S3, LCD and breadboard for trying new components</figcaption>
-  </figure>
-  <figure>
-    <img src="./media/test-bench-original-interior.webp" alt="Original test box with the main compartment open, showing electronics and wiring." loading="lazy">
-    <figcaption>Lift-off panel and accessible electronics compartment</figcaption>
-  </figure>
-</div>
-
-The enclosure had two compartments. A closed compartment housed the mains power supply. The lift-off panel gave access to the low-voltage electronics, distribution rails and a serial adapter used for firmware updates. New components could be tried on the breadboard before being moved to a soldered board.
+The straight firing lane runs along the right edge of the playfield. Its two parallel **12.5 mm square rails** leave **30 mm of clear width** for a **27 mm ball**. The angled guides route the ball downslope towards the trough. The FreeCAD model confirms the straight-lane clearance.
 
 <div hidden>
 <ul>

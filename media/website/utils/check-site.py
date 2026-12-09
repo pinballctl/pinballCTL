@@ -188,7 +188,7 @@ def main():
     assert {compatibility[1], 'user-guide/troubleshooting'}.isdisjoint(
         slug for _, slug in navigation_links(features))
     assert test_bench['links'] == [
-        ['Design ideas', 'developer-notes/test-bench'],
+        ['Overview', 'developer-notes/test-bench'],
         ['Wiring', 'developer-notes/test-bench/wiring'],
         ['Interface Boards', 'developer-notes/test-bench/interface-board'],
         ['Components', 'developer-notes/test-bench/shopping-list'],
