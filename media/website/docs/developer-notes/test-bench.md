@@ -16,6 +16,10 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
     <figcaption>FreeCAD side view</figcaption>
   </figure>
   <figure>
+    <img src="./media/test-bench-prototype-4-cad-isometric.png" width="1916" height="1994" alt="Isometric FreeCAD view of the open Prototype 4 enclosure, showing the playfield rails, control openings and a ball in the right-hand firing lane." loading="lazy">
+    <figcaption>FreeCAD isometric view</figcaption>
+  </figure>
+  <figure>
     <img src="./media/test-bench-prototype-4-main-route.webp" width="740" height="580" alt="Arrows show the firing lane on the right and the route around the left side with the diverter closed. The lower return leads from the drain to the trough." loading="lazy">
     <figcaption>Main route · diverter closed</figcaption>
   </figure>
