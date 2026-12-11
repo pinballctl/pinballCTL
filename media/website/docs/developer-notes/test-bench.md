@@ -8,11 +8,11 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
 
 <div class="doc-mockup-gallery doc-mockup-gallery--left">
   <figure>
-    <img class="doc-mockup-image--natural" src="./media/test-bench-prototype-4-cad-controls.png" width="2069" height="2202" alt="FreeCAD view of Prototype 4 with transparent enclosure walls, showing two control holes on the front and a flipper button hole on the right side below the playfield." loading="lazy">
+    <img src="./media/test-bench-prototype-4-cad-controls.png" width="2069" height="2202" alt="FreeCAD view of Prototype 4 with transparent enclosure walls, showing two control holes on the front and a flipper button hole on the right side below the playfield." loading="lazy">
     <figcaption>FreeCAD view · enclosure controls</figcaption>
   </figure>
   <figure>
-    <img class="doc-mockup-image--natural" src="./media/test-bench-prototype-4-cad-side-view.png" width="1678" height="1738" alt="FreeCAD side view through the Prototype 4 enclosure wall, showing the sloped playfield, the flipper button hole and the launcher and diverter mechanisms underneath." loading="lazy">
+    <img src="./media/test-bench-prototype-4-cad-side-view.png" width="1678" height="1738" alt="FreeCAD side view through the Prototype 4 enclosure wall, showing the sloped playfield, the flipper button hole and the launcher and diverter mechanisms underneath." loading="lazy">
     <figcaption>FreeCAD side view</figcaption>
   </figure>
   <figure>
