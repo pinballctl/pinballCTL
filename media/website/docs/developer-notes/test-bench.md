@@ -8,6 +8,10 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
 
 <div class="doc-mockup-gallery doc-mockup-gallery--left">
   <figure>
+    <img src="./media/test-bench-prototype-4-cad-controls.png" width="2069" height="2202" alt="FreeCAD view of Prototype 4 with transparent enclosure walls, showing two control holes on the front and a flipper button hole on the right side below the playfield." loading="lazy">
+    <figcaption>FreeCAD view · enclosure controls</figcaption>
+  </figure>
+  <figure>
     <img src="./media/test-bench-prototype-4-main-route.webp" width="740" height="580" alt="Arrows show the firing lane on the right and the route around the left side with the diverter closed. The lower return leads from the drain to the trough." loading="lazy">
     <figcaption>Main route · diverter closed</figcaption>
   </figure>
