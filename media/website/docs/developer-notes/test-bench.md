@@ -19,6 +19,12 @@ The test bench provides physical inputs and visible outputs for testing Ball Man
     <img src="./media/test-bench-prototype-4-electronics.webp" alt="Overhead render of the Prototype 4 electronics layout inside the open wooden box." loading="lazy">
     <figcaption>Electronics layout</figcaption>
   </figure>
+  <figure>
+    <a href="./media/test-bench-prototype-4-ball-loop.mp4" data-image-video aria-label="Play the ball launch and return animation">
+      <img src="./media/test-bench-prototype-4-ball-loop.webp" width="420" height="392" alt="" loading="lazy">
+    </a>
+    <figcaption>Ball launch and return</figcaption>
+  </figure>
 </div>
 
 <a href="./media/prototype-4-test-bench.FCStd" download>Download the editable Prototype 4 FreeCAD model</a>. The model groups the enclosure, removable floor and playfield separately.
