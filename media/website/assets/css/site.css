@@ -830,6 +830,7 @@ h1{font-size:3rem}
 .doc-mockup-gallery{display:grid;grid-template-columns:repeat(var(--gallery-repeat,auto-fit),minmax(min(100%,180px),1fr));gap:16px}
 .doc-mockup-gallery figure{min-width:0;margin:0}
 .doc-mockup-gallery--left{--gallery-repeat:auto-fill}
+@media(min-width:1024px){.doc-mockup-gallery--left{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .doc-mockup-gallery--left + p{margin-block-start:24px}
 .doc-body .doc-mockup-gallery img{display:block;width:100%;height:140px;object-fit:contain;margin:0;background:#09121b}
 .doc-mockup-gallery [data-image-video]{display:block;position:relative}
