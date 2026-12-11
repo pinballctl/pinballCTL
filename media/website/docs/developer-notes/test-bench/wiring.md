@@ -78,6 +78,8 @@ The dashed branch reserves space for the **KK-P20/15 trap magnet**. The proposed
 <span id="power-and-host-connections"></span>
 <span id="single-power-inlet"></span>
 
+The Prototype 4 FreeCAD model has a trial **42 × 22 mm** opening for the Sentorise panel bracket through the left wooden wall and its MDF liner. The centre is **65 mm from the outside rear face** and **54 mm above the outside bottom**. The opening clears the removable floor by **27 mm** and the nearest playfield underside by about **4.3 mm**. With the playfield lifted out, the bare floor clears a 50 mm deep bracket envelope by lifting and tilting the edge opposite the inlet first. The **12 V power inlet setup** sheet makes the opening and position editable. Check the supplied bracket, LCD clearance and wire bends before cutting, and test removal with the electronics fitted. Transfer the screw holes from the flange. [Sentorise bracket dimensions](https://uk.sentorise.com/products/anderson-quick-connector)
+
 The plan shows the external PSU’s 12 V DC lead going directly to the cable half of the Anderson disconnect, replacing the factory DC socket. The factory mains lead stays intact. Verify DC polarity, contact fit, strain relief and fuse ratings against the actual parts before assembly. The main fuse feeds the Pi converter, the lighting and logic converter, and the 12 V indicator branch. A fourth position is reserved for the proposed magnet. Lighting and logic use separately fused 5 V feeds with a common ground.
 
 <span id="pi-power-board"></span>
