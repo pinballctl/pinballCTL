@@ -1,0 +1,1910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring · Pinball CTL Test Bench</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #ecf3f8;
+    --quiet: #a4b3c2;
+    --line: #263443;
+    --surface: #111c28;
+    --page: #090f17;
+    --accent: #67e8c3;
+    --positive: #bc272b;
+    --return: #181b20;
+    --data: #1264ac;
+    --usb: #743b9d;
+    font: 15px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 1.7rem; font-weight: 680; letter-spacing: -.035em; }
+  h2 { font-size: 1rem; }
+  small, .muted { color: var(--quiet); }
+  .mono { font: .81rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+  button, select, input { font: inherit; }
+  button, select, input[type=number], input[type=text] {
+    max-width: 100%; min-height: 34px; border: 1px solid #435364; border-radius: 6px;
+    background: var(--surface); color: var(--ink); padding: 4px 8px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .46; }
+  button:not(:disabled):hover { border-color: var(--accent); background: #1b2d3b; }
+  #import[data-drop-ready] { border-color: var(--accent); background: #163b39; box-shadow: 0 0 0 1px var(--accent); }
+  button.primary, button[aria-pressed=true] { background: var(--accent); color: #071b19; border-color: var(--accent); }
+  button.primary:not(:disabled):hover, button[aria-pressed=true]:hover { background: #a1f7db; }
+  :focus-visible { outline: 2px solid #ffae71; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  header { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+  .heading-context { color: var(--quiet); font-size: .83rem; font-weight: 550; letter-spacing: 0; margin-left: 9px; }
+  .heading { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 1.35rem; font-weight: 650; }
+  .brand svg { width: 36px; height: 36px; }
+  .brand-suffix { font-weight: 400; }
+  .heading-context { border-left: 1px solid var(--line); padding-left: 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  main { position: relative; min-width: 0; min-height: 0; padding: 8px; }
+  .workbench { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; height: 100%; }
+  .workbench[data-controls=hidden] { grid-template-columns: minmax(0, 1fr); }
+  .canvas-panel, aside { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .canvas-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; }
+  .view-tools { margin-inline-start: auto; }
+  .tools label, .fields label { display: grid; gap: 3px; font-size: .82rem; color: var(--quiet); min-width: 0; }
+  .tools label { display: flex; align-items: center; gap: 5px; }
+  aside section, aside .stack { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  aside select, aside input[type=number], aside input[type=text] { width: 100%; min-width: 0; }
+  .board { position: relative; min-width: 0; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: #0b1520; }
+  .pin-tooltip {
+    position: absolute; z-index: 1; pointer-events: none; max-width: min(310px, calc(100% - 10px));
+    padding: 5px 8px; border: 1px solid #476759; border-radius: 5px; background: #172632;
+    color: var(--ink); font: 600 .76rem/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere; box-shadow: 0 2px 9px #0005;
+  }
+  .pin-tooltip small { display: block; margin-top: 2px; font: inherit; color: #a9d4c9; }
+  canvas[data-tool=wire] { cursor: crosshair; }
+  canvas[data-tool=pan] { cursor: grab; }
+  canvas[data-dragging] { cursor: grabbing; }
+  .canvas-footer { border-top: 1px solid var(--line); padding: 8px 11px; display: grid; gap: 6px; }
+  .canvas-footer .row { justify-content: space-between; }
+  aside { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+  .control-tabs { padding: 8px; gap: 5px; }
+  .control-tabs button { padding-inline: 7px; }
+  aside > section { padding: 10px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  aside > * + * { border-top: 1px solid var(--line); }
+  aside section { display: grid; gap: 9px; align-content: start; }
+  .fields { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fuse-ratings { min-width: 0; margin: 0; padding: 4px 8px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  #fuse-ratings legend { padding-inline: 4px; color: var(--quiet); font-size: .82rem; }
+  .stack { display: grid; gap: 7px; }
+  .legend { display: flex; gap: 5px 12px; flex-wrap: wrap; font-size: .79rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { display: inline-block; width: 15px; border-top: 3px solid var(--wire); border-radius: 2px; }
+  .legend .return i { outline: 1px solid #a4b3c2; }
+  .legend .usb i { border-top-style: dashed; }
+  #status { min-height: 1.5em; font-size: .87rem; }
+  #status[data-error] { color: #ff9d9a; }
+  #storage[data-error] { color: #ff9d9a; font-weight: 620; }
+  #terminal-info, #route-info { min-height: 1.45em; overflow-wrap: anywhere; }
+  @media (max-width: 815px) {
+    .workbench { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
+    .canvas-panel { grid-area: 1 / 1 / 4; grid-template-rows: subgrid; }
+    aside { grid-area: 2 / 1; z-index: 1; justify-self: end; width: min(305px, calc(100% - 16px)); box-shadow: 0 6px 22px #0008; }
+  }
+  @media (max-width: 510px) {
+    .header-inner { padding: 5px 8px; gap: 4px; }
+    main { padding: 4px; }
+    .tools, .canvas-footer { padding: 6px 8px; }
+    .tools { gap: 5px; }
+    .row { gap: 5px; }
+    header button { font-size: .82rem; padding-inline: 6px; }
+    .canvas-footer { gap: 3px; }
+    .canvas-footer .legend { font-size: .72rem; gap: 3px 7px; }
+    .canvas-footer .legend i { width: 11px; }
+    #coordinates { font-size: .72rem; }
+    #status { line-height: 1.25; }
+    #storage[data-error] { flex-basis: 100%; }
+    #storage:not([data-error]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    button, select, input[type=number], input[type=text] { min-height: 36px; }
+  }
+  @media (max-width: 460px) {
+    .view-tools { flex-basis: 100%; justify-content: flex-end; }
+  }
+  @media (max-height: 520px) {
+    .header-inner, .tools, .canvas-footer { padding-block: 4px; }
+    .brand svg { width: 29px; height: 29px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="heading">
+      <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke="#67e8c3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19H22.2M8 29H22.2"/><circle cx="32" cy="24" r="11"/></g><circle cx="32" cy="24" r="6" fill="#ecf3f8"/></svg><span>pinball<span class="brand-suffix">CTL</span></span></div>
+      <h1 class="heading-context">Wiring</h1>
+    </div>
+    <div class="row">
+      <small id="storage" aria-live="polite"></small>
+      <button id="undo" type="button" aria-label="Undo" title="Undo (Ctrl or Command + Z)">Undo</button>
+      <button id="redo" type="button" aria-label="Redo">Redo</button>
+      <button id="export" type="button">Export JSON</button>
+      <button id="import" type="button" title="Select or drop a Wiring JSON file">Import JSON</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="workbench">
+    <section class="canvas-panel" aria-label="Test-bench cabinet">
+      <div class="tools">
+        <div class="row" role="group" aria-label="Board controls">
+          <button type="button" data-tool="select" aria-pressed="true">Select</button>
+          <button type="button" data-tool="wire" aria-pressed="false">Wire</button>
+          <button type="button" data-tool="pan" aria-pressed="false">Pan</button>
+        </div>
+        <div class="row view-tools">
+          <label>Snap
+            <select id="snap" aria-label="Grid snap">
+              <option value="0">Off</option><option value="1">1 mm</option><option value="2.5">2.5 mm</option>
+              <option value="5">5 mm</option><option value="10">10 mm</option>
+            </select>
+          </label>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="fit" type="button" aria-label="Fit cabinet">Fit</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="controls-toggle" type="button" aria-controls="controls" aria-expanded="true">Controls</button>
+        </div>
+      </div>
+      <div class="board">
+        <canvas id="board" aria-label="Square cabinet top view. Open Controls for keyboard entry for parts and wires."></canvas>
+        <div id="pin-tooltip" class="pin-tooltip" role="tooltip" hidden>
+          <span id="pin-tooltip-name"></span>
+          <small id="pin-tooltip-type"></small>
+        </div>
+      </div>
+      <div class="canvas-footer">
+        <div class="row">
+          <div class="legend" aria-label="Wire colors">
+            <span style="--wire:var(--positive)"><i></i> Positive</span>
+            <span class="return" style="--wire:var(--return)"><i></i> Return</span>
+            <span style="--wire:var(--data)"><i></i> Data</span>
+            <span class="usb" style="--wire:var(--usb)"><i></i> USB</span>
+          </div>
+          <small class="mono" id="coordinates">400 × 400 mm</small>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+    <aside id="controls" aria-label="Parts and wire controls">
+      <div class="row control-tabs" role="group" aria-label="Control panels">
+        <button type="button" data-panel="parts-panel" aria-pressed="true">Parts</button>
+        <button type="button" data-panel="wires-panel" aria-pressed="false">Wires</button>
+        <button type="button" data-panel="bends-panel" aria-pressed="false">Bends</button>
+        <button type="button" data-panel="help-panel" aria-pressed="false">Help</button>
+      </div>
+      <section id="parts-panel" aria-label="Components">
+        <h2>Components</h2>
+        <div class="stack">
+          <select id="library" aria-label="Component library"></select>
+          <button id="add" class="primary" type="button">Add component</button>
+          <select id="parts" aria-label="Components on the board"></select>
+        </div>
+        <div id="part-editor" class="stack" hidden>
+          <p id="part-note" class="muted"></p>
+          <label class="stack">Label <input id="part-label" type="text" maxlength="60"></label>
+          <div class="fields">
+            <label>X (mm)<input id="part-x" type="number" step="any"></label>
+            <label>Y (mm)<input id="part-y" type="number" step="any"></label>
+            <label>Width (mm)<input id="part-width" type="number" min="1" max="380" step="any"></label>
+            <label>Depth (mm)<input id="part-height" type="number" min="1" max="380" step="any"></label>
+          </div>
+          <fieldset id="fuse-ratings" hidden>
+            <legend>Fuse ratings</legend>
+            <div id="fuse-slots" class="fields"></div>
+          </fieldset>
+          <div class="row">
+            <button id="rotate" type="button">Rotate 90°</button>
+            <button id="duplicate" type="button">Duplicate</button>
+            <button id="remove-part" type="button">Remove</button>
+          </div>
+          <div class="row" role="group" aria-label="Component stacking">
+            <button id="move-backward" type="button">Move backward</button>
+            <button id="move-forward" type="button">Move forward</button>
+          </div>
+        </div>
+      </section>
+      <section id="wires-panel" aria-label="Wire routing" hidden>
+        <h2>Wire routing</h2>
+        <div class="fields">
+          <label>Conductor
+            <select id="wire-kind">
+              <option value="positive">Positive (red)</option><option value="return">Return (black)</option>
+              <option value="data">Data (blue)</option><option value="usb">USB (purple)</option>
+            </select>
+          </label>
+          <label>Routing
+            <select id="route-mode">
+              <option value="horizontal">90° · X first</option><option value="vertical">90° · Y first</option>
+              <option value="free">Free angle</option>
+            </select>
+          </label>
+        </div>
+        <div class="stack">
+          <label class="stack">Start terminal <select id="from"></select></label>
+          <label class="stack">End terminal <select id="to"></select></label>
+          <div class="row">
+            <button id="start" type="button">Start route</button>
+            <button id="connect" type="button">Connect</button>
+            <button id="cancel" type="button" hidden>Cancel</button>
+          </div>
+          <small id="terminal-info"></small>
+        </div>
+        <select id="wires" aria-label="Wires on the board"></select>
+      </section>
+      <section id="bends-panel" aria-label="Wire and bend editing" hidden>
+        <h2>Edit route</h2>
+        <p id="no-wire" class="muted">Select a wire on the board or in Wires to edit its bends.</p>
+        <div id="wire-editor" class="stack" hidden>
+          <small id="route-info"></small>
+          <label class="stack">Bend <select id="bends"></select></label>
+          <div id="bend-fields" class="fields" hidden>
+            <label>X (mm)<input id="bend-x" type="number" min="0" max="400" step="any"></label>
+            <label>Y (mm)<input id="bend-y" type="number" min="0" max="400" step="any"></label>
+          </div>
+          <div class="row">
+            <button id="insert" type="button" aria-pressed="false">Insert bend</button>
+            <button id="remove-bend" type="button">Remove bend</button>
+            <button id="remove-wire" type="button">Remove wire</button>
+          </div>
+        </div>
+      </section>
+      <section id="help-panel" aria-label="Routing controls" hidden>
+          <h2>Routing controls</h2>
+          <small>In Wire mode, select a terminal, click to place bends, then select the end terminal. Backspace removes the last draft bend. Escape cancels the draft.</small>
+          <small>In Select mode, click a wire and drag its bend handles. Insert bend adds a handle on the selected wire. With snap on, nearby right-angle bends line up. Hold Shift to bypass grid and alignment snapping.</small>
+          <small>Use the arrow keys to nudge a selected component by one screen pixel. Zoom in for dense headers. X-first routes make each first leg horizontal.</small>
+          <small>In Select or Wire mode, hover over a pin to identify it. Use Move forward and Move backward in Parts to set the stacking order.</small>
+          <small>Use two fingers on a trackpad over the board to pan. Pinch to zoom, or use the zoom buttons. Use Controls to show or hide the inspector.</small>
+          <small>Board coordinates are measured from the outer rear-left corner. Use the part dimensions to replace estimated footprints with your measurements.</small>
+          <small>Layout planning only. The drawing does not check electrical connections, clearances, or cable ratings.</small>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const BOARD = 400;
+  const INSIDE = 10;
+  const VERSION = 3;
+  const STORAGE = 'pinballctl.test-bench.wiring.v1';
+  const styles = { positive: '#bc272b', return: '#181b20', data: '#1264ac', usb: '#743b9d' };
+  const modes = ['horizontal', 'vertical', 'free'];
+  const snaps = [0, 1, 2.5, 5, 10];
+  const arrowSteps = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  const pin = (id, label, x, y, note = '') => ({ id, label, x, y, note });
+  const grid = (labels, x, y, dx, dy) => labels.map((label, index) =>
+    pin(label, label, x + dx * index, y + dy * index));
+  const fuseRows = [-28.5, -9.5, 9.5, 28.5];
+  const fuseRatings = [2, 3, 5, 7.5, 10, 15, 20, 25, 30, 35, 40];
+
+  const espLeft = ['3V3', 'EN', 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, '5V'];
+  const espRight = [43, 44, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, 'GND'];
+  const espNotes = {
+    0: 'Boot strapping and BOOT switch.', 2: 'Onboard indicator.',
+    3: 'Boot strapping.', 19: 'Native USB D+.', 20: 'Native USB D−.',
+    35: 'Reserved by octal PSRAM.', 36: 'Reserved by octal PSRAM.', 37: 'Reserved by octal PSRAM.',
+    39: 'External JTAG MTCK.', 40: 'External JTAG MTDO.', 41: 'External JTAG MTDI.', 42: 'External JTAG MTMS.',
+    43: 'UART0 TX / USB-to-serial bridge.', 44: 'UART0 RX / USB-to-serial bridge.',
+    45: 'Boot strapping.', 46: 'Boot strapping.', 48: 'Onboard RGB LED.'
+  };
+  function espBank(names, side) {
+    const bank = side < 0 ? 'L' : 'R';
+    return names.flatMap((name, index) => {
+      const row = index + 1;
+      const y = -28.6 + index * 2.54;
+      const signal = typeof name === 'number' ? 'GPIO' + name : name;
+      const note = espNotes[name] || '';
+      return [
+        pin(bank + row + '-S', signal + ' · S screw', side * 40, y, note),
+        pin(bank + row + '-header', signal + ' · S header', side * 35, y, note),
+        pin(bank + row + '-5V0', bank + row + ' · 5V0 header', side * 32.4, y, 'Breakout 5V0 bus from the external DC input.'),
+        pin(bank + row + '-GND', bank + row + ' · GND header', side * 29.8, y)
+      ];
+    });
+  }
+  function espAuxiliary(name, x) {
+    return Array.from({ length: 8 }, (_, i) => pin(name + '-' + (i + 1), name + ' auxiliary header ' + (i + 1),
+      x + (i % 4 - 1.5) * 2.54, 27.5 + Math.floor(i / 4) * 2.54));
+  }
+  function railPins() {
+    return ['A', 'B'].flatMap((name, i) => {
+      const x = i ? 5.2 : -5.2;
+      const endX = i ? 2.55 : -2.55;
+      return [
+        pin(name + '-rear', name + ' · rear end', endX, -37),
+        ...Array.from({ length: 12 }, (_, row) => pin(name + (row + 1), name + ' · tap ' + (row + 1), x, -28 + row * 5.08)),
+        pin(name + '-front', name + ' · front end', endX, 37)
+      ];
+    });
+  }
+  function dipPins(labels) {
+    const half = labels.length / 2;
+    return labels.map((name, i) => {
+      const x = ((i < half ? i : labels.length - 1 - i) - (half - 1) / 2) * 2.54;
+      return pin('pin' + (i + 1), (i + 1) + ' · ' + name, x, i < half ? 3.81 : -3.81);
+    });
+  }
+  const buttonPullRows = ['1', '2', '3', '4', '5'];
+  const buttonPullPins = [
+    pin('3V3 IN', '3V3 input · A1', -10.16, -10.16),
+    pin('GND IN', 'Common GND · A2', -10.16, -7.62),
+    pin('3V3 OUT', '3V3 feed-through · I1', 10.16, -10.16),
+    pin('GND OUT', 'GND feed-through · I2', 10.16, -7.62),
+    ...buttonPullRows.flatMap((channel, i) => [
+      pin('IN ' + channel, 'CH ' + channel + ' · Controller input', -10.16, i * 2.54),
+      pin('OUT ' + channel, 'CH ' + channel + ' · Button NO', 10.16, i * 2.54),
+      pin('COM ' + channel, 'CH ' + channel + ' · Common GND to button COM', -5.08 + i * 2.54, -7.62)
+    ])
+  ];
+  function expanderPins() {
+    // Adafruit 5346, viewed top-down and rotated clockwise for the bench.
+    const portA = Array.from({ length: 8 }, (_, i) => ['GPA' + i, 'A' + i]);
+    const portB = Array.from({ length: 8 }, (_, i) => ['GPB' + i, 'B' + i]);
+    const top = [['INTA', 'IA (INTA)'], ['INTB', 'IB (INTB)'], ['D0'], ['D1'], ['D2'], ...[...portB].reverse()];
+    const bottom = [['VIN'], ['GND'], ['SCL'], ['SDA'], ['RST'], ...portA];
+    const header = (row, x) => row.map(([id, label = id], i) => pin(id, label, x, -15.24 + 2.54 * i,
+      id === 'GPA7' || id === 'GPB7' ? 'Output only on this breakout.' : ''));
+    return [
+      ...header(top, 6.35), ...header(bottom, -6.35),
+      ...portA.map(([, label], i) => pin(label + '-GND', label + ' · GND pad', -3.81, -2.54 + 2.54 * i)),
+      ...portB.map(([, label], i) => pin(label + '-GND', label + ' · GND pad', 3.81, 15.24 - 2.54 * i)),
+      pin('QT-1', 'STEMMA QT · top', 0, -18.923), pin('QT-2', 'STEMMA QT · bottom', 0, 18.923)
+    ];
+  }
+  const piGpio = [
+    '3V3', '5V', 'GPIO2', '5V', 'GPIO3', 'GND', 'GPIO4', 'GPIO14', 'GND', 'GPIO15',
+    'GPIO17', 'GPIO18', 'GPIO27', 'GND', 'GPIO22', 'GPIO23', '3V3', 'GPIO24', 'GPIO10', 'GND',
+    'GPIO9', 'GPIO25', 'GPIO11', 'GPIO8', 'GND', 'GPIO7', 'ID_SD', 'ID_SC', 'GPIO5', 'GND',
+    'GPIO6', 'GPIO12', 'GPIO13', 'GND', 'GPIO19', 'GPIO16', 'GPIO26', 'GPIO20', 'GND', 'GPIO21'
+  ].map((name, i) => pin('gpio-' + (i + 1), 'Header ' + (i + 1) + ' · ' + name,
+    -32.5 + Math.floor(i / 2) * 2.54, -24 + (i % 2) * 2.54));
+
+  const library = {
+    inlet: { name: '12 V / 15 A inlet', short: '12 V IN', group: 'Power', w: 42, h: 15, shape: 'inlet',
+      note: 'Rear-wall inlet. The flange width follows the bench design. The top-view depth is estimated.',
+      pins: grid(['+', '−'], -6.5, 5, 13, 0) },
+    rocker: { name: 'Three-lug rocker', short: 'ROCKER', group: 'Power', w: 15, h: 26, shape: 'rocker',
+      note: 'Estimated footprint. Identify the three lug functions on the fitted switch.',
+      pins: grid(['Lug 1', 'Lug 2', 'Lug 3'], 5, -7, 0, 7) },
+    fuse: { name: 'Four-way fuse box', short: '4-WAY FUSE', group: 'Power', w: 52, h: 87, shape: 'fuse', fuseSlots: fuseRows,
+      pins: fuseRows.flatMap((y, i) => ['left', 'right'].map((side) =>
+        pin(side + (i + 1), 'Fuse ' + (i + 1) + ' · ' + side, side === 'left' ? -24 : 24, y))) },
+    inlineFuse: { name: 'Inline blade fuse holder', short: 'INLINE FUSE', group: 'Power', w: 33, h: 18, shape: 'fuseSingle', fuseSlots: [0],
+      note: 'Estimated holder body. The two endpoints represent its flying leads.', pins: grid(['End A', 'End B'], -16, 0, 32, 0) },
+    converter: { name: '12 V to 5 V converter', short: '12 V → 5 V', group: 'Power', w: 53, h: 50, shape: 'converter',
+      pins: grid(['12 V IN +', '12 V IN −', '5 V OUT −', '5 V OUT +'], -15, 17, 10, 0) },
+    rail: { name: 'Two-channel distribution rail', short: 'RAIL', group: 'Power', w: 24, h: 85, shape: 'rail',
+      note: 'Estimated footprint from the photo. A and B identify columns. Assign polarity in your layout.', pins: railPins() },
+    junction: { name: 'Three-way lever connector', short: 'SPLICE', group: 'Power', w: 18, h: 20, shape: 'junction',
+      note: 'Estimated footprint. All three ports represent one common node.', pins: grid(['1', '2', '3'], -5.5, 7, 5.5, 0) },
+    pi: { name: 'Raspberry Pi 5', short: 'RASPBERRY PI 5', group: 'Controllers', w: 85, h: 56, shape: 'pi',
+      pins: [...grid(['USB-C power', 'Micro HDMI 0', 'Micro HDMI 1'], -33, 26, 14, 0),
+        ...grid(['USB-A 2.0 upper', 'USB-A 2.0 lower'], 34, -19, 7, 0),
+        ...grid(['USB-A 3.0 upper', 'USB-A 3.0 lower'], 34, -3, 7, 0),
+        pin('ethernet', 'Ethernet', 41, 16), ...piGpio] },
+    piPower: { name: '52Pi EP-0225 power board', short: 'PI POWER', group: 'Power', w: 87, h: 57, shape: 'piPower',
+      note: 'Barrel leads: centre (+), sleeve (−).',
+      pins: [...grid(['VIN V (+)', 'VIN G (−)'], 17, 21, 7, 0),
+        pin('usbOut', 'USB-C PD output', -32, 26), pin('usbIn', 'USB-C PD input', 42, 7),
+        { ...pin('dcJack', 'DC barrel input', 42, 21), legacy: true },
+        pin('dcPlus', 'Barrel (+)', 42, 17.6), pin('dcMinus', 'Barrel (−)', 42, 24.4),
+        pin('vbus', '5 V VBUS output connector', 40, -17)] },
+    esp: { name: 'ESP32-S3 Lite + FNK0091', short: 'ESP32-S3 BREAKOUT', group: 'Controllers', w: 87, h: 75, shape: 'esp',
+      note: 'Freenove FNK0099 on FNK0091. Use zoom or the terminal menus for the screw banks and individual header rows.',
+      pins: [...espBank(espLeft, -1), ...espBank(espRight, 1), ...espAuxiliary('GND', -34),
+        ...espAuxiliary('3V3', 34), pin('usbLeft', 'USB-C · left socket', -5.2, 19.6, 'Match USB/UART to the fitted board marking.'),
+        pin('usbRight', 'USB-C · right socket', 5.2, 19.6, 'Match USB/UART to the fitted board marking.'),
+        pin('dcIn', 'Breakout DC barrel input', 19, 35)] },
+    strip: { name: 'WS2812B strip · 10 pixels', short: 'RGB STRIP', group: 'Lighting', w: 167, h: 10, shape: 'strip',
+      note: 'Ten pixels at 16.67 mm pitch, shown as a shortened section of the strip.',
+      pins: [...grid(['5 V IN', 'DIN', 'GND IN'], -81, -3.1, 0, 3.1),
+        ...grid(['5 V onward', 'DOUT', 'GND onward'], 81, -3.1, 0, 3.1)] },
+    rgbInterface: { name: 'Bench RGB strip interface', short: 'RGB INTERFACE', group: 'Lighting',
+      w: 40.64, h: 27.94, shape: 'rgbInterface',
+      note: 'Assembled 11 × 16 stripboard with the 74AHCT125, resistors and capacitors on board. Plan the IN and OUT harnesses here.',
+      pins: [...grid(['GND IN', 'DATA IN', '5 V IN'], -18.32, -4.2, 0, 4.2),
+        ...grid(['5 V OUT', 'DATA OUT', 'GND OUT'], 18.32, -4.2, 0, 4.2)] },
+    pixel: { name: 'Single addressable RGB pixel', short: 'RGB PIXEL', group: 'Lighting', w: 10, h: 10, shape: 'pixel',
+      note: 'Estimated single-pixel PCB. Check pad order on the fitted pixel.', pins: [
+        ...grid(['5 V', 'DI', 'GND'], -4, -3, 0, 3), pin('DO', 'DO', 4, 0)] },
+    led: { name: 'Single through-hole LED', short: 'LED', group: 'Lighting', w: 5, h: 5, shape: 'led',
+      note: 'Illustrated as a 5 mm LED. The contacts represent anode and cathode.', pins: grid(['Anode (+)', 'Cathode (−)'], -1.27, 0, 2.54, 0) },
+    panelLed: { name: '6 mm panel indicator LED', short: 'PANEL LED', group: 'Lighting', w: 8, h: 8, shape: 'led',
+      pins: grid(['LED +', 'LED −'], -2, 0, 4, 0) },
+    lamp: { name: 'Yellow 22 mm panel lamp', short: 'LAMP', group: 'Lighting', w: 24.8, h: 24.8, shape: 'lamp',
+      pins: grid(['Lamp lead A', 'Lamp lead B'], -5, 7, 10, 0) },
+    mosfet: { name: 'F5305S MOSFET module', short: 'MOSFET', group: 'Drivers and interfaces', w: 40, h: 21, shape: 'mosfet',
+      note: 'Compact drawing. The documented bench module is 47 × 25 mm. Set Width and Depth to match your part for fit checks.',
+      pins: [...grid(['Trigger +', 'Trigger −'], -18, -3.2, 0, 6.4),
+        ...grid(['DC+', 'DC−', 'OUT+', 'OUT−'], 18, -7.05, 0, 4.7)] },
+    buffer: { name: 'SN74AHCT125N pixel buffer', short: 'AHCT125', group: 'Drivers and interfaces', w: 19.3, h: 9.4, shape: 'chip',
+      pins: dipPins(['1OE (active low)', '1A', '1Y', '2OE (active low)', '2A', '2Y', 'GND', '3Y', '3A',
+        '3OE (active low)', '4Y', '4A', '4OE (active low)', 'VCC']) },
+    level: { name: '4-channel I²C level shifter', short: 'LEVEL SHIFT', group: 'Drivers and interfaces', w: 15, h: 13, shape: 'chip',
+      pins: [...grid(['HV1', 'HV2', 'HV', 'GND (HV)', 'HV3', 'HV4'], -6.35, -5, 2.54, 0),
+        ...grid(['LV1', 'LV2', 'LV', 'GND (LV)', 'LV3', 'LV4'], -6.35, 5, 2.54, 0)] },
+    buttonPullup: { name: 'Five-channel 3.3 V button pull-up board', short: 'BUTTON PULL-UPS',
+      group: 'Drivers and interfaces', w: 22.86, h: 22.86, shape: 'buttonPullup',
+      note: 'Bench 9 × 9 stripboard with five 4.7 kΩ pull-ups. Each IN and OUT pair shares a signal row, and the COM pads share the ground row.',
+      pins: buttonPullPins },
+    pwm: { name: 'PCA9685 16-channel PWM board', short: 'PCA9685', group: 'Drivers and interfaces', w: 62, h: 25, shape: 'pwm',
+      note: 'Typical board footprint. Check the fitted PCB and its power connector positions.',
+      pins: [...grid(['GND I²C', 'OE', 'SCL', 'SDA', 'VCC', 'V+'], -29, -7.5, 0, 2.54),
+        ...grid(['Power V+', 'Power GND'], 1, -10, 5.08, 0),
+        ...Array.from({ length: 16 }, (_, i) => ['GND', 'V+', 'PWM'].map((signal, j) =>
+          pin(i + '-' + signal, 'CH' + i + ' · ' + signal, -18 + i * 2.95, 4 + j * 2.54))).flat()] },
+    expander: { name: 'Adafruit MCP23017 I²C expander', short: 'MCP23017', group: 'Drivers and interfaces', w: 17.78, h: 43.18, shape: 'expander',
+      note: 'Adafruit 5346 STEMMA QT breakout. Dimensions and pad positions follow the manufacturer’s PCB drawing.',
+      pins: expanderPins() },
+    lcd: { name: 'LCD1602 I²C display', short: 'LCD1602', group: 'Controls and sensors', w: 80, h: 36, shape: 'lcd',
+      pins: grid(['GND', 'VCC', 'SDA', 'SCL'], -35, -4, 0, 2.54) },
+    button: { name: '12 mm illuminated pushbutton', short: 'BUTTON', group: 'Controls and sensors', w: 14, h: 14, shape: 'button',
+      pins: [pin('com', 'Switch COM', -3.5, 3), pin('no', 'Switch NO', 3.5, 3),
+        pin('led+', 'LED +', -3.5, -3), pin('led-', 'LED −', 3.5, -3)] },
+    tx: { name: 'Break-beam emitter', short: 'IR TX', group: 'Controls and sensors', w: 20, h: 10, shape: 'sensor',
+      pins: grid(['V+', 'GND'], -8, -2.5, 0, 5) },
+    rx: { name: 'Break-beam receiver', short: 'IR RX', group: 'Controls and sensors', w: 20, h: 10, shape: 'sensor',
+      pins: grid(['V+', 'OUT', 'GND'], -8, -3, 0, 3) },
+    accelerometer: { name: 'GY-45 accelerometer', short: 'GY-45', group: 'Controls and sensors', w: 15, h: 13, shape: 'chip',
+      note: 'Estimated footprint. Match the GY-45 revision and silkscreen.', pins: grid(['VCC', 'GND', 'SCL', 'SDA', 'INT1', 'INT2'], -6.35, 5, 2.54, 0) },
+    magnet: { name: 'KK-P20/15 holding magnet', short: 'MAGNET', group: 'Actuators', w: 20, h: 20, shape: 'magnet',
+      note: 'Proposed trap actuator. The contacts represent its two flying leads.', pins: grid(['Lead A', 'Lead B'], -4, 6, 8, 0) },
+    solenoid: { name: 'HS-1564B launcher solenoid', short: 'SOLENOID', group: 'Actuators', w: 64, h: 30, shape: 'solenoid',
+      note: 'Estimated body envelope for the proposed launcher. Leave space for the plunger and mounting hardware.',
+      pins: grid(['Coil lead A', 'Coil lead B'], -28, -4, 0, 8) },
+    resistor: { name: 'Axial resistor', short: 'RESISTOR', group: 'Discrete parts', w: 10, h: 2.5, shape: 'resistor',
+      pins: grid(['A', 'B'], -4.8, 0, 9.6, 0) },
+    diode: { name: '1N4007 diode', short: 'DIODE', group: 'Discrete parts', w: 13, h: 2.7, shape: 'diode',
+      pins: grid(['Anode', 'Cathode (band)'], -6.4, 0, 12.8, 0) },
+    capacitor: { name: '470 µF electrolytic capacitor', short: '470 µF', group: 'Discrete parts', w: 8, h: 8, shape: 'capacitor',
+      note: 'Estimated body diameter. Check the fitted part.', pins: grid(['+', '−'], -1.75, 0, 3.5, 0) }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('board');
+  const ctx = canvas.getContext('2d');
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const mm = (value) => Math.round(value * 100) / 100;
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+  const point = (x, y) => ({ x: mm(x), y: mm(y) });
+  const same = (a, b) => Math.abs(a.x - b.x) < .011 && Math.abs(a.y - b.y) < .011;
+  const inRange = (n, min, max) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
+  const partId = (key) => key.slice(0, key.indexOf('|'));
+  const past = [];
+  const future = [];
+  const compactControls = matchMedia('(max-width: 815px)');
+  let state;
+  let tool = 'select';
+  let selectedPart = '';
+  let selectedWire = '';
+  let selectedBend = -1;
+  let inserting = false;
+  let draft = null;
+  let hover = null;
+  let drag = null;
+  let width = 0;
+  let height = 0;
+  let view = { zoom: 1, x: 0, y: 0 };
+  const pinLookup = new Map();
+  const pinGaps = new Map(Object.values(library).flatMap(({ pins }) =>
+    pins.map((terminal) => [terminal, pins.reduce((gap, other) =>
+      other === terminal ? gap : Math.min(gap, distance(terminal, other)), Infinity)])));
+
+  function starter() {
+    const parts = [];
+    function add(type, x, y, label, turns = 0) {
+      parts.push({ id: 'p' + (parts.length + 1), type, x, y, turns, label: label || library[type].short,
+        w: library[type].w, h: library[type].h });
+    }
+    add('inlet', 68, 10);
+    add('rocker', 10, 51);
+    add('fuse', 55, 93);
+    add('rail', 106, 94, 'RAIL 1');
+    add('converter', 153, 69);
+    add('rail', 194, 94, 'RAIL 2');
+    add('piPower', 261, 57);
+    add('pi', 263, 139);
+    add('esp', 339, 231);
+    add('strip', 106, 239);
+    add('mosfet', 54, 166, 'MOSFET L');
+    add('mosfet', 54, 200, 'MOSFET R');
+    add('lamp', 24, 356, 'LAMP L');
+    add('lamp', 376, 356, 'LAMP R');
+    add('lcd', 195, 346);
+    add('pwm', 291, 341);
+    add('level', 209, 226);
+    add('buffer', 163, 209);
+    add('expander', 274, 247);
+    add('resistor', 137, 208);
+    add('capacitor', 186, 222);
+    add('inlineFuse', 122, 34);
+    add('junction', 156, 120);
+    for (let i = 0; i < 6; i++) add('panelLed', 148 + i * 19, 321, 'STATUS ' + (i + 1));
+    add('led', 92, 270, 'SINGLE LED');
+    add('pixel', 117, 269);
+    for (let i = 0; i < 10; i++) add('button', 44 + i * 34.5, 379, 'BTN ' + (i + 1));
+    for (let i = 0; i < 8; i++) {
+      add('tx', 27 + i * 31, 283, 'TX ' + (i + 1));
+      add('rx', 27 + i * 31, 304, 'RX ' + (i + 1));
+    }
+    return { version: VERSION, parts, wires: [], next: parts.length + 1, settings: { snap: 2.5, kind: 'positive', mode: 'horizontal' } };
+  }
+
+  function validate(data) {
+    if (!data || ![1, 2, VERSION].includes(data.version) || !Array.isArray(data.parts) || !Array.isArray(data.wires) ||
+        data.parts.length > 350 || data.wires.length > 1200 || !Number.isSafeInteger(data.next) ||
+        data.next < 1 || data.next > 10000000) throw new Error('Unsupported or malformed Wiring file.');
+    const ids = new Set();
+    const endpoints = new Set();
+    let largestId = 0;
+    function register(id, prefix) {
+      if (typeof id !== 'string' || !/^[pw][1-9][0-9]{0,7}$/.test(id) || !id.startsWith(prefix) || ids.has(id)) {
+        throw new Error('Missing or duplicate item ID.');
+      }
+      ids.add(id);
+      largestId = Math.max(largestId, Number(id.slice(1)));
+    }
+    const parts = data.parts.map((part) => {
+      if (!part || typeof part.type !== 'string') throw new Error('Invalid component.');
+      if (!Object.hasOwn(library, part.type)) {
+        throw new Error('This layout uses a component type unavailable here. Open the latest Wiring page.');
+      }
+      if (typeof part.label !== 'string' || part.label.length > 60 ||
+          !inRange(part.x, 0, BOARD) || !inRange(part.y, 0, BOARD) ||
+          !inRange(part.w, 1, 380) || !inRange(part.h, 1, 380) || ![0, 1, 2, 3].includes(part.turns)) {
+        throw new Error('Invalid component or dimensions.');
+      }
+      register(part.id, 'p');
+      for (const terminal of library[part.type].pins) endpoints.add(part.id + '|' + terminal.id);
+      const { id, type, label, x, y, w, h, turns } = part;
+      if (data.version === 1 && type === 'expander' && w === 25 && h === 40) {
+        return { id, type, label, x, y, w: library.expander.w, h: library.expander.h, turns };
+      }
+      if (data.version < 3 && type === 'mosfet' && w === 47 && h === 25) {
+        return { id, type, label, x, y, w: library.mosfet.w, h: library.mosfet.h, turns };
+      }
+      const layoutPart = { id, type, label, x, y, w, h, turns };
+      if (part.fuseRatings !== undefined) {
+        const ratings = part.fuseRatings;
+        const slots = library[type].fuseSlots;
+        if (!slots || !Array.isArray(ratings) || ratings.length !== slots.length ||
+            !ratings.every((rating) => rating === null || fuseRatings.includes(rating))) {
+          throw new Error('Invalid fuse ratings.');
+        }
+        layoutPart.fuseRatings = [...ratings];
+      }
+      return layoutPart;
+    });
+    const pairs = new Set();
+    const wires = data.wires.map((wire) => {
+      if (!wire || !endpoints.has(wire.from) || !endpoints.has(wire.to) || wire.from === wire.to ||
+          !Object.hasOwn(styles, wire.kind) || !modes.includes(wire.mode) ||
+          !Array.isArray(wire.via) || wire.via.length > 160 ||
+          !wire.via.every((p) => p && inRange(p.x, 0, BOARD) && inRange(p.y, 0, BOARD))) {
+        throw new Error('Invalid wire, terminal, or bend.');
+      }
+      register(wire.id, 'w');
+      const pair = JSON.stringify([wire.from, wire.to].sort());
+      if (pairs.has(pair)) throw new Error('The same terminals are connected twice.');
+      pairs.add(pair);
+      const { id, from, to, kind, mode, via } = wire;
+      return { id, from, to, kind, mode, via: via.map((p) => point(p.x, p.y)) };
+    });
+    const { snap, kind, mode } = data.settings || {};
+    if (!snaps.includes(snap) || !Object.hasOwn(styles, kind) || !modes.includes(mode) || data.next <= largestId) {
+      throw new Error('Invalid settings or item numbering.');
+    }
+    return { version: VERSION, parts, wires, next: data.next, settings: { snap, kind, mode } };
+  }
+
+  function status(message, error = false) {
+    $('status').textContent = message;
+    $('status').toggleAttribute('data-error', error);
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE, JSON.stringify(state));
+      $('storage').textContent = 'Saved locally';
+      $('storage').removeAttribute('data-error');
+    } catch {
+      $('storage').textContent = 'Local storage unavailable · export to save';
+      $('storage').setAttribute('data-error', '');
+    }
+  }
+
+  function load() {
+    try {
+      const saved = localStorage.getItem(STORAGE);
+      state = saved ? validate(JSON.parse(saved)) : starter();
+      $('storage').textContent = saved ? 'Saved locally' : 'Ready to edit';
+    } catch {
+      state = starter();
+      $('storage').textContent = 'Previous layout unavailable';
+      $('storage').setAttribute('data-error', '');
+      status('Opened the starter layout. You can import a saved JSON file.', true);
+    }
+  }
+
+  function resetSelection() {
+    selectedPart = '';
+    selectedWire = '';
+    selectedBend = -1;
+    inserting = false;
+    draft = null;
+    $('from').value = '';
+    $('to').value = '';
+  }
+
+  function record(previous, message) {
+    past.push(previous);
+    if (past.length > 40) past.shift();
+    future.length = 0;
+    save();
+    refresh();
+    if (message) status(message);
+  }
+
+  function edit(change, message) {
+    const previous = copy(state);
+    change();
+    record(previous, message);
+  }
+
+  function undoRedo(source, target, message) {
+    if (!source.length) return;
+    target.push(copy(state));
+    state = source.pop();
+    resetSelection();
+    save();
+    refresh();
+    status(message);
+  }
+
+  function addOption(parent, value, text) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = text;
+    parent.append(option);
+  }
+
+  function optionsFor(select, prompt, options, value) {
+    select.replaceChildren();
+    addOption(select, '', prompt);
+    for (const [key, label] of options) addOption(select, key, label);
+    select.value = value;
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+  }
+
+  function groupOptions(select, groups, value, prompt) {
+    select.replaceChildren();
+    if (prompt) addOption(select, '', prompt);
+    for (const [label, entries] of groups) {
+      const group = document.createElement('optgroup');
+      group.label = label;
+      for (const [key, text] of entries) addOption(group, key, text);
+      select.append(group);
+    }
+    if (value) select.value = value;
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+  }
+
+  function initLibrary() {
+    const groups = new Map();
+    for (const [key, definition] of Object.entries(library)) {
+      if (!groups.has(definition.group)) groups.set(definition.group, []);
+      groups.get(definition.group).push([key, definition.name]);
+    }
+    groupOptions($('library'), groups, 'led');
+  }
+
+  const activePart = () => state.parts.find((item) => item.id === selectedPart);
+  const activeWire = () => state.wires.find((item) => item.id === selectedWire);
+  const labelFor = (key) => {
+    const entry = pinLookup.get(key);
+    return entry ? entry.part.label + ' · ' + entry.pin.label : '';
+  };
+
+  function rebuildPins() {
+    pinLookup.clear();
+    state.parts.forEach((part, layer) => {
+      for (const terminal of library[part.type].pins) {
+        pinLookup.set(part.id + '|' + terminal.id, { part, pin: terminal, layer });
+      }
+    });
+  }
+
+  function terminalRole({ part, pin: terminal }) {
+    const { id, label, note } = terminal;
+    if (/\bGND\b/.test(label)) return 'Ground / return';
+    if (/\bSDA\b/.test(label)) return 'I²C data';
+    if (/\bSCL\b/.test(label)) return 'I²C clock';
+    if (['DIN', 'DI', 'DATA IN'].includes(id)) return 'Data input';
+    if (['DOUT', 'DO', 'DATA OUT'].includes(id)) return 'Data output';
+    if (/\bGPIO\d+\b/.test(label) || /^GP[AB]\d$/.test(id)) return note.startsWith('Reserved') ? note : 'GPIO signal';
+    if (/\bPWM\b/.test(label)) return 'PWM signal';
+    if (part.type === 'buttonPullup' && /^(?:IN|OUT) \d$/.test(id)) return '3.3 V button signal';
+    if (part.type === 'level' && /^(?:HV|LV)[1-4]$/.test(id)) return 'Logic signal';
+    if (part.type === 'rx' && id === 'OUT') return 'Sensor signal output';
+    if (/\bSTEMMA QT\b/.test(label)) return 'I²C connector';
+    if (/\bUSB-C (?:power|PD)\b|\bDC barrel input\b/.test(label)) return 'Power connector';
+    if (/\bUSB-C\b/.test(label)) return 'USB connector';
+    if (/\b(?:USB-A|HDMI|Ethernet)\b/.test(label)) return 'Data connector';
+    if (/^Trigger [+−]$/.test(label)) return 'Control input ' + label.at(-1);
+    if (/^OUT[+−]$/.test(label)) return 'Load output ' + label.at(-1);
+    if (/−\)?$/.test(label)) return 'Negative (−)';
+    if (/\+\)?$|\b(?:VIN|VCC|VBUS|3V3|5V0?|HV|LV)\b|\b\d+ V\b/.test(label)) return 'Positive (+)';
+    if (['rocker', 'rail', 'fuse', 'inlineFuse', 'junction'].includes(part.type)) return 'Polarity unassigned';
+    return '';
+  }
+
+  function updateTerminalInfo(key) {
+    const entry = pinLookup.get(key);
+    $('terminal-info').textContent = entry ? labelFor(key) + (entry.pin.note ? ' · ' + entry.pin.note : '') : '';
+  }
+
+  function updateWireControls() {
+    const wire = activeWire();
+    $('wire-kind').value = wire?.kind || state.settings.kind;
+    $('route-mode').value = wire?.mode || state.settings.mode;
+    $('wire-editor').hidden = !wire;
+    $('no-wire').hidden = Boolean(wire);
+    $('cancel').hidden = !draft;
+    $('insert').setAttribute('aria-pressed', String(inserting));
+    if (!wire) return;
+    const points = route(wire);
+    const length = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0);
+    $('route-info').textContent = labelFor(wire.from) + ' → ' + labelFor(wire.to) + ' · ' + mm(length) + ' mm drawn';
+    optionsFor($('bends'), 'Select a bend', wire.via.map((p, i) => [String(i), (i + 1) + ' · ' + p.x + ', ' + p.y + ' mm']),
+      selectedBend >= 0 ? String(selectedBend) : '');
+    const bend = wire.via[selectedBend];
+    $('bend-fields').hidden = !bend;
+    $('remove-bend').disabled = !bend;
+    if (bend) {
+      $('bend-x').value = bend.x;
+      $('bend-y').value = bend.y;
+    }
+  }
+
+  function refreshFuseRatings(part) {
+    const slots = part ? library[part.type].fuseSlots : null;
+    $('fuse-ratings').hidden = !slots;
+    if (!slots) return;
+    Array.from($('fuse-slots').children).forEach((label, i) => {
+      label.hidden = i >= slots.length;
+      label.querySelector('select').value = part.fuseRatings?.[i] ?? '';
+    });
+  }
+
+  function refresh() {
+    rebuildPins();
+    const part = activePart();
+    $('undo').disabled = !past.length;
+    $('redo').disabled = !future.length;
+    $('snap').value = state.settings.snap;
+    $('part-editor').hidden = !part;
+    refreshFuseRatings(part);
+    optionsFor($('parts'), 'Select a placed component', state.parts.map((item) => [item.id, item.label]), selectedPart);
+    optionsFor($('wires'), 'Select a wire', state.wires.map((wire) =>
+      [wire.id, labelFor(wire.from) + ' → ' + labelFor(wire.to)]), selectedWire);
+    if (part) {
+      $('part-note').textContent = library[part.type].note || library[part.type].name;
+      $('part-label').value = part.label;
+      $('part-x').value = part.x;
+      $('part-y').value = part.y;
+      $('part-width').value = part.w;
+      $('part-height').value = part.h;
+      const index = state.parts.indexOf(part);
+      $('move-backward').disabled = index === 0;
+      $('move-forward').disabled = index === state.parts.length - 1;
+    }
+    const groups = state.parts.map((item) => [item.label, library[item.type].pins.filter((terminal) => !terminal.legacy).map((terminal) => {
+      const key = item.id + '|' + terminal.id;
+      return [key, terminal.label + (terminal.note ? ' · ' + terminal.note : '')];
+    })]);
+    for (const name of ['from', 'to']) {
+      const current = $(name).value;
+      groupOptions($(name), groups, current, 'Choose a terminal');
+    }
+    updateTerminalInfo(draft?.from || $('to').value || $('from').value);
+    updateWireControls();
+    draw();
+  }
+
+  function newId(prefix) {
+    return prefix + state.next++;
+  }
+
+  function keepOnBoard(part, x, y) {
+    const odd = part.turns % 2;
+    const inset = ['inlet', 'rocker'].includes(part.type) ? 0 : INSIDE;
+    const halfW = (odd ? part.h : part.w) / 2;
+    const halfH = (odd ? part.w : part.h) / 2;
+    part.x = mm(clamp(x, inset + halfW, BOARD - inset - halfW));
+    part.y = mm(clamp(y, inset + halfH, BOARD - inset - halfH));
+  }
+
+  function pinPosition(entry) {
+    const { part, pin: terminal } = entry;
+    const definition = library[part.type];
+    const x = terminal.x * part.w / definition.w;
+    const y = terminal.y * part.h / definition.h;
+    if (part.turns === 1) return { x: part.x - y, y: part.y + x };
+    if (part.turns === 2) return { x: part.x - x, y: part.y - y };
+    if (part.turns === 3) return { x: part.x + y, y: part.y - x };
+    return { x: part.x + x, y: part.y + y };
+  }
+
+  function snapped(p, bypass = false) {
+    const step = bypass ? 0 : state.settings.snap;
+    return point(clamp(step ? Math.round(p.x / step) * step : p.x, 0, BOARD),
+      clamp(step ? Math.round(p.y / step) * step : p.y, 0, BOARD));
+  }
+
+  function bendPosition(wire, index, position, bypass) {
+    const result = snapped(position, bypass);
+    const tolerance = Math.min(state.settings.snap, 2.5);
+    if (bypass || !tolerance || wire.mode === 'free') return result;
+
+    const previous = wire.via[index - 1] || pinPosition(pinLookup.get(wire.from));
+    const next = wire.via[index + 1] || (wire.to ? pinPosition(pinLookup.get(wire.to)) : null);
+    for (const axis of ['x', 'y']) {
+      const value = result[axis];
+      let nearest = tolerance + .01;
+      for (const anchor of [previous, next]) {
+        if (!anchor) continue;
+        const distance = Math.abs(value - anchor[axis]);
+        if (distance < nearest) {
+          nearest = distance;
+          result[axis] = mm(anchor[axis]);
+        }
+      }
+    }
+    return result;
+  }
+
+  function route(wire, end = null) {
+    const start = pinLookup.get(wire.from);
+    const destination = wire.to ? pinPosition(pinLookup.get(wire.to)) : end;
+    const anchors = [pinPosition(start), ...wire.via];
+    if (destination) anchors.push(destination);
+    const visited = [];
+    anchors.forEach((p, index) => {
+      const before = anchors[index - 1];
+      if (before && wire.mode !== 'free' && Math.abs(p.x - before.x) > .011 && Math.abs(p.y - before.y) > .011) {
+        const corner = wire.mode === 'horizontal' ? { x: p.x, y: before.y } : { x: before.x, y: p.y };
+        visited.push({ ...corner, span: index - 1 });
+      }
+      if (!before || !same(before, p)) visited.push({ ...p, span: index - 1, bend: index - 1 });
+    });
+    return visited;
+  }
+
+  function geometry() {
+    const side = Math.min(width, height);
+    const scale = (side - Math.min(32, side * .12)) / BOARD * view.zoom;
+    return { scale, left: (width - BOARD * scale) / 2 + view.x, top: (height - BOARD * scale) / 2 + view.y };
+  }
+
+  function onScreen(p) {
+    const { scale, left, top } = geometry();
+    return { x: left + p.x * scale, y: top + p.y * scale };
+  }
+
+  function toBoard(x, y) {
+    const { scale, left, top } = geometry();
+    return { x: (x - left) / scale, y: (y - top) / scale };
+  }
+
+  function pointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    return { x, y, board: toBoard(x, y) };
+  }
+
+  function distance(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  function nearestPin(p) {
+    let radius = width < 510 ? 9 : 8;
+    let found = '';
+    for (const [key, entry] of pinLookup) {
+      if (entry.pin.legacy) continue;
+      const position = pinPosition(entry);
+      const d = distance(p, onScreen(position));
+      if (d < radius && pinIsExposed(entry, position)) {
+        radius = d;
+        found = key;
+      }
+    }
+    return found;
+  }
+
+  function partContains(part, p, minimum = 0) {
+    const odd = part.turns % 2;
+    return Math.abs(p.x - part.x) <= Math.max((odd ? part.h : part.w) / 2, minimum) &&
+      Math.abs(p.y - part.y) <= Math.max((odd ? part.w : part.h) / 2, minimum);
+  }
+
+  function pinIsExposed(entry, position) {
+    for (let i = entry.layer + 1; i < state.parts.length; i++) {
+      if (partContains(state.parts[i], position)) return false;
+    }
+    return true;
+  }
+
+  function hitPart(p) {
+    return state.parts.findLast((part) => partContains(part, p, 3));
+  }
+
+  function project(p, a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const denominator = dx * dx + dy * dy;
+    const t = denominator ? clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / denominator, 0, 1) : 0;
+    return { x: a.x + dx * t, y: a.y + dy * t };
+  }
+
+  function wireHit(p, onlyWire = null) {
+    let threshold = 7;
+    let result = null;
+    for (const wire of onlyWire ? [onlyWire] : [...state.wires].reverse()) {
+      const points = route(wire);
+      for (let i = 1; i < points.length; i++) {
+        const at = project(p, onScreen(points[i - 1]), onScreen(points[i]));
+        const d = distance(at, p);
+        if (d < threshold) {
+          threshold = d;
+          result = { wire, at: toBoard(at.x, at.y), span: points[i].span };
+        }
+      }
+    }
+    return result;
+  }
+
+  function rect(x, y, w, h, radius, fill, stroke = null, lineWidth = .65) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function dot(x, y, radius, fill, stroke = null, lineWidth = .5) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function line(points, color, lineWidth = .65) {
+    if (points.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (const p of points.slice(1)) ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+
+  function caption(text, x, y, size, color) {
+    ctx.font = '600 ' + size + 'px ui-monospace, SFMono-Regular, Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+
+  function cabinet({ scale, left, top }) {
+    ctx.fillStyle = '#0b1520';
+    ctx.fillRect(0, 0, width, height);
+    ctx.save();
+    ctx.translate(left, top);
+    ctx.scale(scale, scale);
+    rect(0, 0, BOARD, BOARD, 2, '#947050', '#ad896b');
+    rect(3, 3, 394, 394, 1.8, '#805d42', '#ac8663');
+    rect(INSIDE, INSIDE, 380, 380, .8, '#d0bd9e', '#8c6f52');
+    for (let i = 10; i <= 390; i += 10) {
+      const color = i % 50 === 0 ? '#aa9378' : '#beaa8d';
+      const weight = i % 50 === 0 ? .55 : .3;
+      line([point(i, 10), point(i, 390)], color, weight);
+      line([point(10, i), point(390, i)], color, weight);
+    }
+    for (const x of [5.3, 394.7]) for (const y of [5.3, 394.7]) {
+      dot(x, y, 2.3, '#b99b77', '#584c3c');
+      line([point(x - 1, y + 1), point(x + 1, y - 1)], '#6c5540', .55);
+    }
+    ctx.restore();
+    if (view.zoom <= 1.01) {
+      const center = left + BOARD * scale / 2;
+      caption('REAR', center, top - 8, 10, '#a4b3c2');
+      caption('FRONT', center, top + BOARD * scale + 8, 10, '#a4b3c2');
+    }
+  }
+
+  function holes(w, h, inset = 4) {
+    for (const x of [-w / 2 + inset, w / 2 - inset]) {
+      for (const y of [-h / 2 + inset, h / 2 - inset]) dot(x, y, 1.5, '#17242a', '#bcc6bd', .55);
+    }
+  }
+
+  function controller(shape, w, h) {
+    if (shape === 'pi') {
+      rect(-41, -27, 82, 54, 3, '#297c57', '#18553d');
+      holes(82, 54, 3.5);
+      rect(-35, -26, 53, 7.2, 1, '#213231');
+      rect(-21, -11, 17, 16, 1.5, '#b8c0b8', '#e9ede5');
+      rect(3, -9, 14, 12, 1, '#293a39');
+      rect(20, 6, 11, 11, 1, '#293a39');
+      for (const y of [-24, -8, 8]) rect(29, y, 14, y === 8 ? 17 : 10, .9, '#b9c3c5', '#e4ebeb');
+      for (const x of [-33, -19, -5]) rect(x - 4.7, 22, 9.4, 6, 1, '#b9c3c5', '#e4ebeb');
+    } else if (shape === 'esp') {
+      rect(-w / 2, -h / 2, w, h, 3, '#222b2b', '#10191a');
+      holes(w, h, 3);
+      for (const x of [-40, 40]) rect(x - 2.5, -30, 5, 51, .8, '#498985', '#76b3a5');
+      for (const x of [-32.4, 32.4]) rect(x - 1.1, -30, 2.2, 51, .55, '#783d3c');
+      for (const x of [-35, 35]) rect(x - 1.1, -30, 2.2, 51, .55, '#867536');
+      rect(-12.3, -34, 24.6, 55, 1.6, '#9c322c', '#c35e4f');
+      rect(-8, -35, 16, 9, 1.1, '#202727');
+      rect(-9, -26, 18, 19, 1.3, '#b7bfbd', '#edf0e9');
+      rect(-5, 2, 10, 7, .9, '#323a3b');
+      for (const x of [-5.2, 5.2]) rect(x - 3.4, 15, 6.8, 6, .8, '#b9c3c5');
+      for (const x of [-34, 34]) rect(x - 5.1, 25.5, 10.2, 7.5, 1.1, '#151b1b', '#4c5b58');
+      rect(14, 24, 11, 13, 1.2, '#14191b', '#535c5d');
+      rect(-23, 25, 12, 10, 1.1, '#57605b', '#abb5a8');
+    } else {
+      rect(-w / 2, -h / 2, w, h, 3, '#283238', '#1a252d');
+      holes(w, h, 3.5);
+      rect(-4, -10, 17, 17, 1.8, '#3e4a4e', '#839395');
+      for (const x of [-24, 6, 20]) rect(x, -16, 6, 4, .65, '#aeb8b6');
+      dot(22, -6, 4.4, '#a9b4b1', '#d1d8d4');
+      rect(33, -24, 10, 12, 1.1, '#e1dbc6');
+      rect(-38, 22, 12, 6, 1, '#b9c3c5');
+      rect(36, 3, 7.5, 8, 1, '#aab9ba');
+      rect(34, 15, 9.5, 11, 1, '#12191b', '#596361');
+    }
+  }
+
+  function paintShape(def, ratings) {
+    const { w, h, shape } = def;
+    const left = -w / 2;
+    const top = -h / 2;
+    if (['pi', 'piPower', 'esp'].includes(shape)) {
+      controller(shape, w, h);
+    } else if (shape === 'fuse' || shape === 'fuseSingle') {
+      rect(left, top, w, h, 4, '#293237', '#17252a');
+      rect(left + 4, top + 3, w - 8, h - 6, 3, '#47565a', '#99a7a6');
+      const inset = shape === 'fuse' ? 9 : 6;
+      def.fuseSlots.forEach((y, i) => {
+        rect(left, y - 2, w, 4, 1, '#ac874d');
+        rect(left + inset, y - 5, w - 2 * inset, 10, 2, '#3b6c79', '#98b9bd');
+        if (ratings?.[i] != null) caption(ratings[i] + ' A', 0, y, 6.2, '#fff0d7');
+      });
+    } else if (shape === 'rail') {
+      rect(left, top, w, h, 1.2, '#2b7958', '#265a4a');
+      for (const x of [-5.2, 5.2]) {
+        rect(x - 4, -32, 8, 64, .8, '#3876a0', '#255272');
+        for (let y = -30.5; y < 32; y += 5.08) line([point(x - 3.8, y), point(x + 3.8, y)], '#285774', .38);
+      }
+      for (const y of [-37, 37]) rect(-5.5, y - 3, 11, 6, .7, '#3876a0', '#255272');
+    } else if (shape === 'converter' || shape === 'inlet' || shape === 'rocker') {
+      rect(left, top, w, h, 2.7, '#222c33', '#15222a');
+      rect(left + 2, top + 2, w - 4, h * .58, 1.5, shape === 'rocker' ? '#8d3840' : '#36434b', '#505e61');
+      if (shape === 'converter') {
+        for (const terminal of def.pins) rect(terminal.x - 4.6, 11.5, 9.2, 11.5, 1, '#535e62');
+        caption('DC–DC', 0, -5, 4, '#bac9c9');
+      }
+    } else if (shape === 'expander') {
+      rect(left, top, w, h, 2.54, '#222b2d', '#112026');
+      for (const x of [-6.35, 6.35]) for (const y of [-19.05, 19.05]) {
+        dot(x, y, 1.25, '#17242a', '#d7b775', .6);
+      }
+      for (const y of [-18.923, 18.923]) {
+        rect(-3.1, y - 2.1, 6.2, 4.2, .45, '#dddcd0', '#a6a99d');
+        for (const x of [-1.5, -.5, .5, 1.5]) rect(x - .2, y - .7, .4, 1.4, .1, '#b1a693');
+      }
+      rect(-2.62, -9.86, 6, 6, .45, '#424d50', '#788283');
+      dot(2.4, -8.9, .35, '#cad0cb');
+      for (const x of [-3.81, 3.81]) rect(x - .95, -3.55, 1.9, 19.8, .65, '#707e7d');
+      rect(3.2, -18.35, 1.25, 1.7, .25, '#b2d28b');
+    } else if (shape === 'buttonPullup') {
+      rect(left, top, w, h, 1.25, '#796140', '#403827');
+      for (let row = 0; row < 9; row++) {
+        for (let col = 0; col < 9; col++) {
+          dot(left + 1.27 + col * 2.54, top + 1.27 + row * 2.54, .45, '#c1a677', '#403827', .26);
+        }
+      }
+      line([point(-10.16, -10.16), point(10.16, -10.16)], '#b53d38', .55);
+      line([point(-10.16, -7.62), point(10.16, -7.62)], '#252e32', .55);
+      buttonPullRows.forEach((_, i) => {
+        const x = -5.08 + i * 2.54;
+        line([point(x, -10.16), point(x, i * 2.54)], '#4b4b3d', .45);
+        rect(x - .68, -5.7 + i * .85, 1.36, 4.5, .46, '#d0bd85', '#554b33', .28);
+      });
+    } else if (shape === 'rgbInterface') {
+      rect(left, top, w, h, 1.5, '#796140', '#403827');
+      for (let col = 0; col < 16; col++) {
+        for (let row = 0; row < 11; row++) {
+          dot(left + 1.27 + col * 2.54, top + 1.27 + row * 2.54, .43, '#c1a677', '#403827', .25);
+        }
+      }
+      rect(-10, -5, 20, 10, 1.1, '#273539', '#c0c6b7');
+      for (const x of [-6, 6]) dot(x, 9.3, 3.4, '#455457', '#b5c0bb');
+      for (const x of [-18.32, 18.32]) rect(x - 1.8, -6.4, 3.6, 12.8, .6, '#4d7170', '#a1b4a0');
+    } else if (shape === 'strip') {
+      rect(left, top, w, h, 1, '#2d3437', '#1b2225');
+      for (let i = 0; i < 10; i++) rect(left + 5 + i * 16.67, -2.9, 6.1, 5.8, .6, '#edf0d8', '#b9c2b7');
+      for (let i = 1; i < 10; i++) line([point(left + 2 + i * 16.67, -4), point(left + 2 + i * 16.67, 4)], '#8d7956', .35);
+    } else if (['lamp', 'led', 'button', 'capacitor', 'magnet'].includes(shape)) {
+      const r = Math.min(w, h) / 2;
+      dot(0, 0, r, '#8c9692', '#334645');
+      const fill = { lamp: '#f2c75a', led: '#8ade8e', button: '#3c7bb5', capacitor: '#28343c', magnet: '#727b76' }[shape];
+      dot(0, 0, r * .7, fill, '#425759');
+      if (shape === 'capacitor') line([point(0, -2), point(0, 2)], '#a3aeb0', 1);
+    } else if (shape === 'solenoid') {
+      rect(left, top, w - 9, h, 2, '#7b8988', '#354443');
+      rect(left + 5, top + 3, w - 19, h - 6, 1, '#4d5654');
+      rect(w / 2 - 13, -4, 13, 8, 1, '#bac2bd', '#606a69');
+    } else if (shape === 'resistor' || shape === 'diode') {
+      line([point(left, 0), point(w / 2, 0)], '#6d7670', .65);
+      rect(left + 2, top, w - 4, h, 1, shape === 'diode' ? '#303b3b' : '#ad8c51');
+      rect(w / 2 - 3.8, top, .8, h, .2, '#d3daca');
+    } else {
+      const fill = { lcd: '#2b7753', mosfet: '#833d37', pwm: '#315b8a', sensor: '#263637', junction: '#978f70' }[shape] || '#2c4c4a';
+      rect(left, top, w, h, 1.4, fill, '#233838');
+      if (shape === 'lcd') {
+        holes(w, h, 3.5);
+        rect(left + 7, top + 5, w - 14, h - 10, 2.4, '#2b373e', '#202829');
+        rect(left + 11, top + 9, w - 22, h - 18, 1, '#6a9e8f', '#a6cbab');
+        caption('LCD1602', 0, 0, 4, '#173d33');
+      } else if (shape === 'sensor') {
+        rect(w / 2 - 7, top + 1.2, 5.8, h - 2.4, .8, '#737a73');
+        dot(w / 2 - 2.9, 0, 1.7, '#2b514e');
+      } else if (shape === 'junction') {
+        for (const terminal of def.pins) rect(terminal.x - 2.3, -7, 4.6, 10, .8, '#cc783d');
+      } else {
+        rect(left + w * .29, top + h * .25, w * .42, h * .5, .9, '#263233', '#6b7d78');
+        if (shape === 'pixel') rect(-2.5, -2.5, 5, 5, .6, '#eceacb', '#b7bfa9');
+        if (shape === 'mosfet') for (const x of [left + 2, w / 2 - 2]) rect(x - 1.65, -h / 2 + 2, 3.3, h - 4, .8, '#457793');
+      }
+    }
+  }
+
+  function paintPart(part) {
+    const def = library[part.type];
+    const { scale } = geometry();
+    const origin = onScreen(part);
+    ctx.save();
+    ctx.translate(origin.x, origin.y);
+    ctx.scale(scale, scale);
+    ctx.rotate(part.turns * Math.PI / 2);
+    ctx.scale(part.w / def.w, part.h / def.h);
+    paintShape(def, part.fuseRatings);
+    ctx.restore();
+
+    const odd = part.turns % 2;
+    const screenW = (odd ? part.h : part.w) * scale;
+    const screenH = (odd ? part.w : part.h) * scale;
+    if (part.id === selectedPart) {
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      rect(origin.x - screenW / 2 - 3, origin.y - screenH / 2 - 3, screenW + 6, screenH + 6,
+        3, null, '#196758', 1.6);
+      ctx.restore();
+    }
+    const isSmall = ['tx', 'rx', 'button', 'panelLed', 'led', 'resistor', 'capacitor', 'pixel', 'level'].includes(part.type);
+    const cabinetSize = BOARD * scale;
+    if (isSmall && part.id !== selectedPart && (cabinetSize < 545 || ['led', 'resistor', 'capacitor', 'pixel', 'level'].includes(part.type))) return;
+    if (cabinetSize < 420 && part.id !== selectedPart && screenW < 27) return;
+    const shortStatus = part.type === 'panelLed' ? part.label.match(/^STATUS (\d+)$/) : null;
+    const label = shortStatus ? 'S' + shortStatus[1] :
+      part.label.length > 22 ? part.label.slice(0, 21) + '…' : part.label;
+    const size = isSmall ? 9 : 10;
+    const y = origin.y + screenH / 2 + 8;
+    const labelWidth = label.length * size * .61 + 7;
+    rect(origin.x - labelWidth / 2, y - 6, labelWidth, 12, 2, '#e1d0b5');
+    caption(label, origin.x, y, size, '#3c382f');
+  }
+
+  function paintWire(wire, end = null, preview = false) {
+    const points = route(wire, end).map(onScreen);
+    if (points.length < 2) return;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const selected = wire.id === selectedWire;
+    line(points, '#fff0d7', selected ? 6 : 4.6);
+    if (preview || wire.kind === 'usb') ctx.setLineDash(preview ? [5, 4] : [8, 3]);
+    line(points, styles[wire.kind], selected ? 3.5 : 2.4);
+    ctx.restore();
+    if (selected || preview) {
+      wire.via.forEach((bend, i) => {
+        const p = onScreen(bend);
+        const active = !preview && i === selectedBend;
+        rect(p.x - 3.5, p.y - 3.5, 7, 7, 1, active ? '#67e8c3' : '#fff0d7', styles[wire.kind], active ? 2 : 1.2);
+      });
+    }
+  }
+
+  function paintTerminal(entry, position, kind, scale, highlighted = false) {
+    const { part, pin: terminal } = entry;
+    const def = library[part.type];
+    const gap = pinGaps.get(terminal) * Math.min(part.w / def.w, part.h / def.h);
+    const radius = clamp(scale * Math.min(.85, gap * .4), .75, 7);
+    const p = onScreen(position);
+    if (highlighted) dot(p.x, p.y, radius + 3, '#fff0d7', '#1a6b61', 1.5);
+    // Paint the terminal rim over both the component and the wire.
+    dot(p.x, p.y, radius, kind ? '#fff0d7' : '#e6c590', '#263036', radius >= 3 ? .9 : .5);
+    if (kind) dot(p.x, p.y, radius * .62, styles[kind]);
+  }
+
+  function positionPinTooltip(key) {
+    const tooltip = $('pin-tooltip');
+    if (!key || hover?.pointerType === 'touch') {
+      tooltip.hidden = true;
+      return;
+    }
+    const entry = pinLookup.get(key);
+    const p = onScreen(pinPosition(entry));
+    const name = labelFor(key);
+    const role = terminalRole(entry);
+    const nameLabel = $('pin-tooltip-name');
+    const typeLabel = $('pin-tooltip-type');
+    if (nameLabel.textContent !== name) nameLabel.textContent = name;
+    if (typeLabel.textContent !== role) typeLabel.textContent = role;
+    typeLabel.hidden = !role;
+    tooltip.hidden = false;
+    const { offsetWidth: w, offsetHeight: h } = tooltip;
+    tooltip.style.left = clamp(p.x + 12, 5, width - w - 5) + 'px';
+    tooltip.style.top = clamp(p.y - h - 12 >= 5 ? p.y - h - 12 : p.y + 12, 5, height - h - 5) + 'px';
+  }
+
+  function draw() {
+    if (!width || !height || !state) return;
+    const geo = geometry();
+    cabinet(geo);
+    for (const part of state.parts) paintPart(part);
+    for (const wire of state.wires) if (wire.id !== selectedWire) paintWire(wire);
+    const selected = activeWire();
+    if (selected) paintWire(selected);
+    const hovered = hover && !drag && tool !== 'pan' && !inserting ? nearestPin(hover) : '';
+    if (draft) {
+      const end = hover && (hovered ? pinPosition(pinLookup.get(hovered)) :
+        bendPosition(draft, draft.via.length, hover.board, hover.shiftKey));
+      paintWire(draft, end, true);
+    }
+    const connected = new Map(state.wires.flatMap((wire) => [[wire.from, wire.kind], [wire.to, wire.kind]]));
+    const highlighted = new Set([draft?.from, hovered].filter(Boolean));
+    for (const [key, entry] of pinLookup) {
+      if (entry.pin.legacy || highlighted.has(key)) continue;
+      const position = pinPosition(entry);
+      if (pinIsExposed(entry, position)) paintTerminal(entry, position, connected.get(key), geo.scale);
+    }
+    for (const key of highlighted) {
+      const entry = pinLookup.get(key);
+      const position = pinPosition(entry);
+      if (pinIsExposed(entry, position)) paintTerminal(entry, position, connected.get(key), geo.scale, true);
+    }
+    positionPinTooltip(hovered);
+  }
+
+  function showControlPanel(panel) {
+    const focused = document.activeElement;
+    let activeButton;
+    for (const button of document.querySelectorAll('[data-panel]')) {
+      const active = button.dataset.panel === panel;
+      $(button.dataset.panel).hidden = !active;
+      button.setAttribute('aria-pressed', String(active));
+      if (active) activeButton = button;
+    }
+    if (focused?.closest('aside section[hidden]')) activeButton?.focus({ preventScroll: true });
+  }
+
+  function showControls(visible) {
+    $('controls').hidden = !visible;
+    $('controls-toggle').setAttribute('aria-expanded', String(visible));
+    document.querySelector('.workbench').dataset.controls = visible ? 'visible' : 'hidden';
+  }
+
+  function setTool(next) {
+    if (next !== 'wire' && draft) {
+      draft = null;
+      status('Route cancelled.');
+    }
+    const clearSelection = next === 'wire' && (selectedPart || selectedWire);
+    if (clearSelection) {
+      selectedPart = '';
+      selectedWire = '';
+      selectedBend = -1;
+    }
+    tool = next;
+    inserting = false;
+    canvas.dataset.tool = tool;
+    if (tool === 'wire') showControlPanel('wires-panel');
+    for (const control of document.querySelectorAll('[data-tool]')) {
+      if (control.tagName === 'BUTTON') control.setAttribute('aria-pressed', String(control.dataset.tool === tool));
+    }
+    if (clearSelection) refresh();
+    else {
+      updateWireControls();
+      draw();
+    }
+  }
+
+  function selectPart(part) {
+    selectedPart = part?.id || '';
+    selectedWire = '';
+    selectedBend = -1;
+    inserting = false;
+    if (part) showControlPanel('parts-panel');
+    refresh();
+    if (part) status(part.label + ' · ' + part.w + ' × ' + part.h + ' mm.');
+  }
+
+  function selectWire(wire, bend = -1) {
+    selectedPart = '';
+    selectedWire = wire?.id || '';
+    selectedBend = bend;
+    inserting = false;
+    if (wire) showControlPanel('bends-panel');
+    refresh();
+    if (wire) status('Wire selected. Drag a bend or use Insert bend.');
+  }
+
+  function addPart(type, template = null) {
+    if (state.parts.length >= 350) return status('This layout already has 350 components.', true);
+    const def = library[type];
+    const label = template ? template.label.slice(0, 55) + ' copy' : def.short;
+    const center = toBoard(width / 2, height / 2);
+    const part = { id: '', type, label, x: center.x, y: center.y, turns: template?.turns ?? 0,
+      w: template?.w ?? def.w, h: template?.h ?? def.h };
+    if (template?.fuseRatings) part.fuseRatings = [...template.fuseRatings];
+    const x = template ? template.x + 10 : center.x;
+    const y = template ? template.y + 10 : center.y;
+    const at = snapped({ x, y });
+    keepOnBoard(part, at.x, at.y);
+    setTool('select');
+    showControlPanel('parts-panel');
+    edit(() => {
+      part.id = newId('p');
+      state.parts.push(part);
+      selectedWire = '';
+      selectedBend = -1;
+      selectedPart = part.id;
+    }, part.label + ' added.');
+  }
+
+  function startRoute(key) {
+    if (!pinLookup.has(key)) return status('Choose a start terminal.', true);
+    selectedPart = '';
+    selectedWire = '';
+    selectedBend = -1;
+    $('from').value = key;
+    $('to').value = '';
+    draft = { from: key, via: [], kind: state.settings.kind, mode: state.settings.mode };
+    setTool('wire');
+    refresh();
+    status('Choose an end terminal or click the board to place bends.');
+  }
+
+  function finishRoute() {
+    const from = draft?.from || $('from').value;
+    const to = $('to').value;
+    if (!pinLookup.has(from) || !pinLookup.has(to) || from === to) {
+      return status('Choose two different terminals.', true);
+    }
+    const existing = state.wires.find((item) => (item.from === from && item.to === to) ||
+      (item.from === to && item.to === from));
+    if (existing) {
+      draft = null;
+      setTool('select');
+      selectWire(existing);
+      return status('Those two terminals are already connected.');
+    }
+    if (state.wires.length >= 1200) return status('This layout already has 1,200 wires.', true);
+    const settings = draft || state.settings;
+    const wire = { id: '', from, to, via: draft?.via || [], kind: settings.kind, mode: settings.mode };
+    draft = null;
+    setTool('select');
+    showControlPanel('bends-panel');
+    edit(() => {
+      wire.id = newId('w');
+      state.wires.push(wire);
+      selectedPart = '';
+      selectedWire = wire.id;
+      selectedBend = -1;
+    }, 'Wire added. Drag its bend handles or insert another bend.');
+  }
+
+  function appendBend(p) {
+    if (draft.via.length >= 160) return status('This wire already has 160 bends.', true);
+    const last = draft.via.at(-1) || pinPosition(pinLookup.get(draft.from));
+    if (same(last, p)) return;
+    draft.via.push(p);
+    status('Bend ' + draft.via.length + ' added at ' + p.x + ', ' + p.y + ' mm.');
+    draw();
+  }
+
+  function placeBend(hit) {
+    if (!hit) return status('Click a segment of the selected wire.', true);
+    if (hit.wire.via.length >= 160) return status('This wire already has 160 bends.', true);
+    const at = point(hit.at.x, hit.at.y);
+    const before = hit.wire.via[hit.span - 1] || pinPosition(pinLookup.get(hit.wire.from));
+    const after = hit.wire.via[hit.span] || pinPosition(pinLookup.get(hit.wire.to));
+    if (same(before, at) || same(after, at)) return status('Choose a point between the existing handles.');
+    edit(() => {
+      hit.wire.via.splice(hit.span, 0, at);
+      selectedBend = hit.span;
+      inserting = false;
+    }, 'Bend inserted. Drag the handle or enter its coordinates.');
+  }
+
+  function cancelDraft() {
+    draft = null;
+    $('from').value = '';
+    $('to').value = '';
+    refresh();
+    status('Route cancelled.');
+  }
+
+  function changeRoutingSetting(key, value) {
+    const wire = activeWire();
+    edit(() => {
+      state.settings[key] = value;
+      if (wire) wire[key] = value;
+      if (draft) draft[key] = value;
+    });
+  }
+
+  function bumpZoom(factor, x = width / 2, y = height / 2) {
+    const pivot = toBoard(x, y);
+    view.zoom = clamp(view.zoom * factor, 1, 12);
+    const newPoint = onScreen(pivot);
+    view.x += x - newPoint.x;
+    view.y += y - newPoint.y;
+    if (view.zoom === 1) view = { zoom: 1, x: 0, y: 0 };
+    $('fit').textContent = view.zoom === 1 ? 'Fit' : Math.round(view.zoom * 100) + '%';
+    draw();
+  }
+
+  function boardClick(p, bypass) {
+    const inBoard = inRange(p.board.x, 0, BOARD) && inRange(p.board.y, 0, BOARD);
+    if (tool === 'wire') {
+      const key = nearestPin(p);
+      if (key) {
+        if (!draft) startRoute(key);
+        else if (draft.from === key) status('Choose a different end terminal.');
+        else {
+          $('to').value = key;
+          finishRoute();
+        }
+      } else if (draft && inBoard) appendBend(bendPosition(draft, draft.via.length, p.board, bypass));
+      return;
+    }
+    if (inserting) {
+      placeBend(wireHit(p, activeWire()));
+      return;
+    }
+    const cable = wireHit(p);
+    if (cable) selectWire(cable.wire);
+    else selectPart(hitPart(p.board));
+  }
+
+  function pointerDown(event) {
+    if (drag || !event.isPrimary || event.button !== 0) return;
+    const p = pointer(event);
+    drag = { id: event.pointerId, start: p, moved: false, previous: null, bend: -1, part: null };
+    const wire = activeWire();
+    if (tool === 'select' && !inserting) {
+      if (wire) drag.bend = wire.via.findIndex((bend) => distance(onScreen(bend), p) <= 8);
+      if (drag.bend >= 0) {
+        drag.wire = wire;
+        drag.original = wire.via[drag.bend];
+      } else if (!wireHit(p)) {
+        drag.part = hitPart(p.board);
+        if (drag.part) drag.original = { x: drag.part.x, y: drag.part.y };
+      }
+    }
+    if (tool === 'pan') drag.pan = { ...view };
+    canvas.setPointerCapture(event.pointerId);
+  }
+
+  function pointerMove(event) {
+    const p = pointer(event);
+    hover = { ...p, shiftKey: event.shiftKey, pointerType: event.pointerType };
+    const overBoard = inRange(p.board.x, 0, BOARD) && inRange(p.board.y, 0, BOARD);
+    $('coordinates').textContent = overBoard ? mm(p.board.x) + ', ' + mm(p.board.y) + ' mm' : '400 × 400 mm';
+    if (drag?.id === event.pointerId && (drag.moved || distance(p, drag.start) > 3)) {
+      if (drag.pan) {
+        drag.moved = true;
+        view.x = drag.pan.x + p.x - drag.start.x;
+        view.y = drag.pan.y + p.y - drag.start.y;
+      } else if (drag.part || drag.wire) {
+        if (!drag.moved) drag.previous = copy(state);
+        drag.moved = true;
+        const position = { x: drag.original.x + p.board.x - drag.start.board.x,
+          y: drag.original.y + p.board.y - drag.start.board.y };
+        if (drag.part) {
+          const next = snapped(position, event.shiftKey);
+          keepOnBoard(drag.part, next.x, next.y);
+          selectedPart = drag.part.id;
+          selectedWire = '';
+          selectedBend = -1;
+        } else {
+          drag.wire.via[drag.bend] = bendPosition(drag.wire, drag.bend, position, event.shiftKey);
+          selectedBend = drag.bend;
+        }
+      }
+      if (drag.moved) canvas.dataset.dragging = '';
+    }
+    if (tool === 'wire') updateTerminalInfo(nearestPin(p) || draft?.from);
+    draw();
+  }
+
+  function pointerUp(event) {
+    if (drag?.id !== event.pointerId) return;
+    const finished = drag;
+    drag = null;
+    delete canvas.dataset.dragging;
+    if (finished.moved) {
+      if (finished.part) showControlPanel('parts-panel');
+      if (finished.previous) record(finished.previous, finished.wire ? 'Bend moved.' : finished.part.label + ' moved.');
+      return;
+    }
+    if (tool === 'pan') return;
+    if (finished.bend >= 0) {
+      selectWire(finished.wire, finished.bend);
+      return;
+    }
+    boardClick(pointer(event), event.shiftKey);
+  }
+
+  function pointerCancel(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.previous) state = drag.previous;
+    if (drag.pan) view = drag.pan;
+    drag = null;
+    hover = null;
+    delete canvas.dataset.dragging;
+    refresh();
+  }
+
+  function removeWire() {
+    if (!activeWire()) return;
+    edit(() => {
+      state.wires = state.wires.filter((item) => item.id !== selectedWire);
+      selectedWire = '';
+      selectedBend = -1;
+      inserting = false;
+    }, 'Wire removed.');
+  }
+
+  function removePart() {
+    const part = activePart();
+    if (!part) return;
+    edit(() => {
+      state.parts = state.parts.filter((item) => item !== part);
+      state.wires = state.wires.filter((item) => partId(item.from) !== part.id && partId(item.to) !== part.id);
+      resetSelection();
+    }, part.label + ' and its attached wires removed.');
+  }
+
+  function removeBend() {
+    const wire = activeWire();
+    if (!wire?.via[selectedBend]) return;
+    edit(() => {
+      wire.via.splice(selectedBend, 1);
+      selectedBend = -1;
+    }, 'Bend removed.');
+  }
+
+  function nudgePart(part, [dx, dy]) {
+    const { scale } = geometry();
+    if (!scale) return;
+    const before = copy(state);
+    const { x, y } = part;
+    keepOnBoard(part, x + dx / scale, y + dy / scale);
+    if (part.x !== x || part.y !== y) record(before, part.label + ' moved.');
+  }
+
+  function movePartLayer(offset) {
+    const part = activePart();
+    if (!part) return;
+    const index = state.parts.indexOf(part);
+    const next = index + offset;
+    if (next < 0 || next >= state.parts.length) return;
+    edit(() => {
+      state.parts[index] = state.parts[next];
+      state.parts[next] = part;
+    }, part.label + ' moved ' + (offset > 0 ? 'forward.' : 'backward.'));
+  }
+
+  function exportJson() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'pinballctl-wiring.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status('Wiring layout exported.');
+  }
+
+  async function importJson(file) {
+    try {
+      if (file.size > 8 * 1024 * 1024) throw new Error('The file exceeds 8 MB.');
+      const loaded = validate(JSON.parse(await file.text()));
+      edit(() => {
+        state = loaded;
+        resetSelection();
+      }, 'Imported ' + loaded.parts.length + ' components and ' + loaded.wires.length + ' wires.');
+    } catch (error) {
+      status('Import failed. ' + error.message, true);
+    }
+  }
+
+  function bindImport() {
+    const button = $('import');
+    const input = $('file');
+    button.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (file) void importJson(file);
+      input.value = '';
+    });
+    button.addEventListener('dragover', (event) => {
+      if (!event.dataTransfer || !Array.from(event.dataTransfer.types).includes('Files')) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      button.setAttribute('data-drop-ready', '');
+    });
+    button.addEventListener('dragleave', () => button.removeAttribute('data-drop-ready'));
+    button.addEventListener('drop', (event) => {
+      button.removeAttribute('data-drop-ready');
+      const files = event.dataTransfer?.files;
+      if (!files?.length) return;
+      event.preventDefault();
+      if (files.length !== 1) {
+        status('Drop one Wiring JSON file at a time.', true);
+        return;
+      }
+      void importJson(files[0]);
+    });
+  }
+
+  function bindFuseRatings() {
+    for (let i = 0; i < fuseRows.length; i++) {
+      const label = document.createElement('label');
+      label.textContent = 'Fuse ' + (i + 1);
+      const select = document.createElement('select');
+      addOption(select, '', 'Unassigned');
+      for (const rating of fuseRatings) addOption(select, String(rating), rating + ' A');
+      label.append(select);
+      $('fuse-slots').append(label);
+
+      select.addEventListener('change', () => {
+        const part = activePart();
+        const slots = part ? library[part.type].fuseSlots : null;
+        if (!slots || i >= slots.length) return;
+        const rating = select.value === '' ? null : Number(select.value);
+        edit(() => {
+          part.fuseRatings ??= Array(slots.length).fill(null);
+          part.fuseRatings[i] = rating;
+        }, 'Fuse ' + (i + 1) + (rating === null ? ' cleared.' : ' set to ' + rating + ' A.'));
+      });
+    }
+  }
+
+  function bindFields() {
+    for (const [id, key] of Object.entries({ 'part-x': 'x', 'part-y': 'y', 'part-width': 'w', 'part-height': 'h' })) {
+      $(id).addEventListener('change', () => {
+        const part = activePart();
+        const value = $(id).valueAsNumber;
+        if (!part) return;
+        const size = key === 'w' || key === 'h';
+        const wall = part.type === 'inlet' || part.type === 'rocker';
+        if (!inRange(value, size ? 1 : 0, size ? 380 : BOARD)) return refresh();
+        edit(() => {
+          part[key] = mm(value);
+          if (size || !wall) keepOnBoard(part, part.x, part.y);
+        }, 'Component updated.');
+      });
+    }
+    for (const axis of ['x', 'y']) $('bend-' + axis).addEventListener('change', () => {
+      const wire = activeWire();
+      const p = wire?.via[selectedBend];
+      const value = $('bend-' + axis).valueAsNumber;
+      if (!p || !inRange(value, 0, BOARD)) return updateWireControls();
+      edit(() => { p[axis] = mm(value); }, 'Bend position updated.');
+    });
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    width = rect.width;
+    height = rect.height;
+    const density = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    draw();
+  }
+
+  function bind() {
+    showControls(!compactControls.matches);
+    compactControls.addEventListener('change', () => showControls(!compactControls.matches));
+    $('controls-toggle').addEventListener('click', () => showControls($('controls').hidden));
+    document.querySelectorAll('[data-panel]').forEach((button) =>
+      button.addEventListener('click', () => showControlPanel(button.dataset.panel)));
+    document.querySelectorAll('button[data-tool]').forEach((control) =>
+      control.addEventListener('click', () => setTool(control.dataset.tool)));
+    canvas.addEventListener('pointerdown', pointerDown);
+    canvas.addEventListener('pointermove', pointerMove);
+    canvas.addEventListener('pointerup', pointerUp);
+    canvas.addEventListener('pointercancel', pointerCancel);
+    canvas.addEventListener('lostpointercapture', pointerCancel);
+    canvas.addEventListener('pointerleave', () => {
+      hover = null;
+      $('coordinates').textContent = '400 × 400 mm';
+      updateTerminalInfo(draft?.from || $('to').value || $('from').value);
+      draw();
+    });
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+      if (event.ctrlKey || event.metaKey) {
+        if (!event.deltaY) return;
+        const p = pointer(event);
+        const delta = clamp(event.deltaY * unit, -48, 48);
+        bumpZoom(Math.exp(-delta * .0015), p.x, p.y);
+      } else if (!drag) {
+        view.x -= event.deltaX * unit;
+        view.y -= event.deltaY * unit;
+        hover = { ...pointer(event), shiftKey: event.shiftKey };
+        draw();
+      }
+    }, { passive: false });
+
+    $('zoom-in').addEventListener('click', () => bumpZoom(1.4));
+    $('zoom-out').addEventListener('click', () => bumpZoom(1 / 1.4));
+    $('fit').addEventListener('click', () => {
+      view = { zoom: 1, x: 0, y: 0 };
+      $('fit').textContent = 'Fit';
+      draw();
+    });
+    $('snap').addEventListener('change', () => edit(() => { state.settings.snap = Number($('snap').value); }));
+    $('undo').addEventListener('click', () => undoRedo(past, future, 'Undid last change.'));
+    $('redo').addEventListener('click', () => undoRedo(future, past, 'Restored change.'));
+    $('export').addEventListener('click', exportJson);
+    bindImport();
+
+    $('add').addEventListener('click', () => addPart($('library').value));
+    $('parts').addEventListener('change', () => {
+      setTool('select');
+      selectPart(state.parts.find((item) => item.id === $('parts').value));
+    });
+    $('part-label').addEventListener('change', () => {
+      const part = activePart();
+      if (part) edit(() => { part.label = $('part-label').value.trim() || library[part.type].short; }, 'Component renamed.');
+    });
+    $('rotate').addEventListener('click', () => {
+      const part = activePart();
+      if (part) edit(() => {
+        part.turns = (part.turns + 1) % 4;
+        keepOnBoard(part, part.x, part.y);
+      }, part.label + ' rotated.');
+    });
+    $('duplicate').addEventListener('click', () => {
+      const part = activePart();
+      if (part) addPart(part.type, part);
+    });
+    $('remove-part').addEventListener('click', removePart);
+    $('move-backward').addEventListener('click', () => movePartLayer(-1));
+    $('move-forward').addEventListener('click', () => movePartLayer(1));
+
+    $('wire-kind').addEventListener('change', () => changeRoutingSetting('kind', $('wire-kind').value));
+    $('route-mode').addEventListener('change', () => changeRoutingSetting('mode', $('route-mode').value));
+    $('from').addEventListener('change', () => {
+      const key = $('from').value;
+      if (draft && key !== draft.from) cancelDraft();
+      $('from').value = key;
+      updateTerminalInfo(key);
+    });
+    $('to').addEventListener('change', () => updateTerminalInfo($('to').value));
+    $('start').addEventListener('click', () => startRoute($('from').value));
+    $('connect').addEventListener('click', finishRoute);
+    $('cancel').addEventListener('click', cancelDraft);
+    $('wires').addEventListener('change', () => {
+      setTool('select');
+      selectWire(state.wires.find((item) => item.id === $('wires').value));
+    });
+    $('bends').addEventListener('change', () => {
+      selectedBend = $('bends').value === '' ? -1 : Number($('bends').value);
+      updateWireControls();
+      draw();
+    });
+    $('insert').addEventListener('click', () => {
+      inserting = !inserting;
+      updateWireControls();
+      status(inserting ? 'Click a segment of the selected wire to insert a bend.' : 'Bend insertion cancelled.');
+    });
+    $('remove-bend').addEventListener('click', removeBend);
+    $('remove-wire').addEventListener('click', removeWire);
+    bindFuseRatings();
+    bindFields();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (draft) cancelDraft();
+        else if (inserting) {
+          inserting = false;
+          updateWireControls();
+          status('Bend insertion cancelled.');
+        }
+        return;
+      }
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName) || event.target.isContentEditable) return;
+      const part = activePart();
+      if (part && !drag && !draft && Object.hasOwn(arrowSteps, event.key) &&
+          !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        nudgePart(part, arrowSteps[event.key]);
+        return;
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') {
+        event.preventDefault();
+        if (event.shiftKey) undoRedo(future, past, 'Restored change.');
+        else undoRedo(past, future, 'Undid last change.');
+      } else if (draft && event.key === 'Backspace' && draft.via.length) {
+        event.preventDefault();
+        draft.via.pop();
+        status('Last draft bend removed.');
+        draw();
+      }
+    });
+  }
+
+  load();
+  initLibrary();
+  bind();
+  canvas.dataset.tool = tool;
+  if (!$('status').textContent) status('Drag parts in Select. Use Wire to connect terminals.');
+  refresh();
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+})();
+</script>
+</body>
+</html>
