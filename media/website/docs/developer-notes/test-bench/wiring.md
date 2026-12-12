@@ -14,6 +14,12 @@ Open the image at full size to trace the wiring. Start at the 12 V PSU in the up
 
 ESP terminal labels show the [GPIO plan for the Freenove Lite board](#esp32-s3-gpio-assignments). The distribution rails show electrical nodes. Verify the physical splitter and terminal layout. Dashed lines show optional pull-ups and the proposed expander and actuator connections. The actuator branches stay open until the parts, protection and controls are verified.
 
+### Top-down routing layout
+
+[![Top-down test-bench wiring layout showing the power rails, controllers, display, one break-beam pair, lamps and ten illuminated buttons.](./media/test-bench-wiring-layout.webp)](./media/test-bench-wiring-layout.webp)
+
+Open the image at full size to follow the wire routes across the bench. This planning view shows one break-beam pair and six status indicators. Use the [wire-by-wire connections](#wire-by-wire-connections) and [Interface Boards](interface-board.md) for the full set of connections.
+
 ## ESP32-S3 GPIO assignments
 
 Use this plan for the **Freenove ESP32-S3-WROOM Lite FNK0099K**, listed as 16 MB flash and 8 MB PSRAM, on the **FNK0091 breakout**. Match the GPIO number to the breakout’s **S** terminal. Use the direct GPIO rows for the Hardware mapping. The expander wiring and reserved actuator controls describe the test-bench build. [Freenove Lite pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board_Lite/blob/main/ESP32S3_Lite_Pinout.png) · [FNK0091 breakout terminal guide](https://docs.freenove.com/projects/fnk0091/en/latest/fnk0091/codes/tutorial/0_ESP32_ESP32S3%28Important%29.html)
