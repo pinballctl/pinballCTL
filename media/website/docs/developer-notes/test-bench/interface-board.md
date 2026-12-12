@@ -38,7 +38,9 @@ Use the [bench GPIO plan](wiring.md#esp32-s3-gpio-assignments) to assign channel
 
 ## RGB strip interface
 
-Plug the bench harness into **IN** on the left and the LED strip into **OUT** on the right. Both carry **+5 V, DATA and GND**. All the circuit components fit on one stripboard. Mount the assembly near the first pixel. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf) · [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+The ESP32-S3 sends **3.3 V data** from GPIO18, which a WS2812B strip powered at **5 V** may read unreliably. The board’s **74AHCT125** buffer accepts the 3.3 V signal and sends the same data to the first pixel at 5 V logic levels. The **330 Ω series resistor** helps damp ringing on the data line, and the **10 kΩ pull-down** holds the buffer input low while the ESP pin is undriven. The board also passes fused 5 V power and common ground from the bench supply to the strip. Its capacitors help steady that supply when the LEDs change brightness. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf) · [LED wiring guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+
+Plug the bench harness into **IN** on the left and the LED strip into **OUT** on the right. Both carry **+5 V, DATA and GND**. All the circuit components fit on one stripboard. Mount the assembly near the first pixel.
 
 [![RGB buffer with three-pin IN and OUT connectors for +5 V, GND and DATA.](./media/test-bench-rgb-strip-hookup.svg)](./media/test-bench-rgb-strip-hookup.svg)
 
