@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="824" viewBox="0 0 1440 824" role="img" aria-labelledby="title desc">
   <title id="title">Pinball CTL architecture</title>
-  <desc id="desc">The admin webapp saves settings on the Raspberry Pi and requests sync through the bridge. The runtime shares events with the bridge and runs the Godot backglass. The bridge sends configuration and heartbeats to the ESP32-S3 over USB and receives events and status. The ESP reads switches and controls hardware outputs with local coil safety.</desc>
+  <desc id="desc">The admin webapp saves settings on the Raspberry Pi and requests sync through the bridge. The runtime shares events with the bridge and runs the Godot backglass. The bridge sends configuration and heartbeats to the ESP32 over USB and receives events and status. The ESP reads switches and controls hardware outputs with local coil safety.</desc>
   <defs>
     <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
       <path d="M0 0 L8 4 L0 8 Z" fill="#74e2bb"/>
@@ -95,7 +95,7 @@
   <text class="detail" x="90" y="671">Game displays and high scores</text>
 
   <text class="heading" x="1145" y="234">Playfield switches</text>
-  <text class="heading" x="1145" y="404">ESP32-S3</text>
+  <text class="heading" x="1145" y="404">ESP32</text>
   <text class="detail" x="1145" y="437">Debounce inputs</text>
   <text class="detail" x="1145" y="466">Run local rule actions</text>
   <text class="detail" x="1145" y="495">Drive outputs</text>

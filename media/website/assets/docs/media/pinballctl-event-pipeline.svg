@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
   <title id="title">Pinball CTL event pipeline</title>
-  <desc id="desc">The Raspberry Pi and ESP32-S3 publish and receive events through a shared logical pipeline connected by the USB bridge. The Pi evaluates game-dependent rules and handles scoring, audio and backglass. The ESP evaluates eligible local rules and runs its lighting engine and safety-checked outputs. Configured rules and lighting scenes are prepared on the Pi and deployed separately via Sync.</desc>
+  <desc id="desc">The Raspberry Pi and ESP32 publish and receive events through a shared logical pipeline connected by the USB bridge. The Pi evaluates game-dependent rules and handles scoring, audio and backglass. The ESP evaluates eligible local rules and runs its lighting engine and safety-checked outputs. Configured rules and lighting scenes are prepared on the Pi and deployed separately via Sync.</desc>
   <defs>
     <marker id="event-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0 L8 4 L0 8 Z" fill="#8ac3ff"/>
@@ -33,7 +33,7 @@
   <rect class="scope" x="974" y="138" width="422" height="519" rx="20"/>
   <rect class="pipe" x="600" y="207" width="240" height="293" rx="18"/>
   <text class="device" x="67" y="179">Raspberry Pi</text>
-  <text class="device" x="997" y="179">ESP32-S3</text>
+  <text class="device" x="997" y="179">ESP32</text>
 
   <rect class="card" x="66" y="207" width="378" height="112" rx="12"/>
   <text class="heading" x="86" y="243">Events from the Pi</text>

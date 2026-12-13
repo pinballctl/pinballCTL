@@ -4,13 +4,13 @@
 
 - [Install PinballCTL on the Pi](#2-install-pinballctl)
 - [Connect to the Pi over SSH](#connect-by-ssh-for-the-first-time)
-- [Connect or flash the ESP32-S3](#4-connect-and-check-the-esp)
+- [Connect or flash the ESP32](#4-connect-and-check-the-esp)
 - [Set up and test your first switch](#5-setting-up-your-first-input)
 - [Run on a Mac](#run-directly-on-a-mac) or [see the Windows options](#windows-wsl-and-docker)
 
 ### What you need
 
-To get PinballCTL running, have a Raspberry Pi 5 with Raspberry Pi OS 64-bit, a suitable power supply, network access, a browser and a Pi terminal. You'll also need an ESP32-S3 and a USB **data** cable when you're ready to connect the controller.
+To get PinballCTL running, have a Raspberry Pi 5 with Raspberry Pi OS 64-bit, a suitable power supply, network access, a browser and a Pi terminal. You'll also need a [supported ESP32 board](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and a USB **data** cable. Use the ESP32-S3 to follow the reference bench wiring.
 
 You can install and run PinballCTL before wiring any inputs. A single supported input, such as a switch, lets you [see your first hardware event](#5-setting-up-your-first-input) and try a rule. Check your board’s pin map and voltage limits before wiring it.
 
@@ -60,11 +60,11 @@ If the installation was successful, opening the URL in your browser should show 
 
 ### 4. Connect and check the ESP
 
-1. Disconnect power to coils and other high-current outputs before connecting the ESP32-S3 with a USB data cable. Leave that power disconnected through the switch and rule tests.
+1. Disconnect power to coils and other high-current outputs before connecting the ESP32 with a USB data cable. Leave that power disconnected through the switch and rule tests.
 2. Open **ESPLink** and check live connection status, controller identity and firmware information.
-3. If the board is blank or needs an update, download the image for your board in [Firmware](firmware.md), then flash it from [ESPLink](esplink.md). After the board reconnects, check the firmware version before deploying configuration.
+3. If the board is blank or needs an update, download the image for your board's chip target in [Firmware](firmware.md), then flash it from [ESPLink](esplink.md). After the board reconnects, check the firmware version before deploying configuration.
 
-**Warning.** Flashing replaces the program currently on the ESP32-S3. Files and settings from an existing project on the board may also be lost. Back up anything you want to keep before flashing.
+**Warning.** Flashing replaces the program currently on the ESP32. Files and settings from an existing project on the board may also be lost. Back up anything you want to keep before flashing.
 
 **Expected result.** The ESP should show as connected and report the uploaded firmware version. If it does not show as connected, check the cable, serial port, permissions and bridge status. A charge-only USB cable will not work.
 
@@ -109,11 +109,11 @@ Keep the test rule clearly named, or disable it after testing. Create and downlo
 
 For the Raspberry Pi setup below, you’ll need a Raspberry Pi 5, a suitable power supply, a microSD card (32 GB recommended), network access, Raspberry Pi OS 64-bit and Python 3.11 or later.
 
-For development, you can [run PinballCTL directly on a Mac](#run-directly-on-a-mac) with Git and Python 3.11 or later. You can build rules, set up scoring and preview displays before connecting an ESP32-S3 or moving your project to a Raspberry Pi.
+For development, you can [run PinballCTL directly on a Mac](#run-directly-on-a-mac) with Git and Python 3.11 or later. You can build rules, set up scoring and preview displays before connecting a supported ESP32 board or moving your project to a Raspberry Pi.
 
-When you’re ready to connect the controller, use an ESP32-S3 and a USB data cable. You can install and run PinballCTL before wiring any inputs. For your first hardware test, use one supported input and check your board’s pin map and voltage limits before wiring it. See [Hardware Compatibility](../developer-guide/hardware-compatibility.md) for the scope of hardware testing.
+When you’re ready to connect the controller, use a supported ESP32 board and a USB data cable. You can install and run PinballCTL before wiring any inputs. For your first hardware test, use one supported input and check your board’s pin map and voltage limits before wiring it. See [Hardware Compatibility](../developer-guide/hardware-compatibility.md) for the scope of hardware testing.
 
-<img src="./media/manual-topology.svg" alt="The browser connects to the Raspberry Pi over the network. The Pi bridge exchanges commands, status and events with the ESP32-S3 over USB." style="width:100%;height:auto;">
+<img src="./media/manual-topology.svg" alt="The browser connects to the Raspberry Pi over the network. The Pi bridge exchanges commands, status and events with the ESP32 over USB." style="width:100%;height:auto;">
 
 **Diagram guide:** the Pi hosts authoring and host services; the ESP handles physical I/O and output safety limits.
 
@@ -180,7 +180,7 @@ pinballctl all start
 pinballctl status
 ```
 
-`pinballctl all start` starts the web interface and Godot supervisor in manual mode. It also starts the serial bridge at **460800** baud when it detects an ESP32-S3. If the ESP32-S3 is unplugged, startup skips the bridge and you can still sign in and use the web interface.
+`pinballctl all start` starts the web interface and Godot supervisor in manual mode. It also starts the serial bridge at **460800** baud when it detects a supported ESP32 board. If the ESP32 is unplugged, startup skips the bridge and you can still sign in and use the web interface.
 
 Use `pinballctl webapp start`, `pinballctl webapp stop` or `pinballctl webapp restart` to manage the web interface independently. The same actions are available for `bridge`, `godot` and `all`. Run `pinballctl --help` to list commands. For systemd operation, see [step 9](#9-choose-service-operation-when-ready).
 
@@ -197,7 +197,7 @@ Use `pinballctl webapp start`, `pinballctl webapp stop` or `pinballctl webapp re
 
 ### 5. Connect the ESP and verify compatibility
 
-1. Keep output power off and connect the ESP32-S3 with a USB data cable. If the previous manual start skipped the bridge, run `pinballctl bridge start` to detect the controller and start the bridge.
+1. Keep output power off and connect the ESP32 with a USB data cable. If the previous manual start skipped the bridge, run `pinballctl bridge start` to detect the controller and start the bridge.
 2. Open **ESPLink** and verify live connection state, controller identity and firmware information. Cached identity alone is not a live connection.
 3. If the board is blank or needs an update, use [Firmware](firmware.md) to download the image for your board. Then follow the flashing steps in [ESPLink](esplink.md) and check the reported version after the board reconnects.
 4. If disconnected, check cable, the detected serial device, bridge logs and Linux device access. Recheck after reconnecting.

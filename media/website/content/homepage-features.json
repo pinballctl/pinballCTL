@@ -14,7 +14,7 @@
     "bullets": [
       "Map switches, coils and lights to your hardware.",
       "Configure coil pulse, hold and safety limits.",
-      "Deploy supported hardware settings to the ESP32-S3."
+      "Deploy supported hardware settings to the ESP32."
     ]
   },
   "modes": {
@@ -32,7 +32,7 @@
     "bullets": [
       "Create rules using events, conditions and actions.",
       "Set up scoring, combinations and multipliers.",
-      "Run supported hardware rules directly on the ESP32-S3."
+      "Run supported hardware rules directly on the ESP32."
     ]
   },
   "lighting": {
@@ -56,16 +56,16 @@
   },
   "playfield-layout": {
     "heading": "Build and test without a complete machine.",
-    "intro": "Arrange your layout in Playfield, open Live View to test configured inputs and preview lighting, and watch counters and timers in Rules State. It's useful when developing a new game, experimenting with layouts or working on your project before all the hardware is installed. Connected event-path testing requires an ESP32-S3; physical outputs and hardware timing still need testing on the real machine.",
+    "intro": "Arrange your layout in Playfield, open Live View to test configured inputs and preview lighting, and watch counters and timers in Rules State. It's useful when developing a new game, experimenting with layouts or working on your project before all the hardware is installed. Connected event-path testing requires an ESP32; physical outputs and hardware timing still need testing on the real machine.",
     "bullets": [
       "Create and work with a visual playfield layout.",
       "Trigger configured inputs and preview lighting responses.",
-      "Test the connected event path when an ESP32-S3 is available."
+      "Test the connected event path when an ESP32 is available."
     ]
   },
   "performance": {
     "heading": "See what your machine is doing.",
-    "intro": "Monitor events, check communication between the Raspberry Pi and ESP32-S3, and investigate problems using built-in performance tools and logs.",
+    "intro": "Monitor events, check communication between the Raspberry Pi and ESP32, and investigate problems using built-in performance tools and logs.",
     "bullets": [
       "Monitor event activity and delivery times.",
       "Check queues and controller communication.",

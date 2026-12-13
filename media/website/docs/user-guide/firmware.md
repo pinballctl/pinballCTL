@@ -6,7 +6,7 @@ If you maintain your own builds, host the images and their `versions.json` manif
 
 ## Before you start
 
-Know the exact controller model, application revision and intended firmware source. Use a trusted manifest and perform updates outside gameplay with output power removed.
+Check the [supported ESP32 controllers](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and know the exact board model, application revision and intended firmware source. Use a trusted manifest and perform updates outside gameplay with output power removed.
 
 ## Choose the correct firmware image
 

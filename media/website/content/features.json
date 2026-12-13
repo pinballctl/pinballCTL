@@ -3,7 +3,7 @@
     "slug": "hardware",
     "title": "Hardware",
     "heading": "Connect and configure your pinball hardware.",
-    "intro": "Map switches, lights, coils and sensors to the ESP32-S3, then give each connection a name you can reuse in Rules and Lighting. Configure the driver and operating limits for each output before syncing the mapping to the controller.",
+    "intro": "Map switches, lights, coils and sensors to the ESP32, then give each connection a name you can reuse in Rules and Lighting. Configure the driver and operating limits for each output before syncing the mapping to the controller.",
     "image": "feature-hardware.webp",
     "doc": "user-guide/hardware",
     "points": [
@@ -13,11 +13,11 @@
       ],
       [
         "Find and organise your connections",
-        "Reload the available pins from your connected ESP32-S3, including supported expansion hardware where discovery is available. Give connections meaningful names and functions."
+        "Reload the available pins from your connected ESP32, including supported expansion hardware where discovery is available. Give connections meaningful names and functions."
       ],
       [
         "Configure and sync",
-        "Set button idle levels, safe output states and coil limits, then sync your hardware mapping to the ESP32-S3."
+        "Set button idle levels, safe output states and coil limits, then sync your hardware mapping to the ESP32."
       ]
     ],
     "seo_title": "Connect and configure your pinball hardware.",
@@ -108,7 +108,7 @@
     "slug": "lighting",
     "title": "Lighting",
     "heading": "Design your playfield lighting.",
-    "intro": "Arrange lights on your playfield and build scenes from configurable patterns or custom timelines with per-pixel keyframes. Use cast masks to choose which lights a scene affects, then set priorities and blend modes to control how scenes play together. Run a scene on the virtual Stage or sync it to the ESP32-S3 and trigger it on your machine.",
+    "intro": "Arrange lights on your playfield and build scenes from configurable patterns or custom timelines with per-pixel keyframes. Use cast masks to choose which lights a scene affects, then set priorities and blend modes to control how scenes play together. Run a scene on the virtual Stage or sync it to the ESP32 and trigger it on your machine.",
     "image": "feature-lighting-stage.webp",
     "doc": "user-guide/lighting",
     "points": [
@@ -122,11 +122,11 @@
       ],
       [
         "Try it on the machine",
-        "Start a synced scene directly on the ESP32-S3 to see it on the physical LEDs."
+        "Start a synced scene directly on the ESP32 to see it on the physical LEDs."
       ]
     ],
     "seo_title": "Pinball LED Lighting & Scene Editor",
-    "seo_description": "Build pinball LED scenes with 40 configurable patterns or custom keyframe timelines. Preview effects in Pinball CTL and sync them to the ESP32-S3."
+    "seo_description": "Build pinball LED scenes with 40 configurable patterns or custom keyframe timelines. Preview effects in Pinball CTL and sync them to the ESP32."
   },
   {
     "slug": "media",
@@ -174,7 +174,7 @@
     "slug": "performance",
     "title": "Performance",
     "heading": "Monitor event performance.",
-    "intro": "Follow events from the bridge through the Raspberry Pi and on to the ESP32-S3. Compare throughput, backlog and latency over the same period to see whether work is building up or taking longer to reach the controller.",
+    "intro": "Follow events from the bridge through the Raspberry Pi and on to the ESP32. Compare throughput, backlog and latency over the same period to see whether work is building up or taking longer to reach the controller.",
     "image": "feature-performance.webp",
     "doc": "/docs/user-guide/performance/",
     "points": [

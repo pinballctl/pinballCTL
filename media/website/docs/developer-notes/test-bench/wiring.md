@@ -22,7 +22,7 @@ Open the image at full size to follow the wire routes across the bench. This pla
 
 ## ESP32-WROOM-32 USB bring-up
 
-The classic ESP32-WROOM-32 is a secondary firmware target for an unwired bench. Start with USB only, then check live identity, heartbeat and LittleFS in [ESPLink](../../user-guide/esplink.md). The build fits the 4 MiB flash layout. USB bring-up and workload performance still require a device test.
+The classic ESP32-WROOM-32 is a secondary firmware target for an unwired bench. Start with USB only, then check live identity, heartbeat and LittleFS in [ESPLink](../../user-guide/esplink.md). The build fits the 4 MiB flash layout. Flashing, live identity, heartbeats and LittleFS were verified over USB. Switches, outputs, rules and lighting still need bench validation. See [supported ESP32 controllers](../../developer-guide/hardware-compatibility.md#supported-esp32-controllers).
 
 The WROOM-32 profile exposes a conservative set of direct GPIOs. The S3 bench map below uses pins that are reserved for flash or unavailable on the classic ESP32. The current MCP23017 wiring uses GPIO12 for SDA, which is a boot strapping pin on the WROOM-32. The WROOM-32 firmware leaves that expander unavailable until a suitable bus and wiring are validated. Before connecting outputs, verify your exact board and breakout terminal mapping. [Espressif boot mode guidance](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
 

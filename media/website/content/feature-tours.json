@@ -64,7 +64,7 @@
       {
         "image": "coil-options",
         "title": "Coils and solenoids",
-        "text": "Configure individual outputs for flippers, bumpers and other coil-driven mechanisms. Choose a driver and a pulse or supported hold mode to suit each mechanism. The ESP32-S3 enforces the configured operating limits."
+        "text": "Configure individual outputs for flippers, bumpers and other coil-driven mechanisms. Choose a driver and a pulse or supported hold mode to suit each mechanism. The ESP32 enforces the configured operating limits."
       },
       {
         "image": "accelerometer",
@@ -74,17 +74,17 @@
       {
         "image": "hardware",
         "title": "Find and organise your connections",
-        "text": "Use Reload Pins to refresh the available pins from your connected ESP32-S3, including supported expansion hardware where discovery is available. Pins have safe defaults. Assign a function and a name, such as Left Flipper Button, so you can recognise the same input in Hardware, Playfield and Rules."
+        "text": "Use Reload Pins to refresh the available pins from your connected ESP32, including supported expansion hardware where discovery is available. Pins have safe defaults. Assign a function and a name, such as Left Flipper Button, so you can recognise the same input in Hardware, Playfield and Rules."
       },
       {
         "image": "hardware",
         "title": "Configure once, use across your game",
-        "text": "Your hardware mapping is used by the rule editor, lighting tools and other parts of Pinball CTL. Save your configuration and sync it to the ESP32-S3. Use Hardware Test to watch switch hits and check mapped lamps, strips and other devices without writing rules."
+        "text": "Your hardware mapping is used by the rule editor, lighting tools and other parts of Pinball CTL. Save your configuration and sync it to the ESP32. Use Hardware Test to watch switch hits and check mapped lamps, strips and other devices without writing rules."
       },
       {
         "image": "coil-options",
         "title": "Hardware safety",
-        "text": "The ESP32-S3 enforces coil pulse and hold limits, cooldowns, arming requirements and watchdogs. Configure safe states and operating limits to suit the actual coil and driver. New coil configurations start disabled. Supported options include pulse outputs, PWM hold and paired windings."
+        "text": "The ESP32 enforces coil pulse and hold limits, cooldowns, arming requirements and watchdogs. Configure safe states and operating limits to suit the actual coil and driver. New coil configurations start disabled. Supported options include pulse outputs, PWM hold and paired windings."
       }
     ],
     "steps": [
@@ -390,7 +390,7 @@
       "steps": [
         {
           "title": "1. Press the flipper button",
-          "text": "The left flipper button is pressed. A supported local rule on the ESP32-S3 activates the flipper output without waiting for a round trip to the Raspberry Pi. The configured coil safety limits still apply."
+          "text": "The left flipper button is pressed. A supported local rule on the ESP32 activates the flipper output without waiting for a round trip to the Raspberry Pi. The configured coil safety limits still apply."
         },
         {
           "title": "2. Hit the bumper",
@@ -410,7 +410,7 @@
         {
           "image": "/assets/img/gameplay-local.svg",
           "wide_image": "/assets/img/gameplay-local-wide.svg",
-          "alt": "A flipper button sends an input to an ESP32-S3 local rule, which controls the flipper coil and flipper."
+          "alt": "A flipper button sends an input to an ESP32 local rule, which controls the flipper coil and flipper."
         },
         {
           "image": "/assets/img/gameplay-pi.svg",
@@ -551,7 +551,7 @@
       },
       {
         "title": "Deploy",
-        "text": "Save Changes stores your edits on the Pi. Sync Lighting compiles the scenes and sends them to the ESP32-S3."
+        "text": "Save Changes stores your edits on the Pi. Sync Lighting compiles the scenes and sends them to the ESP32."
       }
     ],
     "example": {

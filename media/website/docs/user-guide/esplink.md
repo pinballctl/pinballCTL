@@ -6,7 +6,7 @@ ESPLink also flashes firmware you’ve downloaded through [Firmware](firmware.md
 
 ## Before you start
 
-Have the Pi application running, a supported ESP32-S3 or ESP32-WROOM-32 development board and a USB data cable. Keep output power disconnected for connection, reboot and firmware work.
+Have the Pi application running, a [supported ESP32 development board](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and a USB data cable. Keep output power disconnected for connection, reboot and firmware work.
 
 ## Check the connected controller
 

@@ -10,7 +10,7 @@ This guide assumes an installed development checkout. See [Getting Started](../u
 | `src/pinballctl/runtime/bridge/` | USB serial, framed commands, state and reconnect handling |
 | `src/pinballctl/runtime/events/` | Host event ingress, routing and audit logs |
 | `src/pinballctl/runtime/game/`, `ball/`, `scoring/` | Game lifecycle, physical ball observations and scoring |
-| `src/firmware/` | ESP32-S3 input/output runtime and safety |
+| `src/firmware/` | ESP32 input/output runtime and safety |
 | `src/pinballctl/runtime/godot/` | Godot media host |
 | `media/backglass/` | Separately editable sample Godot projects |
 | `media/website/docs/` | User, technical, developer and build guides, plus topic-based Developer Notes |
@@ -23,7 +23,7 @@ media and logs. Keep those files and `.local/` backups out of source commits.
 
 ## Development targets
 
-Use an editable checkout for the webapp, runtime and configuration flow. Use a Pi and USB-connected ESP32-S3 to verify deployment, reconnects and controller behaviour. The [Test Bench](../developer-notes/test-bench.md) supplies physical inputs and indicator loads. Check real switches, driver timing and shutdown under load on the target machine.
+Use an editable checkout for the webapp, runtime and configuration flow. Use a Pi and a USB-connected [ESP32 controller](hardware-compatibility.md#supported-esp32-controllers) to verify deployment and reconnects. Use the ESP32-S3 for the full reference bench tests. The [Test Bench](../developer-notes/test-bench.md) supplies physical inputs and indicator loads. Check real switches, driver timing and shutdown under load on the target machine.
 
 ## Run the application
 

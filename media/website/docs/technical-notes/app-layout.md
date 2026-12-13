@@ -13,7 +13,7 @@ The Raspberry Pi runs the Flask admin webapp and the host runtime. In an editabl
 | Game and credit transactions, Ball observations and Scoring | `src/pinballctl/runtime/game/`, `ball/` and `scoring/` |
 | Audio, lighting, media and Godot supervision | `src/pinballctl/runtime/audio/`, `lighting/` and `media/` |
 | Packaged Godot player | `src/pinballctl/runtime/godot/` |
-| ESP32-S3 firmware | `src/firmware/` |
+| ESP32 firmware | `src/firmware/` |
 | Sample backglass projects and website | `media/backglass/` and `media/website/` |
 
 ## Cabinet services
