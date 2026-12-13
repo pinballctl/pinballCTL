@@ -4,12 +4,15 @@ from flask import Blueprint, jsonify, request, Response, stream_with_context, ab
 import time, json, threading, os, subprocess, tempfile, hashlib, shutil, re, shlex, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import URLError, HTTPError
 from urllib.parse import urlparse, urljoin, unquote
 from pinballctl.runtime.bridge.state import read_state as read_bridge_state, write_state as write_bridge_state, responses_path
 from pinballctl.runtime.bridge.state import enqueue_command, connection_live, probe_connection, bridge_enqueue_ready
 from pinballctl.runtime.bridge.state import rpc_command as bridge_rpc_command
+from pinballctl.webapp.firmware_sources import open_firmware_url, read_manifest
 from pinballctl.webapp.sync_state import read_sync_state
+from pinballctl.runtime.ops.firmware_targets import (
+    APP_ADDRESS, BOOT_APP0_ADDRESS, DEFAULT_TARGET, PARTITIONS_ADDRESS, TARGETS, firmware_target,
+)
 from pinballctl.runtime.ops.lighting_blob import compute_lighting_source_hash
 from pinballctl.runtime.ops.mapping_blob import build_mapping_blob_bytes
 from pinballctl.runtime.ops.rules_blob import decode_rules_pd_bytes
@@ -593,6 +596,9 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
                 date_val = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             versions.append({
                 "version": v.get("version", ""),
+                "target": firmware_target(v),
+                "boot_app0": v.get("boot_app0") or "",
+                "boot_app0_sha256": v.get("boot_app0_sha256") or "",
                 "date": date_val,
                 "notes": v.get("notes", "") or "",
                 "filename": fn,
@@ -623,6 +629,7 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
             fpp = base_dir / name
             versions_map[vkey] = {
                 "version": vkey,
+                "target": DEFAULT_TARGET,
                 "date": _iso_utc_from_mtime(fpp) if fpp.exists() else (raw.get("updatedAt") or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')),
                 "notes": "",
                 "filename": name,
@@ -646,7 +653,10 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
 
 def _dist_versions_local():
     """Return a normalized versions manifest from the instance bin directory."""
-    fp = _instance_bin_dir() / "versions.json"
+    bin_dir = _instance_bin_dir()
+    fp = bin_dir / "versions" / "versions.json"
+    if not fp.exists():
+        fp = bin_dir / "versions.json"
     if not fp.exists():
         return None
     raw = _read_json(fp)
@@ -655,10 +665,10 @@ def _dist_versions_local():
     return _normalize_versions_payload(raw, base_dir=fp.parent)
 
 
-def _resolve_local_entry(version: str):
+def _resolve_local_entry(version: str, target: str = DEFAULT_TARGET):
     """Return the manifest entry for a given semantic version if available."""
     manifest = _dist_versions_local() or {"versions": []}
-    entry = next((v for v in manifest.get("versions", []) if v.get("version") == version), None)
+    entry = next((v for v in manifest.get("versions", []) if v.get("version") == version and firmware_target(v) == target), None)
     return entry or None
 
 
@@ -672,39 +682,16 @@ def _sha256_file(fp: Path) -> str:
 
 # --- helper: open URL with forwarded auth (for same-origin protected endpoints)
 def _open_with_forwarded_auth(url: str):
-    """
-    Build a urllib request that forwards Authorization and (if same-origin) Cookie,
-    so server-side fetches can pass the auth gate on this app.
-    """
-    import urllib.request
+    """Use app credentials only for requests to the current origin."""
+    headers = {}
+    if _same_origin(url):
+        headers = {
+            name: request.headers[name]
+            for name in ("Authorization", "Cookie")
+            if name in request.headers
+        }
+    return open_firmware_url(url, float(os.environ.get("PINBALLCTL_HTTP_FETCH_TIMEOUT_S", "20")), headers)
 
-    req = urllib.request.Request(url)
-    # Pass through Authorization if the client used it (Bearer/Basic etc.)
-    auth = request.headers.get("Authorization")
-    if auth:
-        req.add_header("Authorization", auth)
-
-    # Only forward Cookie for same-origin (avoid leaking cookies cross-origin)
-    try:
-        tgt = urlparse(url)
-        cur = urlparse(request.host_url)
-        same_origin = (
-            (tgt.scheme or "http") == (cur.scheme or "http")
-            and (tgt.hostname or "").lower() == (cur.hostname or "").lower()
-            and (tgt.port or (-1)) == (cur.port or (-1))
-        )
-        if same_origin:
-            cookie = request.headers.get("Cookie")
-            if cookie:
-                req.add_header("Cookie", cookie)
-    except Exception:
-        pass
-
-    # Nice to have UA
-    req.add_header("User-Agent", "pinballctl-esplink/1.0")
-    req.add_header("Accept", "application/json, */*;q=0.1")
-    timeout_s = float(os.environ.get("PINBALLCTL_HTTP_FETCH_TIMEOUT_S", "20"))
-    return urllib.request.urlopen(req, timeout=timeout_s)
 
 # Minimal download helper (wraps opener)
 def _download_with_forwarded_auth(url: str):
@@ -777,54 +764,17 @@ def _download_asset_to_file(url: str, dst: Path, expected_sha256: str | None = N
 
 
 def _load_remote_versions(url: str, debug: bool = False) -> dict:
-    """
-    Server-side fetch of a remote manifest.
-    For same-origin URLs, forward Cookie/Authorization so /api/firmware/versions
-    succeeds through the auth gate.
-    """
-    dbg = {}
+    """Read a remote manifest while preserving the existing debug response."""
     try:
-        with _open_with_forwarded_auth(url) as r:
-            raw = r.read().decode("utf-8", errors="replace")
-        data = json.loads(raw)
-        out = {"latest": data.get("latest"), "versions": []}
-
-        for v in data.get("versions", []):
-            fn = v.get("filename")
-            if not (isinstance(fn, str) and (fn.startswith("http://") or fn.startswith("https://"))):
-                continue
-            out["versions"].append({
-                "version": v.get("version"),
-                "date": v.get("date"),
-                "notes": v.get("notes") or "",
-                "filename": fn,
-                "sha256": v.get("sha256"),
-                "size": v.get("size"),
-            })
-
-        def _verkey(s: str):
-            m = SEMVER_RE.match(s or "")
-            return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
-        out["versions"].sort(key=lambda it: _verkey(it["version"]), reverse=True)
-        if not out.get("latest") and out["versions"]:
-            out["latest"] = out["versions"][0]["version"]
-
+        out = read_manifest(url, opener=lambda source, _: _open_with_forwarded_auth(source))
+    except (OSError, ValueError) as error:
+        out = {"latest": None, "versions": [], "error": "Could not load the firmware manifest"}
         if debug:
-            out["_debug"] = {**dbg, "remote_url": url}
-        return out
-
-    except HTTPError as e:
+            out["_debug"] = {"remote_url": url, "fetch_error": str(error)}
+    else:
         if debug:
-            return {"latest": None, "versions": [], "_debug": {**dbg, "remote_url": url, "fetch_error": f"HTTP Error {e.code}: {e.reason}"}}
-        return {"latest": None, "versions": []}
-    except URLError as e:
-        if debug:
-            return {"latest": None, "versions": [], "_debug": {**dbg, "remote_url": url, "fetch_error": f"URL Error: {e.reason}"}}
-        return {"latest": None, "versions": []}
-    except Exception as e:
-        if debug:
-            return {"latest": None, "versions": [], "_debug": {**dbg, "remote_url": url, "fetch_error": str(e)}}
-        return {"latest": None, "versions": []}
+            out["_debug"] = {"remote_url": url}
+    return out
 
 
 # -------- API: devices ---------------------------------------------------------
@@ -1550,6 +1500,9 @@ def versions_download():
     entry = payload.get("entry") or {}
     app_url = entry.get("download_url") or entry.get("filename")
     version = entry.get("version")
+    target = firmware_target(entry)
+    if not isinstance(target, str) or target not in TARGETS:
+        return jsonify({"ok": False, "error": "unsupported firmware target"}), 400
 
     if not (app_url and version):
         return jsonify({"ok": False, "error": "missing version or filename"}), 400
@@ -1615,42 +1568,31 @@ def versions_download():
         except Exception:
             bootloader_sha = None
 
-    # ---- 2) Upsert manifest (unchanged schema) --------------------------------
     manifest_fp = bin_dir / "versions.json"
     manifest = _read_json(manifest_fp) or {"latest": version, "versions": []}
-
-    updated = False
-    for v in manifest["versions"]:
-        if v.get("version") == version:
-            v.update({
-                "version": version,
-                "date": entry.get("date"),
-                "notes": entry.get("notes") or "",
-                "filename": app_basename,
-                "size": size,
-                "sha256": sha256 or entry.get("sha256"),
-                "partitions": partitions_basename,
-                "partitions_sha256": partitions_sha or entry.get("partitions_sha256"),
-                "bootloader": bootloader_basename or entry.get("bootloader"),
-                "bootloader_sha256": bootloader_sha or entry.get("bootloader_sha256"),
-            })
-            updated = True
+    local_entry = {
+        "version": version,
+        "target": target,
+        "date": entry.get("date"),
+        "notes": entry.get("notes") or "",
+        "filename": app_basename,
+        "size": size,
+        "sha256": sha256 or entry.get("sha256"),
+        "partitions": partitions_basename,
+        "partitions_sha256": partitions_sha or entry.get("partitions_sha256"),
+        "bootloader": bootloader_basename or entry.get("bootloader"),
+        "bootloader_sha256": bootloader_sha or entry.get("bootloader_sha256"),
+        "boot_app0": boot_app0_basename,
+        "boot_app0_sha256": _sha256_file(bin_dir / boot_app0_basename) if boot_app0_basename else None,
+    }
+    for item in manifest["versions"]:
+        if item.get("version") == version and firmware_target(item) == target:
+            item.update(local_entry)
             break
-    if not updated:
-        manifest["versions"].insert(0, {
-            "version": version,
-            "date": entry.get("date"),
-            "notes": entry.get("notes") or "",
-            "filename": app_basename,
-            "size": size,
-            "sha256": sha256 or entry.get("sha256"),
-            "partitions": partitions_basename,
-            "partitions_sha256": partitions_sha or entry.get("partitions_sha256"),
-            "bootloader": bootloader_basename or entry.get("bootloader"),
-            "bootloader_sha256": bootloader_sha or entry.get("bootloader_sha256"),
-        })
-        if not manifest.get("latest"):
-            manifest["latest"] = version
+    else:
+        manifest["versions"].insert(0, local_entry)
+    if not manifest.get("latest"):
+        manifest["latest"] = version
 
     _write_json(manifest_fp, manifest)
     return jsonify({
@@ -1695,6 +1637,10 @@ def upload(dev_id):
     method = payload.get("method", "local")  # local or remote
     version = payload.get("version")
     url = payload.get("url")
+    target = payload.get("target") or DEFAULT_TARGET
+    if not isinstance(target, str) or target not in TARGETS:
+        return Response("event: ERROR\ndata: Unsupported firmware target\n\n", mimetype="text/event-stream")
+    settings = TARGETS[target]
     default_baud = int(os.environ.get("ESPLINK_FLASH_BAUD_DEFAULT", "460800"))
     baud = int(payload.get("baud", default_baud))
 
@@ -1703,32 +1649,44 @@ def upload(dev_id):
     src_name = None
 
     bootloader_fp = None
+    boot_app0_fp = None
     partitions_fp = None
 
     if method == "local" and version:
-        entry = _resolve_local_entry(version)
+        entry = _resolve_local_entry(version, target)
         if not entry:
             return Response("event: ERROR\ndata: Local version not found\n\n",
                             mimetype="text/event-stream")
-        fw_name = entry.get("filename") or ""
-        fw_fp = _instance_bin_dir() / Path(fw_name).name if fw_name else None
-        if not fw_fp or not fw_fp.exists():
-            return Response("event: ERROR\ndata: Local firmware file missing\n\n",
+        if target != DEFAULT_TARGET and not all(entry.get(key) for key in ("partitions", "bootloader", "boot_app0")):
+            return Response("event: ERROR\ndata: Firmware package is missing required boot files\n\n",
                             mimetype="text/event-stream")
-        fw_path = str(fw_fp)
-        src_name = Path(fw_path).name
-        partitions_name = entry.get("partitions") or "partitions.bin"
-        partitions_fp = _instance_bin_dir() / Path(partitions_name).name
-        if not partitions_fp.exists():
-            return Response(f"event: ERROR\ndata: {partitions_fp.name} not found in instance/firmware\n\n",
-                            mimetype="text/event-stream")
-        bootloader_name = entry.get("bootloader") or ""
-        if bootloader_name:
-            bootloader_fp = _instance_bin_dir() / Path(bootloader_name).name
-            if not bootloader_fp.exists():
-                return Response(f"event: ERROR\ndata: {bootloader_fp.name} not found in instance/firmware\n\n",
+        bin_dir = _instance_bin_dir()
+        assets = {}
+        for key, checksum in (
+            ("filename", "sha256"),
+            ("partitions", "partitions_sha256"),
+            ("bootloader", "bootloader_sha256"),
+            ("boot_app0", "boot_app0_sha256"),
+        ):
+            name = entry.get(key) or ("partitions.bin" if key == "partitions" else "")
+            if not name and key in ("bootloader", "boot_app0"):
+                continue
+            file = bin_dir / Path(name).name
+            if not file.is_file():
+                return Response(f"event: ERROR\ndata: Missing firmware asset {name or key}\n\n",
                                 mimetype="text/event-stream")
-    elif method == "remote" and url:
+            expected_hash = entry.get(checksum)
+            if expected_hash and _sha256_file(file) != expected_hash.strip().lower():
+                return Response(f"event: ERROR\ndata: Firmware SHA-256 mismatch for {file.name}\n\n",
+                                mimetype="text/event-stream")
+            assets[key] = file
+
+        fw_path = str(assets["filename"])
+        src_name = assets["filename"].name
+        partitions_fp = assets["partitions"]
+        bootloader_fp = assets.get("bootloader")
+        boot_app0_fp = assets.get("boot_app0")
+    elif method == "remote" and url and target == DEFAULT_TARGET:
         tdir = tempfile.mkdtemp(prefix="esplink_")
         tmpfile = Path(tdir) / "firmware.bin"
         try:
@@ -1771,10 +1729,7 @@ def upload(dev_id):
                         mimetype="text/event-stream")
 
     esptool = _esptool_cmd()
-    chip = os.environ.get("ESPLINK_CHIP", "esp32s3")
-    addr_boot = os.environ.get("ESPLINK_BOOTLOADER_ADDR", "0x0000")
-    addr_partitions = "0x8000"
-    addr_app = os.environ.get("ESPLINK_APP_ADDR", "0x10000")
+    addr_boot = settings["bootloader_address"]
 
     def _build_cmd(
         run_baud: int,
@@ -1786,7 +1741,7 @@ def upload(dev_id):
         include_app: bool = True,
     ) -> list[str]:
         c = [
-            *esptool, "--chip", chip,
+            *esptool, "--chip", target,
             "--port", dev_id,
             "--baud", str(run_baud),
             "--before", "default_reset",
@@ -1801,9 +1756,11 @@ def upload(dev_id):
         if include_bootloader and bootloader_fp:
             c.extend([addr_boot, str(bootloader_fp)])
         if include_partitions:
-            c.extend([addr_partitions, str(partitions_fp)])
+            c.extend([PARTITIONS_ADDRESS, str(partitions_fp)])
+            if boot_app0_fp:
+                c.extend([BOOT_APP0_ADDRESS, str(boot_app0_fp)])
         if include_app:
-            c.extend([addr_app, fw_path])
+            c.extend([APP_ADDRESS, fw_path])
         return c
 
     baud_plan = []
@@ -1818,14 +1775,43 @@ def upload(dev_id):
     def gen():
         global _firmware_upload_active  # noqa: PLW0603
         upload_ok = False
+        write_started = False
         try:
+            yield f"event: LOG\ndata: Checking bootloader for {settings['label']}\n\n"
+            try:
+                probe = subprocess.run(
+                    [*esptool, "--chip", "auto", "--port", dev_id, "--baud", "115200",
+                     "--before", "default_reset", "--after", "hard_reset", "--no-stub", "flash_id"],
+                    capture_output=True, text=True, timeout=30, check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                yield "event: ERROR\ndata: Could not check the ESP bootloader\n\n"
+                return
+            if probe.returncode != 0:
+                diagnostic = next(
+                    (line.strip() for line in (probe.stdout + "\n" + probe.stderr).splitlines()
+                     if "failed to connect" in line.lower()),
+                    "The bootloader did not confirm the selected chip",
+                )
+                yield f"event: ERROR\ndata: {diagnostic}\n\n"
+                return
+            detected = re.findall(r"Detecting chip type\.{3}[ \t]+(ESP[0-9A-Z-]+)\b", probe.stdout + "\n" + probe.stderr)
+            if not detected:
+                yield "event: ERROR\ndata: Could not identify the connected ESP chip\n\n"
+                return
+            rom_name = detected[-1]
+            if rom_name != settings["rom_name"]:
+                yield f"event: ERROR\ndata: Detected {rom_name}; selected firmware requires {settings['label']}\n\n"
+                return
+            yield f"event: LOG\ndata: Detected {settings['label']}\n\n"
             if bootloader_fp:
-                yield f"event: LOG\ndata: Flashing bootloader @ {addr_boot}, {partitions_fp.name} @ {addr_partitions}, {src_name} @ {addr_app}\n\n"
+                yield f"event: LOG\ndata: Flashing bootloader @ {addr_boot}, {partitions_fp.name} @ {PARTITIONS_ADDRESS}, {src_name} @ {APP_ADDRESS}\n\n"
             else:
-                yield f"event: LOG\ndata: Flashing {partitions_fp.name} @ {addr_partitions} and {src_name} @ {addr_app}\n\n"
+                yield f"event: LOG\ndata: Flashing {partitions_fp.name} @ {PARTITIONS_ADDRESS} and {src_name} @ {APP_ADDRESS}\n\n"
             yield "event: STEP\ndata: enter-bootloader\n\n"
+            time.sleep(0.8)
 
-            last_code = 1
+            write_started = True
             for idx, run_baud in enumerate(baud_plan):
                 if idx > 0:
                     yield f"event: LOG\ndata: Retrying flash at lower baud {run_baud}\n\n"
@@ -1849,7 +1835,6 @@ def upload(dev_id):
                         yield f"event: LOG\ndata: {line}\n\n"
                 if run_code is None:
                     run_code = 1
-                last_code = run_code
                 if run_code == 0:
                     upload_ok = True
                     yield "event: STEP\ndata: done\n\n"
@@ -1879,6 +1864,7 @@ def upload(dev_id):
                         else:
                             yield f"event: LOG\ndata: {line}\n\n"
                     if safe_code == 0:
+                        upload_ok = True
                         yield "event: STEP\ndata: done\n\n"
                     else:
                         yield "event: LOG\ndata: app-only compressed retry failed; trying app-only uncompressed @ 115200\n\n"
@@ -1916,7 +1902,7 @@ def upload(dev_id):
             try:
                 end_result = shared_flash_end(
                     ctx=flash_ctx,
-                    success=bool(upload_ok),
+                    success=upload_ok or not write_started,
                     restart_on_success=True,
                     restart_baud=460800,
                 )

@@ -34,7 +34,7 @@
     bridge: {},
     uploadVisible: false,
     uploading: false,
-    lastAppliedVersion: "",
+    lastAppliedFirmware: null,
     statusRequestId: 0,
     autoBridgeAttemptAt: 0,
     suppressAutoBridgeUntil: 0,
@@ -72,6 +72,14 @@
     if (!value) return "";
     const m = /v?(\d+\.\d+\.\d+)/.exec(String(value));
     return m ? m[1] : String(value).trim();
+  }
+
+  function firmwareTarget(entry) {
+    return entry?.target || "esp32s3";
+  }
+
+  function firmwareKey(entry) {
+    return `${normalizeVersion(entry?.version)}:${firmwareTarget(entry)}`;
   }
 
   function setConnected(ok) {
@@ -137,6 +145,7 @@
 
   function renderManifestList() {
     localList.classList.remove("d-none");
+    const liveChip = state.status?.connected ? state.status?.chip : null;
     const mergedRaw = state.localManifest?.versions || [];
     const merged = [...mergedRaw].sort((a, b) => {
       const parse = (v) => {
@@ -149,10 +158,10 @@
       if (a2 !== b2) return b2 - a2;
       return b3 - a3;
     });
-    const showOnlyApplied = (state.uploadVisible || state.uploading) && state.lastAppliedVersion;
-    const appliedVersion = normalizeVersion(state.lastAppliedVersion);
+    const showOnlyApplied = (state.uploadVisible || state.uploading) && state.lastAppliedFirmware;
+
     const filtered = showOnlyApplied
-      ? merged.filter((v) => normalizeVersion(v?.version) === appliedVersion)
+      ? merged.filter((v) => firmwareKey(v) === firmwareKey(state.lastAppliedFirmware))
       : merged;
     localList.innerHTML = "";
     if (!filtered.length) {
@@ -163,7 +172,11 @@
       if (fwCount) fwCount.textContent = "0 versions";
       return;
     }
-    const latest = merged[0]?.version || state.localManifest?.latest || null;
+    const latestByTarget = new Map();
+    for (const entry of merged) {
+      const target = firmwareTarget(entry);
+      if (!latestByTarget.has(target)) latestByTarget.set(target, entry.version);
+    }
     filtered.forEach((v) => {
       const item = document.createElement("div");
       item.className = "fw-item";
@@ -172,10 +185,11 @@
       const dateTxt = formatDate(v.date);
       const noteTxt = v.notes ? String(v.notes) : "";
       const subtitle = dateTxt && noteTxt ? `${dateTxt} — ${noteTxt}` : (dateTxt || noteTxt || "");
-      const isLatest = latest && v.version === latest;
+      const target = firmwareTarget(v);
+      const isLatest = v.version === latestByTarget.get(target);
       const currentVersion = normalizeVersion(state.status?.firmware);
       const listedVersion = normalizeVersion(v.version);
-      const isCurrent = currentVersion && listedVersion && currentVersion === listedVersion;
+      const isCurrent = currentVersion && listedVersion && currentVersion === listedVersion && liveChip === target;
       let badges = "";
       if (isLatest) {
         badges += '<span class="badge rounded-pill" style="background-color: rgb(68, 114, 196); cursor: pointer;">Latest</span>';
@@ -183,7 +197,7 @@
       if (isCurrent) {
         badges += '<span class="badge rounded-pill" style="background-color: rgb(46, 125, 50); cursor: pointer;">Current</span>';
       }
-      meta.innerHTML = `<div class="fw-title d-flex align-items-center gap-2"><span>${v.version || "-"}</span>${badges}</div><div class="fw-notes">${subtitle}</div>`;
+      meta.innerHTML = `<div class="fw-title d-flex align-items-center gap-2"><span>${escapeHtml(v.version || "-")} · ${escapeHtml(v.target_label || target)}</span>${badges}</div><div class="fw-notes">${escapeHtml(subtitle)}</div>`;
       const actions = document.createElement("div");
       actions.className = "fw-actions";
       const pill = document.createElement("span");
@@ -193,8 +207,10 @@
       const btn = document.createElement("button");
       btn.className = "btn btn-primary btn-sm";
       window.pinballctlActions.setLabel(btn, "Apply", "upload");
-      btn.disabled = !state.currentId || state.uploading;
-      btn.addEventListener("click", () => applyLocal(v.version));
+      const mismatched = !!liveChip && liveChip !== target;
+      btn.disabled = !state.currentId || state.uploading || mismatched;
+      if (mismatched) btn.title = "This firmware targets a different ESP chip";
+      btn.addEventListener("click", () => applyLocal(v));
       actions.appendChild(btn);
       item.appendChild(meta);
       item.appendChild(actions);
@@ -633,12 +649,12 @@
     renderManifestList();
   }
 
-  async function applyLocal(ver) {
+  async function applyLocal(entry) {
     if (state.uploading) return;
     state.uploading = true;
-    state.lastAppliedVersion = ver;
+    state.lastAppliedFirmware = entry;
     renderManifests();
-    startUpload({ method: "local", version: ver });
+    startUpload({ method: "local", version: entry.version, target: firmwareTarget(entry) });
   }
 
   async function startUpload(payload) {
@@ -680,18 +696,18 @@
     } finally {
       state.uploading = false;
       renderManifests();
-      await refreshStatusAfterUpload(state.lastAppliedVersion);
+      await refreshStatusAfterUpload(state.lastAppliedFirmware);
       await loadLocalManifest();
-      state.lastAppliedVersion = "";
+      state.lastAppliedFirmware = null;
     }
   }
 
-  async function refreshStatusAfterUpload(expectedVersion) {
-    const target = normalizeVersion(expectedVersion);
+  async function refreshStatusAfterUpload(entry) {
+    const version = normalizeVersion(entry?.version);
     for (let i = 0; i < 12; i++) {
       await loadStatus();
       const current = normalizeVersion(state.status?.firmware);
-      if (target && current && current === target) return;
+      if (version && current === version && state.status?.chip === firmwareTarget(entry)) return;
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   }

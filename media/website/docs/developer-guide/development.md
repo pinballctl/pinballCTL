@@ -98,10 +98,10 @@ The [USB Bridge reference](../technical-notes/bridge-protocol.md) specifies seri
 
 ## Firmware and media builds
 
-Use `utils/build-firmware.sh` for firmware builds so the application can discover
-registered artifacts. Read its options before running it: the utility updates
-firmware version/artifact files and can interact with local setup. Build outputs
-and generated instance files are not a substitute for reviewing source changes.
+Run `bash utils/build-firmware.sh` to compile the shared firmware once per supported chip and package both builds under one version. Use `--target esp32` or `--target esp32s3` to build a single target. Packages go to `dist/firmware/` and are registered in `src/instance/firmware/` for ESPLink. For an isolated build, pass `--output-dir PATH --no-register`. The build stamps the version in a temporary sketch and uses the same partition table for compilation and packaging.
+
+The manifest identifies a package by version and target. Each package contains the application, partition table, bootloader and OTA boot data with SHA-256 checksums. The target registry defines the Arduino board, ROM chip identity and bootloader address. The target-less legacy format identifies ESP32-S3 builds. For command-line flashing, select the target explicitly with `utils/upload-firmware.sh --target esp32`. The uploader defaults to `esp32s3` for existing workflows. When firmware has been built, the release script includes the manifest and binaries as GitHub release assets so the Firmware page can find them.
+
 See [Godot Runtime](godot-runtime.md) for host commands and the [Godot Backglass tutorial](../user-guide/godot.md#run-and-export-the-vector-sample) for sample commands.
 
 ## Generated files and local work

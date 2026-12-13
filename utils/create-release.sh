@@ -88,10 +88,14 @@ if ! gh auth status >/dev/null 2>&1; then
 fi
 
 # --- Post-release cleanup (belt & braces) ---
+RELEASE_DIST=""
 cleanup() {
   echo "🧹 Cleaning up temporary build metadata..."
   find "$ROOT" -type d -name "*.egg-info" -exec rm -rf {} + || true
   rm -rf "$ROOT/build" || true
+  if [[ -n "$RELEASE_DIST" ]]; then
+    rm -rf -- "$RELEASE_DIST"
+  fi
 }
 trap cleanup EXIT
 
@@ -144,8 +148,43 @@ echo "Tag        : $TAG"
 
 # --- Build package ---
 python -m pip install --upgrade build >/dev/null
-rm -rf dist build ./*.egg-info src/*.egg-info src/pinballctl.egg-info || true
-python -m build
+RELEASE_DIST="$(mktemp -d)"
+rm -rf build ./*.egg-info src/*.egg-info src/pinballctl.egg-info || true
+python -m build --outdir "$RELEASE_DIST"
+
+# --- Collect local release assets before publishing ---
+release_assets=()
+for asset in "$RELEASE_DIST"/*; do
+  if [[ -f "$asset" ]]; then
+    release_assets+=("$asset")
+  fi
+done
+if [[ -f dist/firmware/versions.json ]]; then
+  release_assets+=(dist/firmware/versions.json)
+  firmware_assets="$(python - <<'PYCODE'
+import json
+from pathlib import Path
+
+directory = Path("dist/firmware")
+manifest = json.loads((directory / "versions.json").read_text())
+assets = {
+    entry[key]
+    for entry in manifest["versions"]
+    for key in ("filename", "partitions", "bootloader", "boot_app0")
+    if entry.get(key)
+}
+for name in sorted(assets):
+    if Path(name).name != name or not name.endswith(".bin") or not (directory / name).is_file():
+        raise SystemExit(f"Firmware asset is missing or invalid: {name}")
+    print(directory / name)
+PYCODE
+)"
+  while IFS= read -r asset; do
+    if [[ -n "$asset" ]]; then
+      release_assets+=("$asset")
+    fi
+  done <<< "$firmware_assets"
+fi
 
 # --- Tag if needed ---
 if git rev-parse "$TAG" >/dev/null 2>&1; then
@@ -207,7 +246,7 @@ PY
 fi
 
 # --- Prepare gh release arguments ---
-args=( "release" "create" "$TAG" dist/* "--repo" "$REPO" "--verify-tag" )
+args=( "release" "create" "$TAG" "${release_assets[@]}" "--repo" "$REPO" "--verify-tag" )
 
 # Never mark prereleases as latest (avoids HTTP 422)
 if [[ "$PRERELEASE" == "1" && "$LATEST" == "1" ]]; then
@@ -232,7 +271,7 @@ fi
 if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   if [[ "$REPLACE" == "1" ]]; then
     echo "⚠️  Release $TAG already exists — replacing (--replace=1)."
-    gh release upload "$TAG" dist/* --clobber --repo "$REPO"
+    gh release upload "$TAG" "${release_assets[@]}" --clobber --repo "$REPO"
     echo "✅ Existing release updated for $TAG on $REPO"
     exit 0
   else

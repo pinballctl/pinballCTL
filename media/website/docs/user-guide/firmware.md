@@ -1,6 +1,6 @@
 # Firmware
 
-Use **Firmware** to find and download ESP32-S3 firmware images before applying them in **ESPLink**. Pinball CTL publishes firmware images and a version manifest as separate assets alongside the application package on [GitHub Releases](https://github.com/pinballctl/pinballctl/releases). The page shows images already saved on the Pi and versions available from the selected firmware source.
+Use **Firmware** to find and download firmware images for ESP32-S3 and ESP32-WROOM-32 before applying them in **ESPLink**. Pinball CTL publishes firmware images and a version manifest as separate assets alongside the application package on [GitHub Releases](https://github.com/pinballctl/pinballctl/releases). The **Default** view shows packages already saved on the Pi. When none are installed, it checks for local builds and then uses the configured catalog or GitHub Releases. Choose **Published** to check that catalog while local packages are installed. One release can have separate packages for each chip target. Legacy manifests without a target describe ESP32-S3 builds.
 
 If you maintain your own builds, host the images and their `versions.json` manifest. Use **Custom URL** to load that manifest, or set it as the default in **Settings → Firmware**. Check that the image matches your controller and application revision before downloading or flashing it.
 
@@ -10,7 +10,7 @@ Know the exact controller model, application revision and intended firmware sour
 
 ## Choose the correct firmware image
 
-1. Open **Firmware** and choose **Default** to load the configured source automatically. For another source, choose **Custom URL**, enter a trusted manifest URL and select **Load**. The page shows the available versions or reports a fetch error.
+1. Open **Firmware** and choose **Default** to check local packages first, or **Published** to check the configured catalog or GitHub Releases. For another source, choose **Custom URL**, enter a trusted manifest URL and select **Load**. The page shows the available versions or reports a fetch error.
 
 2. Read the version notes and check the source and status. Confirm that the image matches your board and application revision before selecting it, even if it has the **Latest** badge.
 

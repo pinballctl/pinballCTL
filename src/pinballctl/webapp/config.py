@@ -24,7 +24,7 @@ AUTH_PASSWORD = "password"
 AUTH_PASSWORD_HASH = None
 
 # Default remote firmware manifest URL (override via env PINBALLCTL_REMOTE_FIRMWARE_URL)
-REMOTE_FIRMWARE_URL = "http://127.0.0.1:8888/api/firmware/versions"
+REMOTE_FIRMWARE_URL = ""
 
 # External docs site URL used by the top navigation Docs button.
 DOCS_URL = "https://www.pinballctl.com/docs/"

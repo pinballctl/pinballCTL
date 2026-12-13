@@ -6,6 +6,9 @@ import json
 import urllib.parse
 import os
 
+from pinballctl.webapp.firmware_sources import published_manifest, read_manifest
+from pinballctl.runtime.ops.firmware_targets import DEFAULT_TARGET, TARGETS, firmware_target
+
 api_bp = Blueprint("firmware_api", __name__)
 
 # ---------- paths ----------
@@ -73,7 +76,7 @@ def _abs_download_url_remote(filename: str) -> str:
     safe = urllib.parse.quote(Path(filename).name)
     return f"{base}{url_for('firmware_api.download_remote', filename=safe)}"
 
-def _versions_payload(vp: Path | None, download_builder) -> dict:
+def _versions_payload(vp: Path | None, directory: Path, download_builder) -> dict:
     if not vp:
         return {"latest": None, "versions": []}
 
@@ -83,8 +86,17 @@ def _versions_payload(vp: Path | None, download_builder) -> dict:
     for v in data.get("versions", []):
         fn = (v.get("filename") or "").strip()
         bn = Path(fn).name if fn else ""
+        if not bn or not (directory / bn).is_file():
+            continue
+        target = firmware_target(v)
+        if not isinstance(target, str) or target not in TARGETS:
+            continue
         out["versions"].append({
             "version": v.get("version"),
+            "target": target,
+            "target_label": TARGETS[target]["label"],
+            "boot_app0": Path(v.get("boot_app0") or "").name or None,
+            "boot_app0_sha256": v.get("boot_app0_sha256"),
             "date": v.get("date"),
             "notes": v.get("notes") or "",
             "filename": bn or None,
@@ -105,12 +117,31 @@ def _versions_payload(vp: Path | None, download_builder) -> dict:
 @api_bp.get("/versions")
 def versions_local():
     """Return firmware versions from instance/firmware."""
-    return jsonify(_versions_payload(_versions_path_local(), _abs_download_url_local))
+    return jsonify(_versions_payload(_versions_path_local(), _firmware_dir_local(), _abs_download_url_local))
 
 @api_bp.get("/versions/remote")
 def versions_remote():
-    """Return firmware versions from dist/firmware."""
-    return jsonify(_versions_payload(_versions_path_remote(), _abs_download_url_remote))
+    """Use locally built packages first, then the configured or published catalog."""
+    if request.args.get("published") != "1":
+        local = _versions_payload(_versions_path_remote(), _firmware_dir_remote(), _abs_download_url_remote)
+        if local["versions"]:
+            return jsonify({**local, "source": "Local builds"})
+
+    configured = (
+        os.environ.get("PINBALLCTL_REMOTE_FIRMWARE_URL")
+        or current_app.config.get("REMOTE_FIRMWARE_URL")
+        or ""
+    ).strip()
+    legacy = {"http://127.0.0.1:8888/api/firmware/versions", "/api/firmware/versions"}
+    if configured in legacy:
+        configured = ""
+    source = "Configured source" if configured else "GitHub Releases"
+    try:
+        catalog = read_manifest(configured) if configured else published_manifest()
+    except (OSError, ValueError):
+        current_app.logger.warning("Could not load firmware catalog from %s", source)
+        return jsonify(error=f"Could not load firmware from {source}.", source=source), 502
+    return jsonify({**catalog, "source": source})
 
 
 def _write_manifest(fp: Path, data: dict):
@@ -125,6 +156,7 @@ def delete_version():
     """Delete a specific version from instance/firmware (manifest + file)."""
     payload = request.get_json(silent=True) or {}
     version = payload.get("version")
+    target = payload.get("target") or DEFAULT_TARGET
     if not version:
         return jsonify({"ok": False, "error": "version required"}), 400
 
@@ -132,23 +164,30 @@ def delete_version():
     manifest_fp = base / "versions.json"
     manifest = _read_json(manifest_fp) or {"latest": None, "versions": []}
 
+    shared_assets = {
+        Path(entry[field]).name
+        for entry in manifest.get("versions", [])
+        if (entry.get("version"), firmware_target(entry)) != (version, target)
+        for field in ("filename", "partitions", "bootloader", "boot_app0")
+        if entry.get(field)
+    }
     remaining = []
     removed_file = None
     for v in manifest.get("versions", []):
-        if v.get("version") == version:
+        if v.get("version") == version and firmware_target(v) == target:
             fn = v.get("filename") or ""
             partitions = v.get("partitions") or ""
             bootloader = v.get("bootloader") or ""
-            if fn:
-                fp = (base / fn)
+            if fn and Path(fn).name not in shared_assets:
+                fp = base / Path(fn).name
                 try:
                     if fp.exists():
                         fp.unlink()
                         removed_file = fp.name
                 except Exception:
                     pass
-            for extra in (partitions, bootloader):
-                if not extra:
+            for extra in (partitions, bootloader, v.get("boot_app0")):
+                if not extra or Path(extra).name in shared_assets:
                     continue
                 fp = base / Path(extra).name
                 try:

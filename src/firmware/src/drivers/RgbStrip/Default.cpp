@@ -40,8 +40,11 @@ constexpr int kTailClearPixels = 32;
 
 template <int Pin>
 bool attachForPin(CRGB* leds, int pixel_count) {
-  FastLED.addLeds<WS2812B, Pin, GRB>(leds, pixel_count);
-  return true;
+  if constexpr (FastPin<Pin>::validpin()) {
+    FastLED.addLeds<WS2812B, Pin, GRB>(leds, pixel_count);
+    return true;
+  }
+  return false;
 }
 
 bool attachStripForPin(int pin, CRGB* leds, int pixel_count) {
@@ -69,6 +72,14 @@ bool attachStripForPin(int pin, CRGB* leds, int pixel_count) {
     case 19: return attachForPin<19>(leds, pixel_count);
     case 20: return attachForPin<20>(leds, pixel_count);
     case 21: return attachForPin<21>(leds, pixel_count);
+#if CONFIG_IDF_TARGET_ESP32
+    case 22: return attachForPin<22>(leds, pixel_count);
+    case 23: return attachForPin<23>(leds, pixel_count);
+    case 25: return attachForPin<25>(leds, pixel_count);
+    case 27: return attachForPin<27>(leds, pixel_count);
+    case 32: return attachForPin<32>(leds, pixel_count);
+    case 33: return attachForPin<33>(leds, pixel_count);
+#endif
     case 26: return attachForPin<26>(leds, pixel_count);
     case 37: return attachForPin<37>(leds, pixel_count);
     case 38: return attachForPin<38>(leds, pixel_count);

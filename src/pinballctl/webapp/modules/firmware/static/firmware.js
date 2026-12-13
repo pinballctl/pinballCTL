@@ -18,12 +18,20 @@
     local: null,
     remoteDefault: null,
     remoteCustom: null,
+    remotePublished: null,
+    errors: {},
+    loading: new Set(),
     source: "default",
   };
 
+  function versionKey(entry) {
+    const version = entry.version || entry.filename;
+    return version ? `${version}:${entry.target || "esp32s3"}` : "";
+  }
+
   function versionsSet(list) {
     const set = new Set();
-    (list || []).forEach((v) => { if (v.version) set.add(String(v.version)); });
+    (list || []).forEach((v) => { if (v.version) set.add(versionKey(v)); });
     return set;
   }
 
@@ -58,24 +66,16 @@
     return `${day} ${month} ${year} ${hour}:${minute}`;
   }
 
-  function mergedVersions() {
-    const localList = state.local?.versions || [];
-    const remoteList = state.remoteDefault?.versions || [];
-    const customList = state.remoteCustom?.versions || [];
-    let chosenRemote = remoteList;
-    if (state.source === "custom") chosenRemote = customList;
+  function remoteKey(source) {
+    return { default: "remoteDefault", published: "remotePublished", custom: "remoteCustom" }[source];
+  }
 
+  function mergedVersions(remoteList) {
     const map = new Map();
-    chosenRemote.forEach((v) => {
-      const key = String(v.version || v.filename || "");
-      if (!key) return;
-      map.set(key, { ...v, _source: "remote" });
-    });
-    localList.forEach((v) => {
-      const key = String(v.version || v.filename || "");
-      if (!key) return;
-      map.set(key, { ...v, _source: "local" });
-    });
+    for (const entry of [...remoteList, ...(state.local?.versions || [])]) {
+      const key = versionKey(entry);
+      if (key) map.set(key, entry);
+    }
     return Array.from(map.values());
   }
 
@@ -106,23 +106,31 @@
   }
 
   function render() {
-    const showCustom = state.source === "custom";
-    const hasCustom = !!(state.remoteCustom && (state.remoteCustom.versions || []).length);
-    const versions = (showCustom && !hasCustom) ? [] : sortVersions(mergedVersions());
+    const source = state.source;
+    const active = state[remoteKey(source)];
+    const remote = active?.versions || [];
+    const versions = source === "custom" && !active ? [] : sortVersions(mergedVersions(remote));
     const localSet = versionsSet(state.local?.versions || []);
     const hasLocal = (state.local?.versions || []).length > 0;
 
     rowsEl.innerHTML = "";
     if (!versions.length) {
-      rowsEl.innerHTML = '<tr><td colspan="6" class="text-center text-secondary py-3">No firmware versions found.</td></tr>';
+      const row = rowsEl.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 6;
+      const error = state.errors[source] || state.errors.local;
+      cell.className = `text-center py-3 ${error ? "text-danger" : "text-secondary"}`;
+      cell.textContent = error || (state.loading.has(source) || !state.local
+        ? "Loading firmware versions…" : "No firmware versions found.");
+
     } else {
       versions.forEach((v) => {
-        const isLocal = localSet.has(String(v.version || ""));
+        const isLocal = localSet.has(versionKey(v));
         const tr = document.createElement("tr");
 
         const tdVer = document.createElement("td");
         tdVer.className = "fw-semibold";
-        tdVer.textContent = v.version || "—";
+        tdVer.textContent = `${v.version || "—"} · ${v.target_label || v.target || "ESP32-S3"}`;
         const tdDate = document.createElement("td"); tdDate.textContent = formatDate(v.date);
         const tdNotes = document.createElement("td"); tdNotes.textContent = v.notes || "";
         const tdSize = document.createElement("td"); tdSize.textContent = formatSize(v.size);
@@ -153,24 +161,18 @@
         rowsEl.appendChild(tr);
       });
     }
-    const active = state.source === "custom" ? state.remoteCustom : state.remoteDefault;
     const latest = latestByDate(versions);
     if (latestEl) latestEl.textContent = `Latest: ${latest || "—"}`;
-    if (countEl) countEl.textContent = versions.length ? `${versions.length} version${versions.length === 1 ? "" : "s"}` : "";
+    if (countEl) {
+      countEl.textContent = state.loading.has(source) ? "Loading…" :
+        versions.length ? `${versions.length} version${versions.length === 1 ? "" : "s"}` : "";
+    }
     if (sourceEl) {
-      if (state.source === "custom") sourceEl.textContent = active?.source || "Custom";
-      else sourceEl.textContent = "Default";
+      sourceEl.textContent = state.errors[source] ||
+        (source === "default" && hasLocal ? "Local" : active?.source ||
+          ({ default: "Default", published: "Published", custom: "Custom" }[source]));
     }
     if (deleteAllBtn) deleteAllBtn.disabled = !hasLocal;
-  }
-
-  function dlHref(entry) {
-    if (!entry) return "";
-    if (entry.download_url) return entry.download_url;
-    const filename = entry.filename || "";
-    if (!filename) return "";
-    if (/^https?:\/\//i.test(filename)) return filename;
-    return `/api/firmware/download/${encodeURIComponent(filename)}`;
   }
 
   async function loadLocal() {
@@ -178,33 +180,43 @@
       const res = await fetch("/api/firmware/versions", { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       state.local = await res.json();
-      state.local.source = "Local";
-      render();
+      delete state.errors.local;
     } catch (e) {
       state.local = { versions: [] };
-      if (rowsEl) rowsEl.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3">Failed to load local versions</td></tr>`;
-      if (latestEl) latestEl.textContent = "Latest: —";
+      state.errors.local = "Could not load local firmware versions.";
+    }
+    render();
+  }
+
+  async function loadRemote(url, kind) {
+    const target = (url || "").trim();
+    if (!target || state.loading.has(kind)) return;
+    state.loading.add(kind);
+    delete state.errors[kind];
+    render();
+    try {
+      const apiUrl = kind === "custom"
+        ? `/esplink/api/versions?source=remote&remote_url=${encodeURIComponent(target)}` : target;
+      const res = await fetch(apiUrl, { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+      state[remoteKey(kind)] = { ...data, source: data.source || "Custom" };
+    } catch (e) {
+      state[remoteKey(kind)] = null;
+      state.errors[kind] = e.message || "Could not load the firmware catalog.";
+    } finally {
+      state.loading.delete(kind);
+      render();
     }
   }
 
-  async function loadRemote(url, kind = "default") {
-    const target = (url || "").trim();
-    if (!target) return;
-    if (countEl) countEl.textContent = "Loading remote…";
-    try {
-      const apiUrl = target.startsWith("/api/firmware/") ? target : `/esplink/api/versions?source=remote&remote_url=${encodeURIComponent(target)}`;
-      const res = await fetch(apiUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      if (kind === "custom") state.remoteCustom = { ...data, source: target };
-      else state.remoteDefault = { ...data, source: target };
-      render();
-    } catch (e) {
-      if (kind === "custom") state.remoteCustom = null;
-      else state.remoteDefault = null;
-      if (rowsEl) rowsEl.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3">Failed to load remote manifest</td></tr>`;
-    } finally {
-      if (countEl) countEl.textContent = "";
+  async function refreshLocal() {
+    await loadLocal();
+    if (state.local.versions.length) {
+      state.remoteDefault = null;
+      delete state.errors.default;
+    } else if (state.source === "default" && !state.remoteDefault) {
+      await loadRemote(remoteDefaultUrl, "default");
     }
   }
 
@@ -230,10 +242,7 @@
       });
       const j = await resp.json();
       if (!j.ok) throw new Error(j.error || "Download failed");
-      await loadLocal();
-      if (state.source !== "custom" && remoteDefaultUrl) {
-        await loadRemote(remoteDefaultUrl, "default");
-      }
+      await refreshLocal();
     } catch (e) {
       alert(e.message || "Download failed");
     }
@@ -245,12 +254,11 @@
       const resp = await fetch("/api/firmware/delete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ version: entry.version }),
+        body: JSON.stringify({ version: entry.version, target: entry.target }),
       });
       const j = await resp.json();
       if (!j.ok && j.ok !== undefined) throw new Error(j.error || "Delete failed");
-      await loadLocal();
-      render();
+      await refreshLocal();
     } catch (e) {
       alert(e.message || "Delete failed");
     }
@@ -260,25 +268,27 @@
     sourceSelect?.addEventListener("change", () => {
       state.source = sourceSelect.value || "default";
       remoteRow?.classList.toggle("d-none", state.source !== "custom");
-      if (state.source === "default" && !state.remoteDefault && remoteDefaultUrl) {
+      if (state.source === "default" && !state.local?.versions.length && !state.remoteDefault) {
         loadRemote(remoteDefaultUrl, "default");
+      }
+      if (state.source === "published" && !state.remotePublished) {
+        loadRemote(`${remoteDefaultUrl}?published=1`, "published");
       }
       render();
     });
     remoteLoadBtn?.addEventListener("click", () => {
       const url = remoteUrlInput?.value || "";
-      loadRemote(url, "custom");
       state.source = "custom";
       if (sourceSelect) sourceSelect.value = "custom";
       remoteRow?.classList.remove("d-none");
+      loadRemote(url, "custom");
     });
     deleteAllBtn?.addEventListener("click", async () => {
       try {
         const resp = await fetch("/api/firmware/delete/all", { method: "POST" });
         const j = await resp.json();
         if (!j.ok && j.ok !== undefined) throw new Error(j.error || "Delete failed");
-        await loadLocal();
-        render();
+        await refreshLocal();
       } catch (e) {
         alert(e.message || "Delete failed");
       }
@@ -286,6 +296,5 @@
   }
 
   wire();
-  loadLocal();
-  if (remoteDefaultUrl) loadRemote(remoteDefaultUrl, "default");
+  refreshLocal();
 })();

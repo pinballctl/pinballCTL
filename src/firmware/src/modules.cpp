@@ -4,6 +4,7 @@
 #include "core/FramedSerial.cpp"
 #include "profiles/ProfileRegistry.cpp"
 #include "profiles/esp32s3_profile.cpp"
+#include "profiles/esp32_profile.cpp"
 #include "hardware/PinCatalog.cpp"
 #include "hardware/HardwareStreamer.cpp"
 #include "hardware/MappingBlob.cpp"

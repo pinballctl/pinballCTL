@@ -1,3 +1,4 @@
+#include "profiles/ProfileRegistry.h"
 // ProtocolHandler core lifecycle wiring.
 
 #include "protocol/ProtocolHandler.h"
@@ -66,10 +67,7 @@ void ProtocolHandler::sendInfo(const String& req_id) {
   if (!ver || !*ver) ver = "v0.0.0";
   String chip_model = ESP.getChipModel();
   if (!chip_model.length()) chip_model = "ESP32";
-  String chip_key = chip_model;
-  chip_key.toLowerCase();
-  chip_key.replace("-", "");
-  chip_key.replace(" ", "");
+  const char* chip_key = activePinProfile().chip_key;
   uint8_t chip_rev = ESP.getChipRevision();
   uint8_t chip_cores = ESP.getChipCores();
   uint64_t mac = ESP.getEfuseMac();

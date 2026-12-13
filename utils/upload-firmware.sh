@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Upload firmware to ESP32-S3 from local manifest (default) or remote manifest URL.
+# Upload target-specific ESP firmware from local manifest (default) or remote manifest URL.
 # Mirrors ESPLink web behavior:
 # - resolves version
 # - stops bridge for exclusive serial access
@@ -20,6 +20,7 @@ PIDFILE="${HOME}/.local/state/pinballctl/bridge.pid"
 BRIDGE_LOG="${HOME}/.local/state/pinballctl/bridge.log"
 
 VERSION="latest"
+TARGET="esp32s3"
 PORT="auto"
 BAUD=460800
 MANIFEST_PATH="${DEFAULT_MANIFEST}"
@@ -36,6 +37,7 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Options:
+  --target <chip>             Firmware chip target (default: esp32s3)
   --version <vX.Y.Z|latest>   Firmware version to flash (default: latest)
   --port <device|auto>        Serial port (default: auto)
   --baud <rate>               Initial baud for flashing (default: 460800)
@@ -160,9 +162,9 @@ run_flash_attempt() {
   local include_boot="$4"
   local include_parts="$5"
   local include_app="$6"
-  local -a cmd=("${ESPTOOL_CMD[@]}" "--chip" "esp32s3" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "write_flash")
+  local -a cmd=("${ESPTOOL_CMD[@]}" "--chip" "${TARGET}" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "write_flash")
   if [[ "$no_stub" == "1" ]]; then
-    cmd=("${ESPTOOL_CMD[@]}" "--chip" "esp32s3" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "--no-stub" "write_flash")
+    cmd=("${ESPTOOL_CMD[@]}" "--chip" "${TARGET}" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "--no-stub" "write_flash")
   fi
   if [[ "$compress" == "1" ]]; then
     cmd+=("-z")
@@ -170,10 +172,13 @@ run_flash_attempt() {
     cmd+=("-u")
   fi
   if [[ "$include_boot" == "1" ]]; then
-    cmd+=("0x0000" "${BOOTLOADER_BIN}")
+    cmd+=("${BOOT_ADDR}" "${BOOTLOADER_BIN}")
   fi
   if [[ "$include_parts" == "1" ]]; then
     cmd+=("0x8000" "${PARTITIONS_BIN}")
+    if [[ -n "$BOOT_APP0_BIN" ]]; then
+      cmd+=("0xe000" "${BOOT_APP0_BIN}")
+    fi
   fi
   if [[ "$include_app" == "1" ]]; then
     cmd+=("0x10000" "${APP_BIN}")
@@ -224,13 +229,16 @@ pick_entry_json() {
   local want_ver="$2"
   local picked
   if [[ "$want_ver" == "latest" ]]; then
-    local latest
-    latest="$(jq -r '.latest // empty' "$manifest_json" | tr -d '"' )"
-    [[ -n "$latest" ]] || fail "Manifest has no latest version"
-    want_ver="$(norm_ver "$latest")"
+    picked="$(jq -c --arg target "$TARGET" '
+      [.versions[] | select((.target // "esp32s3") == $target)]
+      | max_by(.version | ltrimstr("v") | split(".") | map(tonumber)) // empty
+    ' "$manifest_json")"
+  else
+    picked="$(jq -c --arg version "$want_ver" --arg target "$TARGET" '
+      first(.versions[] | select(.version == $version and (.target // "esp32s3") == $target))
+    ' "$manifest_json")"
   fi
-  picked="$(jq -c --arg v "$want_ver" '.versions[] | select(.version==$v)' "$manifest_json" | head -n1)"
-  [[ -n "$picked" ]] || fail "Version ${want_ver} not found in manifest"
+  [[ -n "$picked" ]] || fail "Version ${want_ver} not found for ${TARGET}"
   printf '%s' "$picked"
 }
 
@@ -240,6 +248,8 @@ resolve_artifact() {
   local out="$3"
   if [[ "$val" =~ ^https?:// ]]; then
     download_file "$val" "$out"
+  elif [[ "$manifest_dir" =~ ^https?:// ]]; then
+    download_file "${manifest_dir}/${val}" "$out"
   else
     local src="${manifest_dir}/${val}"
     [[ -f "$src" ]] || fail "Missing artifact: ${src}"
@@ -266,6 +276,8 @@ sync_instance_firmware() {
   APP_BIN_PATH="$APP_BIN" \
   PART_BIN_PATH="$PARTITIONS_BIN" \
   BOOT_BIN_PATH="$BOOTLOADER_BIN" \
+  BOOT_APP0_BIN_PATH="$BOOT_APP0_BIN" \
+  TARGET="$TARGET" \
   INSTANCE_FW_DIR="$INSTANCE_FW_DIR" \
   python3 - <<'PY'
 import datetime as dt
@@ -303,6 +315,7 @@ boot_path = Path(os.environ["BOOT_BIN_PATH"])
 
 new_entry = {
     "version": sel_version,
+    "target": os.environ["TARGET"],
     "date": date_val,
     "notes": notes,
     "filename": os.environ["APP_BASENAME"],
@@ -314,6 +327,12 @@ new_entry = {
     "bootloader_sha256": sha256_file(boot_path),
 }
 
+if os.environ["BOOT_APP0_BIN_PATH"]:
+    ota_path = Path(os.environ["BOOT_APP0_BIN_PATH"])
+    destination = instance_dir / ota_path.name
+    destination.write_bytes(ota_path.read_bytes())
+    new_entry.update(boot_app0=ota_path.name, boot_app0_sha256=sha256_file(ota_path))
+
 manifest = {"latest": sel_version, "versions": []}
 if manifest_fp.exists():
     try:
@@ -324,7 +343,7 @@ if manifest_fp.exists():
 versions = [v for v in (manifest.get("versions") or []) if isinstance(v, dict)]
 updated = False
 for i, v in enumerate(versions):
-    if v.get("version") == sel_version:
+    if v.get("version") == sel_version and v.get("target", "esp32s3") == new_entry["target"]:
         versions[i] = new_entry
         updated = True
         break
@@ -333,8 +352,10 @@ if not updated:
 
 versions.sort(key=lambda v: ver_key(v.get("version", "")), reverse=True)
 manifest["versions"] = versions
-manifest["latest"] = sel_version if sel_version else (versions[0]["version"] if versions else None)
-manifest_fp.write_text(json.dumps(manifest, indent=2) + "\n")
+manifest["latest"] = versions[0]["version"]
+temporary = manifest_fp.with_suffix(".json.tmp")
+temporary.write_text(json.dumps(manifest, indent=2) + "\n")
+temporary.replace(manifest_fp)
 PY
   log "Synced to instance firmware: ${INSTANCE_FW_DIR}/${app_base}"
 }
@@ -343,6 +364,7 @@ PY
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --version) VERSION="$2"; shift 2 ;;
+    --target) TARGET="$2"; shift 2 ;;
     --port) PORT="$2"; shift 2 ;;
     --baud) BAUD="$2"; shift 2 ;;
     --manifest) MANIFEST_PATH="$2"; shift 2 ;;
@@ -361,6 +383,8 @@ need_cmd curl
 resolve_esptool
 
 VERSION="$(norm_ver "$VERSION")"
+BOOT_ADDR="$(jq -er --arg target "$TARGET" '.[$target].bootloader_address' \
+  "${REPO_ROOT}/src/pinballctl/config/firmware-targets.json")" || fail "Unsupported target: $TARGET"
 
 if [[ "$PORT" == "auto" ]]; then
   PORT="$(choose_port_auto || true)"
@@ -398,10 +422,13 @@ BOOT_NAME="$(printf '%s' "$ENTRY" | jq -r '.bootloader // empty')"
 APP_SHA="$(printf '%s' "$ENTRY" | jq -r '.sha256 // empty')"
 PART_SHA="$(printf '%s' "$ENTRY" | jq -r '.partitions_sha256 // empty')"
 BOOT_SHA="$(printf '%s' "$ENTRY" | jq -r '.bootloader_sha256 // empty')"
+BOOT_APP0_NAME="$(printf '%s' "$ENTRY" | jq -r '.boot_app0 // empty')"
+BOOT_APP0_SHA="$(printf '%s' "$ENTRY" | jq -r '.boot_app0_sha256 // empty')"
 
 APP_BIN="${TMP_DIR}/$(basename "$APP_NAME")"
 PARTITIONS_BIN="${TMP_DIR}/$(basename "$PART_NAME")"
 BOOTLOADER_BIN=""
+BOOT_APP0_BIN=""
 
 log "Selected version: ${SEL_VERSION}"
 resolve_artifact "$MANIFEST_DIR" "$APP_NAME" "$APP_BIN"
@@ -409,6 +436,16 @@ resolve_artifact "$MANIFEST_DIR" "$PART_NAME" "$PARTITIONS_BIN"
 if [[ -n "$BOOT_NAME" && "$BOOT_NAME" != "null" ]]; then
   BOOTLOADER_BIN="${TMP_DIR}/$(basename "$BOOT_NAME")"
   resolve_artifact "$MANIFEST_DIR" "$BOOT_NAME" "$BOOTLOADER_BIN"
+fi
+
+if [[ -n "$BOOT_APP0_NAME" ]]; then
+  BOOT_APP0_BIN="${TMP_DIR}/$(basename "$BOOT_APP0_NAME")"
+  resolve_artifact "$MANIFEST_DIR" "$BOOT_APP0_NAME" "$BOOT_APP0_BIN"
+  if [[ -n "$BOOT_APP0_SHA" ]]; then
+    [[ "$(sha256_file "$BOOT_APP0_BIN")" == "$BOOT_APP0_SHA" ]] || fail "OTA boot data sha256 mismatch"
+  fi
+elif [[ "$TARGET" != "esp32s3" ]]; then
+  fail "Manifest entry has no OTA boot data"
 fi
 
 if [[ -n "$APP_SHA" && "$APP_SHA" != "null" ]]; then
@@ -427,7 +464,7 @@ fi
 
 sync_instance_firmware
 
-log "Flashing bootloader @ 0x0000, $(basename "$PARTITIONS_BIN") @ 0x8000, $(basename "$APP_BIN") @ 0x10000"
+log "Flashing ${TARGET} bootloader @ ${BOOT_ADDR}, $(basename "$PARTITIONS_BIN") @ 0x8000, $(basename "$APP_BIN") @ 0x10000"
 log "Target port: ${PORT}"
 log "Initial baud: ${BAUD}"
 
