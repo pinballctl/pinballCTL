@@ -9,7 +9,7 @@
 </defs>
 <rect x="0" y="0" width="1200" height="842" rx="0" fill="#f1f5f3"/>
 <text x="42" y="49" font-size="30" font-weight="700" text-anchor="start" fill="#12323e">PINBALLCTL CORE</text>
-<text x="1160" y="46" font-size="16" font-weight="700" text-anchor="end" fill="#12323e">REVISION F1  /  CONNECTION OVERVIEW</text>
+<text x="1160" y="46" font-size="16" font-weight="700" text-anchor="end" fill="#12323e">REVISION F2  /  CONNECTION OVERVIEW</text>
 <text x="42" y="82" font-size="19" font-weight="400" text-anchor="start" fill="#12323e">Example with five expansion modules</text>
 <path d="M502 76h26" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
 <text x="536" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">CAN + logic power</text>

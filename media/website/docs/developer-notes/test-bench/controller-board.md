@@ -1,54 +1,54 @@
 # Modular controller
 
-**Revision F1** pairs a removable ESP32-S3 controller with four types of CAN module. Core handles switches, lighting, motion sensing and power distribution. All coil drivers sit on separate Coil +2 modules.
+**Revision F2** pairs a removable ESP32-S3 controller with four types of CAN module. Core handles switches, lighting, motion sensing and power distribution. All coil drivers sit on separate Coil +2 modules.
 
-**Placement review only.** These KiCad projects have schematics and component positions. The boards have no copper routing and have not been built or tested. Do not order or power them. The released firmware does not drive the CAN modules.
+**Routed prototype design.** All five boards have four copper layers. They have not been built or tested. The CAN logic feed and switched outputs are disabled in the assembly specification. The released firmware does not drive these modules. Do not order or power this revision.
 
-Select a layout or render to enlarge it. The layouts show the component side with the board dimensions. The 3D views use the same KiCad placements. The controller daughterboard, CAN and strip headers, crystal and watchdog use simplified models. Fuse holders appear empty.
+Select a layout or render to enlarge it. The layouts show component positions and front copper. Dimensions exclude plugs and cable clearance. The 3D views use the same KiCad placements. The controller daughterboard, CAN and strip headers, crystal and watchdog use simplified models. Fuse holders appear empty.
 
 ## Core
 
-**182 × 110 mm** · Eight individual switch inputs, two switched 12 V outputs and two 5 V RGB strip ports. The socketed [ESP32-S3-DevKitC-1 v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) faces the right edge for USB access. The LSM6DSOX measures rotation and acceleration. A PCA9306 connects the local I²C bus to the 5 V LCD header.
+**172 × 96 mm** · Eight individual switch inputs, two switched 12 V outputs and two 5 V RGB strip ports. The socketed [ESP32-S3-DevKitC-1 v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) faces the right edge for USB access. The LSM6DSOX measures rotation and acceleration. A PCA9306 connects the local I²C bus to the 5 V LCD header.
 
 <div class="doc-mockup-gallery controller-views controller-views--wide">
   <figure>
-    <img src="./media/controller-f1-core-layout.svg" alt="Core with three supply inputs, eight switch plugs, two DC outputs, twelve distribution pairs, two RGB ports, LCD and CAN connectors." loading="lazy">
+    <img src="./media/controller-f2-core-layout.svg" alt="Core with three supply inputs, eight switch plugs, two DC outputs, twelve distribution pairs, two RGB ports, LCD and CAN connectors." loading="lazy">
     <figcaption>Labelled layout · top view</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f1-core.jpg" alt="Core with the socketed controller on the right and four two-screw outlets per voltage along the bottom." loading="lazy">
+    <img src="./media/controller-f2-core.jpg" alt="Core with the socketed controller on the right and four two-screw outlets per voltage along the bottom." loading="lazy">
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
 
-Three external supplies enter at the top. Each rail has one replaceable mini blade fuse holder and **four positive and return pairs** along the bottom. That gives 12 outlets across the 24 V, 12 V and 5 V banks. Each bank shares its fuse across all four outlets. The two strip feeds have separate fuse holders. The DevKit takes power from USB, with its 5 V header pin disconnected.
+Three external supplies enter at the top. Each rail has one replaceable mini blade fuse holder near its input and **four positive and return pairs** along the bottom. That gives 12 outlets across the 24 V, 12 V and 5 V banks. Each bank shares its fuse across all four outlets. The two strip feeds have separate fuse holders. The DevKit takes power from USB, with its 5 V header pin disconnected.
 
 ## Input +8
 
-**82 × 70 mm** · Eight dry-contact inputs in two rows of four. Each switch has a separate two-pin JST PH plug, a 4.7 kΩ pull-up to 3.3 V and a series resistor. Two ESD arrays cover the eight signal lines. The module uses logic power from the CAN cable. The two DC blocks pass a separate load feed straight through.
+**72 × 62 mm** · Eight dry-contact inputs in two rows of four. Each switch has a separate two-pin JST PH plug, a 4.7 kΩ pull-up to 3.3 V and a series resistor. Two ESD arrays cover the eight signal lines. The module uses logic power from the CAN cable. The two DC blocks pass a separate load feed straight through.
 
 <div class="doc-mockup-gallery controller-views">
   <figure>
-    <img src="./media/controller-f1-input8-layout.svg" alt="Eight switch sockets with individual pull-ups, two ESD arrays and four side connectors." loading="lazy">
+    <img src="./media/controller-f2-input8-layout.svg" alt="Eight switch sockets with individual pull-ups, two ESD arrays and four side connectors." loading="lazy">
     <figcaption>Labelled layout · top view</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f1-input8.jpg" alt="Four white switch connectors along each of the top and bottom edges of Input +8." loading="lazy">
+    <img src="./media/controller-f2-input8.jpg" alt="Four white switch connectors along each of the top and bottom edges of Input +8." loading="lazy">
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
 
 ## Output +8
 
-**100 × 106 mm** · Eight switched DC outputs in two banks of four. Each JST XH plug carries the board’s load supply and one MOSFET-switched return. The red LEDs indicate commands. They do not measure load current.
+**82 × 96 mm** · Eight switched DC outputs in two banks of four. Each JST XH plug carries the board’s load supply and one MOSFET-switched return. The red LEDs indicate commands. They do not measure load current.
 
 <div class="doc-mockup-gallery controller-views">
   <figure>
-    <img src="./media/controller-f1-output8-layout.svg" alt="Output +8 with four low-side switches on each edge, four dual drivers and the central controller." loading="lazy">
+    <img src="./media/controller-f2-output8-layout.svg" alt="Output +8 with four low-side switches on each edge, four dual drivers and the central controller." loading="lazy">
     <figcaption>Labelled layout · top view</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f1-output8.jpg" alt="Output +8 with eight MOSFET positions and a dedicated two-pin plug for each channel." loading="lazy">
+    <img src="./media/controller-f2-output8.jpg" alt="Output +8 with eight MOSFET positions and a dedicated two-pin plug for each channel." loading="lazy">
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
@@ -57,32 +57,32 @@ Both banks share one supply voltage. A 5 V lamp group and a 12 V lamp group use 
 
 ## Coil +2
 
-**92 × 100 mm** · Two pulse-only coil channels share a replaceable fuse holder. Both use the same external 12 V or 24 V feed. The through connection branches off before the local fuse. The two screw terminals at the bottom each provide a positive supply and a switched return.
+**78 × 88 mm** · Two pulse-only coil channels share a replaceable fuse holder. Both use the same external 12 V or 24 V feed. The through connection branches off before the local fuse. The two terminal blocks at the bottom each provide a positive supply and a switched return.
 
 <div class="doc-mockup-gallery controller-views">
   <figure>
-    <img src="./media/controller-f1-coil2-layout.svg" alt="Coil +2 with a shared fuse, pulse timer, two MOSFETs and two output blocks." loading="lazy">
+    <img src="./media/controller-f2-coil2-layout.svg" alt="Coil +2 with a shared fuse, pulse timer, two MOSFETs and two output blocks." loading="lazy">
     <figcaption>Labelled layout · top view</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f1-coil2.jpg" alt="Coil +2 with the fuse holder above the controller and two green coil terminals at the bottom." loading="lazy">
+    <img src="./media/controller-f2-coil2.jpg" alt="Coil +2 with the fuse holder above the controller and two green coil terminals at the bottom." loading="lazy">
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
 
-The circuit includes a watchdog, a dual pulse timer and an output inhibit. Pulse timing, suppression, fault sensing and independent power interruption are unresolved. The board has no approved coil or continuous-hold rating.
+The circuit includes a watchdog, a dual pulse timer, an output inhibit and [flyback diodes](https://www.st.com/resource/en/datasheet/stps5l60.pdf). The timing parts are marked do not populate. Coil energy, cutoff timing and temperature remain unverified. The fault LED is under logic control. The circuit lacks independent current sensing and a separate power disconnect. The board has no approved coil or continuous-hold rating.
 
 ## Light +2
 
-**84 × 98 mm** · Two 5 V addressable strip ports. Each JST VH connector carries power, data and return. Each channel has a fuse holder, bulk capacitor footprint, 74AHCT125 buffer channel, 330 Ω series resistor and 10 kΩ input pull-down. Strip power comes from the separate 5 V load feed.
+**72 × 72 mm** · Two 5 V addressable strip ports. Each JST VH connector carries power, data and return. Each channel has a fuse holder, bulk capacitor footprint, 74AHCT125 buffer channel, 330 Ω series resistor and 10 kΩ input pull-down. Strip power comes from the separate 5 V load feed.
 
 <div class="doc-mockup-gallery controller-views">
   <figure>
-    <img src="./media/controller-f1-light2-layout.svg" alt="Light +2 with two separately fused strip headers at the bottom and the data buffer beside them." loading="lazy">
+    <img src="./media/controller-f2-light2-layout.svg" alt="Light +2 with two separately fused strip headers at the bottom and the data buffer beside them." loading="lazy">
     <figcaption>Labelled layout · top view</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f1-light2.jpg" alt="Light +2 with two capacitor positions, two fuse holders and two white strip connectors." loading="lazy">
+    <img src="./media/controller-f2-light2.jpg" alt="Light +2 with two capacitor positions, two fuse holders and two white strip connectors." loading="lazy">
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
@@ -97,4 +97,4 @@ Each module uses an [STM32G0B1](https://www.st.com/resource/en/datasheet/stm32g0
 
 ## Validation status
 
-KiCad found no schematic rule errors, schematic-to-board mismatches or placement clearance violations on the five boards. All five still have unrouted connections. Fuse values, branch protection, current limits, return paths and thermal performance remain unverified. The control circuits have no bench validation. See [Hardware compatibility](../../developer-guide/hardware-compatibility.md) for hardware supported by current releases.
+All five projects passed KiCad’s electrical and layout checks with zero unrouted connections and no schematic-to-board mismatches. The internal layers carry ground and supply copper. Current capacity, fuse coordination, CAN communication, connector fit and thermal performance have no bench validation. The board dimensions and renders describe the CAD files only. See [Hardware compatibility](../../developer-guide/hardware-compatibility.md) for hardware supported by current releases.
