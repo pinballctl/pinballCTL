@@ -71,5 +71,6 @@
   "build-notes/development-platform": "/docs/technical-guide/development/#development-targets",
   "developer-notes/process-lifecycle": "/docs/technical-notes/app-layout/#cabinet-services",
   "developer-notes/hardware-inventory": "/docs/user-guide/hardware/",
+  "developer-notes/controller-board": "/docs/developer-notes/test-bench/controller-board/",
   "developer-notes/test-bench/power": "/docs/developer-notes/test-bench/wiring/#power-and-distribution"
 }

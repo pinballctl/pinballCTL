@@ -2,7 +2,7 @@
 
 The current Pinball CTL One proposal puts **six coil outputs and two addressable LED strip outputs** on the main board. Small expansion boards would sit near the devices they serve. A builder could start with the main board and add only the channels needed for a particular playfield.
 
-This is a design study. No modular PCB has been routed or tested. See [Hardware Compatibility](../developer-guide/hardware-compatibility.md) for equipment supported by current releases.
+This is a design study. No modular PCB has been routed or tested. See [Hardware Compatibility](../../developer-guide/hardware-compatibility.md) for equipment supported by current releases.
 
 ![Proposed main controller with two chained coil boards, one input board and one lighting board. Blue shows the data and logic supply route. Orange and purple show separate load power branches.](./media/controller-modular.svg)
 
@@ -21,12 +21,12 @@ The eight main inputs and the sizes of the input and lighting boards are startin
 
 ## What belongs on the boards
 
-The [test-bench interfaces](test-bench/interface-board.md) provide the starting circuits. Integrating them removes separate stripboards and keeps the protection close to each device.
+The [test-bench interfaces](interface-board.md) provide the starting circuits. Integrating them removes separate stripboards and keeps the protection close to each device.
 
 - **Inputs and lamp triggers.** Provide 4.7 kΩ pull-ups to 3.3 V for dry switches. Retain two active-high lamp trigger signals with 10 kΩ pull-downs for compatible external drivers. These signals cannot power lamps directly.
 - **RGB strips.** Give each strip a 74AHCT125 buffer channel, a 330 Ω series resistor, a 10 kΩ input pull-down and local decoupling and bulk capacitance. Provide a separate fused 5 V feed and locking power, data and return connectors. Check the actual PCB connectors and traces against the load. The bench estimate of 6.12 A for 102 pixels illustrates why strip current needs its own supply path.
 - **LCD.** Keep a local 3.3 V I²C connection and provide bidirectional level shifting for a 5 V LCD backpack. Keep 5 V pull-ups off the ESP bus.
-- **Coils.** Use three independently fused pairs on the main board and one locally fused pair per coil module. Retain replaceable fuse holders, output pull-downs, fault indicators and hardware inhibition. Allow for suppression at each coil and an independent cutoff on pulse-only channels. The [launcher cutoff](test-bench/interface-board.md#launcher-pulse-protection) is specific to the trial solenoid. Hold-capable flipper outputs need separate validation.
+- **Coils.** Use three independently fused pairs on the main board and one locally fused pair per coil module. Retain replaceable fuse holders, output pull-downs, fault indicators and hardware inhibition. Allow for suppression at each coil and an independent cutoff on pulse-only channels. The [launcher cutoff](interface-board.md#launcher-pulse-protection) is specific to the trial solenoid. Hold-capable flipper outputs need separate validation.
 
 ## Passing data and power along the playfield
 
@@ -40,7 +40,7 @@ The first connector and cable carry the combined downstream current. Determine b
 
 Keep the existing Pi USB bridge and ESP32-S3 firmware project. The six local drivers should use eligible direct GPIOs. Reserve two native strip signals and verify the full pin allocation against the chosen module before layout. The existing button driver supports one local MCP23017 at address 0x20 with 14 usable inputs. A remote input board could reuse that arrangement on its own local bus.
 
-Released firmware cannot discover or control these remote boards. Expansion requires drivers, address mapping and module firmware. The main ESP must enforce [coil safety](../technical-notes/esp32-s3-firmware.md#coil-safety) for every request. Each remote driver must also fail off independently on reset, lost permission, stale traffic or timeout. Restoration must require fresh valid state and a new request. A reconnect must never replay a pulse. Keep channel locks distinct from routine cooldown and global inhibition. Voltage, current, temperature and fuse continuity require sensors. No dashboard change is planned in this phase.
+Released firmware cannot discover or control these remote boards. Expansion requires drivers, address mapping and module firmware. The main ESP must enforce [coil safety](../../technical-notes/esp32-s3-firmware.md#coil-safety) for every request. Each remote driver must also fail off independently on reset, lost permission, stale traffic or timeout. Restoration must require fresh valid state and a new request. A reconnect must never replay a pulse. Keep channel locks distinct from routine cooldown and global inhibition. Voltage, current, temperature and fuse continuity require sensors. No dashboard change is planned in this phase.
 
 ## Evidence and next tests
 

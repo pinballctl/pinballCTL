@@ -181,10 +181,6 @@
             "technical-notes/modules-api-surface"
           ],
           [
-            "Modular Controller",
-            "developer-notes/controller-board"
-          ],
-          [
             "Gameplay Modes",
             "developer-notes/gameplay-modes"
           ],
@@ -228,6 +224,10 @@
       [
         "Interface Boards",
         "developer-notes/test-bench/interface-board"
+      ],
+      [
+        "Modular Controller",
+        "developer-notes/test-bench/controller-board"
       ],
       [
         "Components",

@@ -24,6 +24,7 @@ REDIRECTS = {
     '/docs/build-notes/development-platform/': '/docs/technical-guide/development/#development-targets',
     '/docs/developer-notes/process-lifecycle/': '/docs/technical-notes/app-layout/#cabinet-services',
     '/docs/developer-notes/hardware-inventory/': '/docs/user-guide/hardware/',
+    '/docs/developer-notes/controller-board/': '/docs/developer-notes/test-bench/controller-board/',
     '/docs/developer-notes/test-bench/power/': '/docs/developer-notes/test-bench/wiring/#power-and-distribution',
     '/docs/developer-notes/backglass-motion/': '/docs/user-guide/godot/',
     '/docs/developer-notes/test-bench-enclosure-study/': '/docs/developer-notes/test-bench/',

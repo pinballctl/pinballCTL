@@ -197,6 +197,7 @@ def main():
         ['Overview', 'developer-notes/test-bench'],
         ['Wiring', 'developer-notes/test-bench/wiring'],
         ['Interface Boards', 'developer-notes/test-bench/interface-board'],
+        ['Modular Controller', 'developer-notes/test-bench/controller-board'],
         ['Components', 'developer-notes/test-bench/shopping-list'],
         ['Inventory', 'developer-notes/test-bench/inventory'],
     ]
@@ -257,7 +258,7 @@ def main():
     assert 'data-parts-checklist' not in bench
     assert 'data-section-redirect href="/docs/developer-notes/test-bench/shopping-list/#amazoncouk-shopping-list"' in bench
     assert not (site / 'docs/developer-notes/test-bench/construction/index.html').exists()
-    for slug in ('wiring', 'interface-board', 'shopping-list', 'inventory'):
+    for slug in ('wiring', 'interface-board', 'controller-board', 'shopping-list', 'inventory'):
         url = f'/docs/developer-notes/test-bench/{slug}/'
         assert url in urls
         html = (site / url.lstrip('/') / 'index.html').read_text()
