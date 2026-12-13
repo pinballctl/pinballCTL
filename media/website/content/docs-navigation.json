@@ -181,6 +181,10 @@
             "technical-notes/modules-api-surface"
           ],
           [
+            "Single-board Controller",
+            "developer-notes/controller-board"
+          ],
+          [
             "Gameplay Modes",
             "developer-notes/gameplay-modes"
           ],
