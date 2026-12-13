@@ -16,9 +16,11 @@ The earlier shrouded headers accepted a multiway harness. A harness could use ju
 | Coil | Two additional coil channels per board | Near a pair of kickers or bumpers |
 | Lamps | Eight independently switched DC lamps per optional board | Near a group of playfield lamps |
 | RGB lighting | Two more independently controlled strips per board | Close to the first pixels |
-| Input | Fourteen independent switch plugs per board | Near a bank of targets or a group of lanes |
+| Input +8 | Eight individual switch plugs in two rows of four | Near a bank of targets or a group of lanes |
 
-The eight main inputs and the sizes of the input and lighting boards are starting points. The example above provides ten coil channels, ten switched lamps, four strips and 22 switch inputs. A dual-wound flipper uses two channels. Keep flipper buttons and their time-critical actions local to the main controller for initial testing.
+The main board has eight direct switch inputs. Each **Input +8** adds eight more. The smaller layout replaces the proposed 14-plug board so a module can fit close to a group of switches. To add another group, connect CAN OUT to the next module’s CAN IN using the same four-pin cable for data and logic power. Give each module a unique address.
+
+The example above has 16 switch inputs, ten coil channels, ten switched lamps and four strips. A second Input +8 would bring the total to 24 switch inputs. A dual-wound flipper uses two channels. Keep flipper buttons and their time-critical actions local to the main controller for initial testing.
 
 ## What belongs on the boards
 
@@ -61,7 +63,7 @@ The first connector and cable carry the combined downstream current. Determine b
 
 ## Firmware and failure behaviour
 
-Keep the existing Pi USB bridge and ESP32-S3 firmware project. The six local drivers should use eligible direct GPIOs. Reserve two native strip signals and verify the full pin allocation against the chosen module before layout. The existing button driver supports one local MCP23017 at address 0x20 with 14 usable inputs. A remote input board could reuse that arrangement on its own local bus.
+Keep the existing Pi USB bridge and ESP32-S3 firmware project. The six local drivers should use eligible direct GPIOs. Reserve two native strip signals and verify the full pin allocation against the chosen module before layout. The existing button driver supports one local MCP23017 at address 0x20 with 14 usable inputs. An Input +8 could reuse that driver on its own local bus and expose only eight channels. Test two chained modules with the same switch number active on both to verify that their events remain distinct.
 
 Released firmware cannot discover or control these remote boards. Expansion requires drivers, address mapping and module firmware. The main ESP must enforce [coil safety](../../technical-notes/esp32-s3-firmware.md#coil-safety) for every request. Each remote driver must also fail off independently on reset, lost permission, stale traffic or timeout. Restoration must require fresh valid state and a new request. A reconnect must never replay a pulse. Keep channel locks distinct from routine cooldown and global inhibition. Voltage, current, temperature and fuse continuity require sensors. No dashboard change is planned in this phase.
 
