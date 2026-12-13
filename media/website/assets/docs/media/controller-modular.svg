@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="808" viewBox="0 0 1200 808" role="img" aria-labelledby="title desc"><title id="title">Modular pinball controller proposal</title><desc id="desc">The main board connects in a line to two coil boards, an input board and a lighting board. Each dry switch has an individual plug. Coil power loops through two same-voltage boards. Lighting draws from a separate fused supply.</desc>
+<rect x="0" y="0" width="1200" height="808" rx="0" fill="#f1f5f3"/>
+<text x="38" y="52" font-family="Arial, sans-serif" font-size="29" font-weight="800" text-anchor="start" fill="#12323e">PINBALLCTL ONE</text>
+<text x="1160" y="50" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#12323e">MODULAR CONCEPT     /     NOT A WIRING PLAN</text>
+<text x="38" y="87" font-family="Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#12323e">One possible playfield layout</text>
+<path d="M430 82h25" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">CAN + logic power</text>
+<path d="M665 82h25" stroke="#cb5718" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="699" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">Coil supply + return</text>
+<path d="M927 82h25" stroke="#8145b6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="961" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">5 V LED supply + return</text>
+<rect x="42" y="176" width="405" height="391" rx="12" fill="#cbd9d4"/>
+<rect x="42" y="172" width="405" height="391" rx="12" fill="#075347"/>
+<circle cx="55" cy="185" r="6" fill="#e5be68"/>
+<circle cx="55" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="55" cy="550" r="6" fill="#e5be68"/>
+<circle cx="55" cy="550" r="3" fill="#f1f5f3"/>
+<circle cx="434" cy="185" r="6" fill="#e5be68"/>
+<circle cx="434" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="434" cy="550" r="6" fill="#e5be68"/>
+<circle cx="434" cy="550" r="3" fill="#f1f5f3"/>
+<text x="67" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">MAIN CONTROLLER</text>
+<text x="67" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">ESP32-S3   /   USB to Raspberry Pi</text>
+<rect x="68" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="77" cy="275" r="4" fill="#12323e"/>
+<circle cx="93" cy="275" r="4" fill="#12323e"/>
+<text x="85" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="116" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="125" cy="275" r="4" fill="#12323e"/>
+<circle cx="141" cy="275" r="4" fill="#12323e"/>
+<text x="133" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="164" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="173" cy="275" r="4" fill="#12323e"/>
+<circle cx="189" cy="275" r="4" fill="#12323e"/>
+<text x="181" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
+<rect x="212" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="221" cy="275" r="4" fill="#12323e"/>
+<circle cx="237" cy="275" r="4" fill="#12323e"/>
+<text x="229" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
+<rect x="260" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="269" cy="275" r="4" fill="#12323e"/>
+<circle cx="285" cy="275" r="4" fill="#12323e"/>
+<text x="277" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
+<rect x="308" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="317" cy="275" r="4" fill="#12323e"/>
+<circle cx="333" cy="275" r="4" fill="#12323e"/>
+<text x="325" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
+<text x="68" y="256" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#c5e7d8">COIL OUTPUTS</text>
+<rect x="361" y="256" width="52" height="16" rx="7" fill="#f59f35"/>
+<text x="387" y="268" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F1</text>
+<rect x="361" y="278" width="52" height="16" rx="7" fill="#f59f35"/>
+<text x="387" y="290" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F2</text>
+<rect x="361" y="300" width="52" height="16" rx="7" fill="#f59f35"/>
+<text x="387" y="312" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F3</text>
+<rect x="68" y="349" width="57" height="30" rx="7" fill="#113937"/>
+<text x="96" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">RGB 1</text>
+<rect x="137" y="349" width="57" height="30" rx="7" fill="#113937"/>
+<text x="165" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">RGB 2</text>
+<rect x="206" y="349" width="57" height="30" rx="7" fill="#113937"/>
+<text x="234" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LCD</text>
+<rect x="275" y="349" width="57" height="30" rx="7" fill="#113937"/>
+<text x="303" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LAMP 1</text>
+<rect x="344" y="349" width="57" height="30" rx="7" fill="#113937"/>
+<text x="372" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LAMP 2</text>
+<text x="68" y="426" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#c5e7d8">INDIVIDUAL SWITCH INPUTS</text>
+<rect x="68" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="77" cy="454" r="4" fill="#12323e"/>
+<circle cx="93" cy="454" r="4" fill="#12323e"/>
+<text x="85" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="112" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="121" cy="454" r="4" fill="#12323e"/>
+<circle cx="137" cy="454" r="4" fill="#12323e"/>
+<text x="129" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="156" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="165" cy="454" r="4" fill="#12323e"/>
+<circle cx="181" cy="454" r="4" fill="#12323e"/>
+<text x="173" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
+<rect x="200" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="209" cy="454" r="4" fill="#12323e"/>
+<circle cx="225" cy="454" r="4" fill="#12323e"/>
+<text x="217" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
+<rect x="244" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="253" cy="454" r="4" fill="#12323e"/>
+<circle cx="269" cy="454" r="4" fill="#12323e"/>
+<text x="261" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
+<rect x="288" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="297" cy="454" r="4" fill="#12323e"/>
+<circle cx="313" cy="454" r="4" fill="#12323e"/>
+<text x="305" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
+<rect x="332" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="341" cy="454" r="4" fill="#12323e"/>
+<circle cx="357" cy="454" r="4" fill="#12323e"/>
+<text x="349" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">7</text>
+<rect x="376" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="385" cy="454" r="4" fill="#12323e"/>
+<circle cx="401" cy="454" r="4" fill="#12323e"/>
+<text x="393" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">8</text>
+<text x="68" y="530" font-family="Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#fff">Each socket accepts one signal and return.</text>
+<rect x="438" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="443" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="438" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
+<rect x="443" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="438" y="353" width="18" height="24" rx="3" fill="#8145b6"/>
+<rect x="443" y="359" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="570" y="176" width="232" height="157" rx="12" fill="#cbd9d4"/>
+<rect x="570" y="172" width="232" height="157" rx="12" fill="#075347"/>
+<circle cx="583" cy="185" r="6" fill="#e5be68"/>
+<circle cx="583" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="583" cy="316" r="6" fill="#e5be68"/>
+<circle cx="583" cy="316" r="3" fill="#f1f5f3"/>
+<circle cx="789" cy="185" r="6" fill="#e5be68"/>
+<circle cx="789" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="789" cy="316" r="6" fill="#e5be68"/>
+<circle cx="789" cy="316" r="3" fill="#f1f5f3"/>
+<text x="595" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">COIL +2</text>
+<text x="595" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Two independent outputs</text>
+<rect x="600" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="609" cy="269" r="4" fill="#12323e"/>
+<circle cx="625" cy="269" r="4" fill="#12323e"/>
+<text x="617" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="646" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="655" cy="269" r="4" fill="#12323e"/>
+<circle cx="671" cy="269" r="4" fill="#12323e"/>
+<text x="663" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="714" y="261" width="54" height="19" rx="7" fill="#f59f35"/>
+<text x="741" y="275" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#12323e">FUSE</text>
+<rect x="561" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="566" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="793" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="798" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="561" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
+<rect x="566" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="793" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
+<rect x="798" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="928" y="176" width="232" height="157" rx="12" fill="#cbd9d4"/>
+<rect x="928" y="172" width="232" height="157" rx="12" fill="#075347"/>
+<circle cx="941" cy="185" r="6" fill="#e5be68"/>
+<circle cx="941" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="941" cy="316" r="6" fill="#e5be68"/>
+<circle cx="941" cy="316" r="3" fill="#f1f5f3"/>
+<circle cx="1147" cy="185" r="6" fill="#e5be68"/>
+<circle cx="1147" cy="185" r="3" fill="#f1f5f3"/>
+<circle cx="1147" cy="316" r="6" fill="#e5be68"/>
+<circle cx="1147" cy="316" r="3" fill="#f1f5f3"/>
+<text x="953" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">COIL +2</text>
+<text x="953" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Two independent outputs</text>
+<rect x="958" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="967" cy="269" r="4" fill="#12323e"/>
+<circle cx="983" cy="269" r="4" fill="#12323e"/>
+<text x="975" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="1004" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
+<circle cx="1013" cy="269" r="4" fill="#12323e"/>
+<circle cx="1029" cy="269" r="4" fill="#12323e"/>
+<text x="1021" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="1072" y="261" width="54" height="19" rx="7" fill="#f59f35"/>
+<text x="1099" y="275" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#12323e">FUSE</text>
+<rect x="919" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="924" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="1151" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="1156" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="919" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
+<rect x="924" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="1151" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
+<rect x="1156" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
+<path d="M456 246H561 M811 246H919" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M456 298H561 M811 298H919" stroke="#cb5718" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="865" y="153" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#12323e">Same voltage on this branch</text>
+<rect x="840" y="425" width="320" height="196" rx="12" fill="#cbd9d4"/>
+<rect x="840" y="421" width="320" height="196" rx="12" fill="#075347"/>
+<circle cx="853" cy="434" r="6" fill="#e5be68"/>
+<circle cx="853" cy="434" r="3" fill="#f1f5f3"/>
+<circle cx="853" cy="604" r="6" fill="#e5be68"/>
+<circle cx="853" cy="604" r="3" fill="#f1f5f3"/>
+<circle cx="1147" cy="434" r="6" fill="#e5be68"/>
+<circle cx="1147" cy="434" r="3" fill="#f1f5f3"/>
+<circle cx="1147" cy="604" r="6" fill="#e5be68"/>
+<circle cx="1147" cy="604" r="3" fill="#f1f5f3"/>
+<text x="865" y="457" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">INPUT +14</text>
+<text x="865" y="482" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Near a cluster of switches</text>
+<rect x="866" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="875" cy="514" r="4" fill="#12323e"/>
+<circle cx="891" cy="514" r="4" fill="#12323e"/>
+<text x="883" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="905" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="914" cy="514" r="4" fill="#12323e"/>
+<circle cx="930" cy="514" r="4" fill="#12323e"/>
+<text x="922" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="944" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="953" cy="514" r="4" fill="#12323e"/>
+<circle cx="969" cy="514" r="4" fill="#12323e"/>
+<text x="961" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
+<rect x="983" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="992" cy="514" r="4" fill="#12323e"/>
+<circle cx="1008" cy="514" r="4" fill="#12323e"/>
+<text x="1000" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
+<rect x="1022" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1031" cy="514" r="4" fill="#12323e"/>
+<circle cx="1047" cy="514" r="4" fill="#12323e"/>
+<text x="1039" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
+<rect x="1061" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1070" cy="514" r="4" fill="#12323e"/>
+<circle cx="1086" cy="514" r="4" fill="#12323e"/>
+<text x="1078" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
+<rect x="1100" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1109" cy="514" r="4" fill="#12323e"/>
+<circle cx="1125" cy="514" r="4" fill="#12323e"/>
+<text x="1117" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">7</text>
+<rect x="866" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="875" cy="565" r="4" fill="#12323e"/>
+<circle cx="891" cy="565" r="4" fill="#12323e"/>
+<text x="883" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">8</text>
+<rect x="905" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="914" cy="565" r="4" fill="#12323e"/>
+<circle cx="930" cy="565" r="4" fill="#12323e"/>
+<text x="922" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">9</text>
+<rect x="944" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="953" cy="565" r="4" fill="#12323e"/>
+<circle cx="969" cy="565" r="4" fill="#12323e"/>
+<text x="961" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">10</text>
+<rect x="983" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="992" cy="565" r="4" fill="#12323e"/>
+<circle cx="1008" cy="565" r="4" fill="#12323e"/>
+<text x="1000" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">11</text>
+<rect x="1022" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1031" cy="565" r="4" fill="#12323e"/>
+<circle cx="1047" cy="565" r="4" fill="#12323e"/>
+<text x="1039" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">12</text>
+<rect x="1061" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1070" cy="565" r="4" fill="#12323e"/>
+<circle cx="1086" cy="565" r="4" fill="#12323e"/>
+<text x="1078" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">13</text>
+<rect x="1100" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
+<circle cx="1109" cy="565" r="4" fill="#12323e"/>
+<circle cx="1125" cy="565" r="4" fill="#12323e"/>
+<text x="1117" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">14</text>
+<rect x="554" y="425" width="220" height="196" rx="12" fill="#cbd9d4"/>
+<rect x="554" y="421" width="220" height="196" rx="12" fill="#075347"/>
+<circle cx="567" cy="434" r="6" fill="#e5be68"/>
+<circle cx="567" cy="434" r="3" fill="#f1f5f3"/>
+<circle cx="567" cy="604" r="6" fill="#e5be68"/>
+<circle cx="567" cy="604" r="3" fill="#f1f5f3"/>
+<circle cx="761" cy="434" r="6" fill="#e5be68"/>
+<circle cx="761" cy="434" r="3" fill="#f1f5f3"/>
+<circle cx="761" cy="604" r="6" fill="#e5be68"/>
+<circle cx="761" cy="604" r="3" fill="#f1f5f3"/>
+<text x="579" y="457" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">LIGHT +2</text>
+<text x="579" y="482" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Near the first pixels</text>
+<rect x="586" y="520" width="72" height="29" rx="7" fill="#113937"/>
+<text x="622" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 1</text>
+<rect x="669" y="520" width="72" height="29" rx="7" fill="#113937"/>
+<text x="705" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 2</text>
+<text x="664" y="592" font-family="Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#d2e9e2">End of CAN line</text>
+<path d="M1160 246H1180V492H1160 M840 492H774" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1151" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="1156" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="831" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="836" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="765" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
+<rect x="770" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
+<path d="M447 365H506V571H554" stroke="#8145b6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="545" y="559" width="18" height="24" rx="3" fill="#8145b6"/>
+<rect x="550" y="565" width="8" height="12" rx="2" fill="#eff6f5"/>
+<rect x="42" y="647" width="1118" height="122" rx="10" fill="#dfeae7"/>
+<text x="66" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity</text>
+<text x="315" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">10 coil outputs     /     4 RGB strips     /     22 individual switches</text>
+<text x="66" y="717" font-family="Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#12323e">Use separate, fused feeds for different coil voltages. Add a new power feed when the branch limit is reached.</text>
+<text x="66" y="746" font-family="Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#12323e">Lines represent cable groups. Connector sizes, load limits and maximum chain length still need testing.</text>
+</svg>
