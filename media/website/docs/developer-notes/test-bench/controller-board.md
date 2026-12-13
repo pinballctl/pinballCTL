@@ -27,10 +27,23 @@ The example above has 16 switch inputs, ten coil channels, ten switched lamps an
 The [test-bench interfaces](interface-board.md) provide the starting circuits. Integrating them removes separate stripboards and keeps the protection close to each device.
 
 - **Switch inputs.** Provide 4.7 kΩ pull-ups to 3.3 V for dry switches on both the main and input boards.
-- **Switched lamps.** Integrate two MOSFET drivers on the main board so the [two bench indicator lamps](inventory.md) can connect without separate driver modules. Give each lamp its own two-pin output. The optional Lamp +8 board groups its eight two-pin outputs into two rows of four to keep the board roughly square. Bank A has outputs 1–4 and Bank B has outputs 5–8. Each lamp switches independently. Use a 10 kΩ pull-down on each active-high driver input and a separately fused DC lamp supply matched to the lamps. Verify that every channel stays off during startup, reset and communication loss. Check inrush and simultaneous load before assigning current ratings.
+- **Switched lamps.** Integrate two MOSFET drivers on the main board so the [two bench indicator lamps](inventory.md) can connect without separate driver modules. Give each lamp its own two-pin output. Use a 10 kΩ pull-down on each active-high driver input and a separately fused DC lamp supply matched to the lamps. Verify that every channel stays off during startup, reset and communication loss.
 - **RGB strips.** Give each strip a 74AHCT125 buffer channel, a 330 Ω series resistor, a 10 kΩ input pull-down and local decoupling and bulk capacitance. Provide a separate fused 5 V feed and locking power, data and return connectors. Check the actual PCB connectors and traces against the load. The bench estimate of 6.12 A for 102 pixels illustrates why strip current needs its own supply path.
 - **LCD.** Keep a local 3.3 V I²C connection and provide bidirectional level shifting for a 5 V LCD backpack. Keep 5 V pull-ups off the ESP bus.
 - **Coils.** Use three independently fused pairs on the main board and one locally fused pair per coil module. Retain replaceable fuse holders, output pull-downs, fault indicators and hardware inhibition. Allow for suppression at each coil and an independent cutoff on pulse-only channels. The [launcher cutoff](interface-board.md#launcher-pulse-protection) is specific to the trial solenoid. Hold-capable flipper outputs need separate validation.
+
+## Lamp +8 supply options
+
+The proposed Lamp +8 uses one MOSFET per lamp to switch eight DC lamps independently. The two rows of four keep the board compact. Bank A (1–4) and Bank B (5–8) share **one lamp voltage per board**. The MOSFETs switch the supplied voltage without converting it.
+
+For example, two boards of the same design could share a CAN chain and use different lamp supplies. Give each board its own CAN address and a separate fused two-pin feed from the main board.
+
+| Lamp +8 | Lamp feed | Outputs 1–8 |
+| --- | --- | --- |
+| First | 12 V and return | 12 V DC lamps |
+| Second | 5 V and return | 5 V DC lamps |
+
+Only the CAN and logic cable links these two boards. Even the 5 V lamps draw from their own load branch. Label each lamp feed and board with its voltage to prevent mismatches. Both voltages are design targets. Check startup current, voltage drop and temperature with all eight lamps on before assigning ratings.
 
 ## Onboard motion sensing
 
@@ -48,14 +61,16 @@ Group four labelled distribution rails on the main board. The proposed design ta
 | --- | --- |
 | +24 V | Fused branches for 24 V coils and compatible lamps |
 | +12 V | Fused branches for 12 V coils and compatible lamps |
-| +5 V | Addressable strips and compatible peripherals on separately protected branches |
+| +5 V | Logic, 5 V lamps, addressable strips and compatible peripherals on separately protected branches |
 | GND | Common DC reference with dedicated return terminals for each load branch |
 
 Keep the three positive rails separate. Each coil pair takes one supply voltage. Route load returns back to the distribution point so coil and strip current stays out of the USB and signal wiring. Keep external 5 V isolated from USB VBUS to prevent backfeeding. Confirm that the selected supplies allow a common return and check the ground rail for the combined load before assigning ratings.
 
 ## Passing data and power along the playfield
 
-The proposal uses matching IN and OUT connectors to carry a differential CAN link and separately protected logic power from the main board through each module. A module would have a stable address, a local controller and a transceiver. The bus would terminate at the two physical ends. Keep I²C local to each board. See [Espressif TWAI](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html) and [TI CAN bus termination guidance](https://www.ti.com/lit/ds/symlink/tcan334.pdf).
+The proposed four-pin IN and OUT connectors carry CAN H, CAN L, ground and a separately protected 5 V logic supply. An Input +8 needs only this cable. Dedicated load feeds keep lamp, strip and coil current out of the expansion cable and avoid fitting a load voltage converter to every module. A single eight-pin cable carrying all three rails would require intermediate boards to handle downstream load currents.
+
+Each module would have a stable address, a local controller and a transceiver. The bus would terminate at the two physical ends. Keep I²C local to each board. See [Espressif TWAI](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html) and [TI CAN bus termination guidance](https://www.ti.com/lit/ds/symlink/tcan334.pdf).
 
 Load power would pass through dedicated keyed connectors. A coil module takes a fused local branch and passes the same supply and return onward. A blown local fuse should leave the data link and downstream feed available. Protect the incoming cable separately. Use separate 12 V and 24 V branches with one voltage per pair. The 5 V strip feed stays separate from both coil power and logic power. Never parallel separate supply outputs.
 
