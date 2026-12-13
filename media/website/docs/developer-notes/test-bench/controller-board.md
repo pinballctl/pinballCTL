@@ -4,7 +4,7 @@ The current Pinball CTL One proposal puts **six coil outputs, two lamp drivers a
 
 This is a design study. No modular PCB has been routed or tested. See [Hardware Compatibility](../../developer-guide/hardware-compatibility.md) for equipment supported by current releases.
 
-![Proposed main controller with two chained coil boards, one input board, one RGB strip board and one eight-lamp board. Blue shows the data and logic supply route. Orange and purple show separate load power branches.](./media/controller-modular.svg)
+![Proposed main controller with two chained coil boards, one input board, one RGB strip board and one lamp board with two banks of four outputs. Blue shows the data and logic supply route. Orange and purple show separate load power branches.](./media/controller-modular.svg)
 
 ## Connecting individual switches
 
@@ -25,7 +25,7 @@ The eight main inputs and the sizes of the input and lighting boards are startin
 The [test-bench interfaces](interface-board.md) provide the starting circuits. Integrating them removes separate stripboards and keeps the protection close to each device.
 
 - **Switch inputs.** Provide 4.7 kΩ pull-ups to 3.3 V for dry switches on both the main and input boards.
-- **Switched lamps.** Integrate two MOSFET drivers on the main board so the [two bench indicator lamps](inventory.md) can connect without separate driver modules. Give each lamp its own two-pin output. The optional Lamp +8 board repeats the circuit eight times. Use a 10 kΩ pull-down on each active-high driver input and a separately fused DC lamp supply matched to the lamps. Verify that every channel stays off during startup, reset and communication loss. Check inrush and simultaneous load before assigning current ratings.
+- **Switched lamps.** Integrate two MOSFET drivers on the main board so the [two bench indicator lamps](inventory.md) can connect without separate driver modules. Give each lamp its own two-pin output. The optional Lamp +8 board groups its eight two-pin outputs into two rows of four to keep the board roughly square. Bank A has outputs 1–4 and Bank B has outputs 5–8. Each lamp switches independently. Use a 10 kΩ pull-down on each active-high driver input and a separately fused DC lamp supply matched to the lamps. Verify that every channel stays off during startup, reset and communication loss. Check inrush and simultaneous load before assigning current ratings.
 - **RGB strips.** Give each strip a 74AHCT125 buffer channel, a 330 Ω series resistor, a 10 kΩ input pull-down and local decoupling and bulk capacitance. Provide a separate fused 5 V feed and locking power, data and return connectors. Check the actual PCB connectors and traces against the load. The bench estimate of 6.12 A for 102 pixels illustrates why strip current needs its own supply path.
 - **LCD.** Keep a local 3.3 V I²C connection and provide bidirectional level shifting for a 5 V LCD backpack. Keep 5 V pull-ups off the ESP bus.
 - **Coils.** Use three independently fused pairs on the main board and one locally fused pair per coil module. Retain replaceable fuse holders, output pull-downs, fault indicators and hardware inhibition. Allow for suppression at each coil and an independent cutoff on pulse-only channels. The [launcher cutoff](interface-board.md#launcher-pulse-protection) is specific to the trial solenoid. Hold-capable flipper outputs need separate validation.
