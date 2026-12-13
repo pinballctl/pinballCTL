@@ -1,10 +1,10 @@
 # Modular controller
 
-The current Pinball CTL One proposal puts **six coil outputs and two addressable LED strip outputs** on the main board. Small expansion boards would sit near the devices they serve. A builder could start with the main board and add only the channels needed for a particular playfield.
+The current Pinball CTL One proposal puts **six coil outputs, two lamp drivers and two addressable LED strip outputs** on the main board. Small expansion boards would sit near the devices they serve. A builder could start with the main board and add only the channels needed for a particular playfield.
 
 This is a design study. No modular PCB has been routed or tested. See [Hardware Compatibility](../../developer-guide/hardware-compatibility.md) for equipment supported by current releases.
 
-![Proposed main controller with two chained coil boards, one input board and one lighting board. Blue shows the data and logic supply route. Orange and purple show separate load power branches.](./media/controller-modular.svg)
+![Proposed main controller with two chained coil boards, one input board, one RGB strip board and one eight-lamp board. Blue shows the data and logic supply route. Orange and purple show separate load power branches.](./media/controller-modular.svg)
 
 ## Connecting individual switches
 
@@ -12,21 +12,31 @@ The earlier shrouded headers accepted a multiway harness. A harness could use ju
 
 | Board | Proposed capacity | Placement |
 | --- | --- | --- |
-| Main | Six coil channels, two RGB strips and initially eight direct switch inputs | Near the cabinet controls, with USB access to the Pi |
+| Main | Six coil channels, two switched lamps, two RGB strips, an onboard gyroscope and accelerometer, and initially eight direct switch inputs | Rigidly mounted to the cabinet, with USB access to the Pi |
 | Coil | Two additional coil channels per board | Near a pair of kickers or bumpers |
-| Lighting | Two more independently controlled strips per board | Close to the first pixels |
+| Lamps | Eight independently switched DC lamps per optional board | Near a group of playfield lamps |
+| RGB lighting | Two more independently controlled strips per board | Close to the first pixels |
 | Input | Fourteen independent switch plugs per board | Near a bank of targets or a group of lanes |
 
-The eight main inputs and the sizes of the input and lighting boards are starting points. The example above provides ten coil channels, four strips and 22 switch inputs. A dual-wound flipper uses two channels. Keep flipper buttons and their time-critical actions local to the main controller for initial testing.
+The eight main inputs and the sizes of the input and lighting boards are starting points. The example above provides ten coil channels, ten switched lamps, four strips and 22 switch inputs. A dual-wound flipper uses two channels. Keep flipper buttons and their time-critical actions local to the main controller for initial testing.
 
 ## What belongs on the boards
 
 The [test-bench interfaces](interface-board.md) provide the starting circuits. Integrating them removes separate stripboards and keeps the protection close to each device.
 
-- **Inputs and lamp triggers.** Provide 4.7 kΩ pull-ups to 3.3 V for dry switches. Retain two active-high lamp trigger signals with 10 kΩ pull-downs for compatible external drivers. These signals cannot power lamps directly.
+- **Switch inputs.** Provide 4.7 kΩ pull-ups to 3.3 V for dry switches on both the main and input boards.
+- **Switched lamps.** Integrate two MOSFET drivers on the main board so the [two bench indicator lamps](inventory.md) can connect without separate driver modules. Give each lamp its own two-pin output. The optional Lamp +8 board repeats the circuit eight times. Use a 10 kΩ pull-down on each active-high driver input and a separately fused DC lamp supply matched to the lamps. Verify that every channel stays off during startup, reset and communication loss. Check inrush and simultaneous load before assigning current ratings.
 - **RGB strips.** Give each strip a 74AHCT125 buffer channel, a 330 Ω series resistor, a 10 kΩ input pull-down and local decoupling and bulk capacitance. Provide a separate fused 5 V feed and locking power, data and return connectors. Check the actual PCB connectors and traces against the load. The bench estimate of 6.12 A for 102 pixels illustrates why strip current needs its own supply path.
 - **LCD.** Keep a local 3.3 V I²C connection and provide bidirectional level shifting for a 5 V LCD backpack. Keep 5 V pull-ups off the ESP bus.
 - **Coils.** Use three independently fused pairs on the main board and one locally fused pair per coil module. Retain replaceable fuse holders, output pull-downs, fault indicators and hardware inhibition. Allow for suppression at each coil and an independent cutoff on pulse-only channels. The [launcher cutoff](interface-board.md#launcher-pulse-protection) is specific to the trial solenoid. Hold-capable flipper outputs need separate validation.
+
+## Onboard motion sensing
+
+Fit one six-axis motion sensor directly on the main board. The three-axis gyroscope measures how quickly the cabinet rotates. The accelerometer measures nudges and provides a gravity reference for checking the cabinet angle when stationary. Keeping both in one package saves space and leaves the switch inputs free.
+
+The [ST LSM6DSOX](https://www.st.com/resource/en/datasheet/dm00557899.pdf) is a candidate for the local 3.3 V I²C bus. Mark the sensor axes on the PCB and calibrate with the board fixed in its installed position. The existing [bench accelerometer](inventory.md) uses the MMA8452 driver. The combined sensor needs its own driver in the same firmware project.
+
+Before enabling tilt events, compare deliberate nudges with flipper strikes, bumper hits and simultaneous coil pulses. Check the resting angle after warm-up and verify that normal play does not trigger false tilt events.
 
 ## Passing data and power along the playfield
 

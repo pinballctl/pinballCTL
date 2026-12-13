@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="808" viewBox="0 0 1200 808" role="img" aria-labelledby="title desc"><title id="title">Modular pinball controller proposal</title><desc id="desc">The main board connects in a line to two coil boards, an input board and a lighting board. Each dry switch has an individual plug. Coil power loops through two same-voltage boards. Lighting draws from a separate fused supply.</desc>
-<rect x="0" y="0" width="1200" height="808" rx="0" fill="#f1f5f3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="958" viewBox="0 0 1200 958" role="img" aria-labelledby="title desc"><title id="title">Modular pinball controller proposal</title><desc id="desc">The main board includes a gyroscope, accelerometer and two lamp drivers. It connects to two coil boards, an input board, an RGB board and an eight-lamp board. Each dry switch has an individual plug. Coil power loops through two same-voltage boards. Lighting draws from a separate fused supply.</desc>
+<rect x="0" y="0" width="1200" height="958" rx="0" fill="#f1f5f3"/>
 <text x="38" y="52" font-family="Arial, sans-serif" font-size="29" font-weight="800" text-anchor="start" fill="#12323e">PINBALLCTL ONE</text>
 <text x="1160" y="50" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#12323e">MODULAR CONCEPT     /     NOT A WIRING PLAN</text>
 <text x="38" y="87" font-family="Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#12323e">One possible playfield layout</text>
@@ -21,6 +21,8 @@
 <circle cx="434" cy="550" r="3" fill="#f1f5f3"/>
 <text x="67" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">MAIN CONTROLLER</text>
 <text x="67" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">ESP32-S3   /   USB to Raspberry Pi</text>
+<rect x="68" y="313" width="333" height="27" rx="5" fill="#113937"/>
+<text x="234.5" y="331" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">ONBOARD GYRO + ACCELEROMETER</text>
 <rect x="68" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
 <circle cx="77" cy="275" r="4" fill="#12323e"/>
 <circle cx="93" cy="275" r="4" fill="#12323e"/>
@@ -249,7 +251,7 @@
 <text x="622" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 1</text>
 <rect x="669" y="520" width="72" height="29" rx="7" fill="#113937"/>
 <text x="705" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 2</text>
-<text x="664" y="592" font-family="Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#d2e9e2">End of CAN line</text>
+<text x="664" y="592" font-family="Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#d2e9e2">Addressable strips</text>
 <path d="M1160 246H1180V492H1160 M840 492H774" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="1151" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
 <rect x="1156" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
@@ -260,9 +262,28 @@
 <path d="M447 365H506V571H554" stroke="#8145b6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="545" y="559" width="18" height="24" rx="3" fill="#8145b6"/>
 <rect x="550" y="565" width="8" height="12" rx="2" fill="#eff6f5"/>
+<path d="M664 617V658" stroke="#107bc2" stroke-width="5"/>
+<rect x="42" y="658" width="1118" height="106" rx="12" fill="#075347"/>
+<rect x="652" y="609" width="24" height="16" rx="3" fill="#107bc2"/>
+<rect x="652" y="650" width="24" height="16" rx="3" fill="#107bc2"/>
+<g font-family="Arial, sans-serif" fill="white">
+<text x="67" y="700" font-size="22" font-weight="700">LAMP +8</text>
+<text x="67" y="729" font-size="15">Optional switched DC lamp outputs</text>
+<text x="865" y="701" font-size="16">Separate fused lamp supply</text>
+<text x="865" y="728" font-size="15">End of CAN line</text>
+<g transform="translate(343 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">1</text></g>
+<g transform="translate(405 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">2</text></g>
+<g transform="translate(467 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">3</text></g>
+<g transform="translate(529 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">4</text></g>
+<g transform="translate(591 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">5</text></g>
+<g transform="translate(653 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">6</text></g>
+<g transform="translate(715 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">7</text></g>
+<g transform="translate(777 688)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">8</text></g></g>
+<g transform="translate(0 150)">
 <rect x="42" y="647" width="1118" height="122" rx="10" fill="#dfeae7"/>
 <text x="66" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity</text>
-<text x="315" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">10 coil outputs     /     4 RGB strips     /     22 individual switches</text>
+<text x="315" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">10 coil outputs     /     10 lamps     /     4 RGB strips     /     22 individual switches</text>
 <text x="66" y="717" font-family="Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#12323e">Use separate, fused feeds for different coil voltages. Add a new power feed when the branch limit is reached.</text>
 <text x="66" y="746" font-family="Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#12323e">Lines represent cable groups. Connector sizes, load limits and maximum chain length still need testing.</text>
+</g>
 </svg>
