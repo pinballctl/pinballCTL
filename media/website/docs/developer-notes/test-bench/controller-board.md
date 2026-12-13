@@ -38,6 +38,19 @@ The [ST LSM6DSOX](https://www.st.com/resource/en/datasheet/dm00557899.pdf) is a 
 
 Before enabling tilt events, compare deliberate nudges with flipper strikes, bumper hits and simultaneous coil pulses. Check the resting angle after warm-up and verify that normal play does not trigger false tilt events.
 
+## Main board power rails
+
+Group four labelled distribution rails on the main board. The proposed design takes regulated DC from external supplies. It does not generate the lower voltages from the 24 V input.
+
+| Rail | Intended use |
+| --- | --- |
+| +24 V | Fused branches for 24 V coils and compatible lamps |
+| +12 V | Fused branches for 12 V coils and compatible lamps |
+| +5 V | Addressable strips and compatible peripherals on separately protected branches |
+| GND | Common DC reference with dedicated return terminals for each load branch |
+
+Keep the three positive rails separate. Each coil pair takes one supply voltage. Route load returns back to the distribution point so coil and strip current stays out of the USB and signal wiring. Keep external 5 V isolated from USB VBUS to prevent backfeeding. Confirm that the selected supplies allow a common return and check the ground rail for the combined load before assigning ratings.
+
 ## Passing data and power along the playfield
 
 The proposal uses matching IN and OUT connectors to carry a differential CAN link and separately protected logic power from the main board through each module. A module would have a stable address, a local controller and a transceiver. The bus would terminate at the two physical ends. Keep I²C local to each board. See [Espressif TWAI](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html) and [TI CAN bus termination guidance](https://www.ti.com/lit/ds/symlink/tcan334.pdf).
