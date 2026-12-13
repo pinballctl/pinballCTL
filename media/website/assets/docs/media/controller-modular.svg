@@ -1,288 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="988" viewBox="0 0 1200 988" role="img" aria-labelledby="title desc"><title id="title">Modular pinball controller proposal</title><desc id="desc">The main board includes a gyroscope, accelerometer and two lamp drivers. It connects to two coil boards, an eight-input board, an RGB board and an Output +8 board with two banks of four switched DC outputs. Each dry switch has an individual plug. Coil power loops through two same-voltage boards. Output +8 uses a separate fused DC supply.</desc>
-<rect x="0" y="0" width="1200" height="988" rx="0" fill="#f1f5f3"/>
-<text x="38" y="52" font-family="Arial, sans-serif" font-size="29" font-weight="800" text-anchor="start" fill="#12323e">PINBALLCTL ONE</text>
-<text x="1160" y="50" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#12323e">MODULAR CONCEPT     /     NOT A WIRING PLAN</text>
-<text x="38" y="87" font-family="Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#12323e">One possible playfield layout</text>
-<path d="M430 82h25" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="464" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">CAN + logic power</text>
-<path d="M665 82h25" stroke="#cb5718" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="699" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">Coil supply + return</text>
-<path d="M927 82h25" stroke="#8145b6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="961" y="87" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#12323e">5 V LED supply + return</text>
-<rect x="42" y="176" width="405" height="391" rx="12" fill="#cbd9d4"/>
-<rect x="42" y="172" width="405" height="391" rx="12" fill="#075347"/>
-<circle cx="55" cy="185" r="6" fill="#e5be68"/>
-<circle cx="55" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="55" cy="550" r="6" fill="#e5be68"/>
-<circle cx="55" cy="550" r="3" fill="#f1f5f3"/>
-<circle cx="434" cy="185" r="6" fill="#e5be68"/>
-<circle cx="434" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="434" cy="550" r="6" fill="#e5be68"/>
-<circle cx="434" cy="550" r="3" fill="#f1f5f3"/>
-<text x="67" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">MAIN CONTROLLER</text>
-<text x="67" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">ESP32-S3   /   USB to Raspberry Pi</text>
-<rect x="68" y="313" width="333" height="27" rx="5" fill="#113937"/>
-<text x="234.5" y="331" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">ONBOARD GYRO + ACCELEROMETER</text>
-<rect x="68" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="77" cy="275" r="4" fill="#12323e"/>
-<circle cx="93" cy="275" r="4" fill="#12323e"/>
-<text x="85" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
-<rect x="116" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="125" cy="275" r="4" fill="#12323e"/>
-<circle cx="141" cy="275" r="4" fill="#12323e"/>
-<text x="133" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
-<rect x="164" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="173" cy="275" r="4" fill="#12323e"/>
-<circle cx="189" cy="275" r="4" fill="#12323e"/>
-<text x="181" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
-<rect x="212" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="221" cy="275" r="4" fill="#12323e"/>
-<circle cx="237" cy="275" r="4" fill="#12323e"/>
-<text x="229" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
-<rect x="260" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="269" cy="275" r="4" fill="#12323e"/>
-<circle cx="285" cy="275" r="4" fill="#12323e"/>
-<text x="277" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
-<rect x="308" y="264" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="317" cy="275" r="4" fill="#12323e"/>
-<circle cx="333" cy="275" r="4" fill="#12323e"/>
-<text x="325" y="303" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
-<text x="68" y="256" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#c5e7d8">COIL OUTPUTS</text>
-<rect x="361" y="256" width="52" height="16" rx="7" fill="#f59f35"/>
-<text x="387" y="268" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F1</text>
-<rect x="361" y="278" width="52" height="16" rx="7" fill="#f59f35"/>
-<text x="387" y="290" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F2</text>
-<rect x="361" y="300" width="52" height="16" rx="7" fill="#f59f35"/>
-<text x="387" y="312" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#12323e">F3</text>
-<rect x="68" y="349" width="57" height="30" rx="7" fill="#113937"/>
-<text x="96" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">RGB 1</text>
-<rect x="137" y="349" width="57" height="30" rx="7" fill="#113937"/>
-<text x="165" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">RGB 2</text>
-<rect x="206" y="349" width="57" height="30" rx="7" fill="#113937"/>
-<text x="234" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LCD</text>
-<rect x="275" y="349" width="57" height="30" rx="7" fill="#113937"/>
-<text x="303" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LAMP 1</text>
-<rect x="344" y="349" width="57" height="30" rx="7" fill="#113937"/>
-<text x="372" y="369" font-family="Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">LAMP 2</text>
-<text x="68" y="426" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#c5e7d8">INDIVIDUAL SWITCH INPUTS</text>
-<rect x="68" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="77" cy="454" r="4" fill="#12323e"/>
-<circle cx="93" cy="454" r="4" fill="#12323e"/>
-<text x="85" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
-<rect x="112" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="121" cy="454" r="4" fill="#12323e"/>
-<circle cx="137" cy="454" r="4" fill="#12323e"/>
-<text x="129" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
-<rect x="156" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="165" cy="454" r="4" fill="#12323e"/>
-<circle cx="181" cy="454" r="4" fill="#12323e"/>
-<text x="173" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
-<rect x="200" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="209" cy="454" r="4" fill="#12323e"/>
-<circle cx="225" cy="454" r="4" fill="#12323e"/>
-<text x="217" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
-<rect x="244" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="253" cy="454" r="4" fill="#12323e"/>
-<circle cx="269" cy="454" r="4" fill="#12323e"/>
-<text x="261" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
-<rect x="288" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="297" cy="454" r="4" fill="#12323e"/>
-<circle cx="313" cy="454" r="4" fill="#12323e"/>
-<text x="305" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
-<rect x="332" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="341" cy="454" r="4" fill="#12323e"/>
-<circle cx="357" cy="454" r="4" fill="#12323e"/>
-<text x="349" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">7</text>
-<rect x="376" y="443" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="385" cy="454" r="4" fill="#12323e"/>
-<circle cx="401" cy="454" r="4" fill="#12323e"/>
-<text x="393" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">8</text>
-<text x="68" y="507" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c5e7d8">POWER RAILS</text>
-<g font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="white">
-<rect x="68" y="516" width="80" height="31" rx="4" fill="#a93b23"/>
-<text x="108" y="537">+24 V</text>
-<rect x="155" y="516" width="80" height="31" rx="4" fill="#ffbc55"/>
-<text x="195" y="537" fill="#12323e">+12 V</text>
-<rect x="242" y="516" width="80" height="31" rx="4" fill="#8145b6"/>
-<text x="282" y="537">+5 V</text>
-<rect x="329" y="516" width="80" height="31" rx="4" fill="#13252a"/>
-<text x="369" y="537">GND</text>
-</g>
-<rect x="438" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="443" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="438" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
-<rect x="443" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="438" y="353" width="18" height="24" rx="3" fill="#8145b6"/>
-<rect x="443" y="359" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="570" y="176" width="232" height="157" rx="12" fill="#cbd9d4"/>
-<rect x="570" y="172" width="232" height="157" rx="12" fill="#075347"/>
-<circle cx="583" cy="185" r="6" fill="#e5be68"/>
-<circle cx="583" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="583" cy="316" r="6" fill="#e5be68"/>
-<circle cx="583" cy="316" r="3" fill="#f1f5f3"/>
-<circle cx="789" cy="185" r="6" fill="#e5be68"/>
-<circle cx="789" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="789" cy="316" r="6" fill="#e5be68"/>
-<circle cx="789" cy="316" r="3" fill="#f1f5f3"/>
-<text x="595" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">COIL +2</text>
-<text x="595" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Two independent outputs</text>
-<rect x="600" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="609" cy="269" r="4" fill="#12323e"/>
-<circle cx="625" cy="269" r="4" fill="#12323e"/>
-<text x="617" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
-<rect x="646" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="655" cy="269" r="4" fill="#12323e"/>
-<circle cx="671" cy="269" r="4" fill="#12323e"/>
-<text x="663" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
-<rect x="714" y="261" width="54" height="19" rx="7" fill="#f59f35"/>
-<text x="741" y="275" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#12323e">FUSE</text>
-<rect x="561" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="566" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="793" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="798" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="561" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
-<rect x="566" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="793" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
-<rect x="798" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="928" y="176" width="232" height="157" rx="12" fill="#cbd9d4"/>
-<rect x="928" y="172" width="232" height="157" rx="12" fill="#075347"/>
-<circle cx="941" cy="185" r="6" fill="#e5be68"/>
-<circle cx="941" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="941" cy="316" r="6" fill="#e5be68"/>
-<circle cx="941" cy="316" r="3" fill="#f1f5f3"/>
-<circle cx="1147" cy="185" r="6" fill="#e5be68"/>
-<circle cx="1147" cy="185" r="3" fill="#f1f5f3"/>
-<circle cx="1147" cy="316" r="6" fill="#e5be68"/>
-<circle cx="1147" cy="316" r="3" fill="#f1f5f3"/>
-<text x="953" y="208" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">COIL +2</text>
-<text x="953" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Two independent outputs</text>
-<rect x="958" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="967" cy="269" r="4" fill="#12323e"/>
-<circle cx="983" cy="269" r="4" fill="#12323e"/>
-<text x="975" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
-<rect x="1004" y="258" width="34" height="22" rx="3" fill="#73d6aa"/>
-<circle cx="1013" cy="269" r="4" fill="#12323e"/>
-<circle cx="1029" cy="269" r="4" fill="#12323e"/>
-<text x="1021" y="297" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
-<rect x="1072" y="261" width="54" height="19" rx="7" fill="#f59f35"/>
-<text x="1099" y="275" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#12323e">FUSE</text>
-<rect x="919" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="924" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="1151" y="234" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="1156" y="240" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="919" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
-<rect x="924" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="1151" y="286" width="18" height="24" rx="3" fill="#cb5718"/>
-<rect x="1156" y="292" width="8" height="12" rx="2" fill="#eff6f5"/>
-<path d="M456 246H561 M811 246H919" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 298H561 M811 298H919" stroke="#cb5718" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="865" y="153" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#12323e">Same voltage on this branch</text>
-<rect x="890" y="425" width="220" height="196" rx="12" fill="#cbd9d4"/>
-<rect x="890" y="421" width="220" height="196" rx="12" fill="#075347"/>
-<circle cx="903" cy="434" r="6" fill="#e5be68"/>
-<circle cx="903" cy="434" r="3" fill="#f1f5f3"/>
-<circle cx="903" cy="604" r="6" fill="#e5be68"/>
-<circle cx="903" cy="604" r="3" fill="#f1f5f3"/>
-<circle cx="1097" cy="434" r="6" fill="#e5be68"/>
-<circle cx="1097" cy="434" r="3" fill="#f1f5f3"/>
-<circle cx="1097" cy="604" r="6" fill="#e5be68"/>
-<circle cx="1097" cy="604" r="3" fill="#f1f5f3"/>
-<text x="915" y="457" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">INPUT +8</text>
-<text x="915" y="482" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Two rows of four</text>
-<rect x="914" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="923" cy="514" r="4" fill="#12323e"/>
-<circle cx="939" cy="514" r="4" fill="#12323e"/>
-<text x="931" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">1</text>
-<rect x="960" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="969" cy="514" r="4" fill="#12323e"/>
-<circle cx="985" cy="514" r="4" fill="#12323e"/>
-<text x="977" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">2</text>
-<rect x="1006" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="1015" cy="514" r="4" fill="#12323e"/>
-<circle cx="1031" cy="514" r="4" fill="#12323e"/>
-<text x="1023" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">3</text>
-<rect x="1052" y="503" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="1061" cy="514" r="4" fill="#12323e"/>
-<circle cx="1077" cy="514" r="4" fill="#12323e"/>
-<text x="1069" y="542" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">4</text>
-<rect x="914" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="923" cy="565" r="4" fill="#12323e"/>
-<circle cx="939" cy="565" r="4" fill="#12323e"/>
-<text x="931" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">5</text>
-<rect x="960" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="969" cy="565" r="4" fill="#12323e"/>
-<circle cx="985" cy="565" r="4" fill="#12323e"/>
-<text x="977" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">6</text>
-<rect x="1006" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="1015" cy="565" r="4" fill="#12323e"/>
-<circle cx="1031" cy="565" r="4" fill="#12323e"/>
-<text x="1023" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">7</text>
-<rect x="1052" y="554" width="34" height="22" rx="3" fill="#e9ece2"/>
-<circle cx="1061" cy="565" r="4" fill="#12323e"/>
-<circle cx="1077" cy="565" r="4" fill="#12323e"/>
-<text x="1069" y="593" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="white">8</text>
-<rect x="554" y="425" width="220" height="196" rx="12" fill="#cbd9d4"/>
-<rect x="554" y="421" width="220" height="196" rx="12" fill="#075347"/>
-<circle cx="567" cy="434" r="6" fill="#e5be68"/>
-<circle cx="567" cy="434" r="3" fill="#f1f5f3"/>
-<circle cx="567" cy="604" r="6" fill="#e5be68"/>
-<circle cx="567" cy="604" r="3" fill="#f1f5f3"/>
-<circle cx="761" cy="434" r="6" fill="#e5be68"/>
-<circle cx="761" cy="434" r="3" fill="#f1f5f3"/>
-<circle cx="761" cy="604" r="6" fill="#e5be68"/>
-<circle cx="761" cy="604" r="3" fill="#f1f5f3"/>
-<text x="579" y="457" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="white">LIGHT +2</text>
-<text x="579" y="482" font-family="Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#c5e7d8">Near the first pixels</text>
-<rect x="586" y="520" width="72" height="29" rx="7" fill="#113937"/>
-<text x="622" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 1</text>
-<rect x="669" y="520" width="72" height="29" rx="7" fill="#113937"/>
-<text x="705" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">RGB 2</text>
-<text x="664" y="592" font-family="Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#d2e9e2">Addressable strips</text>
-<path d="M1160 246H1180V492H1110 M890 492H774" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1101" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="1106" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="881" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="886" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
-<rect x="765" y="480" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="770" y="486" width="8" height="12" rx="2" fill="#eff6f5"/>
-<path d="M447 365H506V571H554" stroke="#8145b6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="545" y="559" width="18" height="24" rx="3" fill="#8145b6"/>
-<rect x="550" y="565" width="8" height="12" rx="2" fill="#eff6f5"/>
-<path d="M664 617V695H447" stroke="#107bc2" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<rect x="652" y="609" width="24" height="16" rx="3" fill="#107bc2"/>
-<rect x="658" y="613" width="12" height="8" rx="2" fill="#eff6f5"/>
-<g transform="translate(227 597)" font-family="Arial, sans-serif" fill="white">
-<rect y="4" width="220" height="196" rx="12" fill="#cbd9d4"/>
-<rect width="220" height="196" rx="12" fill="#075347"/>
-<rect x="211" y="86" width="18" height="24" rx="3" fill="#107bc2"/>
-<rect x="216" y="92" width="8" height="12" rx="2" fill="#eff6f5"/>
-<text x="25" y="36" font-size="22" font-weight="700">OUTPUT +8</text>
-<text x="25" y="60" font-size="15" fill="#c5e7d8">Switched DC loads</text>
-<circle cx="13" cy="13" r="6" fill="#e5be68"/><circle cx="13" cy="13" r="3" fill="#f1f5f3"/>
-<circle cx="13" cy="183" r="6" fill="#e5be68"/><circle cx="13" cy="183" r="3" fill="#f1f5f3"/>
-<circle cx="207" cy="13" r="6" fill="#e5be68"/><circle cx="207" cy="13" r="3" fill="#f1f5f3"/>
-<circle cx="207" cy="183" r="6" fill="#e5be68"/><circle cx="207" cy="183" r="3" fill="#f1f5f3"/>
-<text x="21" y="94" font-size="15" font-weight="700" fill="#c5e7d8">A</text>
-<g transform="translate(40 78)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">1</text></g>
-<g transform="translate(81 78)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">2</text></g>
-<g transform="translate(122 78)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">3</text></g>
-<g transform="translate(163 78)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">4</text></g>
-<text x="21" y="146" font-size="15" font-weight="700" fill="#c5e7d8">B</text>
-<g transform="translate(40 130)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">5</text></g>
-<g transform="translate(81 130)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">6</text></g>
-<g transform="translate(122 130)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">7</text></g>
-<g transform="translate(163 130)"><rect width="34" height="22" rx="3" fill="#e9ece2"/><circle cx="9" cy="11" r="4" fill="#12323e"/><circle cx="25" cy="11" r="4" fill="#12323e"/><text x="17" y="42" font-size="13" text-anchor="middle">8</text></g>
-</g>
-<g font-family="Arial, sans-serif" fill="#12323e">
-<text x="473" y="681" font-size="15" font-weight="600">End of CAN line</text>
-<text x="473" y="736" font-size="17" font-weight="700">Bank A · 1–4     /     Bank B · 5–8</text>
-<text x="473" y="762" font-size="16">One fused DC feed for both banks</text>
-</g>
-<g transform="translate(0 180)">
-<rect x="42" y="647" width="1118" height="122" rx="10" fill="#dfeae7"/>
-<text x="66" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity</text>
-<text x="315" y="681" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">10 coils  /  2 lamps  /  8 DC outputs  /  4 RGB strips  /  16 switches</text>
-<text x="66" y="717" font-family="Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#12323e">Use separate, fused feeds for different coil voltages. Add a new power feed when the branch limit is reached.</text>
-<text x="66" y="746" font-family="Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#12323e">Lines represent cable groups. Connector sizes, load limits and maximum chain length still need testing.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="842" viewBox="0 0 1200 842" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Pinball CTL Core and five expansion modules</title>
+<desc id="desc">Each rail on Core has four pairs of terminals. The CAN chain runs through two Coil +2 modules, Output +8, Input +8 and Light +2. The two coil modules share one 24 V branch. The other loads have separate feeds. The input module only uses CAN logic power.</desc>
+<defs>
+<g id="pair"><rect x="-17" y="-10" width="34" height="20" rx="3" fill="#92de95"/><circle cx="-8" r="4" fill="#12323e"/><circle cx="8" r="4" fill="#12323e"/></g>
+<g id="power" transform="rotate(90)"><use xlink:href="#pair"/></g>
+<g id="can"><rect x="-10" y="-19" width="20" height="38" rx="3" fill="#092929"/><path d="M-4 -12h8m-8 8h8m-8 8h8m-8 8h8" stroke="#ffc877" stroke-width="4"/></g>
+<g id="device"><rect x="-13" y="-9" width="26" height="18" rx="3" fill="white"/><circle cx="-5" r="3" fill="#12323e"/><circle cx="5" r="3" fill="#12323e"/></g>
+</defs>
+<rect x="0" y="0" width="1200" height="842" rx="0" fill="#f1f5f3"/>
+<text x="42" y="49" font-size="30" font-weight="700" text-anchor="start" fill="#12323e">PINBALLCTL CORE</text>
+<text x="1160" y="46" font-size="16" font-weight="700" text-anchor="end" fill="#12323e">MODULAR CONCEPT  /  CONNECTION OVERVIEW</text>
+<text x="42" y="82" font-size="19" font-weight="400" text-anchor="start" fill="#12323e">Example with five expansion modules</text>
+<path d="M502 76h26" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="536" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">CAN + logic power</text>
+<path d="M743 76h26" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="777" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">24 V pair</text>
+<path d="M904 76h26" stroke="#aa6503" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="938" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">12 V pair</text>
+<path d="M1060 76h26" stroke="#7941ac" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="1094" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">5 V pair</text>
+<rect x="64" y="111" width="1092" height="238" rx="14" fill="#075347"/>
+<text x="92" y="151" font-size="24" font-weight="700" text-anchor="start" fill="white">CORE</text>
+<text x="92" y="182" font-size="18" font-weight="700" text-anchor="start" fill="#c5e7d8">Removable ESP32-S3  /  USB</text>
+<text x="92" y="213" font-size="16" font-weight="700" text-anchor="start" fill="#c5e7d8">Gyroscope + accelerometer</text>
+<text x="92" y="241" font-size="16" font-weight="700" text-anchor="start" fill="#c5e7d8">2 RGB strips  /  I²C display</text>
+<use xlink:href="#pair" x="400" y="143"/>
+<text x="400" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">24 V IN</text>
+<use xlink:href="#pair" x="472" y="143"/>
+<text x="472" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">12 V IN</text>
+<use xlink:href="#pair" x="544" y="143"/>
+<text x="544" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">5 V IN</text>
+<use xlink:href="#device" x="627" y="143"/>
+<use xlink:href="#device" x="662" y="143"/>
+<use xlink:href="#device" x="697" y="143"/>
+<use xlink:href="#device" x="732" y="143"/>
+<use xlink:href="#device" x="767" y="143"/>
+<use xlink:href="#device" x="802" y="143"/>
+<use xlink:href="#device" x="837" y="143"/>
+<use xlink:href="#device" x="872" y="143"/>
+<text x="749" y="177" font-size="16" font-weight="700" text-anchor="middle" fill="white">8 contact inputs</text>
+<use xlink:href="#pair" x="970" y="143"/>
+<use xlink:href="#pair" x="1038" y="143"/>
+<text x="1004" y="177" font-size="16" font-weight="700" text-anchor="middle" fill="white">2 DC outputs</text>
+<rect x="369" y="202" width="753" height="48" rx="5" fill="#0e3938"/>
+<text x="744" y="232" font-size="18" font-weight="700" text-anchor="middle" fill="white">Each bank has four paired outlets and one shared fuse.</text>
+<text x="285" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">24 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="213" y="319"/>
+<use xlink:href="#pair" x="261" y="319"/>
+<use xlink:href="#pair" x="309" y="319"/>
+<use xlink:href="#pair" x="357" y="319"/>
+<path d="M213 330V391H44V532H70" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="639" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">12 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="567" y="319"/>
+<use xlink:href="#pair" x="615" y="319"/>
+<use xlink:href="#pair" x="663" y="319"/>
+<use xlink:href="#pair" x="711" y="319"/>
+<path d="M567 330V391H503V532H524" stroke="#aa6503" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="1037" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">5 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="965" y="319"/>
+<use xlink:href="#pair" x="1013" y="319"/>
+<use xlink:href="#pair" x="1061" y="319"/>
+<use xlink:href="#pair" x="1109" y="319"/>
+<path d="M965 330V391H957V532H978" stroke="#7941ac" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M64 274H18V588H70" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<use xlink:href="#can" x="67" y="274"/>
+<path d="M254 532H297" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M254 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="70" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="162" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">COIL +2</text>
+<use xlink:href="#power" x="75" y="532"/>
+<use xlink:href="#can" x="75" y="588"/>
+<use xlink:href="#power" x="249" y="532"/>
+<use xlink:href="#can" x="249" y="588"/>
+<text x="162" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">24 V</text>
+<text x="162" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="162" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 coils</text>
+<use xlink:href="#pair" x="136" y="651"/>
+<use xlink:href="#pair" x="188" y="651"/>
+<path d="M481 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="297" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="389" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">COIL +2</text>
+<use xlink:href="#power" x="302" y="532"/>
+<use xlink:href="#can" x="302" y="588"/>
+<use xlink:href="#power" x="476" y="532"/>
+<use xlink:href="#can" x="476" y="588"/>
+<text x="389" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">24 V</text>
+<text x="389" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="389" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 coils</text>
+<use xlink:href="#pair" x="363" y="651"/>
+<use xlink:href="#pair" x="415" y="651"/>
+<path d="M708 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="524" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="616" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">OUTPUT +8</text>
+<use xlink:href="#power" x="529" y="532"/>
+<use xlink:href="#can" x="529" y="588"/>
+<use xlink:href="#power" x="703" y="532"/>
+<use xlink:href="#can" x="703" y="588"/>
+<use xlink:href="#device" x="562" y="495"/>
+<use xlink:href="#device" x="598" y="495"/>
+<use xlink:href="#device" x="634" y="495"/>
+<use xlink:href="#device" x="670" y="495"/>
+<text x="616" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">12 V</text>
+<text x="616" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="616" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">8 switched loads</text>
+<use xlink:href="#device" x="562" y="651"/>
+<use xlink:href="#device" x="598" y="651"/>
+<use xlink:href="#device" x="634" y="651"/>
+<use xlink:href="#device" x="670" y="651"/>
+<path d="M935 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="751" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="843" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">INPUT +8</text>
+<use xlink:href="#power" x="756" y="532"/>
+<use xlink:href="#can" x="756" y="588"/>
+<use xlink:href="#power" x="930" y="532"/>
+<use xlink:href="#can" x="930" y="588"/>
+<use xlink:href="#device" x="789" y="495"/>
+<use xlink:href="#device" x="825" y="495"/>
+<use xlink:href="#device" x="861" y="495"/>
+<use xlink:href="#device" x="897" y="495"/>
+<text x="843" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">Optional DC</text>
+<text x="843" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="843" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">8 switches</text>
+<use xlink:href="#device" x="789" y="651"/>
+<use xlink:href="#device" x="825" y="651"/>
+<use xlink:href="#device" x="861" y="651"/>
+<use xlink:href="#device" x="897" y="651"/>
+<rect x="978" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="1070" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">LIGHT +2</text>
+<use xlink:href="#power" x="983" y="532"/>
+<use xlink:href="#can" x="983" y="588"/>
+<use xlink:href="#power" x="1157" y="532"/>
+<use xlink:href="#can" x="1157" y="588"/>
+<text x="1070" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">5 V</text>
+<text x="1070" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="1070" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 strips</text>
+<rect x="1028" y="642" width="32" height="18" rx="3" fill="white"/>
+<rect x="1034" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1042" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1050" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1080" y="642" width="32" height="18" rx="3" fill="white"/>
+<rect x="1086" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1094" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1102" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="42" y="710" width="1116" height="107" rx="10" fill="#dfeae7"/>
+<text x="65" y="742" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity     /     4 coil channels     /     10 switched DC outputs     /     4 RGB strips     /     16 switches</text>
+<text x="65" y="773" font-size="17" font-weight="400" text-anchor="start" fill="#12323e">Power and CAN enter on the left and leave on the right. Only pass power between boards using the same voltage.</text>
+<text x="65" y="799" font-size="16" font-weight="400" text-anchor="start" fill="#12323e">This diagram groups cables by function. Current limits, cable lengths and fail-safe behaviour still need testing.</text>
 </svg>
