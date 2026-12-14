@@ -1,0 +1,24 @@
+Reference,Value / candidate,Function,Footprint,Placement centre X mm,Placement centre Y mm,Rotation deg,3D envelope,Status
+H1,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,5,0,,Review
+H2,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,55,5,0,,Review
+H3,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,55,50,0,,Review
+H4,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,50,0,,Review
+J1,1715721,5V ONLY,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",6,16,-90,,Review
+R1,0R DNP LOCK,Section power,Resistor_SMD:R_2512_6332Metric,20,16,0,,Leave open
+C1,1u 50V,Section power,Capacitor_SMD:C_1206_3216Metric,21,22,0,,Review
+U1,TPS26601PWPR,Section power,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3x3mm_ThermalVias,34,21,0,,Review
+R2,28k7 0.1%,Section power,Resistor_SMD:R_0603_1608Metric,26,18.6,0,,Review
+R3,10k 0.1%,Section power,Resistor_SMD:R_0603_1608Metric,26,21,0,,Review
+R4,34k4 0.1%,Section power,Resistor_SMD:R_0603_1608Metric,26,23.4,0,,Review
+R5,10k 0.1%,Section power,Resistor_SMD:R_0603_1608Metric,26,25.8,0,,Review
+D1,BZT52C2V7,Section power,Diode_SMD:D_SOD-123,31,27,0,,Review
+R6,12k,Section power,Resistor_SMD:R_0603_1608Metric,41,24,0,,Review
+C2,220n,Section power,Capacitor_SMD:C_0603_1608Metric,41,21.5,0,,Review
+C3,10u,Section power,Capacitor_SMD:C_0805_2012Metric,41,18,0,,Review
+R7,1k,Section power,Resistor_SMD:R_0603_1608Metric,47.15,17,0,,Review
+D2,Green,Section power,LED_SMD:LED_0603_1608Metric,50.85,17,0,,Review
+R8,402k 1%,Section power,Resistor_SMD:R_0603_1608Metric,35,27,0,,Review
+J2,43650-0415,CAN IN,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,6,36,-90,CAN,Review
+D3,ESD2CAN24-Q1,Data through,Package_TO_SOT_SMD:SOT-23,16,36,0,,Review
+J3,43650-0415,CAN OUT,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,54,36,-90,CAN,Review
+D4,ESD2CAN24-Q1,Data through,Package_TO_SOT_SMD:SOT-23,44,36,0,,Review

@@ -1,134 +1,268 @@
 Reference,Function,Contact,Pin label,Schematic net,Review only
-U1,Node logic,1,PC13,NC,F2 untested
-U1,Node logic,2,PC14,NC,F2 untested
-U1,Node logic,3,PC15,NC,F2 untested
-U1,Node logic,4,VBAT,V33,F2 untested
-U1,Node logic,5,VREF+,V33,F2 untested
-U1,Node logic,6,VDD,V33,F2 untested
-U1,Node logic,7,VSS,GND,F2 untested
-U1,Node logic,8,PF0,XI,F2 untested
-U1,Node logic,9,PF1,XO,F2 untested
-U1,Node logic,10,PF2,NRST,F2 untested
-U1,Node logic,11,PA0,CMD1,F2 untested
-U1,Node logic,12,PA1,CMD2,F2 untested
-U1,Node logic,13,PA2,NC,F2 untested
-U1,Node logic,14,PA3,NC,F2 untested
-U1,Node logic,15,PA4,NC,F2 untested
-U1,Node logic,16,PA5,NC,F2 untested
-U1,Node logic,17,PA6,NC,F2 untested
-U1,Node logic,18,PA7,NC,F2 untested
-U1,Node logic,19,PB0,STATUS,F2 untested
-U1,Node logic,20,PB1,ARM,F2 untested
-U1,Node logic,21,PB2,WDI,F2 untested
-U1,Node logic,22,PB10,FAULT,F2 untested
-U1,Node logic,23,PB11,NC,F2 untested
-U1,Node logic,24,PB12,NC,F2 untested
-U1,Node logic,25,PB13,NC,F2 untested
-U1,Node logic,26,PB14,NC,F2 untested
-U1,Node logic,27,PB15,NC,F2 untested
-U1,Node logic,28,PA8,NC,F2 untested
-U1,Node logic,29,PA9,NC,F2 untested
-U1,Node logic,30,PC6,NC,F2 untested
-U1,Node logic,31,PC7,NC,F2 untested
-U1,Node logic,32,PA10,NC,F2 untested
-U1,Node logic,33,PA11,NC,F2 untested
-U1,Node logic,34,PA12,NC,F2 untested
-U1,Node logic,35,PA13,SWDIO,F2 untested
-U1,Node logic,36,PA14,SWCLK,F2 untested
-U1,Node logic,37,PA15,NC,F2 untested
-U1,Node logic,38,PD0,CRX,F2 untested
-U1,Node logic,39,PD1,CTX,F2 untested
-U1,Node logic,40,PD2,NC,F2 untested
-U1,Node logic,41,PD3,NC,F2 untested
-U1,Node logic,42,PB3,NC,F2 untested
-U1,Node logic,43,PB4,NC,F2 untested
-U1,Node logic,44,PB5,NC,F2 untested
-U1,Node logic,45,PB6,NC,F2 untested
-U1,Node logic,46,PB7,NC,F2 untested
-U1,Node logic,47,PB8,NC,F2 untested
-U1,Node logic,48,PB9,NC,F2 untested
-J1,Node logic,1,,V33,F2 untested
-J1,Node logic,2,,SWDIO,F2 untested
-J1,Node logic,3,,SWCLK,F2 untested
-J1,Node logic,4,,NRST,F2 untested
-J1,Node logic,5,,GND,F2 untested
-U2,Node logic,1,IN,LOGIC_5V,F2 untested
-U2,Node logic,2,GND,GND,F2 untested
-U2,Node logic,3,EN,LOGIC_5V,F2 untested
-U2,Node logic,4,NC,NC,F2 untested
-U2,Node logic,5,OUT,V33,F2 untested
-J2,CAN IN,1,REF,GND,F2 untested
-J2,CAN IN,2,L,CAN_L,F2 untested
-J2,CAN IN,3,H,CAN_H,F2 untested
-J2,CAN IN,4,5V,LOGIC_5V,F2 untested
-J3,CAN OUT,1,REF,GND,F2 untested
-J3,CAN OUT,2,L,CAN_L,F2 untested
-J3,CAN OUT,3,H,CAN_H,F2 untested
-J3,CAN OUT,4,5V,LOGIC_5V,F2 untested
-U3,CAN bus,1,TXD,CTX,F2 untested
-U3,CAN bus,2,GND,GND,F2 untested
-U3,CAN bus,3,VCC,V33,F2 untested
-U3,CAN bus,4,RXD,CRX,F2 untested
-U3,CAN bus,5,VIO,V33,F2 untested
-U3,CAN bus,6,CANL,CAN_L,F2 untested
-U3,CAN bus,7,CANH,CAN_H,F2 untested
-U3,CAN bus,8,STB,GND,F2 untested
-JP1,CAN bus,1,,CAN_H,F2 untested
-JP1,CAN bus,2,,END,F2 untested
-J4,DC IN,1,,LOAD,F2 untested
-J4,DC IN,2,,GND,F2 untested
-J5,DC THRU,1,,GND,F2 untested
-J5,DC THRU,2,,LOAD,F2 untested
-U4,Output inhibit,1,VDD,V33,F2 untested
-U4,Output inhibit,2,CWD,CWD,F2 untested
-U4,Output inhibit,3,EN,V33,F2 untested
-U4,Output inhibit,4,GND,GND,F2 untested
-U4,Output inhibit,5,SET1,V33,F2 untested
-U4,Output inhibit,6,WDI,WDI,F2 untested
-U4,Output inhibit,7,WDO,WD_OK,F2 untested
-U4,Output inhibit,8,ENOUT,WD_OK,F2 untested
-U4,Output inhibit,9,PAD,GND,F2 untested
-U5,Output inhibit,1,1A,ARM,F2 untested
-U5,Output inhibit,2,1B,WD_OK,F2 untested
-U5,Output inhibit,3,2Y,ENABLE,F2 untested
-U5,Output inhibit,4,GND,GND,F2 untested
-U5,Output inhibit,5,2A,ALLOW,F2 untested
-U5,Output inhibit,6,2B,ARM_LINK,F2 untested
-U5,Output inhibit,7,1Y,ALLOW,F2 untested
-U5,Output inhibit,8,VCC,V33,F2 untested
-U6,Pulse window,1,1A,GND,F2 untested
-U6,Pulse window,2,1B,CMD1,F2 untested
-U6,Pulse window,3,CLR1,ENABLE,F2 untested
-U6,Pulse window,4,nQ1,NC,F2 untested
-U6,Pulse window,5,Q2,PULSE2,F2 untested
-U6,Pulse window,6,C2,CA2,F2 untested
-U6,Pulse window,7,RC2,RC2,F2 untested
-U6,Pulse window,8,GND,GND,F2 untested
-U6,Pulse window,9,2A,GND,F2 untested
-U6,Pulse window,10,2B,CMD2,F2 untested
-U6,Pulse window,11,CLR2,ENABLE,F2 untested
-U6,Pulse window,12,nQ2,NC,F2 untested
-U6,Pulse window,13,Q1,PULSE1,F2 untested
-U6,Pulse window,14,C1,CA1,F2 untested
-U6,Pulse window,15,RC1,RC1,F2 untested
-U6,Pulse window,16,VCC,V33,F2 untested
-U7,Pulse window,1,1A,CMD1,F2 untested
-U7,Pulse window,2,1B,PULSE1,F2 untested
-U7,Pulse window,3,2Y,LIMIT2,F2 untested
-U7,Pulse window,4,GND,GND,F2 untested
-U7,Pulse window,5,2A,CMD2,F2 untested
-U7,Pulse window,6,2B,PULSE2,F2 untested
-U7,Pulse window,7,1Y,LIMIT1,F2 untested
-U7,Pulse window,8,VCC,V33,F2 untested
-J6,COIL 1,1,,PAIR,F2 untested
-J6,COIL 1,2,,OUT1,F2 untested
-U8,DC switching,1,ENA,ENABLE,F2 untested
-U8,DC switching,2,INA,LIMIT1,F2 untested
-U8,DC switching,3,GND,GND,F2 untested
-U8,DC switching,4,INB,LIMIT2,F2 untested
-U8,DC switching,5,OUTB,DRV2,F2 untested
-U8,DC switching,6,VDD,LOGIC_5V,F2 untested
-U8,DC switching,7,OUTA,DRV1,F2 untested
-U8,DC switching,8,ENB,ENABLE,F2 untested
-J7,COIL 2,1,,PAIR,F2 untested
-J7,COIL 2,2,,OUT2,F2 untested
+U1,Node logic,1,PC13,NC,F3 untested
+U1,Node logic,2,PC14,NC,F3 untested
+U1,Node logic,3,PC15,NC,F3 untested
+U1,Node logic,4,VBAT,V33,F3 untested
+U1,Node logic,5,VREF+,V33,F3 untested
+U1,Node logic,6,VDD,V33,F3 untested
+U1,Node logic,7,VSS,GND,F3 untested
+U1,Node logic,8,PF0,XI,F3 untested
+U1,Node logic,9,PF1,XO,F3 untested
+U1,Node logic,10,PF2,NRST,F3 untested
+U1,Node logic,11,PA0,ADC1,F3 untested
+U1,Node logic,12,PA1,ADC2,F3 untested
+U1,Node logic,13,PA2,RUN1,F3 untested
+U1,Node logic,14,PA3,RUN2,F3 untested
+U1,Node logic,15,PA4,CMD1,F3 untested
+U1,Node logic,16,PA5,CMD2,F3 untested
+U1,Node logic,17,PA6,HREQ1,F3 untested
+U1,Node logic,18,PA7,HREQ2,F3 untested
+U1,Node logic,19,PB0,STATUS,F3 untested
+U1,Node logic,20,PB1,ARM,F3 untested
+U1,Node logic,21,PB2,WDI,F3 untested
+U1,Node logic,22,PB10,FAULT,F3 untested
+U1,Node logic,23,PB11,READY1,F3 untested
+U1,Node logic,24,PB12,READY2,F3 untested
+U1,Node logic,25,PB13,NC,F3 untested
+U1,Node logic,26,PB14,REARM,F3 untested
+U1,Node logic,27,PB15,NC,F3 untested
+U1,Node logic,28,PA8,NC,F3 untested
+U1,Node logic,29,PA9,NC,F3 untested
+U1,Node logic,30,PC6,NC,F3 untested
+U1,Node logic,31,PC7,NC,F3 untested
+U1,Node logic,32,PA10,NC,F3 untested
+U1,Node logic,33,PA11,NC,F3 untested
+U1,Node logic,34,PA12,NC,F3 untested
+U1,Node logic,35,PA13,SWDIO,F3 untested
+U1,Node logic,36,PA14,SWCLK,F3 untested
+U1,Node logic,37,PA15,NC,F3 untested
+U1,Node logic,38,PD0,CRX,F3 untested
+U1,Node logic,39,PD1,CTX,F3 untested
+U1,Node logic,40,PD2,NC,F3 untested
+U1,Node logic,41,PD3,NC,F3 untested
+U1,Node logic,42,PB3,NC,F3 untested
+U1,Node logic,43,PB4,NC,F3 untested
+U1,Node logic,44,PB5,NC,F3 untested
+U1,Node logic,45,PB6,NC,F3 untested
+U1,Node logic,46,PB7,NC,F3 untested
+U1,Node logic,47,PB8,NC,F3 untested
+U1,Node logic,48,PB9,NC,F3 untested
+J1,Node logic,1,~,V33,F3 untested
+J1,Node logic,2,~,SWDIO,F3 untested
+J1,Node logic,3,~,SWCLK,F3 untested
+J1,Node logic,4,~,NRST,F3 untested
+J1,Node logic,5,~,GND,F3 untested
+U2,Node logic,1,IN,LOGIC_5V,F3 untested
+U2,Node logic,2,GND,GND,F3 untested
+U2,Node logic,3,EN,LOGIC_5V,F3 untested
+U2,Node logic,4,NC,NC,F3 untested
+U2,Node logic,5,OUT,V33,F3 untested
+J2,CAN IN,1,REF,GND,F3 untested
+J2,CAN IN,2,L,CAN_L,F3 untested
+J2,CAN IN,3,H,CAN_H,F3 untested
+J2,CAN IN,4,5V,LOGIC_5V,F3 untested
+J3,CAN OUT,1,REF,GND,F3 untested
+J3,CAN OUT,2,L,CAN_L,F3 untested
+J3,CAN OUT,3,H,CAN_H,F3 untested
+J3,CAN OUT,4,5V,LOGIC_5V,F3 untested
+U3,CAN bus,1,TXD,CTX,F3 untested
+U3,CAN bus,2,GND,GND,F3 untested
+U3,CAN bus,3,VCC,V33,F3 untested
+U3,CAN bus,4,RXD,CRX,F3 untested
+U3,CAN bus,5,VIO,V33,F3 untested
+U3,CAN bus,6,CANL,CAN_L,F3 untested
+U3,CAN bus,7,CANH,CAN_H,F3 untested
+U3,CAN bus,8,STB,GND,F3 untested
+JP1,CAN bus,1,~,CAN_H,F3 untested
+JP1,CAN bus,2,~,END,F3 untested
+J4,DC IN,1,~,LOAD,F3 untested
+J4,DC IN,2,~,GND,F3 untested
+J5,DC THRU,1,~,GND,F3 untested
+J5,DC THRU,2,~,LOAD,F3 untested
+U4,Output inhibit,1,VDD,V33,F3 untested
+U4,Output inhibit,2,CWD,CWD,F3 untested
+U4,Output inhibit,3,EN,V33,F3 untested
+U4,Output inhibit,4,GND,GND,F3 untested
+U4,Output inhibit,5,SET1,V33,F3 untested
+U4,Output inhibit,6,WDI,WDI,F3 untested
+U4,Output inhibit,7,WDO,WD_OK,F3 untested
+U4,Output inhibit,8,ENOUT,WD_OK,F3 untested
+U4,Output inhibit,9,PAD,GND,F3 untested
+U5,Output inhibit,1,1A,ARM,F3 untested
+U5,Output inhibit,2,1B,WD_OK,F3 untested
+U5,Output inhibit,3,2Y,ENABLE,F3 untested
+U5,Output inhibit,4,GND,GND,F3 untested
+U5,Output inhibit,5,2A,ALLOW,F3 untested
+U5,Output inhibit,6,2B,ARM_LINK,F3 untested
+U5,Output inhibit,7,1Y,ALLOW,F3 untested
+U5,Output inhibit,8,VCC,V33,F3 untested
+F1,Power distribution,1,~,LOAD,F3 untested
+F1,Power distribution,2,~,PAIR,F3 untested
+U6,Independent windows,1,1A,GND,F3 untested
+U6,Independent windows,2,1B,RUN1,F3 untested
+U6,Independent windows,3,CLR1,SAFE,F3 untested
+U6,Independent windows,4,nQ1,AFTER1,F3 untested
+U6,Independent windows,5,Q2,KWIN2,F3 untested
+U6,Independent windows,6,C2,KC2,F3 untested
+U6,Independent windows,7,RC2,KR2,F3 untested
+U6,Independent windows,8,GND,GND,F3 untested
+U6,Independent windows,9,2A,GND,F3 untested
+U6,Independent windows,10,2B,RUN2,F3 untested
+U6,Independent windows,11,CLR2,SAFE,F3 untested
+U6,Independent windows,12,nQ2,AFTER2,F3 untested
+U6,Independent windows,13,Q1,KWIN1,F3 untested
+U6,Independent windows,14,C1,KC1,F3 untested
+U6,Independent windows,15,RC1,KR1,F3 untested
+U6,Independent windows,16,VCC,V33,F3 untested
+U7,Independent windows,1,1A,GND,F3 untested
+U7,Independent windows,2,1B,RUN1,F3 untested
+U7,Independent windows,3,CLR1,SAFE,F3 untested
+U7,Independent windows,4,nQ1,NC,F3 untested
+U7,Independent windows,5,Q2,TWIN2,F3 untested
+U7,Independent windows,6,C2,TC2,F3 untested
+U7,Independent windows,7,RC2,TR2,F3 untested
+U7,Independent windows,8,GND,GND,F3 untested
+U7,Independent windows,9,2A,GND,F3 untested
+U7,Independent windows,10,2B,RUN2,F3 untested
+U7,Independent windows,11,CLR2,SAFE,F3 untested
+U7,Independent windows,12,nQ2,NC,F3 untested
+U7,Independent windows,13,Q1,TWIN1,F3 untested
+U7,Independent windows,14,C1,TC1,F3 untested
+U7,Independent windows,15,RC1,TR1,F3 untested
+U7,Independent windows,16,VCC,V33,F3 untested
+U8,Trip and rearm,1,1A,PEAK_OK1,F3 untested
+U8,Trip and rearm,2,1B,ENABLE,F3 untested
+U8,Trip and rearm,3,1Y,CLR1,F3 untested
+U8,Trip and rearm,4,2A,PEAK_OK2,F3 untested
+U8,Trip and rearm,5,2B,ENABLE,F3 untested
+U8,Trip and rearm,6,2Y,CLR2,F3 untested
+U8,Trip and rearm,7,GND,GND,F3 untested
+U8,Trip and rearm,8,3Y,BOTH,F3 untested
+U8,Trip and rearm,9,3A,READY1,F3 untested
+U8,Trip and rearm,10,3B,READY2,F3 untested
+U8,Trip and rearm,11,4Y,SAFE,F3 untested
+U8,Trip and rearm,12,4A,BOTH,F3 untested
+U8,Trip and rearm,13,4B,ENABLE,F3 untested
+U8,Trip and rearm,14,VCC,V33,F3 untested
+U9,Trip and rearm,1,CLR1,CLR1,F3 untested
+U9,Trip and rearm,2,1D,V33,F3 untested
+U9,Trip and rearm,3,1CLK,REARM,F3 untested
+U9,Trip and rearm,4,PRE1,V33,F3 untested
+U9,Trip and rearm,5,1Q,READY1,F3 untested
+U9,Trip and rearm,6,nQ1,NC,F3 untested
+U9,Trip and rearm,7,GND,GND,F3 untested
+U9,Trip and rearm,8,nQ2,NC,F3 untested
+U9,Trip and rearm,9,2Q,READY2,F3 untested
+U9,Trip and rearm,10,PRE2,V33,F3 untested
+U9,Trip and rearm,11,2CLK,REARM,F3 untested
+U9,Trip and rearm,12,2D,V33,F3 untested
+U9,Trip and rearm,13,CLR2,CLR2,F3 untested
+U9,Trip and rearm,14,VCC,V33,F3 untested
+U10,Channel interlocks,1,1A,RUN1,F3 untested
+U10,Channel interlocks,2,1B,TWIN1,F3 untested
+U10,Channel interlocks,3,1Y,GATE1,F3 untested
+U10,Channel interlocks,4,2A,RUN2,F3 untested
+U10,Channel interlocks,5,2B,TWIN2,F3 untested
+U10,Channel interlocks,6,2Y,GATE2,F3 untested
+U10,Channel interlocks,7,GND,GND,F3 untested
+U10,Channel interlocks,8,3Y,ON1,F3 untested
+U10,Channel interlocks,9,3A,GATE1,F3 untested
+U10,Channel interlocks,10,3B,SAFE,F3 untested
+U10,Channel interlocks,11,4Y,ON2,F3 untested
+U10,Channel interlocks,12,4A,GATE2,F3 untested
+U10,Channel interlocks,13,4B,SAFE,F3 untested
+U10,Channel interlocks,14,VCC,V33,F3 untested
+U11,Channel interlocks,1,1A,CMD1,F3 untested
+U11,Channel interlocks,2,1B,KWIN1,F3 untested
+U11,Channel interlocks,3,1Y,FIRE1,F3 untested
+U11,Channel interlocks,4,2A,CMD2,F3 untested
+U11,Channel interlocks,5,2B,KWIN2,F3 untested
+U11,Channel interlocks,6,2Y,FIRE2,F3 untested
+U11,Channel interlocks,7,GND,GND,F3 untested
+U11,Channel interlocks,8,3Y,PWM1,F3 untested
+U11,Channel interlocks,9,3A,HREQ1,F3 untested
+U11,Channel interlocks,10,3B,AFTER1,F3 untested
+U11,Channel interlocks,11,4Y,PWM2,F3 untested
+U11,Channel interlocks,12,4A,HREQ2,F3 untested
+U11,Channel interlocks,13,4B,AFTER2,F3 untested
+U11,Channel interlocks,14,VCC,V33,F3 untested
+U12,Channel interlocks,1,1A,PWM1,F3 untested
+U12,Channel interlocks,2,1B,LOW1,F3 untested
+U12,Channel interlocks,3,2Y,HOK2,F3 untested
+U12,Channel interlocks,4,GND,GND,F3 untested
+U12,Channel interlocks,5,2A,PWM2,F3 untested
+U12,Channel interlocks,6,2B,LOW2,F3 untested
+U12,Channel interlocks,7,1Y,HOK1,F3 untested
+U12,Channel interlocks,8,VCC,V33,F3 untested
+U13,Channel interlocks,1,1A,FIRE1,F3 untested
+U13,Channel interlocks,2,1B,SINGLE1,F3 untested
+U13,Channel interlocks,3,2Y,PWR2,F3 untested
+U13,Channel interlocks,4,GND,GND,F3 untested
+U13,Channel interlocks,5,2A,FIRE2,F3 untested
+U13,Channel interlocks,6,2B,SINGLE2,F3 untested
+U13,Channel interlocks,7,1Y,PWR1,F3 untested
+U13,Channel interlocks,8,VCC,V33,F3 untested
+JP2,Hold routing 1,1,~,SINGLE1,F3 untested
+JP2,Hold routing 1,2,~,HOK1,F3 untested
+JP2,Hold routing 1,3,~,DUAL1,F3 untested
+U14,Current monitor 1,1,IN-,CV1,F3 untested
+U14,Current monitor 1,2,GND,GND,F3 untested
+U14,Current monitor 1,3,REF2,GND,F3 untested
+U14,Current monitor 1,4,NC,NC,F3 untested
+U14,Current monitor 1,5,OUT,SENSE1,F3 untested
+U14,Current monitor 1,6,VS,V33,F3 untested
+U14,Current monitor 1,7,REF1,GND,F3 untested
+U14,Current monitor 1,8,IN+,HS1,F3 untested
+U15,Current monitor 1,1,1OUT,PEAK_OK1,F3 untested
+U15,Current monitor 1,2,1IN-,SENSE1,F3 untested
+U15,Current monitor 1,3,1IN+,TRIP1,F3 untested
+U15,Current monitor 1,4,GND,GND,F3 untested
+U15,Current monitor 1,5,2IN+,HMAX1,F3 untested
+U15,Current monitor 1,6,2IN-,SENSE1,F3 untested
+U15,Current monitor 1,7,2OUT,LOW1,F3 untested
+U15,Current monitor 1,8,VCC,V33,F3 untested
+U16,Winding drivers 1,1,ENA,ON1,F3 untested
+U16,Winding drivers 1,2,INA,PWR1,F3 untested
+U16,Winding drivers 1,3,GND,GND,F3 untested
+U16,Winding drivers 1,4,INB,DUAL1,F3 untested
+U16,Winding drivers 1,5,OUTB,DRV2,F3 untested
+U16,Winding drivers 1,6,VDD,LOGIC_5V,F3 untested
+U16,Winding drivers 1,7,OUTA,DRV1,F3 untested
+U16,Winding drivers 1,8,ENB,ON1,F3 untested
+J6,COIL 1,1,V+,CV1,F3 untested
+J6,COIL 1,2,PULSE,OUT1,F3 untested
+J6,COIL 1,3,HOLD,OUT2,F3 untested
+J7,External enable 1,1,EN-,EXT1,F3 untested
+J7,External enable 1,2,GND,GND,F3 untested
+JP3,Hold routing 2,1,~,SINGLE2,F3 untested
+JP3,Hold routing 2,2,~,HOK2,F3 untested
+JP3,Hold routing 2,3,~,DUAL2,F3 untested
+U17,Current monitor 2,1,IN-,CV2,F3 untested
+U17,Current monitor 2,2,GND,GND,F3 untested
+U17,Current monitor 2,3,REF2,GND,F3 untested
+U17,Current monitor 2,4,NC,NC,F3 untested
+U17,Current monitor 2,5,OUT,SENSE2,F3 untested
+U17,Current monitor 2,6,VS,V33,F3 untested
+U17,Current monitor 2,7,REF1,GND,F3 untested
+U17,Current monitor 2,8,IN+,HS2,F3 untested
+U18,Current monitor 2,1,1OUT,PEAK_OK2,F3 untested
+U18,Current monitor 2,2,1IN-,SENSE2,F3 untested
+U18,Current monitor 2,3,1IN+,TRIP2,F3 untested
+U18,Current monitor 2,4,GND,GND,F3 untested
+U18,Current monitor 2,5,2IN+,HMAX2,F3 untested
+U18,Current monitor 2,6,2IN-,SENSE2,F3 untested
+U18,Current monitor 2,7,2OUT,LOW2,F3 untested
+U18,Current monitor 2,8,VCC,V33,F3 untested
+U19,Winding drivers 2,1,ENA,ON2,F3 untested
+U19,Winding drivers 2,2,INA,PWR2,F3 untested
+U19,Winding drivers 2,3,GND,GND,F3 untested
+U19,Winding drivers 2,4,INB,DUAL2,F3 untested
+U19,Winding drivers 2,5,OUTB,DRV4,F3 untested
+U19,Winding drivers 2,6,VDD,LOGIC_5V,F3 untested
+U19,Winding drivers 2,7,OUTA,DRV3,F3 untested
+U19,Winding drivers 2,8,ENB,ON2,F3 untested
+J8,COIL 2,1,V+,CV2,F3 untested
+J8,COIL 2,2,PULSE,OUT3,F3 untested
+J8,COIL 2,3,HOLD,OUT4,F3 untested
+J9,External enable 2,1,EN-,EXT2,F3 untested
+J9,External enable 2,2,GND,GND,F3 untested

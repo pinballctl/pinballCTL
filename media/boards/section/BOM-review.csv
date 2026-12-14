@@ -1,0 +1,17 @@
+Status,Qty on PCB,Fit qty,References,Value,Footprint,Manufacturer,Candidate or specification,Review note
+Review,1,1,J1,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Phoenix Contact,1715721,"MKDS 1.5/2, 5.08 mm pitch"
+DNP,1,0,R1,0R DNP LOCK,Resistor_SMD:R_2512_6332Metric,,Open circuit,Logic power lock. No approved link or current rating
+Review,1,1,C1,1u 50V,Capacitor_SMD:C_1206_3216Metric,,MLCC X7R 50 V,Check capacitance at bias and ramp or filter timing
+Review,1,1,U1,TPS26601PWPR,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3x3mm_ThermalVias,TI,TPS26601PWPR,"Confirm package, pinout and supply conditions"
+Review,1,1,R2,28k7 0.1%,Resistor_SMD:R_0603_1608Metric,,0603 thin film 0.1%,"Check voltage, power, temperature and tolerance"
+Review,2,2,R3 R5,10k 0.1%,Resistor_SMD:R_0603_1608Metric,,0603 thin film 0.1%,"Check voltage, power, temperature and tolerance"
+Review,1,1,R4,34k4 0.1%,Resistor_SMD:R_0603_1608Metric,,0603 thin film 0.1%,"Check voltage, power, temperature and tolerance"
+Review,1,1,D1,BZT52C2V7,Diode_SMD:D_SOD-123,Diodes Incorporated,BZT52C2V7-7-F,"Check breakdown at actual operating current, leakage and power"
+Review,1,1,R6,12k,Resistor_SMD:R_0603_1608Metric,,0603 thin film 1%,"Check voltage, power, temperature and tolerance"
+Review,1,1,C2,220n,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 16 V,Check capacitance at bias and ramp or filter timing
+Review,1,1,C3,10u,Capacitor_SMD:C_0805_2012Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,1,1,R7,1k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+Review,1,1,D2,Green,LED_SMD:LED_0603_1608Metric,,0603 low-current LED,"Check forward voltage, brightness and polarity"
+Review,1,1,R8,402k 1%,Resistor_SMD:R_0603_1608Metric,,0603 thin film 1%,"Check voltage, power, temperature and tolerance"
+Review,2,2,J2 J3,43650-0415,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,Molex,436500415,Micro-Fit 3.0 vertical header
+Review,2,2,D3 D4,ESD2CAN24-Q1,Package_TO_SOT_SMD:SOT-23,TI,ESD2CAN24DBZRQ1,Verify land pattern

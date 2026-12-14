@@ -1,13 +1,13 @@
 Status,Qty on PCB,Fit qty,References,Value,Footprint,Manufacturer,Candidate or specification,Review note
 Review,17,17,J1 J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12 J13 J14 J15 J29 J30,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Phoenix Contact,1715721,"MKDS 1.5/2, 5.08 mm pitch"
-Review,5,5,F1 F2 F3 F4 F5,3568 holder,Fuse:Fuseholder_Blade_Mini_Keystone_3568,Keystone,3568,"Mini blade holder only, leave fuse out"
+Review,8,8,F1 F2 F3 F4 F5 F6 F7 F8,3568 holder,Fuse:Fuseholder_Blade_Mini_Keystone_3568,Keystone,3568,"Mini blade holder only, leave fuse out"
 Review,1,1,J16,DevKitC-1 J1,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,Samtec,SSW-122-01-G-S,"Socket only, check fit against DevKit headers"
 Review,1,1,J17,DevKitC-1 J3,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,Samtec,SSW-122-01-G-S,"Socket only, check fit against DevKit headers"
 Review,1,1,U1,TPS25940LRVCR,Package_DFN_QFN:Texas_RVC0020A_WQFN-20-1EP_3x4mm_P0.5mm_EP1.6x2.6mm,TI,TPS25940LRVCR,Check order suffix and package
 DNP,1,0,R1,10k DNP LOCK,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
 Review,1,1,R2,100k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
 Review,1,1,R3,82k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
-Review,1,1,C1,4n7,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,1,1,C1,22n,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 16 V,Check capacitance at bias and ramp or filter timing
 Review,13,13,R4 R10 R30 R31 R32 R33 R35 R37 R38 R42 R43 R45 R47,10k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
 Review,3,3,C2 C3 C19,1u,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
 Review,1,1,U2,LSM6DSOXTR,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,ST,LSM6DSOXTR,"Check axes, land pattern and driver support"
