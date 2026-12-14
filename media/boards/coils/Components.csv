@@ -1,0 +1,80 @@
+Reference,Value / candidate,Function,Footprint,Placement centre X mm,Placement centre Y mm,Rotation deg,3D envelope,Status
+H1,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,5,0,,Review
+H2,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,73,5,0,,Review
+H3,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,73,83,0,,Review
+H4,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,83,0,,Review
+U1,STM32G0B1CBT6,Node logic,Package_QFP:LQFP-48_7x7mm_P0.5mm,39.0,38,0,,Review
+Y1,ABMM 8MHz,Node logic,Crystal:Crystal_SMD_7050-2Pin_7.0x5.0mm,28.0,38,0,XTAL,Review
+C1,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,26.0,42.6,0,,Review
+C2,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,30.0,42.6,0,,Review
+C3,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,32.0,33.5,0,,Review
+C4,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,28.3,33.5,0,,Review
+C5,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,24.6,33.5,0,,Review
+C6,4u7,Node logic,Capacitor_SMD:C_0603_1608Metric,32.0,31,0,,Review
+C7,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,35.0,45,0,,Review
+R1,10k,Node logic,Resistor_SMD:R_0603_1608Metric,39.0,45,0,,Review
+R2,10k,Node logic,Resistor_SMD:R_0603_1608Metric,46.5,38,0,,Review
+J1,SWD,Node logic,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,39.0,49,90,,Review
+U2,TLV75533PDBVR,Node logic,Package_TO_SOT_SMD:SOT-23-5,52.0,34,0,,Review
+C8,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,47.5,34,90,,Review
+C9,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,56.5,34,90,,Review
+J2,43650-0415,CAN IN,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,6,48,-90,CAN,Review
+D1,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,15,39,0,,Review
+J3,43650-0415,CAN OUT,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,72,48,-90,CAN,Review
+D2,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,63,53,0,,Review
+U3,TCAN3413DR,CAN bus,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,26.0,49,0,,Review
+C10,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,24.0,45,0,,Review
+C11,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,28.0,45,0,,Review
+R3,10k,CAN bus,Resistor_SMD:R_0603_1608Metric,26.0,53,0,,Review
+JP1,TERM,CAN bus,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,18.0,49,0,,Review
+R4,120R 1%,CAN bus,Resistor_SMD:R_0603_1608Metric,18.0,53,0,,Review
+J4,1715721,DC IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",6,29,-90,,Review
+J5,1715721,DC THRU,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",72,29,90,,Review
+R5,1k,Status,Resistor_SMD:R_0603_1608Metric,53.15,48,0,,Review
+D3,Green,Status,LED_SMD:LED_0603_1608Metric,56.85,48,0,,Review
+R6,1k,Status,Resistor_SMD:R_0603_1608Metric,53.15,51,0,,Review
+D4,Amber,Status,LED_SMD:LED_0603_1608Metric,56.85,51,0,,Review
+U4,TPS3431SDRBR,Output inhibit,Package_DFN_QFN:Texas_DRB0008A,54.0,40,0,DRB,Review
+R7,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,58.0,39,0,,Review
+R8,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,49.6,39.7,180,,Review
+C12,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,49.6,37.4,0,,Review
+R9,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,58.4,41.5,0,,Review
+U5,SN74LVC2G08DCU,Output inhibit,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,54.0,44.7,0,,Review
+R10,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,49.5,44.7,0,,Review
+C13,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,58.5,44.7,0,,Review
+R11,0R DNP LOCK,Output inhibit,Resistor_SMD:R_0603_1608Metric,62.5,44.7,0,,Leave open
+R12,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,62.5,42,0,,Review
+U6,CD74HC221M96,Pulse window,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,19,14,0,,Review
+R13,330k DNP,Pulse window,Resistor_SMD:R_0603_1608Metric,13,10,0,,Leave open
+C14,100n DNP,Pulse window,Capacitor_SMD:C_0603_1608Metric,13,12.4,0,,Leave open
+R14,330k DNP,Pulse window,Resistor_SMD:R_0603_1608Metric,13,16,0,,Leave open
+C15,100n DNP,Pulse window,Capacitor_SMD:C_0603_1608Metric,13,18.4,0,,Leave open
+C16,100n,Pulse window,Capacitor_SMD:C_0603_1608Metric,25,10,0,,Review
+U7,SN74LVC2G08DCU,Pulse window,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,61,20,0,,Review
+C17,100n,Pulse window,Capacitor_SMD:C_0603_1608Metric,61,23,0,,Review
+F1,3568 holder,Pulse window,Fuse:Fuseholder_Blade_Mini_Keystone_3568,39,8,0,,Review
+C18,220u 50V,Pulse window,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,60,10,0,,Review
+R15,1k,Pulse window,Resistor_SMD:R_0603_1608Metric,36.15,15,0,,Review
+D5,Green,Pulse window,LED_SMD:LED_0603_1608Metric,39.85,15,0,,Review
+R16,1k,Pulse window,Resistor_SMD:R_0603_1608Metric,36.15,19,0,,Review
+D6,Red,Pulse window,LED_SMD:LED_0603_1608Metric,39.85,19,0,,Review
+J6,1715721,COIL 1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",29.0,81.5,0,,Review
+Q1,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,29.0,68.5,0,,Review
+R17,10R,DC switching,Resistor_SMD:R_0603_1608Metric,27.2,64.2,0,,Review
+R18,10k,DC switching,Resistor_SMD:R_0603_1608Metric,30.8,64.2,0,,Review
+R19,10k,DC switching,Resistor_SMD:R_0603_1608Metric,23.5,68.5,90,,Review
+R20,1k,DC switching,Resistor_SMD:R_0603_1608Metric,27.15,61.5,0,,Review
+D7,Red,DC switching,LED_SMD:LED_0603_1608Metric,30.85,61.5,0,,Review
+D8,STPS5L60S,DC switching,Diode_SMD:D_SMC,36.5,68.5,90,,Review
+U8,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,39.0,56.5,0,,Review
+C19,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,33.0,55.2,0,,Review
+C20,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,33.0,57.8,0,,Review
+R21,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,45.0,56.5,0,,Review
+J7,1715721,COIL 2,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",49.0,81.5,0,,Review
+Q2,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,49.0,68.5,0,,Review
+R22,10R,DC switching,Resistor_SMD:R_0603_1608Metric,47.2,64.2,0,,Review
+R23,10k,DC switching,Resistor_SMD:R_0603_1608Metric,50.8,64.2,0,,Review
+R24,10k,DC switching,Resistor_SMD:R_0603_1608Metric,43.5,68.5,90,,Review
+R25,1k,DC switching,Resistor_SMD:R_0603_1608Metric,47.15,61.5,0,,Review
+D9,Red,DC switching,LED_SMD:LED_0603_1608Metric,50.85,61.5,0,,Review
+D10,STPS5L60S,DC switching,Diode_SMD:D_SMC,56.5,68.5,90,,Review

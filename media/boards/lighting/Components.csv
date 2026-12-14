@@ -1,0 +1,48 @@
+Reference,Value / candidate,Function,Footprint,Placement centre X mm,Placement centre Y mm,Rotation deg,3D envelope,Status
+H1,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,5,0,,Review
+H2,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,67,5,0,,Review
+H3,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,67,67,0,,Review
+H4,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,67,0,,Review
+U1,STM32G0B1CBT6,Node logic,Package_QFP:LQFP-48_7x7mm_P0.5mm,36.0,29,0,,Review
+Y1,ABMM 8MHz,Node logic,Crystal:Crystal_SMD_7050-2Pin_7.0x5.0mm,25.0,29,0,XTAL,Review
+C1,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,23.0,33.6,0,,Review
+C2,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,27.0,33.6,0,,Review
+C3,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,29.0,24.5,0,,Review
+C4,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,25.3,24.5,0,,Review
+C5,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,21.6,24.5,0,,Review
+C6,4u7,Node logic,Capacitor_SMD:C_0603_1608Metric,29.0,22,0,,Review
+C7,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,32.0,36,0,,Review
+R1,10k,Node logic,Resistor_SMD:R_0603_1608Metric,36.0,36,0,,Review
+R2,10k,Node logic,Resistor_SMD:R_0603_1608Metric,43.5,29,0,,Review
+J1,SWD,Node logic,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,36.0,40,90,,Review
+U2,TLV75533PDBVR,Node logic,Package_TO_SOT_SMD:SOT-23-5,49.0,25,0,,Review
+C8,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,44.5,25,90,,Review
+C9,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,53.5,25,90,,Review
+J2,43650-0415,CAN IN,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,6,39,-90,CAN,Review
+D1,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,15,30,0,,Review
+J3,43650-0415,CAN OUT,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,66,39,-90,CAN,Review
+D2,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,57,31,0,,Review
+U3,TCAN3413DR,CAN bus,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,23.0,40,0,,Review
+C10,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,21.0,36,0,,Review
+C11,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,25.0,36,0,,Review
+R3,10k,CAN bus,Resistor_SMD:R_0603_1608Metric,23.0,44,0,,Review
+JP1,TERM,CAN bus,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,15.0,40,0,,Review
+R4,120R 1%,CAN bus,Resistor_SMD:R_0603_1608Metric,15.0,44,0,,Review
+J4,1715721,DC IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",6,20,-90,,Review
+J5,1715721,DC THRU,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",66,20,90,,Review
+R5,1k,Status,Resistor_SMD:R_0603_1608Metric,50.15,39,0,,Review
+D3,Green,Status,LED_SMD:LED_0603_1608Metric,53.85,39,0,,Review
+R6,1k,Status,Resistor_SMD:R_0603_1608Metric,50.15,42,0,,Review
+D4,Amber,Status,LED_SMD:LED_0603_1608Metric,53.85,42,0,,Review
+U4,SN74AHCT125DR,Strip outputs,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,35,10,0,,Review
+C12,100n,Strip outputs,Capacitor_SMD:C_0603_1608Metric,29,6,0,,Review
+R7,10k,Strip outputs,Resistor_SMD:R_0603_1608Metric,29,10,0,,Review
+R8,330R,Strip outputs,Resistor_SMD:R_0603_1608Metric,41,10,0,,Review
+J6,B3P-VH,RGB 1,Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical,24,66,0,VH,Review
+F1,3568 holder,Strip outputs,Fuse:Fuseholder_Blade_Mini_Keystone_3568,24,54,0,,Review
+C13,470u 10V,Strip outputs,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,13,63,0,,Review
+R9,10k,Strip outputs,Resistor_SMD:R_0603_1608Metric,29,13,0,,Review
+R10,330R,Strip outputs,Resistor_SMD:R_0603_1608Metric,41,13,0,,Review
+J7,B3P-VH,RGB 2,Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical,48,66,0,VH,Review
+F2,3568 holder,Strip outputs,Fuse:Fuseholder_Blade_Mini_Keystone_3568,48,54,0,,Review
+C14,470u 10V,Strip outputs,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,59,63,0,,Review

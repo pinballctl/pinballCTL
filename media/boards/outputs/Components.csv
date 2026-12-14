@@ -1,0 +1,118 @@
+Reference,Value / candidate,Function,Footprint,Placement centre X mm,Placement centre Y mm,Rotation deg,3D envelope,Status
+H1,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,5,0,,Review
+H2,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,77,5,0,,Review
+H3,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,77,91,0,,Review
+H4,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,91,0,,Review
+U1,STM32G0B1CBT6,Node logic,Package_QFP:LQFP-48_7x7mm_P0.5mm,41.0,48.0,0,,Review
+Y1,ABMM 8MHz,Node logic,Crystal:Crystal_SMD_7050-2Pin_7.0x5.0mm,30.0,48.0,0,XTAL,Review
+C1,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,28.0,52.6,0,,Review
+C2,27p C0G,Node logic,Capacitor_SMD:C_0603_1608Metric,32.0,52.6,0,,Review
+C3,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,34.0,43.5,0,,Review
+C4,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,30.3,43.5,0,,Review
+C5,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,26.6,43.5,0,,Review
+C6,4u7,Node logic,Capacitor_SMD:C_0603_1608Metric,34.0,41.0,0,,Review
+C7,100n,Node logic,Capacitor_SMD:C_0603_1608Metric,37.0,55.0,0,,Review
+R1,10k,Node logic,Resistor_SMD:R_0603_1608Metric,41.0,55.0,0,,Review
+R2,10k,Node logic,Resistor_SMD:R_0603_1608Metric,48.5,48.0,0,,Review
+J1,SWD,Node logic,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,41.0,59.0,90,,Review
+U2,TLV75533PDBVR,Node logic,Package_TO_SOT_SMD:SOT-23-5,54.0,44.0,0,,Review
+C8,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,49.5,44.0,90,,Review
+C9,10u,Node logic,Capacitor_SMD:C_0805_2012Metric,58.5,44.0,90,,Review
+J2,43650-0415,CAN IN,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,6,58.0,-90,CAN,Review
+D1,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,15,49.0,0,,Review
+J3,43650-0415,CAN OUT,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,76,58.0,-90,CAN,Review
+D2,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,67,63.0,0,,Review
+U3,TCAN3413DR,CAN bus,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,28.0,59.0,0,,Review
+C10,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,26.0,55.0,0,,Review
+C11,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,30.0,55.0,0,,Review
+R3,10k,CAN bus,Resistor_SMD:R_0603_1608Metric,28.0,63.0,0,,Review
+JP1,TERM,CAN bus,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,20.0,59.0,0,,Review
+R4,120R 1%,CAN bus,Resistor_SMD:R_0603_1608Metric,20.0,63.0,0,,Review
+J4,1715721,DC IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",6,39.0,-90,,Review
+J5,1715721,DC THRU,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",76,39.0,90,,Review
+R5,1k,Status,Resistor_SMD:R_0603_1608Metric,55.15,58.0,0,,Review
+D3,Green,Status,LED_SMD:LED_0603_1608Metric,58.85,58.0,0,,Review
+R6,1k,Status,Resistor_SMD:R_0603_1608Metric,55.15,61.0,0,,Review
+D4,Amber,Status,LED_SMD:LED_0603_1608Metric,58.85,61.0,0,,Review
+U4,TPS3431SDRBR,Output inhibit,Package_DFN_QFN:Texas_DRB0008A,56.0,50.0,0,DRB,Review
+R7,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,60.0,49.0,0,,Review
+R8,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,51.6,49.7,180,,Review
+C12,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,51.6,47.4,0,,Review
+R9,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,60.4,51.5,0,,Review
+U5,SN74LVC2G08DCU,Output inhibit,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,56.0,54.7,0,,Review
+R10,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,51.5,54.7,0,,Review
+C13,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,60.5,54.7,0,,Review
+R11,0R DNP LOCK,Output inhibit,Resistor_SMD:R_0603_1608Metric,64.5,54.7,0,,Leave open
+R12,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,64.5,52.0,0,,Review
+J6,B2B-XH-A,OUT 1,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,17.0,4.7,180,,Review
+Q1,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,17.0,14.9,0,,Review
+R13,10R,DC switching,Resistor_SMD:R_0603_1608Metric,15.2,19.2,0,,Review
+R14,10k,DC switching,Resistor_SMD:R_0603_1608Metric,18.8,19.2,0,,Review
+R15,10k,DC switching,Resistor_SMD:R_0603_1608Metric,11.5,14.9,90,,Review
+R16,1k,DC switching,Resistor_SMD:R_0603_1608Metric,15.15,21.9,0,,Review
+D5,Red,DC switching,LED_SMD:LED_0603_1608Metric,18.85,21.9,0,,Review
+U6,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,25.0,26.9,0,,Review
+C14,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,19.0,25.599999999999998,0,,Review
+C15,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,19.0,28.2,0,,Review
+R17,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,31.0,26.9,0,,Review
+J7,B2B-XH-A,OUT 2,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,33.0,4.7,180,,Review
+Q2,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,33.0,14.9,0,,Review
+R18,10R,DC switching,Resistor_SMD:R_0603_1608Metric,31.2,19.2,0,,Review
+R19,10k,DC switching,Resistor_SMD:R_0603_1608Metric,34.8,19.2,0,,Review
+R20,10k,DC switching,Resistor_SMD:R_0603_1608Metric,27.5,14.9,90,,Review
+R21,1k,DC switching,Resistor_SMD:R_0603_1608Metric,31.15,21.9,0,,Review
+D6,Red,DC switching,LED_SMD:LED_0603_1608Metric,34.85,21.9,0,,Review
+J8,B2B-XH-A,OUT 3,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,49.0,4.7,180,,Review
+Q3,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,49.0,14.9,0,,Review
+R22,10R,DC switching,Resistor_SMD:R_0603_1608Metric,47.2,19.2,0,,Review
+R23,10k,DC switching,Resistor_SMD:R_0603_1608Metric,50.8,19.2,0,,Review
+R24,10k,DC switching,Resistor_SMD:R_0603_1608Metric,43.5,14.9,90,,Review
+R25,1k,DC switching,Resistor_SMD:R_0603_1608Metric,47.15,21.9,0,,Review
+D7,Red,DC switching,LED_SMD:LED_0603_1608Metric,50.85,21.9,0,,Review
+U7,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,57.0,26.9,0,,Review
+C16,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,51.0,25.599999999999998,0,,Review
+C17,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,51.0,28.2,0,,Review
+R26,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,63.0,26.9,0,,Review
+J9,B2B-XH-A,OUT 4,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,65.0,4.7,180,,Review
+Q4,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,65.0,14.9,0,,Review
+R27,10R,DC switching,Resistor_SMD:R_0603_1608Metric,63.2,19.2,0,,Review
+R28,10k,DC switching,Resistor_SMD:R_0603_1608Metric,66.8,19.2,0,,Review
+R29,10k,DC switching,Resistor_SMD:R_0603_1608Metric,59.5,14.9,90,,Review
+R30,1k,DC switching,Resistor_SMD:R_0603_1608Metric,63.15,21.9,0,,Review
+D8,Red,DC switching,LED_SMD:LED_0603_1608Metric,66.85,21.9,0,,Review
+J10,B2B-XH-A,OUT 5,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,17.0,91.3,0,,Review
+Q5,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,17.0,81.1,0,,Review
+R31,10R,DC switching,Resistor_SMD:R_0603_1608Metric,15.2,76.8,0,,Review
+R32,10k,DC switching,Resistor_SMD:R_0603_1608Metric,18.8,76.8,0,,Review
+R33,10k,DC switching,Resistor_SMD:R_0603_1608Metric,11.5,81.1,90,,Review
+R34,1k,DC switching,Resistor_SMD:R_0603_1608Metric,15.15,74.1,0,,Review
+D9,Red,DC switching,LED_SMD:LED_0603_1608Metric,18.85,74.1,0,,Review
+U8,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,25.0,69.1,0,,Review
+C18,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,19.0,67.8,0,,Review
+C19,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,19.0,70.39999999999999,0,,Review
+R35,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,31.0,69.1,0,,Review
+J11,B2B-XH-A,OUT 6,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,33.0,91.3,0,,Review
+Q6,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,33.0,81.1,0,,Review
+R36,10R,DC switching,Resistor_SMD:R_0603_1608Metric,31.2,76.8,0,,Review
+R37,10k,DC switching,Resistor_SMD:R_0603_1608Metric,34.8,76.8,0,,Review
+R38,10k,DC switching,Resistor_SMD:R_0603_1608Metric,27.5,81.1,90,,Review
+R39,1k,DC switching,Resistor_SMD:R_0603_1608Metric,31.15,74.1,0,,Review
+D10,Red,DC switching,LED_SMD:LED_0603_1608Metric,34.85,74.1,0,,Review
+J12,B2B-XH-A,OUT 7,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,49.0,91.3,0,,Review
+Q7,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,49.0,81.1,0,,Review
+R40,10R,DC switching,Resistor_SMD:R_0603_1608Metric,47.2,76.8,0,,Review
+R41,10k,DC switching,Resistor_SMD:R_0603_1608Metric,50.8,76.8,0,,Review
+R42,10k,DC switching,Resistor_SMD:R_0603_1608Metric,43.5,81.1,90,,Review
+R43,1k,DC switching,Resistor_SMD:R_0603_1608Metric,47.15,74.1,0,,Review
+D11,Red,DC switching,LED_SMD:LED_0603_1608Metric,50.85,74.1,0,,Review
+U9,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,57.0,69.1,0,,Review
+C20,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,51.0,67.8,0,,Review
+C21,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,51.0,70.39999999999999,0,,Review
+R44,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,63.0,69.1,0,,Review
+J13,B2B-XH-A,OUT 8,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,65.0,91.3,0,,Review
+Q8,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,65.0,81.1,0,,Review
+R45,10R,DC switching,Resistor_SMD:R_0603_1608Metric,63.2,76.8,0,,Review
+R46,10k,DC switching,Resistor_SMD:R_0603_1608Metric,66.8,76.8,0,,Review
+R47,10k,DC switching,Resistor_SMD:R_0603_1608Metric,59.5,81.1,90,,Review
+R48,1k,DC switching,Resistor_SMD:R_0603_1608Metric,63.15,74.1,0,,Review
+D12,Red,DC switching,LED_SMD:LED_0603_1608Metric,66.85,74.1,0,,Review

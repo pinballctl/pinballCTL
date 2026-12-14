@@ -1,0 +1,131 @@
+Reference,Value / candidate,Function,Footprint,Placement centre X mm,Placement centre Y mm,Rotation deg,3D envelope,Status
+H1,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,5,0,,Review
+H2,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,167,5,0,,Review
+H3,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,167,91,0,,Review
+H4,M3,Mechanical,MountingHole:MountingHole_3.2mm_M3,5,91,0,,Review
+J1,1715721,24V IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",15,6.5,180,,Review
+F1,3568 holder,Power distribution,Fuse:Fuseholder_Blade_Mini_Keystone_3568,14,20,0,,Review
+J2,1715721,24V / 1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",17.0,89.5,0,,Review
+J3,1715721,24V / 2,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",29.0,89.5,0,,Review
+J4,1715721,24V / 3,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",41.0,89.5,0,,Review
+J5,1715721,24V / 4,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",53.0,89.5,0,,Review
+J6,1715721,12V IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",29,6.5,180,,Review
+F2,3568 holder,Power distribution,Fuse:Fuseholder_Blade_Mini_Keystone_3568,32,20,0,,Review
+J7,1715721,12V / 1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",68.0,89.5,0,,Review
+J8,1715721,12V / 2,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",80.0,89.5,0,,Review
+J9,1715721,12V / 3,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",92.0,89.5,0,,Review
+J10,1715721,12V / 4,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",104.0,89.5,0,,Review
+J11,1715721,5V IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",43,6.5,180,,Review
+F3,3568 holder,Power distribution,Fuse:Fuseholder_Blade_Mini_Keystone_3568,50,20,0,,Review
+J12,1715721,5V / 1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",119.0,89.5,0,,Review
+J13,1715721,5V / 2,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",131.0,89.5,0,,Review
+J14,1715721,5V / 3,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",143.0,89.5,0,,Review
+J15,1715721,5V / 4,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",155.0,89.5,0,,Review
+J16,DevKitC-1 J1,Removable controller,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,139.6,68.86,90,DevKit,Review
+J17,DevKitC-1 J3,Removable controller,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,139.6,46,90,,Review
+U1,TPS25940LRVCR,Logic feed,Package_DFN_QFN:Texas_RVC0020A_WQFN-20-1EP_3x4mm_P0.5mm_EP1.6x2.6mm,69,55,0,,Review
+R1,10k DNP LOCK,Logic feed,Resistor_SMD:R_0603_1608Metric,64,52,0,,Leave open
+R2,100k,Logic feed,Resistor_SMD:R_0603_1608Metric,64,55,0,,Review
+R3,82k,Logic feed,Resistor_SMD:R_0603_1608Metric,64,58,0,,Review
+C1,4n7,Logic feed,Capacitor_SMD:C_0603_1608Metric,74,52,0,,Review
+R4,10k,Logic feed,Resistor_SMD:R_0603_1608Metric,74,55,0,,Review
+C2,1u,Logic feed,Capacitor_SMD:C_0603_1608Metric,74,58,0,,Review
+C3,1u,Logic feed,Capacitor_SMD:C_0603_1608Metric,69,59.5,0,,Review
+U2,LSM6DSOXTR,Motion and LCD,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,86,54,0,,Review
+C4,100n,Motion and LCD,Capacitor_SMD:C_0603_1608Metric,82,54,0,,Review
+C5,100n,Motion and LCD,Capacitor_SMD:C_0603_1608Metric,90,54,0,,Review
+J18,B4B-XH-A,LCD,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,5,73,-90,,Review
+U3,PCA9306DCTR,Motion and LCD,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,22,73,0,,Review
+R5,4k7,Motion and LCD,Resistor_SMD:R_0603_1608Metric,16,68,0,,Review
+R6,4k7,Motion and LCD,Resistor_SMD:R_0603_1608Metric,20,68,0,,Review
+R7,4k7,Motion and LCD,Resistor_SMD:R_0603_1608Metric,24,68,0,,Review
+R8,4k7,Motion and LCD,Resistor_SMD:R_0603_1608Metric,28,68,0,,Review
+R9,200k,Motion and LCD,Resistor_SMD:R_0603_1608Metric,28,73,0,,Review
+J19,43650-0415,CAN IN,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,166,17.5,-90,CAN,Review
+D1,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,157,17.5,0,,Review
+J20,43650-0415,CAN OUT,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,166,35.25,-90,CAN,Review
+D2,ESD2CAN24-Q1,CAN bus,Package_TO_SOT_SMD:SOT-23,157,35.25,0,,Review
+U4,TCAN3413DR,CAN bus,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,116,26,0,,Review
+C6,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,114,22,0,,Review
+C7,100n,CAN bus,Capacitor_SMD:C_0603_1608Metric,118,22,0,,Review
+R10,10k,CAN bus,Resistor_SMD:R_0603_1608Metric,116,30,0,,Review
+JP1,TERM,CAN bus,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,108,26,0,,Review
+R11,120R 1%,CAN bus,Resistor_SMD:R_0603_1608Metric,108,30,0,,Review
+R12,1k,Status,Resistor_SMD:R_0603_1608Metric,95.15,59,0,,Review
+D3,Green,Status,LED_SMD:LED_0603_1608Metric,98.85,59,0,,Review
+R13,1k,Status,Resistor_SMD:R_0603_1608Metric,95.15,62,0,,Review
+D4,Amber,Status,LED_SMD:LED_0603_1608Metric,98.85,62,0,,Review
+J21,B2B-PH-K-S,IN 1,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,54.0,4,180,,Review
+R14,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,52.2,11,0,,Review
+R15,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,55.8,11,0,,Review
+C8,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,54.0,13.6,0,,Leave open
+J22,B2B-PH-K-S,IN 2,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,62.5,4,180,,Review
+R16,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,60.7,11,0,,Review
+R17,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,64.3,11,0,,Review
+C9,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,62.5,13.6,0,,Leave open
+D5,TPD4E05U06DQA,Dry contacts,Package_SON:USON-10_2.5x1.0mm_P0.5mm,66.75,14,0,,Review
+J23,B2B-PH-K-S,IN 3,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,71.0,4,180,,Review
+R18,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,69.2,11,0,,Review
+R19,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,72.8,11,0,,Review
+C10,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,71.0,13.6,0,,Leave open
+J24,B2B-PH-K-S,IN 4,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,79.5,4,180,,Review
+R20,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,77.7,11,0,,Review
+R21,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,81.3,11,0,,Review
+C11,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,79.5,13.6,0,,Leave open
+J25,B2B-PH-K-S,IN 5,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,88.0,4,180,,Review
+R22,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,86.2,11,0,,Review
+R23,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,89.8,11,0,,Review
+C12,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,88.0,13.6,0,,Leave open
+J26,B2B-PH-K-S,IN 6,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,96.5,4,180,,Review
+R24,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,94.7,11,0,,Review
+R25,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,98.3,11,0,,Review
+C13,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,96.5,13.6,0,,Leave open
+D6,TPD4E05U06DQA,Dry contacts,Package_SON:USON-10_2.5x1.0mm_P0.5mm,100.75,14,0,,Review
+J27,B2B-PH-K-S,IN 7,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,105.0,4,180,,Review
+R26,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,103.2,11,0,,Review
+R27,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,106.8,11,0,,Review
+C14,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,105.0,13.6,0,,Leave open
+J28,B2B-PH-K-S,IN 8,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,113.5,4,180,,Review
+R28,100R,Dry contacts,Resistor_SMD:R_0603_1608Metric,111.7,11,0,,Review
+R29,4k7,Dry contacts,Resistor_SMD:R_0603_1608Metric,115.3,11,0,,Review
+C15,1n DNP,Dry contacts,Capacitor_SMD:C_0603_1608Metric,113.5,13.6,0,,Leave open
+U5,TPS3431SDRBR,Output inhibit,Package_DFN_QFN:Texas_DRB0008A,89,36,0,DRB,Review
+R30,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,93,35,0,,Review
+R31,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,84.6,35.7,180,,Review
+C16,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,84.6,33.4,0,,Review
+R32,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,93.4,37.5,0,,Review
+U6,SN74LVC2G08DCU,Output inhibit,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,89,40.7,0,,Review
+R33,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,84.5,40.7,0,,Review
+C17,100n,Output inhibit,Capacitor_SMD:C_0603_1608Metric,93.5,40.7,0,,Review
+R34,0R DNP LOCK,Output inhibit,Resistor_SMD:R_0603_1608Metric,97.5,40.7,0,,Leave open
+R35,10k,Output inhibit,Resistor_SMD:R_0603_1608Metric,97.5,38,0,,Review
+J29,1715721,DC 1,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",132,6.5,180,,Review
+Q1,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,132,19.5,0,,Review
+R36,10R,DC switching,Resistor_SMD:R_0603_1608Metric,130.2,23.8,0,,Review
+R37,10k,DC switching,Resistor_SMD:R_0603_1608Metric,133.8,23.8,0,,Review
+R38,10k,DC switching,Resistor_SMD:R_0603_1608Metric,126.5,19.5,90,,Review
+R39,1k,DC switching,Resistor_SMD:R_0603_1608Metric,130.15,26.5,0,,Review
+D7,Red,DC switching,LED_SMD:LED_0603_1608Metric,133.85,26.5,0,,Review
+U7,UCC27524ADR,DC switching,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,139.5,31.5,0,,Review
+C18,100n,DC switching,Capacitor_SMD:C_0603_1608Metric,133.5,30.2,0,,Review
+C19,1u,DC switching,Capacitor_SMD:C_0603_1608Metric,133.5,32.8,0,,Review
+R40,2k2,DC switching,Resistor_SMD:R_0603_1608Metric,145.5,31.5,0,,Review
+J30,1715721,DC 2,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",147,6.5,180,,Review
+Q2,CSD18540Q5B,DC switching,Package_TO_SOT_SMD:TDSON-8-1,147,19.5,0,,Review
+R41,10R,DC switching,Resistor_SMD:R_0603_1608Metric,145.2,23.8,0,,Review
+R42,10k,DC switching,Resistor_SMD:R_0603_1608Metric,148.8,23.8,0,,Review
+R43,10k,DC switching,Resistor_SMD:R_0603_1608Metric,141.5,19.5,90,,Review
+R44,1k,DC switching,Resistor_SMD:R_0603_1608Metric,145.15,26.5,0,,Review
+D8,Red,DC switching,LED_SMD:LED_0603_1608Metric,148.85,26.5,0,,Review
+U8,SN74AHCT125DR,Strip outputs,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,39,48,0,,Review
+C20,100n,Strip outputs,Capacitor_SMD:C_0603_1608Metric,33,44,0,,Review
+R45,10k,Strip outputs,Resistor_SMD:R_0603_1608Metric,33,48,0,,Review
+R46,330R,Strip outputs,Resistor_SMD:R_0603_1608Metric,45,48,0,,Review
+J31,B3P-VH,RGB 1,Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical,6,35,-90,VH,Review
+F4,3568 holder,Strip outputs,Fuse:Fuseholder_Blade_Mini_Keystone_3568,19,35,90,,Review
+C21,470u 10V,Strip outputs,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,27,35,0,,Review
+R47,10k,Strip outputs,Resistor_SMD:R_0603_1608Metric,33,51,0,,Review
+R48,330R,Strip outputs,Resistor_SMD:R_0603_1608Metric,45,51,0,,Review
+J32,B3P-VH,RGB 2,Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical,6,55,-90,VH,Review
+F5,3568 holder,Strip outputs,Fuse:Fuseholder_Blade_Mini_Keystone_3568,19,55,90,,Review
+C22,470u 10V,Strip outputs,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,27,55,0,,Review

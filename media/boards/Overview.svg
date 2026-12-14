@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="842" viewBox="0 0 1200 842" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Pinball CTL Core and five expansion modules</title>
+<desc id="desc">Each rail on Core has four pairs of terminals. The CAN chain runs through two Coil +2 modules, Output +8, Input +8 and Light +2. The two coil modules share one 24 V branch. The other loads have separate feeds. The input module only uses CAN logic power.</desc>
+<defs>
+<g id="pair"><rect x="-17" y="-10" width="34" height="20" rx="3" fill="#92de95"/><circle cx="-8" r="4" fill="#12323e"/><circle cx="8" r="4" fill="#12323e"/></g>
+<g id="power" transform="rotate(90)"><use xlink:href="#pair"/></g>
+<g id="can"><rect x="-10" y="-19" width="20" height="38" rx="3" fill="#092929"/><path d="M-4 -12h8m-8 8h8m-8 8h8m-8 8h8" stroke="#ffc877" stroke-width="4"/></g>
+<g id="device"><rect x="-13" y="-9" width="26" height="18" rx="3" fill="white"/><circle cx="-5" r="3" fill="#12323e"/><circle cx="5" r="3" fill="#12323e"/></g>
+</defs>
+<rect x="0" y="0" width="1200" height="842" rx="0" fill="#f1f5f3"/>
+<text x="42" y="49" font-size="30" font-weight="700" text-anchor="start" fill="#12323e">PINBALLCTL CORE</text>
+<text x="1160" y="46" font-size="16" font-weight="700" text-anchor="end" fill="#12323e">REVISION F2  /  CONNECTION OVERVIEW</text>
+<text x="42" y="82" font-size="19" font-weight="400" text-anchor="start" fill="#12323e">Example with five expansion modules</text>
+<path d="M502 76h26" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="536" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">CAN + logic power</text>
+<path d="M743 76h26" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="777" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">24 V pair</text>
+<path d="M904 76h26" stroke="#aa6503" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="938" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">12 V pair</text>
+<path d="M1060 76h26" stroke="#7941ac" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="1094" y="82" font-size="16" font-weight="700" text-anchor="start" fill="#12323e">5 V pair</text>
+<rect x="64" y="111" width="1092" height="238" rx="14" fill="#075347"/>
+<text x="92" y="151" font-size="24" font-weight="700" text-anchor="start" fill="white">CORE</text>
+<text x="92" y="182" font-size="18" font-weight="700" text-anchor="start" fill="#c5e7d8">Removable ESP32-S3  /  USB</text>
+<text x="92" y="213" font-size="16" font-weight="700" text-anchor="start" fill="#c5e7d8">Gyroscope + accelerometer</text>
+<text x="92" y="241" font-size="16" font-weight="700" text-anchor="start" fill="#c5e7d8">2 RGB strips  /  I²C display</text>
+<use xlink:href="#pair" x="400" y="143"/>
+<text x="400" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">24 V IN</text>
+<use xlink:href="#pair" x="472" y="143"/>
+<text x="472" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">12 V IN</text>
+<use xlink:href="#pair" x="544" y="143"/>
+<text x="544" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="white">5 V IN</text>
+<use xlink:href="#device" x="627" y="143"/>
+<use xlink:href="#device" x="662" y="143"/>
+<use xlink:href="#device" x="697" y="143"/>
+<use xlink:href="#device" x="732" y="143"/>
+<use xlink:href="#device" x="767" y="143"/>
+<use xlink:href="#device" x="802" y="143"/>
+<use xlink:href="#device" x="837" y="143"/>
+<use xlink:href="#device" x="872" y="143"/>
+<text x="749" y="177" font-size="16" font-weight="700" text-anchor="middle" fill="white">8 contact inputs</text>
+<use xlink:href="#pair" x="970" y="143"/>
+<use xlink:href="#pair" x="1038" y="143"/>
+<text x="1004" y="177" font-size="16" font-weight="700" text-anchor="middle" fill="white">2 DC outputs</text>
+<rect x="369" y="202" width="753" height="48" rx="5" fill="#0e3938"/>
+<text x="744" y="232" font-size="18" font-weight="700" text-anchor="middle" fill="white">Each bank has four paired outlets and one shared fuse.</text>
+<text x="285" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">24 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="213" y="319"/>
+<use xlink:href="#pair" x="261" y="319"/>
+<use xlink:href="#pair" x="309" y="319"/>
+<use xlink:href="#pair" x="357" y="319"/>
+<path d="M213 330V391H44V532H70" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="639" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">12 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="567" y="319"/>
+<use xlink:href="#pair" x="615" y="319"/>
+<use xlink:href="#pair" x="663" y="319"/>
+<use xlink:href="#pair" x="711" y="319"/>
+<path d="M567 330V391H503V532H524" stroke="#aa6503" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="1037" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">5 V DISTRIBUTION</text>
+<use xlink:href="#pair" x="965" y="319"/>
+<use xlink:href="#pair" x="1013" y="319"/>
+<use xlink:href="#pair" x="1061" y="319"/>
+<use xlink:href="#pair" x="1109" y="319"/>
+<path d="M965 330V391H957V532H978" stroke="#7941ac" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M64 274H18V588H70" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<use xlink:href="#can" x="67" y="274"/>
+<path d="M254 532H297" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M254 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="70" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="162" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">COIL +2</text>
+<use xlink:href="#power" x="75" y="532"/>
+<use xlink:href="#can" x="75" y="588"/>
+<use xlink:href="#power" x="249" y="532"/>
+<use xlink:href="#can" x="249" y="588"/>
+<text x="162" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">24 V</text>
+<text x="162" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="162" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 coils</text>
+<use xlink:href="#pair" x="136" y="651"/>
+<use xlink:href="#pair" x="188" y="651"/>
+<path d="M481 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="297" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="389" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">COIL +2</text>
+<use xlink:href="#power" x="302" y="532"/>
+<use xlink:href="#can" x="302" y="588"/>
+<use xlink:href="#power" x="476" y="532"/>
+<use xlink:href="#can" x="476" y="588"/>
+<text x="389" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">24 V</text>
+<text x="389" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="389" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 coils</text>
+<use xlink:href="#pair" x="363" y="651"/>
+<use xlink:href="#pair" x="415" y="651"/>
+<path d="M708 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="524" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="616" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">OUTPUT +8</text>
+<use xlink:href="#power" x="529" y="532"/>
+<use xlink:href="#can" x="529" y="588"/>
+<use xlink:href="#power" x="703" y="532"/>
+<use xlink:href="#can" x="703" y="588"/>
+<use xlink:href="#device" x="562" y="495"/>
+<use xlink:href="#device" x="598" y="495"/>
+<use xlink:href="#device" x="634" y="495"/>
+<use xlink:href="#device" x="670" y="495"/>
+<text x="616" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">12 V</text>
+<text x="616" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="616" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">8 switched loads</text>
+<use xlink:href="#device" x="562" y="651"/>
+<use xlink:href="#device" x="598" y="651"/>
+<use xlink:href="#device" x="634" y="651"/>
+<use xlink:href="#device" x="670" y="651"/>
+<path d="M935 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="751" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="843" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">INPUT +8</text>
+<use xlink:href="#power" x="756" y="532"/>
+<use xlink:href="#can" x="756" y="588"/>
+<use xlink:href="#power" x="930" y="532"/>
+<use xlink:href="#can" x="930" y="588"/>
+<use xlink:href="#device" x="789" y="495"/>
+<use xlink:href="#device" x="825" y="495"/>
+<use xlink:href="#device" x="861" y="495"/>
+<use xlink:href="#device" x="897" y="495"/>
+<text x="843" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">Optional DC</text>
+<text x="843" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="843" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">8 switches</text>
+<use xlink:href="#device" x="789" y="651"/>
+<use xlink:href="#device" x="825" y="651"/>
+<use xlink:href="#device" x="861" y="651"/>
+<use xlink:href="#device" x="897" y="651"/>
+<rect x="978" y="438" width="184" height="237" rx="12" fill="#075347"/>
+<text x="1070" y="471" font-size="21" font-weight="700" text-anchor="middle" fill="white">LIGHT +2</text>
+<use xlink:href="#power" x="983" y="532"/>
+<use xlink:href="#can" x="983" y="588"/>
+<use xlink:href="#power" x="1157" y="532"/>
+<use xlink:href="#can" x="1157" y="588"/>
+<text x="1070" y="538" font-size="15" font-weight="700" text-anchor="middle" fill="#c5e7d8">5 V</text>
+<text x="1070" y="594" font-size="15" font-weight="700" text-anchor="middle" fill="white">CAN  →</text>
+<text x="1070" y="627" font-size="14" font-weight="700" text-anchor="middle" fill="#c5e7d8">2 strips</text>
+<rect x="1028" y="642" width="32" height="18" rx="3" fill="white"/>
+<rect x="1034" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1042" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1050" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1080" y="642" width="32" height="18" rx="3" fill="white"/>
+<rect x="1086" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1094" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="1102" y="648" width="4" height="6" rx="1" fill="#12323e"/>
+<rect x="42" y="710" width="1116" height="107" rx="10" fill="#dfeae7"/>
+<text x="65" y="742" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity     /     4 coil channels     /     10 switched DC outputs     /     4 RGB strips     /     16 switches</text>
+<text x="65" y="773" font-size="17" font-weight="400" text-anchor="start" fill="#12323e">Power and CAN enter on the left and leave on the right. Only pass power between boards using the same voltage.</text>
+<text x="65" y="799" font-size="16" font-weight="400" text-anchor="start" fill="#12323e">This diagram groups cables by function. Current limits, cable lengths and fail-safe behaviour still need testing.</text>
+</svg>

@@ -1,0 +1,24 @@
+Status,Qty on PCB,Fit qty,References,Value,Footprint,Manufacturer,Candidate or specification,Review note
+Review,1,1,U1,STM32G0B1CBT6,Package_QFP:LQFP-48_7x7mm_P0.5mm,ST,STM32G0B1CBT6,Blank device. Requires SWD programming
+Review,1,1,Y1,ABMM 8MHz,Crystal:Crystal_SMD_7050-2Pin_7.0x5.0mm,Abracon,ABMM-8.000MHZ-B2-T,18 pF load. Check startup and stray capacitance
+Review,2,2,C1 C2,27p C0G,Capacitor_SMD:C_0603_1608Metric,,MLCC C0G 50 V,Check effective capacitance and tolerance at bias
+Review,6,6,C3 C4 C5 C7 C10 C11,100n,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,1,1,C6,4u7,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,3,3,R1 R2 R3,10k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+Review,1,1,J1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,,1x05 P2.54,Check orientation and programmer compatibility
+Review,1,1,U2,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,TI,TLV75533PDBVR,Check order suffix and package
+Review,2,2,C8 C9,10u,Capacitor_SMD:C_0805_2012Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,2,2,J2 J3,43650-0415,Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical,Molex,436500415,Micro-Fit 3.0 vertical header
+Review,2,2,D1 D2,ESD2CAN24-Q1,Package_TO_SOT_SMD:SOT-23,TI,ESD2CAN24DBZRQ1,Verify land pattern
+Review,1,1,U3,TCAN3413DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI,TCAN3413DR,Check order suffix and package
+Review,1,1,JP1,TERM,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,1x02 P2.54,End jumper separate
+Review,1,1,R4,120R 1%,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+Review,2,2,J4 J5,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Phoenix Contact,1715721,"MKDS 1.5/2, 5.08 mm pitch"
+Review,2,2,R5 R6,1k,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+Review,1,1,D3,Green,LED_SMD:LED_0603_1608Metric,,0603 low-current LED,"Check forward voltage, brightness and polarity"
+Review,1,1,D4,Amber,LED_SMD:LED_0603_1608Metric,,0603 low-current LED,"Check forward voltage, brightness and polarity"
+Review,8,8,J6 J7 J8 J9 J10 J11 J12 J13,B2B-PH-K-S,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,JST,B2B-PH-K-S,"Confirm mating housing, crimp and wire size"
+Review,8,8,R7 R9 R11 R13 R15 R17 R19 R21,100R,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+Review,8,8,R8 R10 R12 R14 R16 R18 R20 R22,4k7,Resistor_SMD:R_0603_1608Metric,,0603 thick film 1%,100 mW minimum. Confirm voltage and pulse rating
+DNP,8,0,C12 C13 C14 C15 C16 C17 C18 C19,1n DNP,Capacitor_SMD:C_0603_1608Metric,,MLCC X7R 10 V or higher,Check effective capacitance and tolerance at bias
+Review,2,2,D5 D6,TPD4E05U06DQA,Package_SON:USON-10_2.5x1.0mm_P0.5mm,TI,TPD4E05U06DQAR,Verify direction and pad numbering
