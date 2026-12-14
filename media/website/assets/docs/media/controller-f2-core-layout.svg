@@ -1641,8 +1641,8 @@
 <text x="1184.8" y="474.3" text-anchor="middle" fill="#0e4842" font-size="12.950399999999998" font-weight="700" transform="rotate(0 1184.8 474.3)">ESP32-S3   /   USB POWER</text>
 <text x="865.6" y="599.6" text-anchor="middle" fill="#0e4842" font-size="10" font-weight="700" transform="rotate(0 865.6 599.6)">IMU</text>
 <text x="291.8" y="713.8" text-anchor="middle" fill="#0e4842" font-size="10.792" font-weight="700" transform="rotate(-90 291.8 713.8)">LCD</text>
-<text x="1435.6" y="292.0" text-anchor="middle" fill="#0e4842" font-size="10.792" font-weight="700" transform="rotate(-90 1435.6 292.0)">CAN IN</text>
-<text x="1435.6" y="426.9" text-anchor="middle" fill="#0e4842" font-size="10.792" font-weight="700" transform="rotate(-90 1435.6 426.9)">CAN OUT</text>
+<text x="1435.6" y="292.0" text-anchor="middle" fill="#0e4842" font-size="10.792" font-weight="700" transform="rotate(-90 1435.6 292.0)">CAN A</text>
+<text x="1435.6" y="426.9" text-anchor="middle" fill="#0e4842" font-size="10.792" font-weight="700" transform="rotate(-90 1435.6 426.9)">CAN B</text>
 <text x="1032.8" y="324.4" text-anchor="middle" fill="#0e4842" font-size="10" font-weight="700" transform="rotate(0 1032.8 324.4)">END</text>
 <text x="992.5" y="609.9" text-anchor="middle" fill="#0e4842" font-size="10" font-weight="700" transform="rotate(0 992.5 609.9)">ON</text>
 <text x="992.5" y="632.7" text-anchor="middle" fill="#0e4842" font-size="10" font-weight="700" transform="rotate(0 992.5 632.7)">ST</text>
@@ -1697,11 +1697,11 @@
 <polyline points="1547.2,227.4 1531.2,227.4 1329.2,307.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="1547.2,227.4 1531.2,227.4 1329.2,307.2" fill="none" stroke="#008166" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1329.20" cy="307.20" r="6.00" fill="#fff" stroke="#008166" stroke-width="3"/>
-<text x="1560.2" y="311.4" text-anchor="start" fill="#162c34" font-size="24" font-weight="650" transform="rotate(0 1560.2 311.4)">CAN in</text>
+<text x="1560.2" y="311.4" text-anchor="start" fill="#162c34" font-size="24" font-weight="650" transform="rotate(0 1560.2 311.4)">CAN A</text>
 <polyline points="1547.2,303.4 1531.2,303.4 1473.6,292.0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="1547.2,303.4 1531.2,303.4 1473.6,292.0" fill="none" stroke="#008166" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1473.60" cy="292.00" r="6.00" fill="#fff" stroke="#008166" stroke-width="3"/>
-<text x="1560.2" y="433.0" text-anchor="start" fill="#162c34" font-size="24" font-weight="650" transform="rotate(0 1560.2 433.0)">CAN out</text>
+<text x="1560.2" y="433.0" text-anchor="start" fill="#162c34" font-size="24" font-weight="650" transform="rotate(0 1560.2 433.0)">CAN B</text>
 <polyline points="1547.2,425.0 1531.2,425.0 1473.6,425.0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="1547.2,425.0 1531.2,425.0 1473.6,425.0" fill="none" stroke="#008166" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1473.60" cy="425.00" r="6.00" fill="#fff" stroke="#008166" stroke-width="3"/>

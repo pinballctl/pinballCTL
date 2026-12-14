@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="842" viewBox="0 0 1200 842" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
 <title id="title">Pinball CTL Core and five expansion modules</title>
-<desc id="desc">Each rail on Core has four pairs of terminals. The CAN chain runs through two Coil +2 modules, Output +8, Input +8 and Light +2. The two coil modules share one 24 V branch. The other loads have separate feeds. The input module only uses CAN logic power.</desc>
+<desc id="desc">Each rail on Core has four pairs of terminals. CAN A and CAN B share one bus. This example leaves CAN B unused and connects CAN A to two Coil +2 modules, Output +8, Input +8 and Light +2. The two coil modules share one 24 V branch. The other loads have separate feeds. The input module only uses CAN logic power.</desc>
 <defs>
 <g id="pair"><rect x="-17" y="-10" width="34" height="20" rx="3" fill="#92de95"/><circle cx="-8" r="4" fill="#12323e"/><circle cx="8" r="4" fill="#12323e"/></g>
 <g id="power" transform="rotate(90)"><use xlink:href="#pair"/></g>
@@ -42,8 +42,8 @@
 <use xlink:href="#pair" x="970" y="143"/>
 <use xlink:href="#pair" x="1038" y="143"/>
 <text x="1004" y="177" font-size="16" font-weight="700" text-anchor="middle" fill="white">2 DC outputs</text>
-<rect x="369" y="202" width="753" height="48" rx="5" fill="#0e3938"/>
-<text x="744" y="232" font-size="18" font-weight="700" text-anchor="middle" fill="white">Each bank has four paired outlets and one shared fuse.</text>
+<rect x="369" y="202" width="690" height="48" rx="5" fill="#0e3938"/>
+<text x="714" y="232" font-size="18" font-weight="700" text-anchor="middle" fill="white">Each bank has four paired outlets and one shared fuse.</text>
 <text x="285" y="288" font-size="17" font-weight="700" text-anchor="middle" fill="white">24 V DISTRIBUTION</text>
 <use xlink:href="#pair" x="213" y="319"/>
 <use xlink:href="#pair" x="261" y="319"/>
@@ -62,8 +62,11 @@
 <use xlink:href="#pair" x="1061" y="319"/>
 <use xlink:href="#pair" x="1109" y="319"/>
 <path d="M965 330V391H957V532H978" stroke="#7941ac" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<path d="M64 274H18V588H70" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<use xlink:href="#can" x="67" y="274"/>
+<path d="M1150 150H1179V98H18V588H70" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<use xlink:href="#can" x="1150" y="150"/>
+<text x="1129" y="156" font-size="16" font-weight="700" text-anchor="end" fill="white">CAN A</text>
+<use xlink:href="#can" x="1150" y="222"/>
+<text x="1129" y="228" font-size="16" font-weight="700" text-anchor="end" fill="white">CAN B</text>
 <path d="M254 532H297" stroke="#b74228" stroke-width="5" fill="none" stroke-linejoin="round"/>
 <path d="M254 588h43" stroke="#1377b8" stroke-width="5" fill="none" stroke-linejoin="round"/>
 <rect x="70" y="438" width="184" height="237" rx="12" fill="#075347"/>
@@ -144,6 +147,6 @@
 <rect x="1102" y="648" width="4" height="6" rx="1" fill="#12323e"/>
 <rect x="42" y="710" width="1116" height="107" rx="10" fill="#dfeae7"/>
 <text x="65" y="742" font-size="20" font-weight="700" text-anchor="start" fill="#12323e">Example capacity     /     4 coil channels     /     10 switched DC outputs     /     4 RGB strips     /     16 switches</text>
-<text x="65" y="773" font-size="17" font-weight="400" text-anchor="start" fill="#12323e">Power and CAN enter on the left and leave on the right. Only pass power between boards using the same voltage.</text>
+<text x="65" y="773" font-size="17" font-weight="400" text-anchor="start" fill="#12323e">Core uses CAN A here. CAN B shares the same bus. Only pass power between boards using the same voltage.</text>
 <text x="65" y="799" font-size="16" font-weight="400" text-anchor="start" fill="#12323e">This diagram groups cables by function. Current limits, cable lengths and fail-safe behaviour still need testing.</text>
 </svg>

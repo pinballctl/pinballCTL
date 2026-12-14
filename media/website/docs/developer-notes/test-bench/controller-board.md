@@ -18,7 +18,7 @@ The original KiCad renders use simplified models for the controller daughterboar
     <figcaption>Core · Branded illustration</figcaption>
   </figure>
   <figure>
-    <img src="./media/controller-f2-core-layout.svg" alt="Core with three supply inputs, eight switch plugs, two DC outputs, twelve distribution pairs, two RGB ports, LCD and CAN connectors." loading="lazy">
+    <img src="./media/controller-f2-core-layout.svg" alt="Core with three supply inputs, eight switch plugs, two DC outputs, twelve distribution pairs, two RGB ports, LCD and two right-edge sockets labelled CAN A above CAN B." loading="lazy">
     <figcaption>Labelled layout</figcaption>
   </figure>
   <figure>
@@ -26,6 +26,8 @@ The original KiCad renders use simplified models for the controller daughterboar
     <figcaption>KiCad 3D render</figcaption>
   </figure>
 </div>
+
+Core has two interchangeable sockets on one CAN bus. **CAN A** (J19) is above **CAN B** (J20) on the right edge. At one end of the chain, Core uses either socket. In the middle, each socket connects to a neighbouring module.
 
 Three external supplies enter at the top. Each rail has one replaceable mini blade fuse holder near its input and **four positive and return pairs** along the bottom. That gives 12 outlets across the 24 V, 12 V and 5 V banks. Each bank shares its fuse across all four outlets. The two strip feeds have separate fuse holders. The DevKit takes power from USB, with its 5 V header pin disconnected.
 
@@ -111,9 +113,9 @@ The circuit includes a watchdog, a dual pulse timer, an output inhibit and [flyb
 
 ## Power and CAN
 
-The modules use the same edge layout. **DC in** sits above **CAN in** on the left. **DC through** sits above **CAN out** on the right. The outward-facing two-screw blocks pass the same voltage onward. A change of load voltage requires a new feed from Core.
+The expansion modules share the same connector layout. **DC in** sits above **CAN in** on the left. **DC through** sits above **CAN out** on the right. The outward-facing two-screw blocks pass the same voltage onward. A change of load voltage requires a new feed from Core.
 
-![Core feeding two Coil +2 modules, one Output +8, one Input +8 and one Light +2. A single CAN chain connects the five modules. Separate branches supply 24 V, 12 V and 5 V loads.](./media/controller-modular.svg)
+![Core feeding two Coil +2 modules, one Output +8, one Input +8 and one Light +2. CAN A connects Core to the first module in the chain. CAN B is unused. Separate branches supply 24 V, 12 V and 5 V loads.](./media/controller-modular.svg)
 
 Each module uses an [STM32G0B1](https://www.st.com/resource/en/datasheet/stm32g0b1cb.pdf) and a [TCAN3413](https://www.ti.com/lit/ds/symlink/tcan3413.pdf) transceiver. The four-pin Micro-Fit connectors carry ground (1), CAN low (2), CAN high (3) and 5 V logic power (4). The two ends of the chain each use a 120 Ω termination link.
 
