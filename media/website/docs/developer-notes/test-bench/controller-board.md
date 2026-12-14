@@ -4,7 +4,7 @@
 
 **Engineering prototype only.** The six boards have passed CAD checks. The logic feeds and switched outputs are disabled in the assembly specification. The current firmware cannot operate the CAN modules. Do not order, assemble or power this revision.
 
-Select any image to enlarge it. The annotated views and perspective renders come from the KiCad models. The DevKit, CAN and strip headers, crystal and watchdog use simplified models. Fuse holders are empty. Dimensions exclude plugs and cable clearance.
+Select any image to enlarge it. Each gallery opens with a branded AI illustration based on the F3 layout. Component details, markings and finishes may differ. Use the annotated KiCad view, labelled layout and original 3D render for placement. Refer to the engineering files for wiring. The DevKit, CAN and strip headers, crystal and watchdog use simplified models. Fuse holders are empty. Dimensions exclude plugs and cable clearance.
 
 ## Core
 
@@ -12,8 +12,12 @@ Select any image to enlarge it. The annotated views and perspective renders come
 
 <div class="doc-mockup-gallery controller-views controller-views--wide">
   <figure class="controller-product">
+    <img src="./media/controller-f3-core-branded.webp" width="1536" height="1024" alt="Branded illustration of the pinballCTL Core F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Core · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-core-guide.svg" width="2120" height="1370" alt="Core with CAN A and CAN B, three rail inputs and four pairs per voltage along the bottom." loading="lazy">
-    <figcaption>Core · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-core-layout.svg" alt="Core layout showing the DevKit sockets, three section fuses and outlets J12 to J15." loading="lazy">
@@ -53,8 +57,12 @@ At an assumed 100 mA per module plus 50 mA on Core, the first logic feed carries
 
 <div class="doc-mockup-gallery controller-views">
   <figure class="controller-product">
+    <img src="./media/controller-f3-section5-branded.webp" width="1254" height="1254" alt="Branded illustration of the pinballCTL Section 5 F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Section 5 · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-section5-guide.svg" width="1760" height="1560" alt="Section 5 with the incoming pin 4 left open and outgoing pin 4 fed from the separate 5 V input." loading="lazy">
-    <figcaption>Section 5 · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-section5-layout.svg" alt="Section 5 layout showing the eFuse, open power link and two CAN sockets." loading="lazy">
@@ -74,8 +82,12 @@ The adapter has no load-power through connector. Its 5 V input link is omitted. 
 
 <div class="doc-mockup-gallery controller-views">
   <figure class="controller-product">
+    <img src="./media/controller-f3-input8-branded.webp" width="1351" height="1164" alt="Branded illustration of the pinballCTL Input +8 F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Input +8 · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-input8-guide.svg" width="1760" height="1560" alt="Input +8 with eight switch plugs and the independent DC through path." loading="lazy">
-    <figcaption>Input +8 · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-input8-layout.svg" alt="Input +8 layout showing two banks of input filters and ESD protection." loading="lazy">
@@ -93,8 +105,12 @@ The adapter has no load-power through connector. Its 5 V input link is omitted. 
 
 <div class="doc-mockup-gallery controller-views">
   <figure class="controller-product">
+    <img src="./media/controller-f3-output8-branded.webp" width="1254" height="1254" alt="Branded illustration of the pinballCTL Output +8 F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Output +8 · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-output8-guide.svg" width="1760" height="1560" alt="Output +8 with two rows of four switched outputs." loading="lazy">
-    <figcaption>Output +8 · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-output8-layout.svg" alt="Output +8 layout showing eight MOSFETs, gate drivers and connector banks." loading="lazy">
@@ -112,8 +128,12 @@ The adapter has no load-power through connector. Its 5 V input link is omitted. 
 
 <div class="doc-mockup-gallery controller-views">
   <figure class="controller-product">
+    <img src="./media/controller-f3-coil2-branded.webp" width="1254" height="1254" alt="Branded illustration of the pinballCTL Coil +2 F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Coil +2 · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-coil2-guide.svg" width="1760" height="1560" alt="Coil +2 with two pulse and hold selectors, a fuse holder, current monitors and two three-way coil terminals." loading="lazy">
-    <figcaption>Coil +2 · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-coil2-layout.svg" alt="Coil +2 layout showing the independent timing windows, sensing and output stages." loading="lazy">
@@ -142,8 +162,12 @@ JP2 and JP3 select the hold path for each assembly. Two [hardware timers](https:
 
 <div class="doc-mockup-gallery controller-views">
   <figure class="controller-product">
+    <img src="./media/controller-f3-light2-branded.webp" width="1254" height="1254" alt="Branded illustration of the pinballCTL Light +2 F3 board in green with white lettering and the mint pinball logo." loading="lazy">
+    <figcaption>Light +2 · Branded illustration</figcaption>
+  </figure>
+  <figure>
     <img src="./media/controller-f3-light2-guide.svg" width="1760" height="1560" alt="Light +2 with two fused strip ports and the 5 V data buffer." loading="lazy">
-    <figcaption>Light +2 · Annotated KiCad render</figcaption>
+    <figcaption>Annotated KiCad view</figcaption>
   </figure>
   <figure>
     <img src="./media/controller-f3-light2-layout.svg" alt="Light +2 layout showing the strip feeds, data lines and buffer." loading="lazy">
