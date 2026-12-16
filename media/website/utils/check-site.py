@@ -182,14 +182,8 @@ def main():
     assert overview == ['Overview', 'developer-guide/index']
     assert [runtimes['title'], development['title']] == ['Runtimes', 'Development']
     assert [label for label, _ in runtimes['links'][:4]] == [
-        'Pi Runtime', 'USB Bridge', 'ESP32 Firmware', 'Godot Runtime']
+        'Pi Runtime', 'USB Bridge', 'ESP32-S3 Firmware', 'Godot Runtime']
     assert compatibility == ['Hardware Compatibility', 'developer-guide/hardware-compatibility']
-    supported_controllers = '/docs/technical-guide/hardware-compatibility/#supported-esp32-controllers'
-    compatibility_page = (site / 'docs/technical-guide/hardware-compatibility/index.html').read_text()
-    assert '<h2 id="supported-esp32-controllers">Supported ESP32 controllers</h2>' in compatibility_page
-    assert 'ESP32-WROOM-32' in compatibility_page and 'esp32s3' in compatibility_page
-    for page_path in ('index.html', 'start-building/index.html', 'docs/user-guide/getting-started/index.html'):
-        assert f'href="{supported_controllers}"' in (site / page_path).read_text()
     assert ['Troubleshooting', 'user-guide/troubleshooting'] in groups[0]['links']
     assert {compatibility[1], 'user-guide/troubleshooting'}.isdisjoint(
         slug for _, slug in navigation_links(features))
@@ -225,8 +219,8 @@ def main():
     assert firmware_url in urls and legacy_firmware_url not in urls
     assert bookmarks['technical-notes/coil-safety'] == firmware_url
     firmware = (site / firmware_url.lstrip('/') / 'index.html').read_text()
-    assert '<h1 id="esp32-firmware">ESP32 Firmware</h1>' in firmware
-    assert 'id="esp32-s3-firmware"' in firmware
+    assert '<h1 id="esp32-s3-firmware">ESP32-S3 Firmware</h1>' in firmware
+    assert 'id="esp32-firmware"' in firmware
     assert firmware.index('<h2 id="startup-and-configuration">') < firmware.index('<h2 id="coil-safety">')
     redirect = (site / legacy_firmware_url.lstrip('/') / 'index.html').read_text()
     assert f'<meta http-equiv="refresh" content="0;url={firmware_url}">' in redirect

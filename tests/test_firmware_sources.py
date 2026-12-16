@@ -46,11 +46,8 @@ class FirmwareSourcesTests(unittest.TestCase):
             manifest = firmware_sources.published_manifest()
         self.assertEqual(opener.call_args_list[0].args[0], firmware_sources.GITHUB_RELEASES_URL)
         self.assertEqual(opener.call_args_list[1].args[0], manifest_url)
-        s3, classic = manifest["versions"]
-        self.assertEqual(s3["target"], "esp32s3")
-        self.assertEqual(classic["target"], "esp32")
-        self.assertEqual(classic["boot_app0"], "ota.bin")
-        self.assertEqual(classic["download_url"], manifest_url.replace("versions.json", "esp32.bin"))
+        self.assertEqual(len(manifest["versions"]), 1)
+        self.assertEqual(manifest["versions"][0]["download_url"], manifest_url.replace("versions.json", "s3.bin"))
 
     def test_external_firmware_request_has_no_app_credentials(self):
         app = Flask(__name__)
@@ -79,7 +76,7 @@ class FirmwareCatalogTests(unittest.TestCase):
         with patch.object(firmware, "published_manifest") as github:
             result = self.client.get("/api/firmware/versions/remote")
         self.assertEqual(result.json["source"], "Local builds")
-        self.assertEqual(result.json["versions"][0]["target"], "esp32s3")
+        self.assertEqual(result.json["versions"][0]["filename"], "firmware.bin")
         github.assert_not_called()
 
     def test_empty_catalog_replaces_legacy_loopback_source_with_github(self):

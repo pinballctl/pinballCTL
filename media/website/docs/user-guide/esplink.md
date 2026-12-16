@@ -1,12 +1,12 @@
 # ESPLink
 
-Use **ESPLink** to check that the Pi is communicating with the ESP32 controller, view bridge and controller status, and see which firmware version is running. You can test the connection, sync the controller’s clock, or reboot the ESP from the same page.
+Use **ESPLink** to check that the Pi is communicating with the ESP32-S3, view bridge and controller status, and see which firmware version is running. You can test the connection, sync the controller’s clock, or reboot the ESP from the same page.
 
 ESPLink also flashes firmware you’ve downloaded through [Firmware](firmware.md). Use **FS Status** to check whether the ESP filesystem is mounted and how much storage is used or free. Use **List Files** to see what’s stored on the controller.
 
 ## Before you start
 
-Have the Pi application running, a [supported ESP32 development board](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and a USB data cable. Keep output power disconnected for connection, reboot and firmware work.
+Have the Pi application running, an ESP32-S3 development board and a USB data cable. Keep output power disconnected for connection, reboot and firmware work.
 
 ## Check the connected controller
 
@@ -64,9 +64,9 @@ In **Actions**, use **FS Status** to check the filesystem and storage use, or **
 
 ### Apply firmware
 
-The **Firmware** card lists packages saved on the Pi by version and chip target. **Latest** marks the newest version for each target, and **Current** marks the package matching the running firmware and chip. If the list is empty, open [Firmware](firmware.md) and download a package that matches your board.
+The **Firmware** card lists ESP32-S3 packages saved on the Pi. **Latest** marks the newest version, and **Current** marks the version reported by the controller. If the list is empty, open [Firmware](firmware.md) and download a package that matches your board.
 
-Select **Apply** beside the matching version and follow the **Upload Console**. ESPLink enters the ROM bootloader to identify the chip before writing, including on a board with no pinballctl firmware. A mismatch stops the upload before writing. If your USB-to-UART board lacks automatic reset, use its BOOT and EN controls as described by the board vendor. After reconnecting, verify the chip, firmware version and filesystem before deploying configuration.
+Select **Apply** beside the matching version and follow the **Upload Console**. ESPLink confirms that it can communicate with the ESP32-S3 bootloader before writing, including on a blank board. If your USB-to-UART board lacks automatic reset, use its BOOT and EN controls as described by the board vendor. After reconnecting, verify the chip, firmware version and filesystem before deploying configuration.
 
 ### Before syncing configuration
 

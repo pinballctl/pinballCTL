@@ -2,7 +2,6 @@
 // MappingBlob: validation + apply for mapping.pb blobs stored on LittleFS.
 
 #include "hardware/MappingBlob.h"
-#include "hardware/PinCatalog.h"
 #include "drivers/Button/MCP23017.h"
 
 namespace {
@@ -251,16 +250,6 @@ bool validateMappingBlob(const char* path, uint16_t* out_count, String* error) {
   return true;
 }
 
-#if CONFIG_IDF_TARGET_ESP32
-static bool isWroomMappingPin(int pin) {
-  for (size_t i = 0; i < PinCatalog::count(); ++i) {
-    const auto& entry = PinCatalog::at(i);
-    if (entry.gpio == pin) return entry.safe;
-  }
-  return false;
-}
-#endif
-
 int mappingBindingPin(const MappingDriverBindingEntry& binding) {
   if (binding.mcp_channel >= 0) return -1;
   const int separator = binding.target_id.lastIndexOf("__GPIO__");
@@ -280,10 +269,6 @@ static bool loadMappingPins(const char* path, MappingButtonPins& button_pins, bo
   bool has_expander = false;
   for (const auto& binding : bindings) {
     if (binding.mcp_channel < 0) continue;
-    if (!mcp23017::kSupported) {
-      if (error) *error = "mcp23017_unsupported_target";
-      return false;
-    }
     has_expander = true;
     if (!binding.function_name.equalsIgnoreCase("Button") && !binding.function_name.equalsIgnoreCase("Switch")) {
       if (error) *error = "mcp23017_input_only";
@@ -302,16 +287,6 @@ static bool loadMappingPins(const char* path, MappingButtonPins& button_pins, bo
       return false;
     }
     const int pin = gpio;
-#if CONFIG_IDF_TARGET_ESP32
-    if (binding.target_id.indexOf("__GPIO__") >= 0 && !isWroomMappingPin(pin)) {
-      if (error) *error = "unsupported_gpio";
-      return false;
-    }
-    if (lcd && (!isWroomMappingPin(binding.lcd_sda_pin) || !isWroomMappingPin(binding.lcd_scl_pin))) {
-      if (error) *error = "unsupported_i2c_gpio";
-      return false;
-    }
-#endif
     if (pin < 0) continue;
     if (binding.function_name.equalsIgnoreCase("Button") || binding.function_name.equalsIgnoreCase("Switch")) {
       button_pins[pin] = binding.button_idle_level;
@@ -347,15 +322,6 @@ bool applyMappingBlob(const char* path, uint16_t* out_count, String* error) {
   coil_safety::setMappingCoils(nullptr, 0);
   std::vector<MappingSafeStateEntry> safe_states;
   if (!loadMappingSafeStates(path, &safe_states, error)) return false;
-#if CONFIG_IDF_TARGET_ESP32
-  for (const auto& entry : safe_states) {
-    if (!isWroomMappingPin(entry.pin)) {
-      if (error) *error = "unsupported_gpio";
-      return false;
-    }
-  }
-#endif
-
   MappingButtonPins button_pins;
   bool coil_pins[GPIO_NUM_MAX] = {};
   std::vector<MappingDriverBindingEntry> next_mcp_buttons;

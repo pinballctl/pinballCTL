@@ -160,16 +160,29 @@ for asset in "$RELEASE_DIST"/*; do
   fi
 done
 if [[ -f dist/firmware/versions.json ]]; then
-  release_assets+=(dist/firmware/versions.json)
-  firmware_assets="$(python - <<'PYCODE'
+  firmware_assets="$(python - "$RELEASE_DIST" <<'PYCODE'
 import json
+import sys
 from pathlib import Path
 
 directory = Path("dist/firmware")
 manifest = json.loads((directory / "versions.json").read_text())
+versions = [
+    {key: value for key, value in entry.items() if key != "target"}
+    for entry in manifest["versions"]
+    if (entry.get("target") or "esp32s3") == "esp32s3"
+]
+if not versions:
+    sys.exit(0)
+latest = manifest.get("latest")
+if latest not in {entry["version"] for entry in versions}:
+    latest = versions[0]["version"]
+published = Path(sys.argv[1]) / "versions.json"
+published.write_text(json.dumps({"latest": latest, "versions": versions}, indent=2) + "\n")
+print(published)
 assets = {
     entry[key]
-    for entry in manifest["versions"]
+    for entry in versions
     for key in ("filename", "partitions", "bootloader", "boot_app0")
     if entry.get(key)
 }

@@ -8,11 +8,8 @@ from urllib.parse import urlparse, urljoin, unquote
 from pinballctl.runtime.bridge.state import read_state as read_bridge_state, write_state as write_bridge_state, responses_path
 from pinballctl.runtime.bridge.state import enqueue_command, connection_live, probe_connection, bridge_enqueue_ready
 from pinballctl.runtime.bridge.state import rpc_command as bridge_rpc_command
-from pinballctl.webapp.firmware_sources import open_firmware_url, read_manifest
+from pinballctl.webapp.firmware_sources import catalog_latest, is_s3_package, open_firmware_url, read_manifest
 from pinballctl.webapp.sync_state import read_sync_state
-from pinballctl.runtime.ops.firmware_targets import (
-    APP_ADDRESS, BOOT_APP0_ADDRESS, DEFAULT_TARGET, PARTITIONS_ADDRESS, TARGETS, firmware_target,
-)
 from pinballctl.runtime.ops.lighting_blob import compute_lighting_source_hash
 from pinballctl.runtime.ops.mapping_blob import build_mapping_blob_bytes
 from pinballctl.runtime.ops.rules_blob import decode_rules_pd_bytes
@@ -587,6 +584,8 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
     if isinstance(raw, dict) and "versions" in raw and "latest" in raw:
         versions = []
         for v in raw.get("versions", []):
+            if not is_s3_package(v):
+                continue
             fn = v.get("filename") or ""
             fpp = base_dir / fn if fn else None
             date_val = v.get("date")
@@ -596,7 +595,6 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
                 date_val = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             versions.append({
                 "version": v.get("version", ""),
-                "target": firmware_target(v),
                 "boot_app0": v.get("boot_app0") or "",
                 "boot_app0_sha256": v.get("boot_app0_sha256") or "",
                 "date": date_val,
@@ -613,7 +611,7 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
             m = SEMVER_RE.match(s or "")
             return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
         versions.sort(key=lambda it: _verkey(it["version"]), reverse=True)
-        latest = raw.get("latest") or (versions[0]["version"] if versions else "v0.0.0")
+        latest = catalog_latest(raw.get("latest"), versions)
         return {"latest": latest, "versions": versions}
 
     # Legacy schema
@@ -629,7 +627,6 @@ def _normalize_versions_payload(raw: dict, base_dir: Path) -> dict | None:
             fpp = base_dir / name
             versions_map[vkey] = {
                 "version": vkey,
-                "target": DEFAULT_TARGET,
                 "date": _iso_utc_from_mtime(fpp) if fpp.exists() else (raw.get("updatedAt") or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')),
                 "notes": "",
                 "filename": name,
@@ -665,10 +662,10 @@ def _dist_versions_local():
     return _normalize_versions_payload(raw, base_dir=fp.parent)
 
 
-def _resolve_local_entry(version: str, target: str = DEFAULT_TARGET):
+def _resolve_local_entry(version: str):
     """Return the manifest entry for a given semantic version if available."""
     manifest = _dist_versions_local() or {"versions": []}
-    entry = next((v for v in manifest.get("versions", []) if v.get("version") == version and firmware_target(v) == target), None)
+    entry = next((v for v in manifest.get("versions", []) if v.get("version") == version), None)
     return entry or None
 
 
@@ -1500,8 +1497,7 @@ def versions_download():
     entry = payload.get("entry") or {}
     app_url = entry.get("download_url") or entry.get("filename")
     version = entry.get("version")
-    target = firmware_target(entry)
-    if not isinstance(target, str) or target not in TARGETS:
+    if not is_s3_package(entry):
         return jsonify({"ok": False, "error": "unsupported firmware target"}), 400
 
     if not (app_url and version):
@@ -1542,6 +1538,15 @@ def versions_download():
         except Exception as e:
             return jsonify({"ok": False, "error": f"{bootloader_basename} download failed: {e}"}), 400
 
+    boot_app0_basename = ""
+    if boot_app0_name := entry.get("boot_app0"):
+        boot_app0_url = _resolve_asset_url(boot_app0_name)
+        boot_app0_basename = Path(urlparse(boot_app0_url).path).name
+        try:
+            _download_asset_to_file(boot_app0_url, bin_dir / boot_app0_basename, entry.get("boot_app0_sha256"))
+        except Exception as e:
+            return jsonify({"ok": False, "error": f"OTA boot data download failed: {e}"}), 400
+
     # ---- 3) Download app image ------------------------------------------------
     app_basename = Path(urlparse(app_url).path).name
     app_dst = bin_dir / app_basename
@@ -1572,7 +1577,6 @@ def versions_download():
     manifest = _read_json(manifest_fp) or {"latest": version, "versions": []}
     local_entry = {
         "version": version,
-        "target": target,
         "date": entry.get("date"),
         "notes": entry.get("notes") or "",
         "filename": app_basename,
@@ -1586,13 +1590,12 @@ def versions_download():
         "boot_app0_sha256": _sha256_file(bin_dir / boot_app0_basename) if boot_app0_basename else None,
     }
     for item in manifest["versions"]:
-        if item.get("version") == version and firmware_target(item) == target:
+        if item.get("version") == version and is_s3_package(item):
             item.update(local_entry)
             break
     else:
         manifest["versions"].insert(0, local_entry)
-    if not manifest.get("latest"):
-        manifest["latest"] = version
+    manifest["latest"] = catalog_latest(manifest.get("latest"), [item for item in manifest["versions"] if is_s3_package(item)])
 
     _write_json(manifest_fp, manifest)
     return jsonify({
@@ -1637,10 +1640,8 @@ def upload(dev_id):
     method = payload.get("method", "local")  # local or remote
     version = payload.get("version")
     url = payload.get("url")
-    target = payload.get("target") or DEFAULT_TARGET
-    if not isinstance(target, str) or target not in TARGETS:
+    if not is_s3_package(payload):
         return Response("event: ERROR\ndata: Unsupported firmware target\n\n", mimetype="text/event-stream")
-    settings = TARGETS[target]
     default_baud = int(os.environ.get("ESPLINK_FLASH_BAUD_DEFAULT", "460800"))
     baud = int(payload.get("baud", default_baud))
 
@@ -1653,12 +1654,9 @@ def upload(dev_id):
     partitions_fp = None
 
     if method == "local" and version:
-        entry = _resolve_local_entry(version, target)
+        entry = _resolve_local_entry(version)
         if not entry:
             return Response("event: ERROR\ndata: Local version not found\n\n",
-                            mimetype="text/event-stream")
-        if target != DEFAULT_TARGET and not all(entry.get(key) for key in ("partitions", "bootloader", "boot_app0")):
-            return Response("event: ERROR\ndata: Firmware package is missing required boot files\n\n",
                             mimetype="text/event-stream")
         bin_dir = _instance_bin_dir()
         assets = {}
@@ -1686,7 +1684,7 @@ def upload(dev_id):
         partitions_fp = assets["partitions"]
         bootloader_fp = assets.get("bootloader")
         boot_app0_fp = assets.get("boot_app0")
-    elif method == "remote" and url and target == DEFAULT_TARGET:
+    elif method == "remote" and url:
         tdir = tempfile.mkdtemp(prefix="esplink_")
         tmpfile = Path(tdir) / "firmware.bin"
         try:
@@ -1729,7 +1727,10 @@ def upload(dev_id):
                         mimetype="text/event-stream")
 
     esptool = _esptool_cmd()
-    addr_boot = settings["bootloader_address"]
+    addr_boot = "0x0000"
+    addr_partitions = "0x8000"
+    addr_boot_app0 = "0xe000"
+    addr_app = "0x10000"
 
     def _build_cmd(
         run_baud: int,
@@ -1741,7 +1742,7 @@ def upload(dev_id):
         include_app: bool = True,
     ) -> list[str]:
         c = [
-            *esptool, "--chip", target,
+            *esptool, "--chip", "esp32s3",
             "--port", dev_id,
             "--baud", str(run_baud),
             "--before", "default_reset",
@@ -1756,11 +1757,11 @@ def upload(dev_id):
         if include_bootloader and bootloader_fp:
             c.extend([addr_boot, str(bootloader_fp)])
         if include_partitions:
-            c.extend([PARTITIONS_ADDRESS, str(partitions_fp)])
+            c.extend([addr_partitions, str(partitions_fp)])
             if boot_app0_fp:
-                c.extend([BOOT_APP0_ADDRESS, str(boot_app0_fp)])
+                c.extend([addr_boot_app0, str(boot_app0_fp)])
         if include_app:
-            c.extend([APP_ADDRESS, fw_path])
+            c.extend([addr_app, fw_path])
         return c
 
     baud_plan = []
@@ -1777,10 +1778,10 @@ def upload(dev_id):
         upload_ok = False
         write_started = False
         try:
-            yield f"event: LOG\ndata: Checking bootloader for {settings['label']}\n\n"
+            yield "event: LOG\ndata: Checking for an ESP32-S3 bootloader\n\n"
             try:
                 probe = subprocess.run(
-                    [*esptool, "--chip", "auto", "--port", dev_id, "--baud", "115200",
+                    [*esptool, "--chip", "esp32s3", "--port", dev_id, "--baud", "115200",
                      "--before", "default_reset", "--after", "hard_reset", "--no-stub", "flash_id"],
                     capture_output=True, text=True, timeout=30, check=False,
                 )
@@ -1790,24 +1791,16 @@ def upload(dev_id):
             if probe.returncode != 0:
                 diagnostic = next(
                     (line.strip() for line in (probe.stdout + "\n" + probe.stderr).splitlines()
-                     if "failed to connect" in line.lower()),
+                     if "failed to connect" in line.lower() or "wrong chip" in line.lower()),
                     "The bootloader did not confirm the selected chip",
                 )
                 yield f"event: ERROR\ndata: {diagnostic}\n\n"
                 return
-            detected = re.findall(r"Detecting chip type\.{3}[ \t]+(ESP[0-9A-Z-]+)\b", probe.stdout + "\n" + probe.stderr)
-            if not detected:
-                yield "event: ERROR\ndata: Could not identify the connected ESP chip\n\n"
-                return
-            rom_name = detected[-1]
-            if rom_name != settings["rom_name"]:
-                yield f"event: ERROR\ndata: Detected {rom_name}; selected firmware requires {settings['label']}\n\n"
-                return
-            yield f"event: LOG\ndata: Detected {settings['label']}\n\n"
+            yield "event: LOG\ndata: Detected ESP32-S3\n\n"
             if bootloader_fp:
-                yield f"event: LOG\ndata: Flashing bootloader @ {addr_boot}, {partitions_fp.name} @ {PARTITIONS_ADDRESS}, {src_name} @ {APP_ADDRESS}\n\n"
+                yield f"event: LOG\ndata: Flashing bootloader @ {addr_boot}, {partitions_fp.name} @ {addr_partitions}, {src_name} @ {addr_app}\n\n"
             else:
-                yield f"event: LOG\ndata: Flashing {partitions_fp.name} @ {PARTITIONS_ADDRESS} and {src_name} @ {APP_ADDRESS}\n\n"
+                yield f"event: LOG\ndata: Flashing {partitions_fp.name} @ {addr_partitions} and {src_name} @ {addr_app}\n\n"
             yield "event: STEP\ndata: enter-bootloader\n\n"
             time.sleep(0.8)
 

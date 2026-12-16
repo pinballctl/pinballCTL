@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Upload target-specific ESP firmware from local manifest (default) or remote manifest URL.
+# Upload ESP32-S3 firmware from local manifest (default) or remote manifest URL.
 # Mirrors ESPLink web behavior:
 # - resolves version
 # - stops bridge for exclusive serial access
@@ -20,7 +20,6 @@ PIDFILE="${HOME}/.local/state/pinballctl/bridge.pid"
 BRIDGE_LOG="${HOME}/.local/state/pinballctl/bridge.log"
 
 VERSION="latest"
-TARGET="esp32s3"
 PORT="auto"
 BAUD=460800
 MANIFEST_PATH="${DEFAULT_MANIFEST}"
@@ -37,7 +36,6 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Options:
-  --target <chip>             Firmware chip target (default: esp32s3)
   --version <vX.Y.Z|latest>   Firmware version to flash (default: latest)
   --port <device|auto>        Serial port (default: auto)
   --baud <rate>               Initial baud for flashing (default: 460800)
@@ -162,9 +160,9 @@ run_flash_attempt() {
   local include_boot="$4"
   local include_parts="$5"
   local include_app="$6"
-  local -a cmd=("${ESPTOOL_CMD[@]}" "--chip" "${TARGET}" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "write_flash")
+  local -a cmd=("${ESPTOOL_CMD[@]}" "--chip" "esp32s3" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "write_flash")
   if [[ "$no_stub" == "1" ]]; then
-    cmd=("${ESPTOOL_CMD[@]}" "--chip" "${TARGET}" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "--no-stub" "write_flash")
+    cmd=("${ESPTOOL_CMD[@]}" "--chip" "esp32s3" "--port" "${PORT}" "--baud" "${run_baud}" "--before" "default_reset" "--after" "hard_reset" "--no-stub" "write_flash")
   fi
   if [[ "$compress" == "1" ]]; then
     cmd+=("-z")
@@ -172,7 +170,7 @@ run_flash_attempt() {
     cmd+=("-u")
   fi
   if [[ "$include_boot" == "1" ]]; then
-    cmd+=("${BOOT_ADDR}" "${BOOTLOADER_BIN}")
+    cmd+=("0x0000" "${BOOTLOADER_BIN}")
   fi
   if [[ "$include_parts" == "1" ]]; then
     cmd+=("0x8000" "${PARTITIONS_BIN}")
@@ -229,16 +227,16 @@ pick_entry_json() {
   local want_ver="$2"
   local picked
   if [[ "$want_ver" == "latest" ]]; then
-    picked="$(jq -c --arg target "$TARGET" '
-      [.versions[] | select((.target // "esp32s3") == $target)]
+    picked="$(jq -c '
+      [.versions[] | select((.target // "esp32s3") == "esp32s3")]
       | max_by(.version | ltrimstr("v") | split(".") | map(tonumber)) // empty
     ' "$manifest_json")"
   else
-    picked="$(jq -c --arg version "$want_ver" --arg target "$TARGET" '
-      first(.versions[] | select(.version == $version and (.target // "esp32s3") == $target))
+    picked="$(jq -c --arg version "$want_ver" '
+      first(.versions[] | select(.version == $version and (.target // "esp32s3") == "esp32s3"))
     ' "$manifest_json")"
   fi
-  [[ -n "$picked" ]] || fail "Version ${want_ver} not found for ${TARGET}"
+  [[ -n "$picked" ]] || fail "ESP32-S3 version ${want_ver} not found"
   printf '%s' "$picked"
 }
 
@@ -277,7 +275,6 @@ sync_instance_firmware() {
   PART_BIN_PATH="$PARTITIONS_BIN" \
   BOOT_BIN_PATH="$BOOTLOADER_BIN" \
   BOOT_APP0_BIN_PATH="$BOOT_APP0_BIN" \
-  TARGET="$TARGET" \
   INSTANCE_FW_DIR="$INSTANCE_FW_DIR" \
   python3 - <<'PY'
 import datetime as dt
@@ -315,7 +312,6 @@ boot_path = Path(os.environ["BOOT_BIN_PATH"])
 
 new_entry = {
     "version": sel_version,
-    "target": os.environ["TARGET"],
     "date": date_val,
     "notes": notes,
     "filename": os.environ["APP_BASENAME"],
@@ -343,7 +339,7 @@ if manifest_fp.exists():
 versions = [v for v in (manifest.get("versions") or []) if isinstance(v, dict)]
 updated = False
 for i, v in enumerate(versions):
-    if v.get("version") == sel_version and v.get("target", "esp32s3") == new_entry["target"]:
+    if v.get("version") == sel_version and (v.get("target") or "esp32s3") == "esp32s3":
         versions[i] = new_entry
         updated = True
         break
@@ -364,7 +360,6 @@ PY
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --version) VERSION="$2"; shift 2 ;;
-    --target) TARGET="$2"; shift 2 ;;
     --port) PORT="$2"; shift 2 ;;
     --baud) BAUD="$2"; shift 2 ;;
     --manifest) MANIFEST_PATH="$2"; shift 2 ;;
@@ -383,8 +378,6 @@ need_cmd curl
 resolve_esptool
 
 VERSION="$(norm_ver "$VERSION")"
-BOOT_ADDR="$(jq -er --arg target "$TARGET" '.[$target].bootloader_address' \
-  "${REPO_ROOT}/src/pinballctl/config/firmware-targets.json")" || fail "Unsupported target: $TARGET"
 
 if [[ "$PORT" == "auto" ]]; then
   PORT="$(choose_port_auto || true)"
@@ -444,8 +437,6 @@ if [[ -n "$BOOT_APP0_NAME" ]]; then
   if [[ -n "$BOOT_APP0_SHA" ]]; then
     [[ "$(sha256_file "$BOOT_APP0_BIN")" == "$BOOT_APP0_SHA" ]] || fail "OTA boot data sha256 mismatch"
   fi
-elif [[ "$TARGET" != "esp32s3" ]]; then
-  fail "Manifest entry has no OTA boot data"
 fi
 
 if [[ -n "$APP_SHA" && "$APP_SHA" != "null" ]]; then
@@ -464,7 +455,7 @@ fi
 
 sync_instance_firmware
 
-log "Flashing ${TARGET} bootloader @ ${BOOT_ADDR}, $(basename "$PARTITIONS_BIN") @ 0x8000, $(basename "$APP_BIN") @ 0x10000"
+log "Flashing ESP32-S3 bootloader @ 0x0000, $(basename "$PARTITIONS_BIN") @ 0x8000, $(basename "$APP_BIN") @ 0x10000"
 log "Target port: ${PORT}"
 log "Initial baud: ${BAUD}"
 

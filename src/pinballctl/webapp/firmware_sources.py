@@ -5,9 +5,18 @@ import sys
 from urllib.parse import urljoin, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener, getproxies_environment, urlopen
 
-from pinballctl.runtime.ops.firmware_targets import TARGETS, firmware_target
-
 GITHUB_RELEASES_URL = "https://api.github.com/repos/pinballctl/pinballctl/releases?per_page=20"
+
+
+def is_s3_package(entry: dict) -> bool:
+    """Ignore alternate-chip packages from older mixed catalogs."""
+    return isinstance(entry, dict) and (entry.get("target") or "esp32s3") == "esp32s3"
+
+
+def catalog_latest(latest, versions: list):
+    if any(entry.get("version") == latest for entry in versions):
+        return latest
+    return versions[0].get("version") if versions else None
 
 
 def open_firmware_url(url: str, timeout: float, headers: dict | None = None):
@@ -31,22 +40,17 @@ def read_manifest(url: str, timeout: float = 10, opener=open_firmware_url) -> di
 
     versions = []
     for entry in data["versions"]:
-        if not isinstance(entry, dict):
+        if not is_s3_package(entry):
             continue
-        target = firmware_target(entry)
         filename = entry.get("download_url") or entry.get("filename")
-        if not isinstance(target, str) or target not in TARGETS or not isinstance(filename, str) or not filename:
+        if not isinstance(filename, str) or not filename:
             continue
         download_url = urljoin(url, filename)
         if urlsplit(download_url).scheme not in ("http", "https"):
             continue
-        versions.append({
-            **entry,
-            "target": target,
-            "target_label": TARGETS[target]["label"],
-            "download_url": download_url,
-        })
-    return {"latest": data.get("latest") or (versions[0].get("version") if versions else None), "versions": versions}
+        package = {key: value for key, value in entry.items() if key not in {"target", "target_label"}}
+        versions.append({**package, "download_url": download_url})
+    return {"latest": catalog_latest(data.get("latest"), versions), "versions": versions}
 
 
 def published_manifest() -> dict:

@@ -10,7 +10,7 @@ This guide assumes an installed development checkout. See [Getting Started](../u
 | `src/pinballctl/runtime/bridge/` | USB serial, framed commands, state and reconnect handling |
 | `src/pinballctl/runtime/events/` | Host event ingress, routing and audit logs |
 | `src/pinballctl/runtime/game/`, `ball/`, `scoring/` | Game lifecycle, physical ball observations and scoring |
-| `src/firmware/` | ESP32 input/output runtime and safety |
+| `src/firmware/` | ESP32-S3 input/output runtime and safety |
 | `src/pinballctl/runtime/godot/` | Godot media host |
 | `media/backglass/` | Separately editable sample Godot projects |
 | `media/website/docs/` | User, technical, developer and build guides, plus topic-based Developer Notes |
@@ -23,7 +23,7 @@ media and logs. Keep those files and `.local/` backups out of source commits.
 
 ## Development targets
 
-Use an editable checkout for the webapp, runtime and configuration flow. Use a Pi and a USB-connected [ESP32 controller](hardware-compatibility.md#supported-esp32-controllers) to verify deployment and reconnects. Use the ESP32-S3 for the full reference bench tests. The [Test Bench](../developer-notes/test-bench.md) supplies physical inputs and indicator loads. Check real switches, driver timing and shutdown under load on the target machine.
+Use an editable checkout for the webapp, runtime and configuration flow. Use a Pi and USB-connected ESP32-S3 to verify deployment, reconnects and controller behaviour. The [Test Bench](../developer-notes/test-bench.md) supplies physical inputs and indicator loads. Check real switches, driver timing and shutdown under load on the target machine.
 
 ## Run the application
 
@@ -98,9 +98,9 @@ The [USB Bridge reference](../technical-notes/bridge-protocol.md) specifies seri
 
 ## Firmware and media builds
 
-Run `bash utils/build-firmware.sh` to compile the shared firmware once per supported chip and package both builds under one version. Use `--target esp32` or `--target esp32s3` to build a single target. Packages go to `dist/firmware/` and are registered in `src/instance/firmware/` for ESPLink. For an isolated build, pass `--output-dir PATH --no-register`. The build stamps the version in a temporary sketch and uses the same partition table for compilation and packaging.
+Run `bash utils/build-firmware.sh` to build the ESP32-S3 firmware. The package goes to `dist/firmware/` and is registered in `src/instance/firmware/` for ESPLink. For an isolated build, pass `--output-dir PATH --no-register`. The build stamps the version in a temporary sketch and uses the same partition table for compilation and packaging.
 
-The manifest identifies a package by version and target. Each package contains the application, partition table, bootloader and OTA boot data with SHA-256 checksums. The target registry defines the Arduino board, ROM chip identity and bootloader address. The target-less legacy format identifies ESP32-S3 builds. For command-line flashing, select the target explicitly with `utils/upload-firmware.sh --target esp32`. The uploader defaults to `esp32s3` for existing workflows. When firmware has been built, the release script includes the manifest and binaries as GitHub release assets so the Firmware page can find them.
+The manifest identifies packages by version. New packages contain the application, partition table, bootloader and OTA boot data with SHA-256 checksums. For command-line flashing, use `utils/upload-firmware.sh`. If firmware has been built, the release script includes its manifest and binaries as GitHub release assets.
 
 See [Godot Runtime](godot-runtime.md) for host commands and the [Godot Backglass tutorial](../user-guide/godot.md#run-and-export-the-vector-sample) for sample commands.
 

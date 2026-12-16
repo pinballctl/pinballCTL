@@ -1,4 +1,4 @@
-"""Build and register pinballctl firmware packages for the configured ESP targets."""
+"""Build and register pinballctl firmware packages for ESP32-S3."""
 
 import argparse
 import hashlib
@@ -12,8 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRMWARE = ROOT / "src/firmware"
-TARGETS = json.loads((ROOT / "src/pinballctl/config/firmware-targets.json").read_text())
-DEFAULT_TARGET = "esp32s3"
+BOARD = "esp32:esp32:esp32s3:FlashSize=4M,PartitionScheme=custom"
 VERSION = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
 APP_LIMIT = 0x180000
 FLASH_LIMIT = 0x400000
@@ -26,7 +25,10 @@ def version_key(version):
 def read_entries(directory):
     manifest = directory / "versions.json"
     if manifest.is_file():
-        return json.loads(manifest.read_text()).get("versions", [])
+        return [
+            entry for entry in json.loads(manifest.read_text()).get("versions", [])
+            if (entry.get("target") or "esp32s3") == "esp32s3"
+        ]
     return []
 
 
@@ -36,39 +38,35 @@ def next_version(*directories):
     return f"v{major}.{minor + 1}.0" if patch >= 20 else f"v{major}.{minor}.{patch + 1}"
 
 
-def compile_target(work, target, version, notes):
-    settings = TARGETS[target]
-    build = work / target
+def compile_firmware(build, version, notes):
     sketch = build / "src"
     shutil.copytree(FIRMWARE / "src", sketch)
     shutil.copyfile(FIRMWARE / "partitions.csv", sketch / "partitions.csv")
     (sketch / "version.h").write_text(f'#pragma once\n#define FW_VERSION "{version}"\n')
     output = build / "build"
     subprocess.run([
-        "arduino-cli", "compile", "--fqbn", settings["fqbn"],
+        "arduino-cli", "compile", "--fqbn", BOARD,
         "--build-path", str(output), str(sketch),
     ], check=True)
     app = output / "src.ino.bin"
     if app.stat().st_size > APP_LIMIT:
-        raise ValueError(f"{target} app exceeds the {APP_LIMIT}-byte firmware partition")
+        raise ValueError(f"ESP32-S3 app exceeds the {APP_LIMIT}-byte firmware partition")
     merged = (output / "src.ino.merged.bin").read_bytes()
     if len(merged) != FLASH_LIMIT:
-        raise ValueError(f"{target} build did not produce a 4 MiB flash image")
+        raise ValueError("ESP32-S3 build did not produce a 4 MiB flash image")
     ota_data = output / "boot_app0.bin"
     ota_data.write_bytes(merged[0xE000:0x10000])
-    suffix = version if target == DEFAULT_TARGET else f"{version}-{target}"
     entry = {
         "version": version,
-        "target": target,
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notes": notes,
         "size": app.stat().st_size,
     }
     files = {
-        "filename": (app, f"firmware-{suffix}.bin", "sha256"),
-        "partitions": (output / "src.ino.partitions.bin", f"partitions-{suffix}.bin", "partitions_sha256"),
-        "bootloader": (output / "src.ino.bootloader.bin", f"bootloader-{suffix}.bin", "bootloader_sha256"),
-        "boot_app0": (ota_data, f"boot-app0-{suffix}.bin", "boot_app0_sha256"),
+        "filename": (app, f"firmware-{version}.bin", "sha256"),
+        "partitions": (output / "src.ino.partitions.bin", f"partitions-{version}.bin", "partitions_sha256"),
+        "bootloader": (output / "src.ino.bootloader.bin", f"bootloader-{version}.bin", "bootloader_sha256"),
+        "boot_app0": (ota_data, f"boot-app0-{version}.bin", "boot_app0_sha256"),
     }
     for key, (path, name, checksum) in files.items():
         entry[key] = name
@@ -76,19 +74,16 @@ def compile_target(work, target, version, notes):
     return entry, [(path, name) for path, name, _ in files.values()]
 
 
-def install(directory, packages):
-    entries = {
-        (entry["version"], entry.get("target", DEFAULT_TARGET)): entry
-        for entry in read_entries(directory)
-    }
+def install(directory, package):
+    entries = {entry["version"]: entry for entry in read_entries(directory)}
+    entry, files = package
+    entries[entry["version"]] = entry
     directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".firmware-", dir=directory) as temporary:
         work = Path(temporary)
-        for entry, files in packages:
-            entries[entry["version"], entry["target"]] = entry
-            for source, name in files:
-                shutil.copyfile(source, work / name)
-                (work / name).replace(directory / name)
+        for source, name in files:
+            shutil.copyfile(source, work / name)
+            (work / name).replace(directory / name)
         ordered = sorted(entries.values(), key=lambda item: version_key(item["version"]), reverse=True)
         manifest = work / "versions.json"
         manifest.write_text(json.dumps({"latest": ordered[0]["version"], "versions": ordered}, indent=2) + "\n")
@@ -98,8 +93,6 @@ def install(directory, packages):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=["all", *TARGETS], default="all",
-                        help="chip to build (default: all supported chips)")
     parser.add_argument("--version", help="release version (default: next patch)")
     parser.add_argument("--notes", default="", help="release notes for the new packages")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "dist/firmware",
@@ -111,12 +104,11 @@ def main():
     instance = ROOT / "src/instance/firmware"
     directories = [args.output_dir] if args.no_register else [args.output_dir, instance]
     version = f"v{args.version.lstrip('v')}" if args.version else next_version(*directories)
-    targets = TARGETS if args.target == "all" else [args.target]
     try:
         with tempfile.TemporaryDirectory(prefix="pinballctl-firmware-") as temporary:
-            packages = [compile_target(Path(temporary), target, version, args.notes) for target in targets]
+            package = compile_firmware(Path(temporary), version, args.notes)
             for directory in dict.fromkeys(directories):
-                install(directory, packages)
+                install(directory, package)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Build failed: {error}\n")
 

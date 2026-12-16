@@ -205,7 +205,7 @@
     "slug": "esp-connection",
     "title": "ESPLink",
     "heading": "See your controller connection.",
-    "intro": "Check which ESP32 is connected, what firmware it reports and whether the bridge can talk to it. ESPLink also lets you manage the bridge and apply a compatible firmware image when the controller is ready for an update.",
+    "intro": "Check which ESP32-S3 is connected, what firmware it reports and whether the bridge can talk to it. ESPLink also lets you manage the bridge and apply a compatible firmware image when the controller is ready for an update.",
     "image": "/docs/media/screenshot-feature-esplink.webp",
     "doc": "/docs/user-guide/esplink/",
     "points": [
@@ -225,7 +225,7 @@
     "slug": "firmware",
     "title": "Firmware",
     "heading": "Manage ESP firmware versions.",
-    "intro": "Compare ESP32 releases and read their notes before choosing a firmware image. Use the configured catalogue or a trusted custom source, then download the version you want to the Pi so it is ready to apply in ESPLink.",
+    "intro": "Compare ESP32-S3 releases and read their notes before choosing a firmware image. Use the configured catalogue or a trusted custom source, then download the version you want to the Pi so it is ready to apply in ESPLink.",
     "image": "/docs/media/screenshot-feature-firmware.webp",
     "doc": "/docs/user-guide/firmware/",
     "points": [

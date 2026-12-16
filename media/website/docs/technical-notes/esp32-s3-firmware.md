@@ -1,10 +1,8 @@
-# ESP32 Firmware
+# ESP32-S3 Firmware
 
-<span id="esp32-s3-firmware"></span>
+<span id="esp32-firmware"></span>
 
-The ESP32 controller runs the playfield hardware. It reads switches and sensors, runs eligible rule actions close to the hardware, drives mapped outputs and plays lighting effects. It sends input events and controller status to the Raspberry Pi over USB. The Pi owns game and ball state, scoring, audio and presentation. [Pi Runtime](app-layout.md)
-
-The ESP32-S3 and classic ESP32 builds share the firmware source and serial protocol. Each target reports its own pin profile. See [supported ESP32 controllers](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) for board selection and hardware validation.
+The ESP32-S3 runs the playfield hardware. It reads switches and sensors, runs eligible rule actions close to the hardware, drives mapped outputs and plays lighting effects. It sends input events and controller status to the Raspberry Pi over USB. The Pi owns game and ball state, scoring, audio and presentation. [Pi Runtime](app-layout.md)
 
 ## Inputs, outputs and device drivers
 
@@ -49,7 +47,7 @@ Run the native tests under `tests/firmware/` for policy and framing changes. Mea
 
 ## Coil safety
 
-The ESP32 firmware decides when configured coils can operate. The Pi bridge supplies a heartbeat and deploys the settings you save in Hardware. The Dashboard reports the ESP's state in the **ESP32** card, and Hardware shows the reported fault reason.
+The ESP32-S3 decides when configured coils can operate. The Pi bridge supplies a heartbeat and deploys the settings you save in Hardware. The Dashboard reports the ESP's state in the **ESP32** card, and Hardware shows the reported fault reason.
 
 ### Configure each coil
 

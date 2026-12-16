@@ -25,8 +25,7 @@
   };
 
   function versionKey(entry) {
-    const version = entry.version || entry.filename;
-    return version ? `${version}:${entry.target || "esp32s3"}` : "";
+    return entry.version || entry.filename || "";
   }
 
   function versionsSet(list) {
@@ -130,7 +129,7 @@
 
         const tdVer = document.createElement("td");
         tdVer.className = "fw-semibold";
-        tdVer.textContent = `${v.version || "—"} · ${v.target_label || v.target || "ESP32-S3"}`;
+        tdVer.textContent = v.version || "—";
         const tdDate = document.createElement("td"); tdDate.textContent = formatDate(v.date);
         const tdNotes = document.createElement("td"); tdNotes.textContent = v.notes || "";
         const tdSize = document.createElement("td"); tdSize.textContent = formatSize(v.size);
@@ -254,7 +253,7 @@
       const resp = await fetch("/api/firmware/delete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ version: entry.version, target: entry.target }),
+        body: JSON.stringify({ version: entry.version }),
       });
       const j = await resp.json();
       if (!j.ok && j.ok !== undefined) throw new Error(j.error || "Delete failed");

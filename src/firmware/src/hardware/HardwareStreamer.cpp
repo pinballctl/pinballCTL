@@ -115,7 +115,7 @@ void HardwareStreamer::service(unsigned long now_ms) {
   const size_t gcount = PinCatalog::count();
   constexpr const char* kChannels[] = {"A0", "A1", "A2", "A3", "A4", "A5", "A6",
                                       "B0", "B1", "B2", "B3", "B4", "B5", "B6"};
-  constexpr size_t kExpansionCount = mcp23017::kSupported ? sizeof(kChannels) / sizeof(kChannels[0]) : 0;
+  constexpr size_t kExpansionCount = sizeof(kChannels) / sizeof(kChannels[0]);
 
   if (!begin_sent_) {
     if (!serial_.enqueue("{\"t\":\"HW_STATUS\",\"stage\":\"begin\"}")) return;

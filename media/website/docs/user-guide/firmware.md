@@ -1,12 +1,12 @@
 # Firmware
 
-Use **Firmware** to find and download firmware images for ESP32-S3 and ESP32-WROOM-32 before applying them in **ESPLink**. Pinball CTL publishes firmware images and a version manifest as separate assets alongside the application package on [GitHub Releases](https://github.com/pinballctl/pinballctl/releases). The **Default** view shows packages already saved on the Pi. When none are installed, it checks for local builds and then uses the configured catalog or GitHub Releases. Choose **Published** to check that catalog while local packages are installed. One release can have separate packages for each chip target. Legacy manifests without a target describe ESP32-S3 builds.
+Use **Firmware** to find and download firmware images for the ESP32-S3 before applying them in **ESPLink**. Pinball CTL publishes firmware images and a version manifest as separate assets alongside the application package on [GitHub Releases](https://github.com/pinballctl/pinballctl/releases). The **Default** view shows packages already saved on the Pi. When none are installed, it checks for local builds and then uses the configured catalog or GitHub Releases. Choose **Published** to check that catalog while local packages are installed.
 
 If you maintain your own builds, host the images and their `versions.json` manifest. Use **Custom URL** to load that manifest, or set it as the default in **Settings → Firmware**. Check that the image matches your controller and application revision before downloading or flashing it.
 
 ## Before you start
 
-Check the [supported ESP32 controllers](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and know the exact board model, application revision and intended firmware source. Use a trusted manifest and perform updates outside gameplay with output power removed.
+Check your [ESP32-S3 board](../developer-guide/hardware-compatibility.md#supported-esp32-controllers) and know the exact board model, application revision and intended firmware source. Use a trusted manifest and perform updates outside gameplay with output power removed.
 
 ## Choose the correct firmware image
 

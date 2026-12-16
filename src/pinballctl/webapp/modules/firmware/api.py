@@ -6,8 +6,7 @@ import json
 import urllib.parse
 import os
 
-from pinballctl.webapp.firmware_sources import published_manifest, read_manifest
-from pinballctl.runtime.ops.firmware_targets import DEFAULT_TARGET, TARGETS, firmware_target
+from pinballctl.webapp.firmware_sources import catalog_latest, is_s3_package, published_manifest, read_manifest
 
 api_bp = Blueprint("firmware_api", __name__)
 
@@ -84,17 +83,14 @@ def _versions_payload(vp: Path | None, directory: Path, download_builder) -> dic
     out = {"latest": data.get("latest"), "versions": []}
 
     for v in data.get("versions", []):
+        if not is_s3_package(v):
+            continue
         fn = (v.get("filename") or "").strip()
         bn = Path(fn).name if fn else ""
         if not bn or not (directory / bn).is_file():
             continue
-        target = firmware_target(v)
-        if not isinstance(target, str) or target not in TARGETS:
-            continue
         out["versions"].append({
             "version": v.get("version"),
-            "target": target,
-            "target_label": TARGETS[target]["label"],
             "boot_app0": Path(v.get("boot_app0") or "").name or None,
             "boot_app0_sha256": v.get("boot_app0_sha256"),
             "date": v.get("date"),
@@ -109,8 +105,7 @@ def _versions_payload(vp: Path | None, directory: Path, download_builder) -> dic
             "bootloader_sha256": v.get("bootloader_sha256"),
         })
 
-    if not out["latest"] and out["versions"]:
-        out["latest"] = out["versions"][0].get("version")
+    out["latest"] = catalog_latest(out["latest"], out["versions"])
     return out
 
 # ---------- endpoints ----------
@@ -156,7 +151,8 @@ def delete_version():
     """Delete a specific version from instance/firmware (manifest + file)."""
     payload = request.get_json(silent=True) or {}
     version = payload.get("version")
-    target = payload.get("target") or DEFAULT_TARGET
+    if not is_s3_package(payload):
+        return jsonify({"ok": False, "error": "only ESP32-S3 firmware is supported"}), 400
     if not version:
         return jsonify({"ok": False, "error": "version required"}), 400
 
@@ -167,14 +163,14 @@ def delete_version():
     shared_assets = {
         Path(entry[field]).name
         for entry in manifest.get("versions", [])
-        if (entry.get("version"), firmware_target(entry)) != (version, target)
+        if not (entry.get("version") == version and is_s3_package(entry))
         for field in ("filename", "partitions", "bootloader", "boot_app0")
         if entry.get(field)
     }
     remaining = []
     removed_file = None
     for v in manifest.get("versions", []):
-        if v.get("version") == version and firmware_target(v) == target:
+        if v.get("version") == version and is_s3_package(v):
             fn = v.get("filename") or ""
             partitions = v.get("partitions") or ""
             bootloader = v.get("bootloader") or ""
@@ -199,10 +195,7 @@ def delete_version():
         remaining.append(v)
 
     manifest["versions"] = remaining
-    if remaining:
-        manifest["latest"] = remaining[0].get("version")
-    else:
-        manifest["latest"] = None
+    manifest["latest"] = catalog_latest(None, [entry for entry in remaining if is_s3_package(entry)])
 
     _write_manifest(manifest_fp, manifest)
     return jsonify({"ok": True, "removed": version, "file": removed_file})

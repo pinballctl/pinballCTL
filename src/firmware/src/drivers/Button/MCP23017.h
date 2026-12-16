@@ -1,15 +1,10 @@
 #ifndef PINBALLCTL_BUTTON_MCP23017_H
 #define PINBALLCTL_BUTTON_MCP23017_H
 
-#include <Arduino.h>
+#include <stdint.h>
 
 namespace mcp23017 {
 
-#if CONFIG_IDF_TARGET_ESP32S3
-constexpr bool kSupported = true;
-#else
-constexpr bool kSupported = false;
-#endif
 constexpr int kSda = 12;
 constexpr int kScl = 13;
 constexpr uint8_t kAddress = 0x20;
